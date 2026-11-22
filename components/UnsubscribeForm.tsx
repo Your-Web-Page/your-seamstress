@@ -22,7 +22,7 @@ export function UnsubscribeForm({ token }: { token: string }) {
 
   return (
     <div className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-11">
-      {token && !done ? <Button onClick={unsubscribe} disabled={loading}>{loading ? 'Unsubscribing…' : 'Confirm unsubscribe'}</Button> : null}
+      {token && !done ? <Button variant="destructive" onClick={unsubscribe} disabled={loading}>{loading ? 'Unsubscribing…' : 'Confirm unsubscribe'}</Button> : null}
       <p role="status" className="mt-4">{message || (!token ? 'This unsubscribe link is invalid.' : '')}</p>
     </div>
   );
