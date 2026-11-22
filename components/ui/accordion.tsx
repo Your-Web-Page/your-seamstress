@@ -77,7 +77,7 @@ function AccordionContent({
     >
       <div
         className={cn(
-          "px-4 pb-5 pt-0 text-sm leading-relaxed text-muted-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "px-4 pb-5 pt-0 text-sm leading-relaxed text-muted-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
       >
