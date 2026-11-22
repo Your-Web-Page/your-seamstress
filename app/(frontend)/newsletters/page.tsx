@@ -46,7 +46,7 @@ export default async function NewslettersPage() {
     <>
       <JsonLd
         nodes={[
-          webPageNode({ path: '/newsletters', title, description, type: 'CollectionPage' }),
+          webPageNode({ path: '/newsletters', title, description, type: 'CollectionPage', breadcrumb: true }),
           breadcrumbNode([{ label: 'Home', href: '/' }, { label: 'Newsletters' }], '/newsletters'),
           itemListNode({
             name: `${settings?.brand || 'Your Web Page'} newsletters`,

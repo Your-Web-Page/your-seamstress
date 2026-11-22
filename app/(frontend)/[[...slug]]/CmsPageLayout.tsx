@@ -19,7 +19,7 @@ import { siteCardClass, siteCardHoverClass, siteCardLiftClass } from '@/componen
 import { getCmsFaqGroups, getCmsProjects, getCmsNewsletters, getCmsServices } from '@/lib/cms';
 import { legacyCmsLink, legacyLink, resolveLink } from '@/lib/links';
 import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbNode, faqNode, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@/lib/schema';
 
 const pageLabel = 'font-mono text-xs font-medium uppercase leading-5 tracking-[0.14em]';
 const pageWrap = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';
@@ -40,24 +40,50 @@ function richTextToText(value: unknown): string {
   return root?.children?.map(walk).join('\n') || '';
 }
 
-export function CmsPageLayout({ page, isHome, draft }: { page: any; isHome: boolean; draft: boolean }) {
+function pageSchemaType(path: string): 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage' {
+  if (path === '/about') return 'AboutPage';
+  if (path === '/contact') return 'ContactPage';
+  if (path === '/faq') return 'FAQPage';
+  if (path === '/services' || path === '/our-work' || path === '/testimonials') return 'CollectionPage';
+  return 'WebPage';
+}
+
+export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome: boolean; draft: boolean }) {
   const layout = Array.isArray(page.layout) ? page.layout : [];
   const pagePath = isHome ? '/' : `/${page.slug}`;
   const hero = layout.find((block: any) => block.blockType === 'hero');
   const description = page?.meta?.description || hero?.lead || '';
   const hasFaqs = layout.some((block: any) => block.blockType === 'cardGrid' && block.source === 'faqs');
+  const isFaqPage = pagePath === '/faq';
+  const faqItems = hasFaqs ? (await getCmsFaqGroups(draft)).flatMap((group) => group.items) : [];
+  const collectionItems =
+    pagePath === '/services'
+      ? (await getCmsServices(draft)).map((item) => ({ title: item.title, slug: item.slug }))
+      : pagePath === '/our-work'
+        ? (await getCmsProjects(draft)).map((item) => ({ title: item.title, slug: item.slug }))
+        : [];
+  const schemaNodes = [
+    webPageNode({
+      path: pagePath,
+      title: page.title,
+      description,
+      type: pageSchemaType(pagePath),
+      breadcrumb: !isHome,
+      mainEntity: isFaqPage && faqItems.length ? faqQuestions(faqItems) : undefined,
+      dateModified: typeof page.updatedAt === 'string' ? page.updatedAt : undefined,
+    }),
+    ...(isHome
+      ? []
+      : [breadcrumbNode([{ label: 'Home', href: '/' }, { label: page.title }], pagePath)]),
+    ...(collectionItems.length
+      ? [itemListNode({ name: page.title, items: collectionItems, path: pagePath })]
+      : []),
+    ...(!isFaqPage && faqItems.length ? [faqNode(faqItems, pagePath)] : []),
+  ];
 
   return (
     <>
-      <JsonLd
-        nodes={[
-          webPageNode({ path: pagePath, title: page.title, description }),
-          ...(isHome
-            ? []
-            : [breadcrumbNode([{ label: 'Home', href: '/' }, { label: page.title }], pagePath)]),
-        ]}
-      />
-      {hasFaqs ? <FaqJsonLd draft={draft} /> : null}
+      <JsonLd nodes={schemaNodes} />
       {layout.map((block: any, index: number) => {
         switch (block.blockType) {
           case 'hero': {
@@ -177,13 +203,6 @@ async function CardGrid({ block, draft }: { block: any; draft: boolean }) {
       );
     })}</Grid></div></section>
   );
-}
-
-async function FaqJsonLd({ draft }: { draft: boolean }) {
-  const groups = await getCmsFaqGroups(draft);
-  const items = groups.flatMap((group) => group.items);
-  if (!items.length) return null;
-  return <JsonLd nodes={[faqNode(items)]} />;
 }
 
 async function FormBlock({ block }: { block: any }) {

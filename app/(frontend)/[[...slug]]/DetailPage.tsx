@@ -16,6 +16,7 @@ import { Card } from '@/components/ui/card';
 import { siteCardClass, siteCardHoverClass } from '@/components/siteStyles';
 import { getCmsServiceBySlug, getCmsServices, getCmsProjectBySlug, getCmsProjects, getCmsNewsletterBySlug, getCmsNewsletters, getCmsSettings } from '@/lib/cms';
 import { legacyLink, resolveLink } from '@/lib/links';
+import { absoluteUrl } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@/lib/schema';
 
@@ -71,7 +72,13 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             <>
               <JsonLd
                 nodes={[
-                  webPageNode({ path: servicePath, title: item.title, description: item.metaDescription }),
+                  webPageNode({
+                    path: servicePath,
+                    title: item.title,
+                    description: item.metaDescription,
+                    breadcrumb: true,
+                    mainEntity: { '@id': `${absoluteUrl(servicePath)}#service` },
+                  }),
                   breadcrumbNode(serviceCrumbs, servicePath),
                   serviceNode(item, servicePath),
                 ]}
@@ -106,7 +113,13 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             <>
               <JsonLd
                 nodes={[
-                  webPageNode({ path: projectPath, title: item.title, description: item.summary }),
+                  webPageNode({
+                    path: projectPath,
+                    title: item.title,
+                    description: item.summary,
+                    breadcrumb: true,
+                    mainEntity: { '@id': `${absoluteUrl(projectPath)}#project` },
+                  }),
                   breadcrumbNode(projectCrumbs, projectPath),
                   projectNode(item, projectPath),
                 ]}
@@ -140,6 +153,8 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                     description: item.excerpt,
                     datePublished: new Date(`${item.isoDate}T09:00:00-04:00`).toISOString(),
                     dateModified: item.updatedAt,
+                    breadcrumb: true,
+                    mainEntity: { '@id': `${absoluteUrl(articlePath)}#article` },
                   }),
                   breadcrumbNode(articleCrumbs, articlePath),
                   articleNode({ entry: item, settings, path: articlePath }),

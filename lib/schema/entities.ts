@@ -16,6 +16,7 @@ export function serviceNode(service: Service, path: string): JsonLdNode {
     provider: { '@id': organizationId() },
     areaServed: ['Prince Edward Island', 'Canada', 'Worldwide'],
     url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
     ...(service.included?.length
       ? {
           hasOfferCatalog: {
@@ -43,19 +44,34 @@ export function projectNode(project: Project, path: string): JsonLdNode {
     url,
     creator: { '@id': organizationId() },
     ...(project.tags?.length ? { keywords: project.tags.join(', ') } : {}),
-    ...(project.role ? { contributor: { '@type': 'Organization', name: project.role } } : {}),
     genre: project.type,
+    ...(project.updatedAt ? { dateModified: new Date(project.updatedAt).toISOString() } : {}),
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    inLanguage: 'en-CA',
   };
 }
 
-export function faqNode(items: FaqItem[]): JsonLdNode {
+export function faqQuestions(items: FaqItem[]): JsonLdNode[] {
+  return items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  }));
+}
+
+export function faqNode(items: FaqItem[], path?: string): JsonLdNode {
+  const url = path ? absoluteUrl(path) : undefined;
   return {
     '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
+    ...(url
+      ? {
+          '@id': `${url}#faq`,
+          url,
+          isPartOf: { '@id': `${url}#webpage` },
+          inLanguage: 'en-CA',
+        }
+      : {}),
+    mainEntity: faqQuestions(items),
   };
 }
 
@@ -71,8 +87,10 @@ export function itemListNode({
   return {
     '@type': 'ItemList',
     '@id': `${absoluteUrl(path)}#items`,
+    url: absoluteUrl(path),
     name,
     numberOfItems: items.length,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,

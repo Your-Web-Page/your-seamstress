@@ -11,6 +11,9 @@ export function webPageNode({
   type = 'WebPage',
   datePublished,
   dateModified,
+  breadcrumb = false,
+  keywords,
+  mainEntity,
 }: {
   path: string;
   title: string;
@@ -19,6 +22,9 @@ export function webPageNode({
   type?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage';
   datePublished?: string;
   dateModified?: string;
+  breadcrumb?: boolean;
+  keywords?: string[];
+  mainEntity?: JsonLdNode | JsonLdNode[];
 }): JsonLdNode {
   const url = absoluteUrl(path);
   return {
@@ -29,9 +35,14 @@ export function webPageNode({
     ...(description ? { description } : {}),
     ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: image } } : {}),
     isPartOf: { '@id': websiteId() },
+    about: { '@id': organizationId() },
+    publisher: { '@id': organizationId() },
     inLanguage: 'en-CA',
+    ...(breadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
+    ...(keywords?.length ? { keywords: keywords.join(', ') } : {}),
+    ...(mainEntity ? { mainEntity } : {}),
   };
 }
 
@@ -42,12 +53,16 @@ export function breadcrumbNode(
   return {
     '@type': 'BreadcrumbList',
     '@id': `${absoluteUrl(path)}#breadcrumb`,
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.label,
-      ...(item.href ? { item: absoluteUrl(item.href) } : {}),
-    })),
+    itemListElement: items.map((item, index) => {
+      // Google's breadcrumb examples include the page's own URL on the final item.
+      const href = item.href ?? (index === items.length - 1 ? path : undefined);
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.label,
+        ...(href ? { item: absoluteUrl(href) } : {}),
+      };
+    }),
   };
 }
 
@@ -61,9 +76,12 @@ export function articleNode({
   path: string;
 }): JsonLdNode {
   const url = absoluteUrl(path);
-  const image = resolveOgImageUrl(entry.image as SeoImage | undefined) || `${getBaseUrl()}${DEFAULT_OG_IMAGE_PATH}`;
+  const base = getBaseUrl();
+  const image = resolveOgImageUrl(entry.image as SeoImage | undefined) || `${base}${DEFAULT_OG_IMAGE_PATH}`;
+  const logo = resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) || `${base}/icon.png`;
   const published = entry.isoDate ? new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString() : undefined;
   const modified = entry.updatedAt ? new Date(entry.updatedAt).toISOString() : published;
+  const authorName = settings?.brand || 'Your Web Page';
 
   return {
     '@type': 'NewsArticle',
@@ -75,10 +93,19 @@ export function articleNode({
     ...(modified ? { dateModified: modified } : {}),
     author: {
       '@type': 'Organization',
-      name: settings?.brand || 'Your Web Page',
-      url: getBaseUrl(),
+      '@id': organizationId(),
+      name: authorName,
+      url: base,
     },
-    publisher: { '@id': organizationId() },
+    publisher: {
+      '@type': 'Organization',
+      '@id': organizationId(),
+      name: authorName,
+      url: base,
+      logo: { '@type': 'ImageObject', url: logo },
+    },
+    isPartOf: { '@id': websiteId() },
+    about: { '@id': organizationId() },
     mainEntityOfPage: { '@id': `${url}#webpage` },
     articleSection: entry.category,
     ...(entry.tags?.length ? { keywords: entry.tags.join(', ') } : {}),

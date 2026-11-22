@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SiteBackground } from '@/components/SiteBackground';
-import { getCmsFooter, getCmsNavigation, getCmsSettings } from '@/lib/cms';
+import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@/lib/cms';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@/lib/seo';
 import { organizationNode, websiteNode } from '@/lib/schema';
 import { JsonLd } from '@/components/JsonLd';
@@ -90,13 +90,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, navigation, footer] = await Promise.all([
+  const [settings, navigation, footer, services] = await Promise.all([
     getCmsSettings(),
     getCmsNavigation(),
     getCmsFooter(),
+    getCmsServices(),
   ]);
 
-  const structuredData = [organizationNode(settings), websiteNode(settings)];
+  const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
 
   return (
     <html lang="en-CA" className={`${archivo.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
