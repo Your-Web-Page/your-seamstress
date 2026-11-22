@@ -32,6 +32,9 @@ importers:
       '@payloadcms/plugin-form-builder':
         specifier: 4.0.0-beta.10
         version: 4.0.0-beta.10(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
+      '@payloadcms/plugin-mcp':
+        specifier: 4.0.0-beta.10
+        version: 4.0.0-beta.10(@payloadcms/ui@4.0.0-beta.10(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3))(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
       '@payloadcms/plugin-redirects':
         specifier: 4.0.0-beta.10
         version: 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
@@ -1687,6 +1690,13 @@ packages:
       payload: 4.0.0-beta.10
       react: ^19.3.1
       react-dom: ^19.3.1
+
+  '@payloadcms/plugin-mcp@4.0.0-beta.10':
+    resolution: {integrity: sha512-zxKrwpOsufnnvWjAnIX11AYRKu0Ba+KUOQYzBLNcSkqVemD8kMkUc1+bjLOWPC4hemXQJGINbXYAQXqpDVvewQ==}
+    hasBin: true
+    peerDependencies:
+      '@payloadcms/ui': 4.0.0-beta.10
+      payload: 4.0.0-beta.10
 
   '@payloadcms/plugin-redirects@4.0.0-beta.10':
     resolution: {integrity: sha512-dLAUtW7eJHH2nQi4Q9UAUA9/+v6jz/Ll1Ur0NN7aqL/qmzdohz1P1eOurZZZd8wTTcCoyD0jjLNeKvtcChNbiA==}
@@ -9126,6 +9136,13 @@ snapshots:
       - monaco-editor
       - supports-color
       - typescript
+
+  '@payloadcms/plugin-mcp@4.0.0-beta.10(@payloadcms/ui@4.0.0-beta.10(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3))(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))':
+    dependencies:
+      '@modelcontextprotocol/server': 2.4.0
+      '@payloadcms/ui': 4.0.0-beta.10(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
+      payload: 4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3)
+      tsx: 4.23.15
 
   '@payloadcms/plugin-redirects@4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))':
     dependencies:

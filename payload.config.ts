@@ -12,6 +12,7 @@ import { livePreviewBreakpoints, livePreviewUrl } from './lib/live-preview';
 import { seedEndpoints } from './payload/endpoints/seed';
 import { createEmailAdapter } from './payload/plugins/email';
 import { createFormBuilderPlugin } from './payload/plugins/formBuilder';
+import { createMcpPlugin } from './payload/plugins/mcp';
 import { createMediaStoragePlugin } from './payload/plugins/mediaStorage';
 import { createSearchPlugin } from './payload/plugins/search';
 import { createSeoPlugin } from './payload/plugins/seo';
@@ -112,6 +113,7 @@ export default buildConfig({
     createSearchPlugin(),
     createSeoPlugin(),
     createFormBuilderPlugin(),
+    createMcpPlugin(),
   ],
   endpoints: seedEndpoints,
 });
