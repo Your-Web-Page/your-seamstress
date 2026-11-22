@@ -7,6 +7,16 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  async headers() {
+    const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
+    return [
+      { source: '/brand/:path*', headers: immutable },
+      { source: '/og-default.jpg', headers: immutable },
+      { source: '/icon.png', headers: immutable },
+      { source: '/apple-icon.png', headers: immutable },
+      { source: '/favicon.ico', headers: immutable },
+    ];
+  },
   images: {
     localPatterns: [
       {

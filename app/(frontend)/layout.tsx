@@ -24,6 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '700'],
   variable: '--font-jetbrains',
   display: 'swap',
+  // Mono is used for small labels, not the largest hero text. Keeping it out
+  // of the preload set leaves bandwidth for the Archivo font that paints LCP.
+  preload: false,
 });
 
 export const viewport: Viewport = {
