@@ -38,6 +38,7 @@ import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4
 import { SeedBanner as SeedBanner_f901848a3837a6ee60acda8a96fd6e26 } from '../../../components/payload/SeedBanner'
 import { ClearAdminBarCache as ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718 } from '@/payload/components/admin/ClearAdminBarCache'
 import { CacheBustButton as CacheBustButton_f1af811fa539ea582a9ac3cb4dcf0be5 } from '@/payload/components/admin/CacheBustButton'
+import { MCPAuthorizeView as MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2 } from '@payloadcms/plugin-mcp/rsc'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionQueryWidget as CollectionQueryWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -90,6 +91,7 @@ export const importMap = {
   "./components/payload/SeedBanner#SeedBanner": SeedBanner_f901848a3837a6ee60acda8a96fd6e26,
   "@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718,
   "@/payload/components/admin/CacheBustButton#CacheBustButton": CacheBustButton_f1af811fa539ea582a9ac3cb4dcf0be5,
+  "@payloadcms/plugin-mcp/rsc#MCPAuthorizeView": MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionQueryWidget": CollectionQueryWidget_ab83ff7e88da8d3530831f296ec4756a,
