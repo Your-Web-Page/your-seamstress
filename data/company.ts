@@ -1,15 +1,17 @@
 export interface SocialLinks {
+  facebook: string;
+  instagram: string;
   linkedin: string;
   github: string;
-  instagram: string;
   x: string;
 }
 
 export function getSocialLinks(social?: Partial<{ [K in keyof SocialLinks]: string | null }> | null) {
   const platforms: { key: keyof SocialLinks; label: string }[] = [
+    { key: 'facebook', label: 'Facebook' },
+    { key: 'instagram', label: 'Instagram' },
     { key: 'linkedin', label: 'LinkedIn' },
     { key: 'github', label: 'GitHub' },
-    { key: 'instagram', label: 'Instagram' },
     { key: 'x', label: 'X' },
   ];
 
@@ -18,7 +20,7 @@ export function getSocialLinks(social?: Partial<{ [K in keyof SocialLinks]: stri
     if (!value) return [];
     try {
       const url = new URL(value);
-      return url.protocol === 'http:' || url.protocol === 'https:' ? [{ label, href: url.href }] : [];
+      return url.protocol === 'http:' || url.protocol === 'https:' ? [{ key, label, href: url.href }] : [];
     } catch {
       return [];
     }
@@ -61,9 +63,10 @@ export const COMPANY = {
     areaServed: ['Prince Edward Island', 'Canada', 'Worldwide'] as const,
   },
   social: {
+    facebook: '',
+    instagram: '',
     linkedin: '',
     github: '',
-    instagram: '',
     x: '',
   } satisfies SocialLinks,
 } as const;

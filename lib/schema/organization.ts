@@ -23,7 +23,7 @@ function postalAddress(settings: any): JsonLdNode | undefined {
 
 function socialProfiles(settings: any): string[] {
   const social = settings?.social || {};
-  return ['linkedin', 'github', 'instagram', 'x']
+  return ['facebook', 'instagram', 'linkedin', 'github', 'x']
     .map((key) => social[key])
     .filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
 }

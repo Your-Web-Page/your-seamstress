@@ -47,9 +47,10 @@ export const Settings: GlobalConfig = {
       name: 'social',
       type: 'group',
       fields: [
+        { name: 'facebook', type: 'text' },
+        { name: 'instagram', type: 'text' },
         { name: 'linkedin', type: 'text' },
         { name: 'github', type: 'text' },
-        { name: 'instagram', type: 'text' },
         { name: 'x', type: 'text' },
       ],
     },

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { getSocialLinks } from '@/data/company';
 import { resolveLink } from '@/lib/links';
 
@@ -8,6 +9,20 @@ interface SiteFooterProps {
 }
 
 const footerLink = 'w-fit text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+const socialIcons = {
+  facebook: Facebook,
+  instagram: Instagram,
+  linkedin: Linkedin,
+  github: Github,
+  x: X,
+};
+const socialIconHoverStyles = {
+  facebook: 'hover:border-[#0866ff] hover:bg-[#0866ff] hover:text-white hover:shadow-[0_0_16px_#0866ff]',
+  instagram: 'hover:border-[#e4405f] hover:bg-[#e4405f] hover:text-white hover:shadow-[0_0_16px_#e4405f]',
+  linkedin: 'hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white hover:shadow-[0_0_16px_#0a66c2]',
+  github: 'hover:border-foreground hover:bg-foreground hover:text-background',
+  x: 'hover:border-foreground hover:bg-foreground hover:text-background',
+};
 
 export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
@@ -29,8 +44,23 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
               <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>
             </address>
             {socialLinks.length > 0 ? (
-              <nav aria-label="Social media" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                {socialLinks.map(({ label, href }) => <a key={label} className={footerLink} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+              <nav aria-label="Social media" className="flex flex-wrap gap-3">
+                {socialLinks.map(({ key, label, href }) => {
+                  const Icon = socialIcons[key];
+                  return (
+                    <a
+                      key={key}
+                      aria-label={label}
+                      title={label}
+                      className={`inline-flex size-10 items-center justify-center border border-border bg-background text-foreground transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${socialIconHoverStyles[key]}`}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon aria-hidden="true" className="size-5" strokeWidth={2.25} />
+                    </a>
+                  );
+                })}
               </nav>
             ) : null}
           </div>

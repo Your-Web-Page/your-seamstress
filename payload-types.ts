@@ -2326,9 +2326,10 @@ export interface Setting {
       }[]
     | null;
   social?: {
+    facebook?: string | null;
+    instagram?: string | null;
     linkedin?: string | null;
     github?: string | null;
-    instagram?: string | null;
     x?: string | null;
   };
   meta?: {
@@ -2556,9 +2557,10 @@ export interface SettingsSelect<T extends boolean = true> {
   social?:
     | T
     | {
+        facebook?: T;
+        instagram?: T;
         linkedin?: T;
         github?: T;
-        instagram?: T;
         x?: T;
       };
   meta?:
