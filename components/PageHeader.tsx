@@ -24,7 +24,7 @@ export function PageHeader({
   return (
     <section className={`relative isolate overflow-hidden border-b border-border bg-gradient-to-br from-transparent via-muted/20 to-transparent py-8 text-foreground md:py-10 lg:py-14 ${className}`.trim()}>
       <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] [background-size:28px_28px]" aria-hidden="true" />
-      <Reveal className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11" direction="left" animate={false}>
+      <Reveal className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11">
         {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
         {preTitle}
         <div className="max-w-5xl">

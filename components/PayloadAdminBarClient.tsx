@@ -93,7 +93,7 @@ export function PayloadAdminBarClient({
   return (
     <aside
       aria-label="Payload CMS toolbar"
-      className="admin-toolbar-enter relative z-40 border-b border-border bg-card/95 text-foreground backdrop-blur-md transition-colors"
+      className="relative z-40 border-b border-border bg-card/95 text-foreground backdrop-blur-md transition-colors"
     >
       <div className="mx-auto flex min-h-11 w-full max-w-[1360px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-1.5 sm:px-6 lg:px-11">
         {/* Left Side: Brand badge, Status indicator, Current target */}
@@ -102,7 +102,7 @@ export function PayloadAdminBarClient({
             className="group inline-flex min-h-7 items-center gap-2 rounded-sm border border-border bg-background px-2.5 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:border-primary hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             href={`${adminUrl}/admin`}
           >
-            <LayoutDashboard aria-hidden="true" className="size-3.5 text-primary-strong transition-transform group-hover:scale-110" />
+            <LayoutDashboard aria-hidden="true" className="size-3.5 text-primary-strong" />
             <span>Admin</span>
           </Link>
 
@@ -112,7 +112,7 @@ export function PayloadAdminBarClient({
           >
             {draftEnabled ? (
               <span className="inline-flex items-center gap-1.5 rounded-sm border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-strong">
-                <span className="size-1.5 rounded-full bg-primary animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+                <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
                 Draft Preview
               </span>
             ) : (

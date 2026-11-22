@@ -68,7 +68,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                                 aria-current={pathname === link.href ? 'page' : undefined}
                               >
                                 <span>{ctaLabel}</span>
-                                <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                               </Link>
                             </NavigationMenuLink>
                           </div>
@@ -95,7 +95,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                                       aria-current={childIsActive ? 'page' : undefined}
                                     >
                                       <span className="min-w-0 whitespace-normal break-normal">{child.label}</span>
-                                      <ArrowRight className="size-4 shrink-0 opacity-50 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                      <ArrowRight className="size-4 shrink-0 opacity-50" aria-hidden="true" />
                                     </Link>
                                   </NavigationMenuLink>
                                 </li>

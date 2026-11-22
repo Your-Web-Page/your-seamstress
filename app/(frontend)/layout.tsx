@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Archivo, JetBrains_Mono } from 'next/font/google';
-import { MotionShell } from '@/components/MotionShell';
+import { ScrollReset } from '@/components/ScrollReset';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -104,7 +104,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <AdminBarGate />
           <SiteHeader settings={settings} navigation={navigation} />
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
-            <MotionShell>{children}</MotionShell>
+            <ScrollReset />{children}
           </main>
           <SiteFooter settings={settings} footer={footer} />
         </ThemeProvider>

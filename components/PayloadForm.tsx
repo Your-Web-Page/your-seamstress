@@ -21,18 +21,16 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Reveal } from './Reveal';
-import type { RevealDirection } from './revealDirections';
 import { siteCardClass } from './siteStyles';
 
 interface PayloadFormProps {
   form: any;
-  direction?: RevealDirection;
 }
 
 const labelClass = 'break-words font-mono text-xs font-semibold uppercase tracking-[0.12em] text-foreground [overflow-wrap:anywhere]';
 const controlClass = 'h-12 w-full rounded-sm border border-input bg-background px-4 text-base text-foreground placeholder:text-muted-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
 
-export function PayloadForm({ form, direction = 'right' }: PayloadFormProps) {
+export function PayloadForm({ form }: PayloadFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -69,7 +67,7 @@ export function PayloadForm({ form, direction = 'right' }: PayloadFormProps) {
 
   if (submitted) {
     return (
-      <Reveal className="h-full" direction={direction}>
+      <Reveal className="h-full">
         <Card className={`${siteCardClass} h-full p-0`} role="status">
           <CardHeader className="gap-4 p-6 md:p-8">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-strong">Message received</p>
@@ -86,7 +84,7 @@ export function PayloadForm({ form, direction = 'right' }: PayloadFormProps) {
   }
 
   return (
-    <Reveal className="h-full" direction={direction}>
+    <Reveal className="h-full">
       <Card className={`${siteCardClass} h-full p-0`}>
         <form className="grid grid-cols-1 gap-6 p-5 md:grid-cols-2 md:p-8" onSubmit={handleSubmit}>
           <FieldGroup className="col-span-full grid grid-cols-1 gap-5 md:grid-cols-2">

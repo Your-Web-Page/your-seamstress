@@ -23,7 +23,7 @@ interface MediaFigureProps {
    */
   aspect?: 'card' | 'wide' | 'thumb';
   className?: string;
-  /** Applied to the <img> itself, e.g. a group-hover zoom. */
+  /** Extra classes applied to the <img> itself. */
   imageClassName?: string;
   /**
    * Next/Image sizes hint.

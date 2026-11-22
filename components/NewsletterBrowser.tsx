@@ -153,7 +153,7 @@ export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[
       </div>
       {displayed.length > 0 ? (
         <>
-          <Grid columns={3}>{pageItems.map((entry, index) => <NewsletterCard key={entry.slug} newsletter={entry} index={index} />)}</Grid>
+          <Grid columns={3}>{pageItems.map((entry) => <NewsletterCard key={entry.slug} newsletter={entry} />)}</Grid>
           {pageCount > 1 ? (
             <nav
               aria-label="Newsletter pagination"
