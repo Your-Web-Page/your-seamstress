@@ -102,15 +102,14 @@ default image. Fill title (~50-60 characters) and description (~140-160).
 Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
 
 ## Media uploads
-1. Call getUploadInstructions with { slug: "media", filename, filesize, mimeType }.
-   Those are flat arguments, not wrapped in data, and extra keys are rejected.
-2. It returns an upload target. Send the bytes to that target, then create the
-   media document with file { source: "uploadReference", file: instructions.file }.
-   If the client cannot reach that host, use
-   file { source: "base64", name, data, mimeType } instead, or
-   file { source: "externalURL", url } for an image already hosted online.
-The upload target is built from NEXT_PUBLIC_SERVER_URL, so it is a localhost URL in
-development; a client outside this machine must use base64 or externalURL.
+Use uploadMedia with filename, mimeType, alt and the raw base64 bytes for local
+images. This completes the upload in one tool call and does not require an HTTP
+PUT action or getUploadInstructions. For images already hosted online, use
+createDocuments with file { source: "externalURL", url }. If using the staged
+upload flow, call getUploadInstructions, send bytes to its returned request, then
+create the media document with file { source: "uploadReference", file:
+instructions.file }. Staged upload targets use NEXT_PUBLIC_SERVER_URL, which may
+be a localhost URL in development.
 alt is required and must be real alt text, not the filename.
 
 ## House style
@@ -157,7 +156,7 @@ export function createMcpPlugin() {
       },
       media: {
         description:
-          'Image library with alt text and licence metadata. Use getUploadInstructions before uploading.',
+          'Image library with required alt text and optional licence metadata. Use uploadMedia with base64 image bytes for a direct upload without HTTP PUT; use getUploadInstructions only when you can send its HTTP request.',
         tools: { delete: false },
       },
       forms: {
@@ -236,6 +235,83 @@ export function createMcpPlugin() {
       },
     },
     tools: {
+      uploadMedia: defineTool({
+        description:
+          'Upload an image directly to the media collection from base64-encoded bytes. Use this when the client cannot send an HTTP PUT request; no upload instructions or separate binary-transfer action is needed.',
+        annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: false },
+        input: {
+          type: 'object',
+          properties: {
+            filename: { type: 'string', description: 'The image filename, including its extension.' },
+            mimeType: { type: 'string', description: 'The image MIME type, for example image/png.' },
+            data: {
+              type: 'string',
+              description: 'The raw base64-encoded image bytes, without a data URL prefix.',
+            },
+            alt: { type: 'string', description: 'Accurate, concise alt text describing the image.' },
+          },
+          required: ['filename', 'mimeType', 'data', 'alt'],
+          additionalProperties: false,
+        },
+      }).handler(async ({ input, req, authorizedMCP }) => {
+        const fail = (text: string) => ({
+          content: [{ type: 'text' as const, text }],
+          isError: true,
+        });
+        const filename = typeof input.filename === 'string' ? input.filename.trim() : '';
+        const mimeType = typeof input.mimeType === 'string' ? input.mimeType.trim() : '';
+        const alt = typeof input.alt === 'string' ? input.alt.trim() : '';
+        const encodedData = typeof input.data === 'string' ? input.data.replace(/\s/g, '') : '';
+
+        if (!filename) return fail('An image filename is required.');
+        if (!alt) return fail('Alt text is required.');
+        if (!/^image\/[!#$%&'*+.^`|~\w-]+$/i.test(mimeType)) {
+          return fail('mimeType must be an image MIME type, for example image/png.');
+        }
+        if (
+          !encodedData ||
+          !/^[a-z0-9+/]*={0,2}$/i.test(encodedData) ||
+          encodedData.length % 4 === 1 ||
+          (encodedData.endsWith('=') && encodedData.length % 4 !== 0)
+        ) {
+          return fail('data must contain valid base64-encoded image bytes without a data URL prefix.');
+        }
+
+        const paddingLength = encodedData.endsWith('==') ? 2 : encodedData.endsWith('=') ? 1 : 0;
+        const decodedSize = Math.floor((encodedData.length * 3) / 4) - paddingLength;
+        if (decodedSize === 0) return fail('The image data cannot be empty.');
+        const maxFileSize = req.payload.config.upload.limits?.fileSize;
+        if (maxFileSize !== undefined && Number.isFinite(maxFileSize) && decodedSize > maxFileSize) {
+          return fail(`The image exceeds the ${maxFileSize} byte upload limit.`);
+        }
+
+        const data = Buffer.from(encodedData, 'base64');
+        if (
+          data.length !== decodedSize ||
+          data.toString('base64').replace(/=+$/, '') !== encodedData.replace(/=+$/, '')
+        ) {
+          return fail('data must contain valid base64-encoded image bytes.');
+        }
+
+        const media = await req.payload.create({
+          collection: 'media',
+          data: { alt },
+          file: { name: filename, data, mimetype: mimeType, size: data.length },
+          overrideAccess: authorizedMCP.overrideAccess,
+          req,
+          depth: 0,
+        });
+
+        return {
+          content: [
+            {
+              type: 'text' as const,
+              text: `Uploaded image "${filename}" as media document ${media.id}.`,
+            },
+          ],
+          structuredContent: { id: media.id, filename: media.filename, alt: media.alt },
+        };
+      }),
       sendNewsletter: defineTool({
         description:
           'Email one published newsletter to every subscriber with status "subscribed". This sends real email that cannot be recalled: call it only when the user explicitly asks to send this specific newsletter. It refuses drafts, refuses a second send unless resend is true, and stamps lastSentAt on success.',
