@@ -55,7 +55,10 @@ export default buildConfig({
       openByDefault: true,
     },
     components: {
-      afterNavLinks: ['@/payload/components/admin/CacheBustButton#CacheBustButton'],
+      afterNavLinks: [
+        '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
+        '@/payload/components/admin/CacheBustButton#CacheBustButton',
+      ],
     },
   },
   serverURL: getServerSideURL(),

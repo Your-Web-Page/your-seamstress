@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { hasAnonymousAdminSession } from '@/lib/admin-bar-cache';
 import { isPreviewPath } from '@/lib/preview-paths';
 
 const PublicAdminBar = dynamic(
@@ -31,6 +32,10 @@ export function AdminBarGate() {
     }
 
     if (enabled) return;
+
+    // Known signed-out browsers never mount the toolbar or run the session
+    // probe until an authenticated admin page clears the cached flag.
+    if (hasAnonymousAdminSession()) return;
 
     let done = false;
 

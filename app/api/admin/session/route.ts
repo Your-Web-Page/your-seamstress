@@ -22,7 +22,9 @@ export async function GET(request: NextRequest): Promise<Response> {
   const { user } = await payload.auth({ headers: request.headers });
 
   if (!user) {
-    return NextResponse.json({ signedIn: false }, { status: 401, headers: noStoreHeaders });
+    // Anonymous visitors are the normal case on public pages, so answer 200.
+    // A 401 here is logged by the browser as a console error on every navigation.
+    return NextResponse.json({ signedIn: false }, { headers: noStoreHeaders });
   }
 
   const rawPath = request.nextUrl.searchParams.get('path') || '/';

@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import {
+  forgetAnonymousAdminSession,
+  hasAnonymousAdminSession,
+  rememberAnonymousAdminSession,
+} from '@/lib/admin-bar-cache';
 import { isPreviewPath, toPublicPath } from '@/lib/preview-paths';
 import { PayloadAdminBarClient } from './PayloadAdminBarClient';
 
@@ -20,6 +25,13 @@ export function PublicAdminBar() {
     const controller = new AbortController();
     let cancelled = false;
 
+    if (hasAnonymousAdminSession()) {
+      return () => {
+        cancelled = true;
+        controller.abort();
+      };
+    }
+
     fetch(`/api/admin/session?path=${encodeURIComponent(publicPath)}`, {
       cache: 'no-store',
       credentials: 'same-origin',
@@ -27,9 +39,19 @@ export function PublicAdminBar() {
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (!cancelled) {
-          setPreviewHref(typeof data?.previewHref === 'string' ? data.previewHref : null);
+        if (cancelled) return;
+
+        if (data?.signedIn === false) {
+          rememberAnonymousAdminSession();
+          setPreviewHref(null);
+          return;
         }
+
+        if (data?.signedIn === true) {
+          forgetAnonymousAdminSession();
+        }
+
+        setPreviewHref(typeof data?.previewHref === 'string' ? data.previewHref : null);
       })
       .catch(() => {
         /* Signed-out visitors and aborted navigations are expected to fail. */
