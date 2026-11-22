@@ -2,12 +2,7 @@
   "mcpServers": {
     "payload-cms": {
       "command": "npx",
-      "args": ["payload-mcp"],
-      "env": {
-        "PAYLOAD_MCP_AUTHORIZATION": "$PAYLOAD_MCP_AUTHORIZATION",
-        "DATABASE_URI": "$DATABASE_URI",
-        "PAYLOAD_SECRET": "$PAYLOAD_SECRET"
-      }
+      "args": ["payload-mcp"]
     }
   }
 }
