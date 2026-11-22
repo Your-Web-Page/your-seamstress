@@ -6,9 +6,12 @@ import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo';
 function postalAddress(settings: any): JsonLdNode | undefined {
   const location = settings?.location;
   if (!location?.city && !location?.country) return undefined;
+  const streetAddress = [location.streetNumber, location.streetAddress || location.street]
+    .filter((part) => typeof part === 'string' && part.trim().length > 0)
+    .join(' ');
   return {
     '@type': 'PostalAddress',
-    ...(location.street ? { streetAddress: location.street } : {}),
+    ...(streetAddress ? { streetAddress } : {}),
     ...(location.city ? { addressLocality: location.city } : {}),
     ...(location.province ? { addressRegion: location.provinceCode || location.province } : {}),
     ...(location.postalCode ? { postalCode: location.postalCode } : {}),
@@ -86,6 +89,7 @@ export function organizationNode(
         }
       : {}),
     ...(address ? { address } : {}),
+    ...(settings?.priceRange ? { priceRange: settings.priceRange } : {}),
     ...(areaServed.length ? { areaServed } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(knowsAbout.length ? { knowsAbout } : {}),

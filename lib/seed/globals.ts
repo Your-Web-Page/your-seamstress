@@ -18,12 +18,16 @@ export async function seedSettings(payload: Payload): Promise<void> {
       phone: COMPANY.phone,
       phoneHref: COMPANY.phoneHref,
       schemaTelephone: COMPANY.schemaTelephone,
+      priceRange: COMPANY.priceRange,
       location: {
+        streetNumber: COMPANY.location.streetNumber,
+        streetAddress: COMPANY.location.streetAddress,
         city: COMPANY.location.city,
         province: COMPANY.location.province,
         provinceCode: COMPANY.location.provinceCode,
         country: COMPANY.location.country,
         countryCode: COMPANY.location.countryCode,
+        postalCode: COMPANY.location.postalCode,
         summary: COMPANY.location.summary,
       },
       legal: {

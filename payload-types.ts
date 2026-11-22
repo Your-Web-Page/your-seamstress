@@ -2291,12 +2291,16 @@ export interface Setting {
   phone: string;
   phoneHref: string;
   schemaTelephone: string;
+  priceRange?: string | null;
   location: {
+    streetNumber?: string | null;
+    streetAddress?: string | null;
     city: string;
     province: string;
     provinceCode: string;
     country: string;
     countryCode: string;
+    postalCode?: string | null;
     summary: string;
   };
   legal: {
@@ -2511,14 +2515,18 @@ export interface SettingsSelect<T extends boolean = true> {
   phone?: T;
   phoneHref?: T;
   schemaTelephone?: T;
+  priceRange?: T;
   location?:
     | T
     | {
+        streetNumber?: T;
+        streetAddress?: T;
         city?: T;
         province?: T;
         provinceCode?: T;
         country?: T;
         countryCode?: T;
+        postalCode?: T;
         summary?: T;
       };
   legal?:
