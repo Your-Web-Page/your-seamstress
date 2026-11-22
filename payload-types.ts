@@ -648,6 +648,10 @@ export interface Newsletter {
   id: string;
   slug: string;
   sortOrder?: number | null;
+  /**
+   * Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.
+   */
+  lastSentAt?: string | null;
   title: string;
   /**
    * Optional image shown on newsletter cards and its detail page.
@@ -1745,6 +1749,7 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface NewsletterSelect<T extends boolean = true> {
   slug?: T;
   sortOrder?: T;
+  lastSentAt?: T;
   title?: T;
   image?: T;
   excerpt?: T;

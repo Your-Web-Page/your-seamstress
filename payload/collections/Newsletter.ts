@@ -46,6 +46,16 @@ export const Newsletter: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     {
+      name: 'lastSentAt',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description:
+          'Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.',
+      },
+    },
+    {
       name: 'title',
       type: 'text',
       required: true,

@@ -53,8 +53,18 @@ export async function POST(request: Request) {
     }
 
     const result = await new NewsletterMailer(payload, base).send(newsletter);
+
+    if (result.sent > 0) {
+      await payload.update({
+        collection: 'newsletter',
+        id: newsletter.id,
+        data: { lastSentAt: new Date().toISOString() },
+        overrideAccess: true,
+        depth: 0,
+      });
+    }
     const message = result.failed
-      ? `Sent to ${result.sent} subscribers; ${result.failed} deliveries failed. Retrying sends to everyone again.`
+      ? `Sent to ${result.sent} subscribers; ${result.failed} deliveries failed. Sending again will resend to everyone who already received it.`
       : `Sent to ${result.sent} subscribers.`;
 
     return Response.json({ message }, { status: result.failed ? 207 : 200 });

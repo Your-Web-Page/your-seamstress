@@ -1,5 +1,7 @@
-import { mcpPlugin } from '@payloadcms/plugin-mcp';
+import { defineTool, mcpPlugin } from '@payloadcms/plugin-mcp';
 import type { PayloadRequest } from 'payload';
+import { getServerSideURL } from '@/lib/get-url';
+import { NewsletterMailer } from '@/lib/newsletter/NewsletterMailer';
 
 /**
  * Instructions MCP clients read before writing content. Kept in one place so the
@@ -9,9 +11,20 @@ import type { PayloadRequest } from 'payload';
 const contentGuide = `# yourwebpage.ca content rules
 
 Call getConfigInfo, then getCollectionSchema / getGlobalSchema for the collection
-or global you are about to touch, and match its fields exactly. Slugs are generated
-from the title by a beforeValidate hook, so omit slug unless you are correcting it
-(pages support nested paths such as about/team; newsletter slugs are flat).
+or global you are about to touch, and match its fields exactly.
+
+## Tool call shapes
+- createDocuments: { slug, documents: [{ data: { ...fields } }] }. The array is
+  required even for a single document, and each entry wraps its fields in data.
+- updateDocument: { slug, id, data: { ...fields } }.
+- findDocuments: { slug, where, limit, page, sort, select, draft }. The collection
+  argument is called slug, not collection.
+- Upload collections take file beside data.
+
+## Slugs
+Send slug yourself when creating: the auto-slug hook runs after MCP validates,
+so omitting it fails with "data.slug: Invalid input". Lowercase words joined by
+hyphens. Pages support nested paths such as about/team; newsletter slugs are flat.
 
 ## Pages (collection: pages)
 - title: required.
@@ -40,7 +53,10 @@ All of these are required except image, sortOrder and slug:
   readTime (number, at least 1), content (lexical rich text).
 - category must be one of: Guide, Checklist, Tutorial, Case Study, Notes.
 - image is an optional upload relationship to media.
-- Sending is a dashboard action, not an MCP tool. Create and update drafts only.
+- Sending happens through the sendNewsletter tool, only for a published newsletter,
+  and it refuses a second send unless resend is true. Never call it unless the user
+  explicitly asks to send this newsletter: it emails every subscriber and cannot be
+  recalled.
 
 ## Services, projects, FAQs, testimonials
 - services: title, short, metaDescription, intro, overview[], included[],
@@ -69,6 +85,33 @@ All of these are required except image, sortOrder and slug:
   optional. Location and legal values feed JSON-LD, so keep them exact.
 - navigation and footer drive the public chrome on every page; change them only
   when asked, because an edit is site-wide.
+
+## SEO and social metadata
+Pages, services, projects, newsletter and testimonials all have a meta group from
+the SEO plugin: { title, description, image }. image is an upload relationship to
+media and becomes the OpenGraph and Twitter image (1200x630). Most documents have
+an empty meta today, so their social tags fall back to the visible title and a
+default image. Fill title (~50-60 characters) and description (~140-160).
+
+## URLs
+- pages: /{slug}, nested slugs allowed
+- services: /services/{slug}
+- projects: /our-work/{slug}
+- newsletter: /newsletters/{slug}
+- testimonials: /testimonials/{slug}
+Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
+
+## Media uploads
+1. Call getUploadInstructions with { slug: "media", filename, filesize, mimeType }.
+   Those are flat arguments, not wrapped in data, and extra keys are rejected.
+2. It returns an upload target. Send the bytes to that target, then create the
+   media document with file { source: "uploadReference", file: instructions.file }.
+   If the client cannot reach that host, use
+   file { source: "base64", name, data, mimeType } instead, or
+   file { source: "externalURL", url } for an image already hosted online.
+The upload target is built from NEXT_PUBLIC_SERVER_URL, so it is a localhost URL in
+development; a client outside this machine must use base64 or externalURL.
+alt is required and must be real alt text, not the filename.
 
 ## House style
 Canadian spelling (colour, centre, organisation), plain language, no exclamation
@@ -191,6 +234,78 @@ export function createMcpPlugin() {
           };
         },
       },
+    },
+    tools: {
+      sendNewsletter: defineTool({
+        description:
+          'Email one published newsletter to every subscriber with status "subscribed". This sends real email that cannot be recalled: call it only when the user explicitly asks to send this specific newsletter. It refuses drafts, refuses a second send unless resend is true, and stamps lastSentAt on success.',
+        annotations: { destructiveHint: true, idempotentHint: false, openWorldHint: false },
+        input: {
+          type: 'object',
+          properties: {
+            id: { type: 'string', description: 'The newsletter document id.' },
+            resend: {
+              type: 'boolean',
+              description:
+                'Send again even though lastSentAt is already set. Only when the user explicitly asks to resend.',
+            },
+          },
+          required: ['id'],
+          additionalProperties: false,
+        },
+      }).handler(async ({ input, req }) => {
+        const fail = (text: string) => ({ content: [{ type: 'text' as const, text }], isError: true });
+        const id = typeof input.id === 'string' ? input.id.trim() : '';
+        if (!id) return fail('A newsletter id is required.');
+
+        const newsletter = await req.payload
+          .findByID({
+            collection: 'newsletter',
+            id,
+            depth: 2,
+            draft: false,
+            overrideAccess: false,
+            req,
+          })
+          .catch(() => null);
+
+        if (!newsletter) return fail(`No newsletter found with id ${id}.`);
+        if (newsletter._status !== 'published') {
+          return fail('This newsletter is still a draft. Publish it before sending.');
+        }
+        if (newsletter.lastSentAt && input.resend !== true) {
+          return fail(
+            `Already sent on ${new Date(newsletter.lastSentAt).toUTCString()}. Pass resend: true only if the user asked to send it again.`,
+          );
+        }
+        if (!process.env.RESEND_API_KEY && !process.env.SMTP_HOST) {
+          return fail('No email provider is configured (RESEND_API_KEY or SMTP_HOST).');
+        }
+
+        const result = await new NewsletterMailer(req.payload, getServerSideURL()).send(newsletter);
+
+        if (result.sent > 0) {
+          await req.payload.update({
+            collection: 'newsletter',
+            id,
+            data: { lastSentAt: new Date().toISOString() },
+            overrideAccess: true,
+            depth: 0,
+          });
+        }
+
+        return {
+          content: [
+            {
+              type: 'text' as const,
+              text: result.failed
+                ? `Sent to ${result.sent} subscribers; ${result.failed} deliveries failed.`
+                : `Sent to ${result.sent} subscribers.`,
+            },
+          ],
+          isError: result.failed > 0,
+        };
+      }),
     },
   });
 }
