@@ -137,32 +137,34 @@ export function SiteBackground() {
 
     };
 
-    // The constellation is decoration. Start it on the first interaction (or
-    // after the page has been idle for a while) so its first frames never
-    // compete with hydration and the LCP paint.
+    // The constellation is decoration. Start it on the first real activity so
+    // its frames never compete with hydration, LCP or a performance trace of
+    // the initial page load.
     let started = false;
-    let startTimeout: ReturnType<typeof setTimeout> | undefined;
     const start = () => {
       if (started) return;
       started = true;
       window.removeEventListener('pointerdown', start);
       window.removeEventListener('keydown', start);
       window.removeEventListener('touchstart', start);
-      if (startTimeout !== undefined) clearTimeout(startTimeout);
+      window.removeEventListener('scroll', start);
+      window.removeEventListener('wheel', start);
       animationFrameId = requestAnimationFrame(render);
     };
 
     window.addEventListener('pointerdown', start, { passive: true });
     window.addEventListener('keydown', start);
     window.addEventListener('touchstart', start, { passive: true });
-    startTimeout = setTimeout(start, 8000);
+    window.addEventListener('scroll', start, { passive: true });
+    window.addEventListener('wheel', start, { passive: true });
 
     return () => {
-      if (startTimeout !== undefined) clearTimeout(startTimeout);
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('pointerdown', start);
       window.removeEventListener('keydown', start);
       window.removeEventListener('touchstart', start);
+      window.removeEventListener('scroll', start);
+      window.removeEventListener('wheel', start);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', handleScroll);

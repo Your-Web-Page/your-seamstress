@@ -58,7 +58,7 @@ export function MobileNav({
                           <li key={id || link.href}>
                             <Accordion type="single" collapsible className="w-full">
                               <AccordionItem className="border-b-0" value={id || link.href}>
-                                <AccordionTrigger className={cn(active && 'bg-primary/10 text-primary-strong')}>
+                                <AccordionTrigger variant="nav" className={cn(active && 'border-primary/40 bg-primary/10 text-primary-strong')}>
                                   {link.label}
                                 </AccordionTrigger>
                                 <AccordionContent>
