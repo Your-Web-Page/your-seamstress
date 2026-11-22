@@ -34,7 +34,7 @@ export function NewsletterForm() {
       <p className="mt-2 text-sm text-muted-foreground">Get our latest updates in your inbox. Unsubscribe at any time.</p>
       <Label htmlFor="newsletter-email" className="mt-5 block">Email address</Label>
       <div className="mt-2 flex flex-wrap gap-3">
-        <Input id="newsletter-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="h-11 min-w-0 flex-1" />
+        <Input id="newsletter-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="min-w-0 flex-1" />
         <Button type="submit" variant="outline" disabled={loading}>{loading ? 'Subscribing…' : 'Subscribe'}</Button>
       </div>
       <p aria-live="polite" className="mt-3 text-sm">{message}</p>

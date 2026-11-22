@@ -42,9 +42,8 @@ export function ThemeSwitcher() {
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="outline"
       size="icon"
-      className="size-10 rounded-sm border border-border/70 bg-card p-0 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
       aria-label={themeLabel}
       title={themeLabel}
       onClick={() => setTheme(nextTheme)}

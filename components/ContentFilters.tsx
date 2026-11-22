@@ -1,7 +1,6 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 interface ContentFiltersProps<T extends string> {
   options: T[];
@@ -25,11 +24,8 @@ export function ContentFilters<T extends string>({
             key={option}
             type="button"
             variant="outline"
+            size="sm"
             aria-pressed={selected}
-            className={cn(
-              'h-10 rounded-sm border-border/70 bg-card px-4 font-mono text-xs font-semibold uppercase tracking-[0.04em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-              selected && 'border-foreground bg-foreground text-background hover:bg-foreground hover:text-background',
-            )}
             onClick={() => onChange(option)}
           >
             {option}

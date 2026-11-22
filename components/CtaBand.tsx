@@ -35,7 +35,7 @@ export async function CtaBand({
             </Reveal>
             <Reveal className="relative flex min-w-0 flex-col items-start gap-3 lg:items-end">
               <div className="flex flex-wrap gap-3">
-                <Button asChild className="group h-12 gap-3 rounded-sm bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90">
+                <Button asChild size="lg">
                   <Link
                     href={primary.href}
                     target={primary.newTab ? '_blank' : undefined}
@@ -46,7 +46,7 @@ export async function CtaBand({
                   </Link>
                 </Button>
                 {secondary ? (
-                  <Button asChild variant="outline" className="h-12 rounded-sm border-border bg-background px-6 font-semibold text-foreground hover:bg-muted">
+                  <Button asChild variant="outline" size="lg">
                     <Link
                       href={secondary.href}
                       target={secondary.newTab ? '_blank' : undefined}

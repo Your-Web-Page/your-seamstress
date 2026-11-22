@@ -28,7 +28,6 @@ interface PayloadFormProps {
 }
 
 const labelClass = 'break-words font-mono text-xs font-semibold uppercase tracking-[0.12em] text-foreground [overflow-wrap:anywhere]';
-const controlClass = 'h-12 w-full rounded-sm border border-input bg-background px-4 text-base text-foreground placeholder:text-muted-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20';
 
 export function PayloadForm({ form }: PayloadFormProps) {
   const [submitted, setSubmitted] = useState(false);
@@ -100,7 +99,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
                   <Select name={field.name} required={field.required} defaultValue={field.defaultValue || ''}>
                     <SelectTrigger
                       id={id}
-                      className="h-12 w-full rounded-sm border border-input bg-background px-4 text-base text-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-[state=open]:border-primary"
+                      className="h-11 w-full rounded-sm border border-input bg-background px-4 text-base text-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-[state=open]:border-primary"
                     >
                       <SelectValue placeholder={field.placeholder || 'Choose an option'} />
                     </SelectTrigger>
@@ -153,7 +152,6 @@ export function PayloadForm({ form }: PayloadFormProps) {
                     name={field.name}
                     required={field.required}
                     defaultValue={field.defaultValue || ''}
-                    className="min-h-36 w-full resize-y rounded-sm border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
                   />
                 </Field>
               );
@@ -178,7 +176,6 @@ export function PayloadForm({ form }: PayloadFormProps) {
                   type={inputType}
                   defaultValue={field.defaultValue || ''}
                   required={field.required}
-                  className={controlClass}
                 />
               </Field>
             );
@@ -190,7 +187,8 @@ export function PayloadForm({ form }: PayloadFormProps) {
             </Alert>
           ) : null}
           <Button
-            className="col-span-full h-12 w-full rounded-sm bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:w-fit"
+            className="col-span-full w-full sm:w-fit"
+            size="lg"
             type="submit"
             disabled={submitting}
           >

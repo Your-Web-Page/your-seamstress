@@ -54,10 +54,7 @@ export function SiteHeader({ settings, navigation }: SiteHeaderProps) {
 
           <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0 lg:gap-2">
             <ThemeSwitcher />
-            <Button
-              asChild
-              className="hidden h-10 rounded-sm bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary/90 lg:inline-flex"
-            >
+            <Button asChild className="hidden lg:inline-flex">
               <Link href="/contact">Contact</Link>
             </Button>
             <MobileNav

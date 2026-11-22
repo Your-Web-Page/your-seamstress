@@ -27,10 +27,7 @@ export function NewsletterLinkBlock({ label, href, style, newTab }: NewsletterLi
 
   return (
     <div className="my-4">
-      <Button
-        asChild
-        className="h-11 rounded-sm bg-primary px-6 font-semibold text-primary-foreground"
-      >
+      <Button asChild>
         <Link href={href} target={target} rel={rel}>
           {label}
         </Link>

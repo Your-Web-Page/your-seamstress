@@ -13,10 +13,10 @@ export default function NotFound() {
             <CardTitle className="font-heading text-[clamp(5rem,22vw,10rem)] font-medium leading-[0.9] tracking-tight">404</CardTitle>
             <CardDescription className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">We could not find that page. It may have moved, or the address may be mistyped.</CardDescription>
             <div className="mt-2 flex flex-wrap gap-3">
-              <Button asChild className="h-11 rounded-sm px-5 font-semibold">
+              <Button asChild>
                 <Link href="/">Back to home</Link>
               </Button>
-              <Button asChild variant="outline" className="h-11 rounded-sm px-5 font-semibold">
+              <Button asChild variant="outline">
                 <Link href="/contact">Contact us</Link>
               </Button>
             </div>

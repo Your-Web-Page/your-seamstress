@@ -25,16 +25,13 @@ export function MobileNav({
   open,
   pathname,
 }: MobileNavProps) {
-  const mobileLinkClass =
-    'h-auto min-h-12 w-full justify-start rounded-sm border border-border bg-card px-4 py-3 text-left text-base font-medium whitespace-normal no-underline hover:bg-muted hover:no-underline';
-
   return (
             <Sheet open={open} onOpenChange={onOpenChange}>
               <SheetTrigger asChild>
                 <Button
                   variant="outline"
                   size="icon"
-                  className="size-10 rounded-sm border-border lg:hidden"
+                  className="lg:hidden"
                   aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
                 >
                   <Menu aria-hidden="true" />
@@ -61,20 +58,17 @@ export function MobileNav({
                           <li key={id || link.href}>
                             <Accordion type="single" collapsible className="w-full">
                               <AccordionItem className="border-b-0" value={id || link.href}>
-                                <AccordionTrigger className={cn(
-                                  'rounded-sm px-4 py-3 text-base font-medium no-underline hover:bg-accent hover:no-underline',
-                                  active && 'bg-primary/10 text-primary-strong',
-                                )}>
+                                <AccordionTrigger className={cn(active && 'bg-primary/10 text-primary-strong')}>
                                   {link.label}
                                 </AccordionTrigger>
-                                <AccordionContent className="px-2 pb-2">
+                                <AccordionContent>
                                   <ul className="grid list-none gap-1 p-0">
                                     <li>
                                       <Button
                                         asChild
-                                        variant="ghost"
-                                        className={cn(mobileLinkClass, pathname === link.href && 'bg-primary/10 text-primary-strong')}
-                                        style={{ textDecoration: 'none' }}
+                                        variant="outline"
+                                        size="auto"
+                                        aria-current={pathname === link.href ? 'page' : undefined}
                                       >
                                         <Link
                                           href={link.href}
@@ -92,9 +86,9 @@ export function MobileNav({
                                         <li key={childId || child.href}>
                                           <Button
                                             asChild
-                                            variant="ghost"
-                                            className={cn(mobileLinkClass, childIsActive && 'bg-primary/10 text-primary-strong')}
-                                            style={{ textDecoration: 'none' }}
+                                            variant="outline"
+                                            size="auto"
+                                            aria-current={childIsActive ? 'page' : undefined}
                                           >
                                             <Link
                                               href={child.href}
@@ -120,9 +114,9 @@ export function MobileNav({
                         <li key={id || link.href}>
                           <Button
                             asChild
-                            variant="ghost"
-                            className={cn(mobileLinkClass, active && 'bg-primary/10 text-primary-strong')}
-                            style={{ textDecoration: 'none' }}
+                            variant="outline"
+                            size="auto"
+                            aria-current={active ? 'page' : undefined}
                           >
                             <Link
                               href={link.href}
@@ -139,7 +133,7 @@ export function MobileNav({
                   </ul>
                 </nav>
                 <div className="mt-auto grid gap-2 border-t border-border p-4">
-                  <Button asChild className="h-11 rounded-sm font-semibold">
+                  <Button asChild>
                     <Link href="/contact" onClick={() => onNavigate()}>
                       Contact
                     </Link>

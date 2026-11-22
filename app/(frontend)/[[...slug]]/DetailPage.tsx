@@ -77,7 +77,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                 ]}
               />
               <PageHeader label="Service" title={item.title} lead={item.intro} breadcrumbs={serviceCrumbs}>
-                <div className="mt-7 flex flex-wrap gap-3"><Button asChild className="h-12 rounded-sm bg-primary px-6 font-semibold text-primary-foreground"><Link href="/contact">Start a project</Link></Button></div>
+                <div className="mt-7 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/contact">Start a project</Link></Button></div>
               </PageHeader>
               {item.image ? <section className={pageSection}><div className={pageContainer}><MediaFigure image={item.image} alt={item.title} aspect="wide" sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)" /></div></section> : null}
               <section className={pageSection}><div className={pageContainer}><div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.8fr_1.2fr]">
@@ -117,7 +117,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                 <Reveal className="h-full"><Card className={pageCell}><dl className="m-0 grid gap-0">{[['Type', item.type], ['Our role', item.role], ['Built with', item.tags.join(', ')]].map(([label, value], index) => <div className={`border-t border-border py-4 ${index === 0 ? 'border-t-0 pt-0' : ''}`} key={label}><dt className={`${pageLabel} mb-1 text-muted-foreground`}>{label}</dt><dd className="m-0 break-words font-semibold [overflow-wrap:anywhere]">{value}</dd></div>)}</dl></Card></Reveal>
                 <Reveal className="h-full"><Card className={`${pageCell} max-w-[68ch] text-base leading-[1.7] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0`}><h2>The challenge</h2><p>{item.challenge}</p><h2>The approach</h2><p>{item.approach}</p><h2>What it delivered</h2><ul className="mb-5 grid list-none gap-2.5">{item.outcomes.map((outcome) => <li className="relative pl-6 before:absolute before:left-0 before:top-[0.68em] before:size-[7px] before:bg-primary before:content-['']" key={outcome}>{outcome}</li>)}</ul></Card></Reveal>
               </div></div></section>
-              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep looking</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More work</h2></div><Button asChild variant="outline" className="rounded-sm border-border bg-card"><Link href="/our-work">All work</Link></Button></Reveal><Grid columns={3}>{more.map((project) => <ProjectCard key={project.slug} project={project} />)}</Grid></div></section>
+              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep looking</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More work</h2></div><Button asChild variant="outline"><Link href="/our-work">All work</Link></Button></Reveal><Grid columns={3}>{more.map((project) => <ProjectCard key={project.slug} project={project} />)}</Grid></div></section>
               <CtaBand />
             </>
           );

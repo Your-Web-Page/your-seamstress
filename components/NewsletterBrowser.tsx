@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -147,7 +146,6 @@ export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[
               setPage(1);
               if (!val.trim() && activeCategory === 'All') setSearchResults(null);
             }}
-            className="h-11 rounded-sm border-border bg-card px-4 text-foreground placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
           />
         </div>
       </div>
@@ -167,7 +165,6 @@ export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-9 rounded-sm px-3"
                   onClick={() => goToPage(currentPage - 1)}
                   disabled={currentPage === 1}
                   aria-label="Previous page"
@@ -190,10 +187,6 @@ export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[
                       type="button"
                       variant={entry === currentPage ? 'default' : 'ghost'}
                       size="sm"
-                      className={cn(
-                        'size-9 rounded-sm p-0 font-mono text-xs',
-                        entry === currentPage && 'bg-primary text-primary-foreground hover:bg-primary/90',
-                      )}
                       aria-current={entry === currentPage ? 'page' : undefined}
                       aria-label={`Go to page ${entry}`}
                       onClick={() => goToPage(entry)}
@@ -206,7 +199,6 @@ export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-9 rounded-sm px-3"
                   onClick={() => goToPage(currentPage + 1)}
                   disabled={currentPage === pageCount}
                   aria-label="Next page"
