@@ -51,6 +51,11 @@ export const Newsletter: CollectionConfig = {
       admin: {
         position: 'sidebar',
         readOnly: true,
+        // Show the full timestamp, not just the calendar day.
+        date: {
+          pickerAppearance: 'dayAndTime',
+          displayFormat: 'MMM d, yyyy, h:mm a',
+        },
         description:
           'Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.',
       },

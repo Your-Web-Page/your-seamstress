@@ -294,6 +294,12 @@ export function createMcpPlugin() {
           });
         }
 
+        if (result.sent === 0) {
+          return fail(
+            `Nothing was sent: no subscribers have status "subscribed"${result.failed ? `, and ${result.failed} deliveries failed` : ''}. No email went out and lastSentAt was not stamped. Add or re-subscribe a subscriber, then call sendNewsletter again.`,
+          );
+        }
+
         return {
           content: [
             {

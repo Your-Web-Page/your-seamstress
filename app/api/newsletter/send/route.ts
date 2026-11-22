@@ -54,11 +54,13 @@ export async function POST(request: Request) {
 
     const result = await new NewsletterMailer(payload, base).send(newsletter);
 
-    if (result.sent > 0) {
+    const lastSentAt = result.sent > 0 ? new Date().toISOString() : null;
+
+    if (lastSentAt) {
       await payload.update({
         collection: 'newsletter',
         id: newsletter.id,
-        data: { lastSentAt: new Date().toISOString() },
+        data: { lastSentAt },
         overrideAccess: true,
         depth: 0,
       });
@@ -67,7 +69,10 @@ export async function POST(request: Request) {
       ? `Sent to ${result.sent} subscribers; ${result.failed} deliveries failed. Sending again will resend to everyone who already received it.`
       : `Sent to ${result.sent} subscribers.`;
 
-    return Response.json({ message }, { status: result.failed ? 207 : 200 });
+    return Response.json(
+      { message, lastSentAt, sent: result.sent, failed: result.failed },
+      { status: result.failed ? 207 : 200 },
+    );
   } catch (error) {
     payload.logger.error({ err: error, msg: 'Newsletter send failed.' });
     return Response.json(
