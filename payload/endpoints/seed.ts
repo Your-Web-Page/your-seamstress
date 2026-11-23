@@ -22,7 +22,7 @@ export const seedEndpoints: Endpoint[] = [
       }
 
       try {
-        const report = await seedAllPayloadData(req.payload);
+        const report = await seedAllPayloadData(req.payload, req.user.id);
         revalidatePath('/', 'layout');
         return Response.json({
           ok: true,

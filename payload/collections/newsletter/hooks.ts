@@ -43,3 +43,15 @@ export const stampPublishDate: CollectionBeforeChangeHook = ({
 
   return data;
 };
+
+export const stampNewsletterAuthor: CollectionBeforeChangeHook = ({
+  data,
+  operation,
+  req,
+}) => {
+  if (operation === 'create' && !data.author && req.user?.id) {
+    data.author = req.user.id;
+  }
+
+  return data;
+};

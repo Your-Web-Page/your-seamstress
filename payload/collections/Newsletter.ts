@@ -3,7 +3,7 @@ import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { makeSlugHook, slugField } from '../fields/slug';
 import { newsletterEditor } from './newsletter/editor';
-import { stampPublishDate } from './newsletter/hooks';
+import { stampNewsletterAuthor, stampPublishDate } from './newsletter/hooks';
 
 export const Newsletter: CollectionConfig = {
   slug: 'newsletter',
@@ -26,7 +26,7 @@ export const Newsletter: CollectionConfig = {
   hooks: {
     ...cmsCollectionCacheHooks('newsletter'),
     beforeValidate: [makeSlugHook('title')],
-    beforeChange: [stampPublishDate],
+    beforeChange: [stampPublishDate, stampNewsletterAuthor],
   },
   fields: [
     {
@@ -39,6 +39,15 @@ export const Newsletter: CollectionConfig = {
       },
     },
     slugField('title'),
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'users',
+      admin: {
+        position: 'sidebar',
+        description: 'Defaults to the signed-in user who creates this article.',
+      },
+    },
     {
       name: 'sortOrder',
       type: 'number',

@@ -24,7 +24,10 @@ export class PayloadSeeder {
     seededAt: new Date().toISOString(),
   };
 
-  constructor(private readonly payload: Payload) {}
+  constructor(
+    private readonly payload: Payload,
+    private readonly authorId: string,
+  ) {}
 
   async run(): Promise<SeedReport> {
     await wipeSeedCollections(this.payload);
@@ -37,7 +40,7 @@ export class PayloadSeeder {
     this.report.pages = await seedPages(this.payload, forms.contactFormId);
     this.report.services = await seedServices(this.payload);
     this.report.projects = await seedProjects(this.payload);
-    this.report.newsletter = await seedNewsletters(this.payload);
+    this.report.newsletter = await seedNewsletters(this.payload, this.authorId);
     this.report.faqs = await seedFaqs(this.payload);
     this.report.testimonials = await seedTestimonials(this.payload);
 
@@ -47,6 +50,6 @@ export class PayloadSeeder {
   }
 }
 
-export function seedAllPayloadData(payload: Payload): Promise<SeedReport> {
-  return new PayloadSeeder(payload).run();
+export function seedAllPayloadData(payload: Payload, authorId: string): Promise<SeedReport> {
+  return new PayloadSeeder(payload, authorId).run();
 }

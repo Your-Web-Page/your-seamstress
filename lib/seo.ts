@@ -6,7 +6,8 @@ export const DEFAULT_OG_IMAGE_PATH = '/og-default.jpg';
 
 export interface SeoImage {
   url?: string | null;
-  sizes?: { og?: { url?: string | null } };
+  alt?: string | null;
+  sizes?: Partial<Record<'square' | 'large' | 'og', { url?: string | null; width?: number | null; height?: number | null }>>;
 }
 
 export function getBaseUrl(): string {
@@ -31,6 +32,25 @@ export function resolveOgImageUrl(mediaObj: SeoImage | null | undefined): string
   if (ogUrl) return ogUrl.startsWith('http') ? ogUrl : `${base}${ogUrl}`;
   if (mediaObj.url) return mediaObj.url.startsWith('http') ? mediaObj.url : `${base}${mediaObj.url}`;
   return undefined;
+}
+
+export function resolveStructuredImageUrls(mediaObj: SeoImage | null | undefined): string[] {
+  if (!mediaObj) return [];
+  const base = getBaseUrl();
+  const candidates = [
+    mediaObj.sizes?.square?.url,
+    mediaObj.sizes?.large?.url,
+    mediaObj.sizes?.og?.url,
+    mediaObj.url,
+  ];
+  const urls = new Set<string>();
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    urls.add(candidate.startsWith('http') ? candidate : `${base}${candidate.startsWith('/') ? '' : '/'}${candidate}`);
+  }
+
+  return [...urls];
 }
 
 export function buildPageMetadata({
@@ -61,7 +81,8 @@ export function buildPageMetadata({
   rss?: boolean;
 }): Metadata {
   const url = buildCanonicalUrl(path);
-  const ogImage = resolveOgImageUrl(image ?? fallbackImage) ?? buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH);
+  const selectedImage = image ?? fallbackImage;
+  const ogImage = resolveOgImageUrl(selectedImage) ?? buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH);
   const isArticle = type === 'article';
   const cleanKeywords = keywords?.map((keyword) => keyword.trim()).filter(Boolean);
 
@@ -92,7 +113,16 @@ export function buildPageMetadata({
       locale: 'en_CA',
       type,
       siteName: process.env.NEXT_PUBLIC_SITE_NAME || title,
-      ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),
+      ...(ogImage
+        ? {
+            images: [{
+              url: ogImage,
+              width: selectedImage?.sizes?.og?.width ?? 1200,
+              height: selectedImage?.sizes?.og?.height ?? 630,
+              ...(selectedImage?.alt ? { alt: selectedImage.alt } : {}),
+            }],
+          }
+        : {}),
       ...(isArticle
         ? {
             ...(publishedTime ? { publishedTime } : {}),

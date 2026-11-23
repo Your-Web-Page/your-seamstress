@@ -35,9 +35,27 @@ function mediaAsset(value: unknown): MediaAsset | null {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
   const media = value as Record<string, unknown>;
   if (typeof media.url !== 'string' || !media.url) return null;
+  const rawSizes = media.sizes;
+  const sizes: NonNullable<MediaAsset['sizes']> = {};
+
+  if (typeof rawSizes === 'object' && rawSizes !== null && !Array.isArray(rawSizes)) {
+    const sizeRecords = rawSizes as Record<string, unknown>;
+    for (const size of ['square', 'large', 'og'] as const) {
+      const variant = sizeRecords[size];
+      if (typeof variant !== 'object' || variant === null || Array.isArray(variant)) continue;
+      const fields = variant as Record<string, unknown>;
+      sizes[size] = {
+        ...(typeof fields.url === 'string' ? { url: fields.url } : {}),
+        ...(typeof fields.width === 'number' ? { width: fields.width } : {}),
+        ...(typeof fields.height === 'number' ? { height: fields.height } : {}),
+      };
+    }
+  }
+
   return {
     url: media.url,
     alt: typeof media.alt === 'string' ? media.alt : '',
+    ...(Object.keys(sizes).length ? { sizes } : {}),
   };
 }
 
@@ -87,9 +105,16 @@ export function toProject(value: unknown): Project {
 
 export function toNewsletter(value: unknown): NewsletterEntry {
   const doc = value as Record<string, unknown>;
+  const author =
+    typeof doc.author === 'object' && doc.author !== null && !Array.isArray(doc.author)
+      ? (doc.author as Record<string, unknown>)
+      : undefined;
+  const authorName = typeof author?.name === 'string' ? author.name.trim() : '';
+
   return {
     slug: String(doc.slug),
     title: String(doc.title),
+    ...(authorName ? { author: { name: authorName } } : {}),
     image: mediaAsset(doc.image),
     excerpt: String(doc.excerpt),
     category: String(doc.category) as NewsletterCategory,

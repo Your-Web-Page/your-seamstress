@@ -1,7 +1,15 @@
 import type { NewsletterEntry } from '@/lib/cms';
 import type { JsonLdNode } from './types';
+import { getSocialLinks } from '@/data/company';
 import { organizationId, websiteId } from './ids';
-import { absoluteUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo';
+import {
+  absoluteUrl,
+  DEFAULT_OG_IMAGE_PATH,
+  getBaseUrl,
+  resolveOgImageUrl,
+  resolveStructuredImageUrls,
+  type SeoImage,
+} from '../seo';
 
 export function webPageNode({
   path,
@@ -77,31 +85,29 @@ export function articleNode({
 }): JsonLdNode {
   const url = absoluteUrl(path);
   const base = getBaseUrl();
-  const image = resolveOgImageUrl(entry.image as SeoImage | undefined) || `${base}${DEFAULT_OG_IMAGE_PATH}`;
+  const images = resolveStructuredImageUrls(entry.image);
+  if (!images.length) images.push(`${base}${DEFAULT_OG_IMAGE_PATH}`);
   const logo = resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) || `${base}/icon.png`;
   const published = entry.isoDate ? new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString() : undefined;
   const modified = entry.updatedAt ? new Date(entry.updatedAt).toISOString() : published;
-  const authorName = settings?.brand || 'Your Web Page';
+  const publisherName = settings?.brand || 'Your Web Page';
+  const sameAs = getSocialLinks(settings?.social).map(({ href }) => href);
 
   return {
     '@type': 'NewsArticle',
     '@id': `${url}#article`,
     headline: entry.title,
     description: entry.excerpt,
-    ...(image ? { image: [image] } : {}),
+    image: images,
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
-    author: {
-      '@type': 'Organization',
-      '@id': organizationId(),
-      name: authorName,
-      url: base,
-    },
+    ...(entry.author ? { author: { '@type': 'Person', name: entry.author.name } } : {}),
     publisher: {
       '@type': 'Organization',
       '@id': organizationId(),
-      name: authorName,
+      name: publisherName,
       url: base,
+      ...(sameAs.length ? { sameAs } : {}),
       logo: { '@type': 'ImageObject', url: logo },
     },
     isPartOf: { '@id': websiteId() },

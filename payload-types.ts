@@ -647,6 +647,10 @@ export interface Project {
 export interface Newsletter {
   id: string;
   slug: string;
+  /**
+   * Defaults to the signed-in user who creates this article.
+   */
+  author?: (string | null) | User;
   sortOrder?: number | null;
   /**
    * Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.
@@ -1748,6 +1752,7 @@ export interface ProjectsSelect<T extends boolean = true> {
  */
 export interface NewsletterSelect<T extends boolean = true> {
   slug?: T;
+  author?: T;
   sortOrder?: T;
   lastSentAt?: T;
   title?: T;

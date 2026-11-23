@@ -55,12 +55,13 @@ export async function seedProjects(payload: Payload): Promise<number> {
   return PROJECTS.length;
 }
 
-export async function seedNewsletters(payload: Payload): Promise<number> {
+export async function seedNewsletters(payload: Payload, authorId: string): Promise<number> {
   for (const [index, newsletter] of NEWSLETTERS.entries()) {
     await payload.create({
       collection: 'newsletter',
       data: {
         slug: newsletter.slug,
+        author: authorId,
         sortOrder: index + 1,
         title: newsletter.title,
         excerpt: newsletter.excerpt,

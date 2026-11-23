@@ -1,9 +1,18 @@
 export type ProjectType = 'Website' | 'Software' | 'SaaS';
 export type NewsletterCategory = 'Guide' | 'Checklist' | 'Tutorial' | 'Case Study' | 'Notes';
 
+export type MediaImageSize = 'square' | 'large' | 'og';
+
+export interface MediaImageVariant {
+  url?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
 export interface MediaAsset {
   url: string;
   alt: string;
+  sizes?: Partial<Record<MediaImageSize, MediaImageVariant>>;
 }
 
 export interface Service {
@@ -42,9 +51,14 @@ export interface NewsletterSection {
   bullets?: string[];
 }
 
+export interface NewsletterAuthor {
+  name: string;
+}
+
 export interface NewsletterEntry {
   slug: string;
   title: string;
+  author?: NewsletterAuthor;
   image: MediaAsset | null;
   excerpt: string;
   category: NewsletterCategory;

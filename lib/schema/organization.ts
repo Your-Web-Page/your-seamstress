@@ -1,5 +1,6 @@
 import type { Service } from '@/lib/cms';
 import type { JsonLdNode } from './types';
+import { getSocialLinks } from '@/data/company';
 import { organizationId, websiteId } from './ids';
 import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo';
 
@@ -21,13 +22,6 @@ function postalAddress(settings: any): JsonLdNode | undefined {
   };
 }
 
-function socialProfiles(settings: any): string[] {
-  const social = settings?.social || {};
-  return ['facebook', 'instagram', 'linkedin', 'github', 'x']
-    .map((key) => social[key])
-    .filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
-}
-
 export function organizationNode(
   settings: any,
   { services = [] }: { services?: Service[] } = {},
@@ -35,7 +29,7 @@ export function organizationNode(
   const base = getBaseUrl();
   // Google requires a publisher logo for article rich results, so fall back to the site icon.
   const logo = resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) || `${base}/icon.png`;
-  const sameAs = socialProfiles(settings);
+  const sameAs = getSocialLinks(settings?.social).map(({ href }) => href);
   const address = postalAddress(settings);
   const areaServed = (settings?.areaServed || [])
     .map((item: { label?: string }) => item?.label)

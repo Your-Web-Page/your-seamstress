@@ -54,6 +54,7 @@
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "embla-carousel-react": "^8.6.0",
+    "feed": "6.0.0",
     "graphql": "^17.1.0",
     "handlebars": "^4.7.10",
     "input-otp": "^1.5.0",
@@ -73,6 +74,7 @@
     "shadcn": "^4.23.0",
     "sharp": "^0.35.5",
     "shiki": "^4.6.0",
+    "sitemap": "9.0.0",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.3.1",
     "vaul": "^1.1.2"
