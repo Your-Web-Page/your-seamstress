@@ -101,7 +101,7 @@ export async function seedNewsletters(
   authorId: string,
   categoryIds: Map<string, string>,
 ): Promise<number> {
-  for (const [index, newsletter] of NEWSLETTERS.entries()) {
+  for (const newsletter of NEWSLETTERS) {
     const category = categoryIds.get(newsletter.category);
     if (!category) throw new Error(`Missing newsletter category: ${newsletter.category}`);
     await payload.create({
@@ -109,7 +109,6 @@ export async function seedNewsletters(
       data: {
         slug: newsletter.slug,
         author: authorId,
-        sortOrder: index + 1,
         title: newsletter.title,
         excerpt: newsletter.excerpt,
         category,

@@ -6,7 +6,18 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Newsletter archives are ordered strictly by publication date, newest first
+  (`isoDate`, then creation time). A newly published issue appears on the first
+  page of `/newsletters`, in the home page's reading block and at the top of the
+  RSS feed, and an older post can no longer outrank a newer one published the
+  same day.
+
+### Changed
+
+- Removed the manual `sortOrder` field from newsletters. Existing values remain
+  in the database but are no longer read or shown in the admin.
 
 ## [2026.11.23.14] - 2026-11-23
 

@@ -54,7 +54,7 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
   publish. Never set _status to "published" unless explicitly asked to publish.
 
 ## Newsletter (collection: newsletter)
-All of these are required except image, sortOrder and slug:
+All of these are required except image and slug:
 - title, excerpt (textarea), category, tags (array of { tag }), publishDate
   (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
   readTime (number, at least 1), content (lexical rich text).

@@ -11,7 +11,7 @@ export const Newsletter: CollectionConfig = {
   labels: { singular: 'Newsletter', plural: 'Newsletters' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'publishDate', 'readTime', 'sortOrder'],
+    defaultColumns: ['title', 'category', 'publishDate', 'readTime'],
     livePreview: {
       url: ({ data }) => livePreviewUrl({ data, collectionSlug: 'newsletter' }),
       breakpoints: livePreviewBreakpoints,
@@ -46,16 +46,6 @@ export const Newsletter: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description: 'Defaults to the signed-in user who creates this article.',
-      },
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      defaultValue: 0,
-      admin: {
-        position: 'sidebar',
-        description:
-          'Optional tie-breaker for issues published on the same day. The archive is ordered by publication date, newest first.',
       },
     },
     {

@@ -659,10 +659,6 @@ export interface Newsletter {
    */
   author?: (string | null) | User;
   /**
-   * Optional tie-breaker for issues published on the same day. The archive is ordered by publication date, newest first.
-   */
-  sortOrder?: number | null;
-  /**
    * Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.
    */
   lastSentAt?: string | null;
@@ -1793,7 +1789,6 @@ export interface ProjectsSelect<T extends boolean = true> {
 export interface NewsletterSelect<T extends boolean = true> {
   slug?: T;
   author?: T;
-  sortOrder?: T;
   lastSentAt?: T;
   title?: T;
   image?: T;
