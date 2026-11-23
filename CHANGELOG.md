@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- Newsletters are sent over SMTP when `SMTP_HOST` is configured, taking
+  priority over Resend, and subscriber replies now go to the contact email
+  configured in Settings instead of the sending mailbox.
 
 ## [2026.11.23.0] - 2026-11-23
 

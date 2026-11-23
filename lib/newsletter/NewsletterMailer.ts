@@ -19,6 +19,8 @@ export class NewsletterMailer {
       depth: 0,
       overrideAccess: false,
     });
+    // Replies go to the site's contact address, not the no-reply sending mailbox.
+    const replyTo = String(settings.email || process.env.EMAIL_TO || '').trim();
     const email = await NewsletterEmail.create({
       base: this.base,
       newsletter,
@@ -61,6 +63,7 @@ export class NewsletterMailer {
         try {
           await this.payload.sendEmail({
             to: current.email,
+            ...(replyTo ? { replyTo } : {}),
             subject: newsletter.title,
             html: email.render(unsubscribeUrl),
             headers: {
