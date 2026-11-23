@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Production image builds no longer lose their database tunnel partway through:
+  CI keeps the tunnel in a detached, self-reconnecting process and re-checks
+  reachability right before building, so prerendering can read CMS content.
 
 ## [2026.11.23.9] - 2026-11-23
 

@@ -284,14 +284,12 @@ jobs:
             exit 1
           fi
 
-          ssh \
-            -N \
-            -o ExitOnForwardFailure=yes \
-            -o ServerAliveInterval=30 \
-            -o ServerAliveCountMax=3 \
-            -L "0.0.0.0:${DB_LOCAL_PORT}:${REMOTE_HOST}:${REMOTE_PORT}" \
-            production \
-            >/dev/null 2>&1 &
+          # The image build reads CMS content while prerendering, so this tunnel
+          # has to stay up for the whole build. A plain background ssh is reaped
+          # when its step ends, which left the build with ECONNREFUSED. Run a
+          # detached supervisor that reconnects on its own, and keep the runner
+          # from tracking it.
+          RUNNER_TRACKING_ID="" setsid bash -c "while true; do ssh -N -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=20 -o TCPKeepAlive=yes -L 0.0.0.0:${DB_LOCAL_PORT}:${REMOTE_HOST}:${REMOTE_PORT} production; sleep 2; done" >/dev/null 2>&1 &
 
           SSH_PID=$!
           printf '%s\n' "$SSH_PID" > /tmp/db-ssh-tunnel.pid
@@ -412,6 +410,25 @@ jobs:
           fi
           echo "gateway=$HOST_GATEWAY" >> "$GITHUB_OUTPUT"
 
+      - name: Verify database tunnel before build
+        run: |
+          set -euo pipefail
+
+          if ! nc -z -w 5 127.0.0.1 "$DB_LOCAL_PORT"; then
+            echo "ERROR: Database tunnel is not listening before the build."
+            exit 1
+          fi
+
+          if ! docker run \
+            --rm \
+            --add-host host.docker.internal:host-gateway \
+            alpine:3.22 \
+            sh -c "nc -z -w 5 host.docker.internal '$DB_LOCAL_PORT'" \
+            >/dev/null 2>&1; then
+            echo "ERROR: Docker cannot reach the database tunnel before the build."
+            exit 1
+          fi
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
@@ -460,9 +477,10 @@ jobs:
 
           if [ -f /tmp/db-ssh-tunnel.pid ]; then
             SSH_PID="$(cat /tmp/db-ssh-tunnel.pid)"
-            kill "$SSH_PID" >/dev/null 2>&1 || true
+            # setsid puts the supervisor and its ssh child in one process group.
+            kill -TERM -"$SSH_PID" >/dev/null 2>&1 || kill "$SSH_PID" >/dev/null 2>&1 || true
             sleep 1
-            kill -9 "$SSH_PID" >/dev/null 2>&1 || true
+            kill -KILL -"$SSH_PID" >/dev/null 2>&1 || true
             rm -f /tmp/db-ssh-tunnel.pid
           fi
 
