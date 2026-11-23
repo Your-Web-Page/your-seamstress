@@ -6,7 +6,21 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Media URLs that already carry a query string (the S3 `prefix` parameter) keep
+  it when the version marker is added, instead of being corrupted into a 403.
+  Cached images therefore load after every save.
+- Images uploaded under a development origin are served from the site's own
+  origin in production, both on pages and in the sitemap.
+- Per-slug CMS reads (pages and detail pages) share one cache wrapper instead of
+  creating a new one on every request.
+- Editing an image now clears the cached pages that display it, not only the
+  collection data.
+
+### Changed
+
+- Added regression tests for media URL versioning and origin normalisation.
 
 ## [2026.11.23.6] - 2026-11-23
 

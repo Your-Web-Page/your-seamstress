@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getCmsNewsletters, getCmsPages, getCmsProjects, getCmsServices } from '@/lib/cms';
+import { resolveImageUrl, type PayloadMediaObject } from '@/lib/media';
 import { getBaseUrl } from '@/lib/seo';
 
 /**
@@ -23,7 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   const seen = new Set<string>();
 
-  const absoluteImage = (url?: string | null): string[] | undefined => {
+  const absoluteImage = (image?: PayloadMediaObject | null): string[] | undefined => {
+    // Normalise first so an image uploaded under a dev origin cannot leak a
+    // localhost URL into the production sitemap.
+    const url = resolveImageUrl(image, 'og');
     if (!url) return undefined;
     return [url.startsWith('http') ? url : `${base}${url.startsWith('/') ? url : `/${url}`}`];
   };
@@ -58,11 +62,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const service of services) {
-    add(`/services/${service.slug}`, service.updatedAt, 'monthly', 0.85, absoluteImage(service.image?.url));
+    add(`/services/${service.slug}`, service.updatedAt, 'monthly', 0.85, absoluteImage(service.image as PayloadMediaObject | null));
   }
 
   for (const project of projects) {
-    add(`/our-work/${project.slug}`, project.updatedAt, 'monthly', 0.7, absoluteImage(project.image?.url));
+    add(`/our-work/${project.slug}`, project.updatedAt, 'monthly', 0.7, absoluteImage(project.image as PayloadMediaObject | null));
   }
 
   for (const entry of newsletters) {
@@ -71,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entry.updatedAt ?? entry.isoDate,
       'weekly',
       0.75,
-      absoluteImage(entry.image?.url),
+      absoluteImage(entry.image as PayloadMediaObject | null),
     );
   }
 

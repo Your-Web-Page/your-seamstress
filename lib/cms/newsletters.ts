@@ -39,10 +39,13 @@ async function queryNewsletterBySlug(slug: string, draft = false): Promise<Newsl
   return result.docs[0] ? toNewsletter(result.docs[0]) : undefined;
 }
 
+/** Module-scope wrapper: the slug argument is part of the cache key. */
+const getCachedNewsletterBySlug = unstable_cache(
+  async (slug: string) => queryNewsletterBySlug(slug),
+  ['cms-newsletter-item'],
+  { tags: ['collection-newsletter'], revalidate: 300 },
+);
+
 export function getCmsNewsletterBySlug(slug: string, draft = false): Promise<NewsletterEntry | undefined> {
-  if (draft) return queryNewsletterBySlug(slug, true);
-  return unstable_cache(() => queryNewsletterBySlug(slug), ['cms-newsletter', slug], {
-    tags: ['collection-newsletter'],
-    revalidate: 300,
-  })();
+  return draft ? queryNewsletterBySlug(slug, true) : getCachedNewsletterBySlug(slug);
 }

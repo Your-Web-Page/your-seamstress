@@ -41,10 +41,14 @@ async function queryServiceBySlug(slug: string, draft = false): Promise<Service 
   return result.docs[0] ? toService(result.docs[0]) : undefined;
 }
 
+/** Module-scope wrapper: unstable_cache keys on the slug argument, so creating
+ * a new cached function per call only fragments the cache. */
+const getCachedServiceBySlug = unstable_cache(
+  async (slug: string) => queryServiceBySlug(slug),
+  ['cms-service'],
+  { tags: ['collection-services'], revalidate: 300 },
+);
+
 export function getCmsServiceBySlug(slug: string, draft = false): Promise<Service | undefined> {
-  if (draft) return queryServiceBySlug(slug, true);
-  return unstable_cache(() => queryServiceBySlug(slug), ['cms-service', slug], {
-    tags: ['collection-services'],
-    revalidate: 300,
-  })();
+  return draft ? queryServiceBySlug(slug, true) : getCachedServiceBySlug(slug);
 }

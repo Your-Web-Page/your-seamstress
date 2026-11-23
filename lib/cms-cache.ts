@@ -181,10 +181,15 @@ export function cmsCollectionCacheHooks(
 export function cmsMediaCacheHooks(): NonNullable<CollectionConfig['hooks']> {
   return {
     afterChange: [
-      async ({ doc, req }) => {
+      async ({ doc, req, operation }) => {
         await revalidateCmsCollection(req.payload, 'media', doc, req);
         for (const slug of ['services', 'projects', 'newsletter']) {
           await revalidateCmsCollection(req.payload, slug, undefined, req);
+        }
+        // Replacing or re-cropping an image changes the URLs already embedded
+        // in cached pages; page blocks can use media too, so clear them all.
+        if (operation === 'update') {
+          safelyRevalidate(() => revalidatePath('/', 'layout'));
         }
         return doc;
       },

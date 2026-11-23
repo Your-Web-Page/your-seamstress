@@ -41,10 +41,13 @@ async function queryProjectBySlug(slug: string, draft = false): Promise<Project 
   return result.docs[0] ? toProject(result.docs[0]) : undefined;
 }
 
+/** Module-scope wrapper: the slug argument is part of the cache key. */
+const getCachedProjectBySlug = unstable_cache(
+  async (slug: string) => queryProjectBySlug(slug),
+  ['cms-project'],
+  { tags: ['collection-projects'], revalidate: 300 },
+);
+
 export function getCmsProjectBySlug(slug: string, draft = false): Promise<Project | undefined> {
-  if (draft) return queryProjectBySlug(slug, true);
-  return unstable_cache(() => queryProjectBySlug(slug), ['cms-project', slug], {
-    tags: ['collection-projects'],
-    revalidate: 300,
-  })();
+  return draft ? queryProjectBySlug(slug, true) : getCachedProjectBySlug(slug);
 }

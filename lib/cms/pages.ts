@@ -16,13 +16,17 @@ async function queryPage(slug: string, draft = false): Promise<any | null> {
   return result.docs[0] || null;
 }
 
+/** Module-scope wrapper: the normalized slug argument is part of the cache key. */
+const getCachedPage = unstable_cache(
+  async (slug: string) => queryPage(slug),
+  ['cms-page'],
+  { tags: ['collection-pages'], revalidate: 300 },
+);
+
 export function getCmsPage(slug: string, draft = false): Promise<any | null> {
   if (draft) return queryPage(slug, true);
   const normalized = slug.replace(/^\/+|\/+$/g, '') || 'home';
-  return unstable_cache(() => queryPage(normalized), ['cms-page', normalized], {
-    tags: ['collection-pages'],
-    revalidate: 300,
-  })();
+  return getCachedPage(normalized);
 }
 async function queryPages(): Promise<any[]> {
   const payload = await getPayloadClient();
