@@ -37,6 +37,14 @@ if (lines[headingIndex].trimEnd() === heading) {
   lines[headingIndex] = `${heading} - ${date}`;
 }
 
+// Keep a fresh Unreleased list above the released versions.
+const unreleasedHeading = '## [Unreleased]';
+if (!lines.some((line) => line.trimEnd() === unreleasedHeading)) {
+  const firstVersionIndex = lines.findIndex((line) => /^## \[/.test(line));
+  const insertAt = firstVersionIndex === -1 ? lines.length : firstVersionIndex;
+  lines.splice(insertAt, 0, unreleasedHeading, '', 'No unreleased changes yet.', '');
+}
+
 const isReference = (line) => /^\[[^\]]+\]:\s/.test(line);
 const blockStart = lines.findIndex(isReference);
 const block = blockStart === -1 ? [] : lines.slice(blockStart);
