@@ -498,6 +498,9 @@ jobs:
       contents: write
 
     steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
       - name: Validate version tag
         env:
           RELEASE_TAG: ${{ github.ref_name }}
@@ -507,8 +510,30 @@ jobs:
             exit 1
           fi
 
+      - name: Read changelog entry
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          VERSION="${RELEASE_TAG#v}"
+          NOTES=/tmp/release-notes.md
+
+          awk -v heading="## [$VERSION]" '
+            index($0, heading) == 1 { capture = 1; next }
+            capture && /^## / { exit }
+            capture { print }
+          ' CHANGELOG.md > "$NOTES"
+
+          if ! grep -q '[^[:space:]]' "$NOTES"; then
+            echo "ERROR: CHANGELOG.md has no section for $RELEASE_TAG. Add one before releasing."
+            exit 1
+          fi
+
+          echo "Release notes taken from the $RELEASE_TAG changelog section."
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --generate-notes
+        run: gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --notes-file /tmp/release-notes.md
