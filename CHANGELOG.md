@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.7] - 2026-11-23
+
 ### Fixed
 
 - Media URLs that already carry a query string (the S3 `prefix` parameter) keep
@@ -150,7 +154,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.6...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.7...HEAD
+[2026.11.23.7]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.7
 [2026.11.23.6]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.6
 [2026.11.23.5]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.5
 [2026.11.23.4]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.4
