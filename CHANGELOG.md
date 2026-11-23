@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.0] - 2026-11-23
+
 ### Added
 
 - Built a Next.js website backed by Payload CMS for managing pages, services,
@@ -48,4 +52,5 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/commits/main
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.0...HEAD
+[2026.11.23.0]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.0
