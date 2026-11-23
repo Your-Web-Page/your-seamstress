@@ -500,6 +500,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Validate version tag
         env:
@@ -537,3 +539,31 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --notes-file /tmp/release-notes.md
+
+      - name: Record release in changelog
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          VERSION="${RELEASE_TAG#v}"
+          node scripts/update-changelog.mjs "$VERSION" "$RELEASE_TAG" "$REPO_URL" "$(date -u +%F)"
+
+          if git diff --quiet -- CHANGELOG.md; then
+            echo "Changelog already up to date for $RELEASE_TAG."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs: record $RELEASE_TAG in the changelog [skip ci]"
+
+          if ! git push origin "HEAD:$DEFAULT_BRANCH"; then
+            echo "Push rejected, rebasing on the latest $DEFAULT_BRANCH."
+            git fetch origin "$DEFAULT_BRANCH"
+            git rebase FETCH_HEAD
+            git push origin "HEAD:$DEFAULT_BRANCH"
+          fi
