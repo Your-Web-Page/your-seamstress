@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.4] - 2026-11-23
+
 ### Fixed
 
 - Unpublishing a page, service, project, FAQ or testimonial now removes it from
@@ -114,7 +118,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.3...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.4...HEAD
+[2026.11.23.4]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.4
 [2026.11.23.3]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.3
 [2026.11.23.2]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.2
 [2026.11.23.1]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.1
