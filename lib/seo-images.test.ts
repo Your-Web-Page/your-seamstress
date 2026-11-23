@@ -94,6 +94,16 @@ test('article author and publisher use valid social profiles from Settings', () 
     assert.equal(author['@type'], 'Person');
     assert.equal(author.name, 'Alex Writer');
     assert.equal(author.sameAs, undefined);
+
+    const unattributed = articleNode({
+      entry: { ...newsletter, author: undefined },
+      settings,
+      path: '/newsletters/image-guide',
+    });
+    const fallbackAuthor = unattributed.author as Record<string, unknown>;
+    assert.equal(fallbackAuthor['@type'], 'Organization');
+    assert.equal(fallbackAuthor.name, 'Example Studio');
+    assert.equal(fallbackAuthor.url, 'https://example.com');
     assert.equal(publisher['@type'], 'Organization');
     assert.equal(publisher.name, 'Example Studio');
     assert.deepEqual(publisher.sameAs, expectedSocialUrls);

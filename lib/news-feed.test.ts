@@ -30,6 +30,14 @@ test('RSS generator emits article metadata, images, and escaped XML', () => {
   assert.match(xml, /application\/rss\+xml/);
 });
 
+test('RSS items fall back to the publication when the article has no author', () => {
+  const { author: _author, ...unattributed } = entry;
+  const xml = buildRssFeed([unattributed], 'https://example.com', 'Example & Co', 'Reading & ideas');
+
+  assert.match(xml, /<author>Example &amp; Co<\/author>/);
+  assert.match(xml, /<dc:creator[^>]*>Example &amp; Co<\/dc:creator>/);
+});
+
 test('news sitemap generation includes news and image extensions, excluding stale entries', async () => {
   const xml = await buildNewsSitemap([entry], 'https://example.com', 'Example & Co', Date.parse('2026-11-23T12:00:00Z'));
 

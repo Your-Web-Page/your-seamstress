@@ -25,6 +25,12 @@ Notable changes to this project are documented here. This changelog follows
   reduced motion and more efficient public-site caching.
 - Expanded CMS and MCP workflows for managing media and sending newsletters.
 
+### Fixed
+
+- Newsletter articles now carry their author in article metadata, structured
+  data and RSS items, falling back to the publication name when an article has
+  no author.
+
 ## Releasing
 
 Update this changelog before a release, moving the relevant items from

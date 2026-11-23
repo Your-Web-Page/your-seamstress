@@ -49,6 +49,7 @@ export function buildRssFeed(
     const updatedAt = entry.updatedAt ? new Date(entry.updatedAt) : undefined;
     const modified = updatedAt && Number.isFinite(updatedAt.getTime()) ? updatedAt : published;
     const imageUrl = getImageUrl(entry, base);
+    const authorName = entry.author?.name || brand;
 
     feed.addItem({
       title: entry.title,
@@ -56,15 +57,13 @@ export function buildRssFeed(
       date: modified,
       published,
       description: entry.excerpt,
-      ...(entry.author ? { author: [{ name: entry.author.name }] } : {}),
+      author: [{ name: authorName }],
       category: [entry.category, ...entry.tags].map((name) => ({ name })),
       extensions: [
-        ...(entry.author
-          ? [{
-              name: 'dc:creator',
-              objects: { _attributes: { 'xmlns:dc': DC_NAMESPACE }, _text: entry.author.name },
-            }]
-          : []),
+        {
+          name: 'dc:creator',
+          objects: { _attributes: { 'xmlns:dc': DC_NAMESPACE }, _text: authorName },
+        },
         {
           name: 'dc:publisher',
           objects: { _attributes: { 'xmlns:dc': DC_NAMESPACE }, _text: brand },

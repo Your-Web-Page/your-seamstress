@@ -101,7 +101,9 @@ export function articleNode({
     image: images,
     ...(published ? { datePublished: published } : {}),
     ...(modified ? { dateModified: modified } : {}),
-    ...(entry.author ? { author: { '@type': 'Person', name: entry.author.name } } : {}),
+    author: entry.author
+      ? { '@type': 'Person', name: entry.author.name }
+      : { '@type': 'Organization', '@id': organizationId(), name: publisherName, url: base },
     publisher: {
       '@type': 'Organization',
       '@id': organizationId(),
