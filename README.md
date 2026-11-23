@@ -65,6 +65,10 @@ SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
 variables.
 
+See [CHANGELOG.md](./CHANGELOG.md) for notable changes. To publish a release,
+update the changelog and push a `vMAJOR.MINOR.PATCH` tag. The release workflow
+runs lint and tests first, then creates a GitHub Release with generated notes.
+
 Configure a `prod` GitHub environment with an `ENV` secret containing a JSON
 object of the production environment variables. It must include `NEXT_PUBLIC_SERVER_URL`,
 `PAYLOAD_SECRET`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `DATABASE_URI`,
