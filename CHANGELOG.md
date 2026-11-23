@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- The MCP content guide now states the exact `deleteDocuments` shape
+  (`{ slug, id }` or `{ slug, where }`, no `ids` array) and that
+  `createDocuments` returns the new ids in `structuredContent.docs`.
 
 ## [2026.11.23.8] - 2026-11-23
 

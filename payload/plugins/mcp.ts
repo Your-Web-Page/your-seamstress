@@ -16,7 +16,10 @@ or global you are about to touch, and match its fields exactly.
 ## Tool call shapes
 - createDocuments: { slug, documents: [{ data: { ...fields } }] }. The array is
   required even for a single document, and each entry wraps its fields in data.
+  The result carries the new ids in structuredContent.docs: [{ id, index }].
 - updateDocument: { slug, id, data: { ...fields } }.
+- deleteDocuments: { slug, id } to remove one document, or { slug, where } to
+  remove several. There is no ids array.
 - findDocuments: { slug, where, limit, page, sort, select, draft }. The collection
   argument is called slug, not collection.
 - Upload collections take file beside data.
