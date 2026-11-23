@@ -10,6 +10,18 @@ export interface SeoImage {
   sizes?: Partial<Record<'square' | 'large' | 'og', { url?: string | null; width?: number | null; height?: number | null }>>;
 }
 
+/**
+ * "Page | Company" for generated metadata. Leaves the title alone when the
+ * company name is missing or already part of it, so nothing is duplicated.
+ */
+export function buildSeoTitle(title: string, brand?: null | string): string {
+  const clean = title.trim();
+  if (!clean) return '';
+  const company = brand?.trim();
+  if (!company || clean.includes(company)) return clean;
+  return `${clean} | ${company}`;
+}
+
 export function getBaseUrl(): string {
   const url = getServerSideURL();
   if (!url) throw new Error('NEXT_PUBLIC_SERVER_URL is required');
@@ -89,7 +101,7 @@ export function buildPageMetadata({
   const isArticle = type === 'article';
   const cleanKeywords = keywords?.map((keyword) => keyword.trim()).filter(Boolean);
   const siteName = brand?.trim() || process.env.NEXT_PUBLIC_SITE_NAME || '';
-  const socialTitle = siteName && !title.includes(siteName) ? `${title} | ${siteName}` : title;
+  const socialTitle = buildSeoTitle(title, siteName);
 
   return {
     title,

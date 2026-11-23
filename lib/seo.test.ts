@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { livePreviewUrl } from './live-preview';
-import { buildCanonicalUrl, buildPageMetadata, getAllSitemapEntries, getBaseUrl } from './seo';
+import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getAllSitemapEntries, getBaseUrl } from './seo';
 import { getServerSideURL } from './get-url';
 
 test('canonical URLs use the configured application URL', () => {
@@ -51,6 +51,13 @@ test('page metadata uses the Settings image as a fallback and prefers a page ima
     if (previousServerUrl === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
     else process.env.NEXT_PUBLIC_SERVER_URL = previousServerUrl;
   }
+});
+
+test('buildSeoTitle adds the company name once', () => {
+  assert.equal(buildSeoTitle('About', 'Your Web Page'), 'About | Your Web Page');
+  assert.equal(buildSeoTitle('About | Your Web Page', 'Your Web Page'), 'About | Your Web Page');
+  assert.equal(buildSeoTitle('About', ''), 'About');
+  assert.equal(buildSeoTitle('  About  ', null), 'About');
 });
 
 test('social metadata appends the company name to the page title', () => {

@@ -12,6 +12,10 @@ versions.
   in `og:title`, `twitter:title`, and `og:site_name`), matching the browser tab
   title instead of shipping the bare page name.
 
+- The SEO plugin's generated title now returns `Page | Your Web Page` too: the
+  editor's Auto button and `/api/plugin-seo/generate-title` read the brand from
+  Settings and append it once.
+
 ## [2026.11.23.11] - 2026-11-23
 
 ### Changed
