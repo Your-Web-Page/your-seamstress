@@ -11,7 +11,5 @@ export async function register() {
     import('./payload.config'),
   ]);
 
-  // Payload's `onInit` also migrates legacy newsletter category names, which
-  // covers `next build` as well as this boot.
   await getPayload({ config, cron: true });
 }

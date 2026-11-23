@@ -9,7 +9,6 @@ import { fileURLToPath } from 'url';
 import { requireEnv } from './lib/env';
 import { getAllowedOrigins, getServerSideURL } from './lib/get-url';
 import { livePreviewBreakpoints, livePreviewUrl } from './lib/live-preview';
-import { migrateLegacyNewsletterCategories } from './lib/migrations/newsletterCategories';
 import { seedEndpoints } from './payload/endpoints/seed';
 import { createEmailAdapter } from './payload/plugins/email';
 import { createFormBuilderPlugin } from './payload/plugins/formBuilder';
@@ -85,15 +84,6 @@ export default buildConfig({
     autoRun: [{ cron: '* * * * *', queue: 'default', limit: 10 }],
   },
   globals: [Settings, Navigation, Footer],
-  // Runs during `next build` too, before any page queries the newsletter
-  // collection, so legacy category names are converted before `depth: 2`
-  // tries to populate the relationship. Idempotent.
-  onInit: async (payloadInstance) => {
-    const migrated = await migrateLegacyNewsletterCategories(payloadInstance);
-    if (migrated) {
-      console.log(`[migration] linked newsletter categories on ${migrated} document(s)`);
-    }
-  },
   editor: lexicalEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
