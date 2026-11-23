@@ -47,13 +47,28 @@ export async function migrateLegacyNewsletterCategories(payload: Payload): Promi
           depth: 0,
           overrideAccess: true,
         });
-        const category =
-          existing.docs[0] ??
-          (await payload.create({
-            collection: 'newsletter-categories',
-            data: { title, slug: toSlug(title) },
-            overrideAccess: true,
-          }));
+        let category = existing.docs[0];
+        if (!category) {
+          try {
+            category = await payload.create({
+              collection: 'newsletter-categories',
+              data: { title, slug: toSlug(title) },
+              overrideAccess: true,
+            });
+          } catch (error) {
+            // Another build worker may have created it first; the unique title
+            // makes the loser fail here, so reuse the winner's row.
+            const retry = await payload.find({
+              collection: 'newsletter-categories',
+              where: { title: { equals: title } },
+              limit: 1,
+              depth: 0,
+              overrideAccess: true,
+            });
+            category = retry.docs[0];
+            if (!category) throw error;
+          }
+        }
         categoryId = String(category.id);
         categoryIds.set(title, categoryId);
       }

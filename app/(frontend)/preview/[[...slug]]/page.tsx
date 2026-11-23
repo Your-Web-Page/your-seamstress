@@ -12,7 +12,6 @@ import { DetailPage } from '../../[[...slug]]/DetailPage';
  * Draft preview has to read cookies on every request, so it lives on its own
  * route. The public pages stay fully static and cacheable.
  */
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;

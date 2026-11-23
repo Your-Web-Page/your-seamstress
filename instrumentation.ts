@@ -11,17 +11,7 @@ export async function register() {
     import('./payload.config'),
   ]);
 
-  const payload = await getPayload({ config, cron: true });
-
-  // One-time data fix for newsletters that still store a category name from
-  // the old select field. Idempotent, so it is safe on every boot.
-  try {
-    const { migrateLegacyNewsletterCategories } = await import('./lib/migrations/newsletterCategories');
-    const migrated = await migrateLegacyNewsletterCategories(payload);
-    if (migrated) {
-      console.log(`[migration] linked newsletter categories on ${migrated} document(s)`);
-    }
-  } catch (error) {
-    console.error('[migration] newsletter category migration failed:', error);
-  }
+  // Payload's `onInit` also migrates legacy newsletter category names, which
+  // covers `next build` as well as this boot.
+  await getPayload({ config, cron: true });
 }

@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- `next build` no longer fails while prerendering newsletter pages and
+  `/feed.xml` when the database still stores legacy category names: the
+  migration now runs from Payload's `onInit`, before build-time queries resolve
+  the category relationship, and tolerates concurrent build workers.
 
 ## [2026.11.23.2] - 2026-11-23
 

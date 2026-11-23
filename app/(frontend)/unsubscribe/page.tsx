@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/PageHeader';
 import { UnsubscribeForm } from '@/components/UnsubscribeForm';
 
-export const dynamic = 'force-dynamic';
-
 export const metadata: Metadata = {
   title: 'Unsubscribe',
   description: 'Unsubscribe from Your Web Page newsletter emails.',

@@ -4,8 +4,6 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { getPreviewSecret } from '@/lib/live-preview';
 import { toPreviewPath } from '@/lib/preview-paths';
 
-export const dynamic = 'force-dynamic';
-
 const noStoreHeaders = {
   'Cache-Control': 'no-store',
   Vary: 'Cookie',
