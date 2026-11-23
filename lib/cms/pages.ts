@@ -7,7 +7,9 @@ async function queryPage(slug: string, draft = false): Promise<any | null> {
   const result = await payload.find({
     collection: 'pages',
     draft,
-    where: { slug: { equals: normalized } },
+    where: draft
+      ? { slug: { equals: normalized } }
+      : { and: [{ slug: { equals: normalized } }, { _status: { equals: 'published' } }] },
     limit: 1,
     overrideAccess: draft,
   });
@@ -29,6 +31,7 @@ async function queryPages(): Promise<any[]> {
     draft: false,
     sort: 'slug',
     limit: 100,
+    where: { _status: { equals: 'published' } },
     pagination: false,
     overrideAccess: false,
   });

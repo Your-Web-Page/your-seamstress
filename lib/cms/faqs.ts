@@ -9,6 +9,7 @@ async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
     draft,
     sort: 'sortOrder',
     limit: 200,
+    where: draft ? undefined : { _status: { equals: 'published' } },
     overrideAccess: draft,
   });
   const groups = new Map<string, FaqItem[]>();

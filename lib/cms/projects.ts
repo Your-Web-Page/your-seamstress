@@ -11,6 +11,7 @@ async function queryProjects(draft = false): Promise<Project[]> {
     depth: 1,
     sort: 'sortOrder',
     limit: 100,
+    where: draft ? undefined : { _status: { equals: 'published' } },
     overrideAccess: draft,
   });
   return result.docs.map(toProject);
@@ -31,7 +32,9 @@ async function queryProjectBySlug(slug: string, draft = false): Promise<Project 
     collection: 'projects',
     draft,
     depth: 1,
-    where: { slug: { equals: slug } },
+    where: draft
+      ? { slug: { equals: slug } }
+      : { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
     limit: 1,
     overrideAccess: draft,
   });

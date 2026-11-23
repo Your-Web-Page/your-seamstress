@@ -6,7 +6,15 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Unpublishing a page, service, project, FAQ or testimonial now removes it from
+  the public site right away: public reads only include published documents,
+  and the existing cache hooks still expire the affected pages.
+- Deleting a service, project, newsletter or page clears every cached page under
+  its route, including old URLs left by renamed slugs, so the deleted page
+  returns 404 immediately instead of being served from the route cache.
+- Seeded FAQs are created as published, like the other seeded collections.
 
 ## [2026.11.23.3] - 2026-11-23
 

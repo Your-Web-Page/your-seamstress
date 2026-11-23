@@ -35,6 +35,15 @@ const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
   testimonials: ['/testimonials'],
 };
 
+/** Route root of each collection's public pages. A delete purges the whole
+ * subtree so a cached detail page cannot survive under an old slug. */
+const COLLECTION_ROUTE_ROOTS: Record<string, string> = {
+  pages: '/',
+  services: '/services',
+  projects: '/our-work',
+  newsletter: '/newsletters',
+};
+
 /** `cardGrid` sources (and the dedicated testimonials block) that pull a
  * collection into a page layout. Used to find every page showing the content. */
 const COLLECTION_BLOCK_SOURCES: Record<string, string[]> = {
@@ -117,6 +126,7 @@ export async function revalidateCmsCollection(
   slug: string,
   doc?: unknown,
   req?: PayloadRequest,
+  previousDoc?: unknown,
 ): Promise<void> {
   // `{ expire: 0 }` instead of the stale-while-revalidate 'max' profile: the
   // next visitor gets freshly rendered HTML while the page stays prerendered.
@@ -127,6 +137,10 @@ export async function revalidateCmsCollection(
 
   const detail = documentPath(slug, doc);
   if (detail) paths.add(detail);
+
+  // A renamed document leaves its previous URL cached; refresh that too.
+  const previousDetail = documentPath(slug, previousDoc);
+  if (previousDetail) paths.add(previousDetail);
 
   for (const path of await pagesUsingCollection(payload, req, slug)) {
     paths.add(path);
@@ -151,14 +165,19 @@ export function cmsCollectionCacheHooks(
 ): NonNullable<CollectionConfig['hooks']> {
   return {
     afterChange: [
-      async ({ doc, req }) => {
-        await revalidateCmsCollection(req.payload, slug, doc, req);
+      async ({ doc, previousDoc, req }) => {
+        await revalidateCmsCollection(req.payload, slug, doc, req, previousDoc);
         return doc;
       },
     ],
     afterDelete: [
       async ({ doc, req }) => {
         await revalidateCmsCollection(req.payload, slug, doc, req);
+        // Purge every cached page under the collection route, not just the
+        // deleted document's URL. Covers old slugs and deleted documents whose
+        // slug is missing from the hook payload.
+        const routeRoot = COLLECTION_ROUTE_ROOTS[slug];
+        if (routeRoot) safelyRevalidate(() => revalidatePath(routeRoot, 'layout'));
         return doc;
       },
     ],

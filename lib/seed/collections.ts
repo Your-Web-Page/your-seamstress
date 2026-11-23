@@ -143,6 +143,7 @@ export async function seedFaqs(payload: Payload): Promise<number> {
           question: item.question,
           answer: item.answer,
           featuredOnHome: Boolean(item.featuredOnHome),
+          _status: 'published' as const,
         },
         overrideAccess: true,
       });

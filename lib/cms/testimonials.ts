@@ -7,7 +7,14 @@ async function queryApprovedTestimonials(draft = false): Promise<Testimonial[]> 
   const result = await payload.find({
     collection: 'testimonials',
     draft,
-    where: { approved: { equals: true } },
+    where: draft
+      ? { approved: { equals: true } }
+      : {
+          and: [
+            { approved: { equals: true } },
+            { _status: { equals: 'published' } },
+          ],
+        },
     // Newest first, so a newly approved quote appears on /testimonials and in
     // the home page block (which shows only its first few).
     sort: '-createdAt',

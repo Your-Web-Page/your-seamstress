@@ -11,6 +11,7 @@ async function queryServices(draft = false): Promise<Service[]> {
     depth: 1,
     sort: 'sortOrder',
     limit: 100,
+    where: draft ? undefined : { _status: { equals: 'published' } },
     overrideAccess: draft,
   });
   return result.docs.map(toService);
@@ -31,7 +32,9 @@ async function queryServiceBySlug(slug: string, draft = false): Promise<Service 
     collection: 'services',
     draft,
     depth: 1,
-    where: { slug: { equals: slug } },
+    where: draft
+      ? { slug: { equals: slug } }
+      : { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }] },
     limit: 1,
     overrideAccess: draft,
   });
