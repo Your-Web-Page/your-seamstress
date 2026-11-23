@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.13] - 2026-11-23
+
 ### Added
 
 - Services now have a rich text field (`content`) with the full editor, so links,
@@ -203,7 +207,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.12...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.13...HEAD
+[2026.11.23.13]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.13
 [2026.11.23.12]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.12
 [2026.11.23.11]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.11
 [2026.11.23.10]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.10
