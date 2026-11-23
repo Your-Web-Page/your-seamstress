@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.10] - 2026-11-23
+
 ### Fixed
 
 - Production image builds no longer lose their database tunnel partway through:
@@ -174,7 +178,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.9...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.10...HEAD
+[2026.11.23.10]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.10
 [2026.11.23.9]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.9
 [2026.11.23.8]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.8
 [2026.11.23.7]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.7
