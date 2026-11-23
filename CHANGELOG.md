@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- The 404 page now has a real `h1` and a `noindex` robots directive, so it is
+  announced correctly by assistive technology and stays out of search results.
+- Service, project and newsletter hero images load with `priority`, removing the
+  lazy-loading delay on the largest image on those pages.
 
 ## [2026.11.23.4] - 2026-11-23
 
