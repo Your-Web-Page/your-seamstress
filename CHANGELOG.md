@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.11] - 2026-11-23
+
 ### Changed
 
 - The admin panel now shows the site's own favicon in the browser tab instead of
@@ -183,7 +187,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.10...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.11...HEAD
+[2026.11.23.11]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.11
 [2026.11.23.10]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.10
 [2026.11.23.9]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.9
 [2026.11.23.8]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.8
