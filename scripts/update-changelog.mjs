@@ -20,6 +20,7 @@ if (!version || !tag || !repoUrl || !date) {
 
 const changelogPath = new URL('../CHANGELOG.md', import.meta.url);
 const original = await readFile(changelogPath, 'utf8');
+const eol = original.includes('\r\n') ? '\r\n' : '\n';
 const lines = original.split(/\r?\n/);
 
 const heading = `## [${version}]`;
@@ -56,7 +57,7 @@ const references = [
   ),
 ];
 
-const updated = [...body, '', ...references].join('\n') + '\n';
+const updated = [...body, '', ...references].join(eol) + eol;
 
 if (updated !== original) {
   await writeFile(changelogPath, updated, 'utf8');
