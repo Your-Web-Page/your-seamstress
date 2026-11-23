@@ -55,6 +55,7 @@ export function resolveStructuredImageUrls(mediaObj: SeoImage | null | undefined
 
 export function buildPageMetadata({
   title,
+  brand,
   description,
   path,
   image,
@@ -68,6 +69,8 @@ export function buildPageMetadata({
   rss = false,
 }: {
   title: string;
+  /** Company name shown after the page title in generated social metadata. */
+  brand?: null | string;
   description: string;
   path: string;
   image?: SeoImage | null;
@@ -85,6 +88,8 @@ export function buildPageMetadata({
   const ogImage = resolveOgImageUrl(selectedImage) ?? buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH);
   const isArticle = type === 'article';
   const cleanKeywords = keywords?.map((keyword) => keyword.trim()).filter(Boolean);
+  const siteName = brand?.trim() || process.env.NEXT_PUBLIC_SITE_NAME || '';
+  const socialTitle = siteName && !title.includes(siteName) ? `${title} | ${siteName}` : title;
 
   return {
     title,
@@ -107,12 +112,12 @@ export function buildPageMetadata({
       },
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       locale: 'en_CA',
       type,
-      siteName: process.env.NEXT_PUBLIC_SITE_NAME || title,
+      siteName: siteName || title,
       ...(ogImage
         ? {
             images: [{
@@ -135,7 +140,7 @@ export function buildPageMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: socialTitle,
       description,
       ...(ogImage ? { images: [ogImage] } : {}),
     },

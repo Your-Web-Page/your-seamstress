@@ -13,6 +13,7 @@ export async function generateMetadata() {
   const hero = page?.layout?.find((block: { blockType?: string }) => block.blockType === 'hero');
   return buildPageMetadata({
     title: page?.meta?.title || page?.title || 'Newsletters',
+    brand: settings?.brand,
     description: page?.meta?.description || hero?.lead || 'Newsletters and practical reading from Your Web Page.',
     path: '/newsletters',
     image: page?.meta?.image,

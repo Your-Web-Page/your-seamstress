@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Generated social metadata now carries the company name (`Page | Your Web Page`
+  in `og:title`, `twitter:title`, and `og:site_name`), matching the browser tab
+  title instead of shipping the bare page name.
 
 ## [2026.11.23.11] - 2026-11-23
 

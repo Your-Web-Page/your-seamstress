@@ -53,6 +53,34 @@ test('page metadata uses the Settings image as a fallback and prefers a page ima
   }
 });
 
+test('social metadata appends the company name to the page title', () => {
+  const previousServerUrl = process.env.NEXT_PUBLIC_SERVER_URL;
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourwebpage.ca';
+
+  try {
+    const metadata = buildPageMetadata({
+      title: 'Contact',
+      brand: 'Your Web Page',
+      description: 'Contact us',
+      path: '/contact',
+    });
+    assert.equal(metadata.openGraph?.title, 'Contact | Your Web Page');
+    assert.equal(metadata.twitter?.title, 'Contact | Your Web Page');
+    assert.equal(metadata.openGraph?.siteName, 'Your Web Page');
+
+    const alreadyBranded = buildPageMetadata({
+      title: 'Contact | Your Web Page',
+      brand: 'Your Web Page',
+      description: 'Contact us',
+      path: '/contact',
+    });
+    assert.equal(alreadyBranded.openGraph?.title, 'Contact | Your Web Page');
+  } finally {
+    if (previousServerUrl === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
+    else process.env.NEXT_PUBLIC_SERVER_URL = previousServerUrl;
+  }
+});
+
 test('livePreviewUrl stays on the current origin', () => {
   const previewUrl = livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'contact' } });
   assert.ok(previewUrl.startsWith('/api/draft/enable?'));

@@ -59,6 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
       const service = await getCmsServiceBySlug(slug[1]);
       if (service) return buildPageMetadata({
         title: service.meta?.title || service.title,
+        brand: settings?.brand,
         description: service.meta?.description || service.metaDescription,
         path: `/services/${service.slug}`,
         image: service.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
@@ -70,6 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
       const project = await getCmsProjectBySlug(slug[1]);
       if (project) return buildPageMetadata({
         title: project.meta?.title || project.title,
+        brand: settings?.brand,
         description: project.meta?.description || project.summary,
         path: `/our-work/${project.slug}`,
         image: project.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
@@ -81,6 +83,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
       const entry = await getCmsNewsletterBySlug(slug[1]);
       if (entry) return buildPageMetadata({
         title: entry.meta?.title || entry.title,
+        brand: settings?.brand,
         description: entry.meta?.description || entry.excerpt,
         path: `/newsletters/${entry.slug}`,
         image: entry.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
@@ -102,6 +105,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     : undefined;
   return buildPageMetadata({
     title: meta?.title || page.title,
+    brand: settings?.brand,
     description: meta?.description || hero?.lead || '',
     path: slug.length ? `/${slug.join('/')}` : '/',
     image: meta?.image,
