@@ -63,7 +63,8 @@ GitHub Actions runs lint and tests on pushes and pull requests. Pushes to
 then trigger Dokploy. The image build connects to MongoDB through the configured
 SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
-variables.
+variables. The runtime image uses Next.js standalone output, packaging only
+traced runtime dependencies and required assets to reduce registry upload size.
 
 See [CHANGELOG.md](./CHANGELOG.md) for notable changes. To publish a release,
 update the changelog and push a `vMAJOR.MINOR.PATCH` tag. The release workflow
