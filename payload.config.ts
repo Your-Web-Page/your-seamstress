@@ -37,7 +37,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: '— CMS' },
+    meta: { titleSuffix: '— Your Web Page CMS' },
     timezones: {
       defaultTimezone: 'America/Halifax',
       supportedTimezones: [
@@ -57,6 +57,11 @@ export default buildConfig({
       openByDefault: true,
     },
     components: {
+      graphics: {
+        Logo: '@/payload/components/admin/BrandLogo#BrandLogo',
+        Icon: '@/payload/components/admin/BrandIcon#BrandIcon',
+      },
+      beforeNavLinks: ['@/payload/components/admin/BrandNav#BrandNav'],
       afterNavLinks: [
         '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
         '@/payload/components/admin/CacheBustButton#CacheBustButton',

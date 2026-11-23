@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- The admin panel and login screen now use the Your Web Page wordmark instead
+  of the Payload logo, the sidebar carries the brand above the nav links, and
+  the browser title reads "Your Web Page CMS".
 
 ## [2026.11.23.7] - 2026-11-23
 

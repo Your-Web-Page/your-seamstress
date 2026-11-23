@@ -1,0 +1,23 @@
+import Link from 'next/link';
+import { BrandLogo } from './BrandLogo';
+
+/**
+ * Payload's sidebar does not render `graphics.Logo` (only the login and auth
+ * views do), so the wordmark is injected above the nav links as well.
+ */
+export function BrandNav() {
+  return (
+    <Link
+      href="/admin"
+      aria-label="Your Web Page dashboard"
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        padding: '14px 20px 10px',
+        textDecoration: 'none',
+      }}
+    >
+      <BrandLogo />
+    </Link>
+  );
+}

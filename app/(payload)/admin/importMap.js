@@ -36,8 +36,11 @@ import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e6
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { SeedBanner as SeedBanner_f901848a3837a6ee60acda8a96fd6e26 } from '../../../components/payload/SeedBanner'
+import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
+import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
 import { ClearAdminBarCache as ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718 } from '@/payload/components/admin/ClearAdminBarCache'
 import { CacheBustButton as CacheBustButton_f1af811fa539ea582a9ac3cb4dcf0be5 } from '@/payload/components/admin/CacheBustButton'
+import { BrandNav as BrandNav_b50e6353c9084be0bf766d05e1f6c4bd } from '@/payload/components/admin/BrandNav'
 import { MCPAuthorizeView as MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2 } from '@payloadcms/plugin-mcp/rsc'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -89,8 +92,11 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
   "./components/payload/SeedBanner#SeedBanner": SeedBanner_f901848a3837a6ee60acda8a96fd6e26,
+  "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
+  "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
   "@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718,
   "@/payload/components/admin/CacheBustButton#CacheBustButton": CacheBustButton_f1af811fa539ea582a9ac3cb4dcf0be5,
+  "@/payload/components/admin/BrandNav#BrandNav": BrandNav_b50e6353c9084be0bf766d05e1f6c4bd,
   "@payloadcms/plugin-mcp/rsc#MCPAuthorizeView": MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,
