@@ -62,7 +62,7 @@ export function MobileNav({
                                   {link.label}
                                 </AccordionTrigger>
                                 <AccordionContent>
-                                  <ul className="grid list-none gap-1 p-0">
+                                  <ul className="grid list-none gap-1 p-0 pt-3">
                                     <li>
                                       <Button
                                         asChild
