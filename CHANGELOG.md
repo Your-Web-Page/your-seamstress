@@ -24,6 +24,9 @@ Notable changes to this project are documented here. This changelog follows
 - Improved site responsiveness, accessibility, and performance, including
   reduced motion and more efficient public-site caching.
 - Expanded CMS and MCP workflows for managing media and sending newsletters.
+- Upgraded the GitHub Actions workflow to `actions/setup-node` v7 and
+  `pnpm/action-setup` v6, which run on Node.js 24 instead of the retired Node.js
+  20 runtime.
 
 ### Fixed
 
