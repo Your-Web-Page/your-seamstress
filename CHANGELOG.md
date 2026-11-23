@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.8] - 2026-11-23
+
 ### Changed
 
 - The admin panel and login screen now use the Your Web Page wordmark instead
@@ -158,7 +162,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.7...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.8...HEAD
+[2026.11.23.8]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.8
 [2026.11.23.7]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.7
 [2026.11.23.6]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.6
 [2026.11.23.5]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.5
