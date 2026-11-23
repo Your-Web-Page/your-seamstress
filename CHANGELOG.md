@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Services now have a rich text field (`content`) with the full editor, so links,
+  lists, headings and quotes can be added to a service page. It renders below the
+  overview section, and the seed fills it for every service.
 
 ## [2026.11.23.12] - 2026-11-23
 

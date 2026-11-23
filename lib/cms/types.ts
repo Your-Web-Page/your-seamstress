@@ -33,6 +33,7 @@ export interface Service {
   included: string[];
   forWho: string[];
   steps: { title: string; description: string }[];
+  content?: unknown | null;
   meta?: { title?: string | null; description?: string | null };
   updatedAt?: string;
 }

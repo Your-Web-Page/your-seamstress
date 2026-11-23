@@ -382,6 +382,10 @@ export interface Service {
   short: string;
   metaDescription: string;
   intro: string;
+  /**
+   * Long-form detail for this service. Supports links, lists, headings and images from the media library.
+   */
+  content?: LexicalRichText<LexicalNodes_2233B3E7> | null;
   overview: {
     text: string;
     id?: string | null;
@@ -1701,6 +1705,7 @@ export interface ServicesSelect<T extends boolean = true> {
   short?: T;
   metaDescription?: T;
   intro?: T;
+  content?: T;
   overview?:
     | T
     | {

@@ -80,6 +80,7 @@ export function toService(value: unknown): Service {
           };
         })
       : [],
+    content: doc.content ?? null,
     meta: metaFields(doc.meta),
     updatedAt: typeof doc.updatedAt === 'string' ? doc.updatedAt : undefined,
   };

@@ -1,4 +1,5 @@
 ﻿import type { CollectionConfig } from 'payload';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
@@ -60,6 +61,15 @@ export const Services: CollectionConfig = {
       name: 'intro',
       type: 'textarea',
       required: true,
+    },
+    {
+      name: 'content',
+      type: 'richText',
+      editor: lexicalEditor(),
+      admin: {
+        description:
+          'Long-form detail for this service. Supports links, lists, headings and images from the media library.',
+      },
     },
     {
       name: 'overview',

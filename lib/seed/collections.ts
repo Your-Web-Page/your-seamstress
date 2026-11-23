@@ -1,4 +1,5 @@
 import type { Payload } from 'payload';
+import type { Service as ServiceDoc } from '@/payload-types';
 import { FAQ_GROUPS } from '@/data/faqs';
 import { NEWSLETTER_CATEGORIES, NEWSLETTERS } from '@/data/newsletters';
 import { toSlug } from '@/payload/fields/slug';
@@ -18,6 +19,7 @@ export async function seedServices(payload: Payload): Promise<number> {
         short: service.short,
         metaDescription: service.metaDescription,
         intro: service.intro,
+        content: sectionsToLexical(service.content ?? []) as unknown as NonNullable<ServiceDoc['content']>,
         overview: service.overview.map((text) => ({ text })),
         included: service.included.map((text) => ({ text })),
         forWho: service.forWho.map((text) => ({ text })),
