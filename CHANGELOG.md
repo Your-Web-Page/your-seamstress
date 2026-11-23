@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Deleting a service, project, page, newsletter, FAQ, testimonial or image now
+  clears the whole prerendered route cache. The deleted document disappears
+  from its detail page, every listing, the RSS feed and the sitemap on the next
+  request, including when it is still cached under an old slug.
 
 ## [2026.11.23.5] - 2026-11-23
 

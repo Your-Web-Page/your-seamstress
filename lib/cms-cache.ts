@@ -35,15 +35,6 @@ const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
   testimonials: ['/testimonials'],
 };
 
-/** Route root of each collection's public pages. A delete purges the whole
- * subtree so a cached detail page cannot survive under an old slug. */
-const COLLECTION_ROUTE_ROOTS: Record<string, string> = {
-  pages: '/',
-  services: '/services',
-  projects: '/our-work',
-  newsletter: '/newsletters',
-};
-
 /** `cardGrid` sources (and the dedicated testimonials block) that pull a
  * collection into a page layout. Used to find every page showing the content. */
 const COLLECTION_BLOCK_SOURCES: Record<string, string[]> = {
@@ -173,11 +164,14 @@ export function cmsCollectionCacheHooks(
     afterDelete: [
       async ({ doc, req }) => {
         await revalidateCmsCollection(req.payload, slug, doc, req);
-        // Purge every cached page under the collection route, not just the
-        // deleted document's URL. Covers old slugs and deleted documents whose
-        // slug is missing from the hook payload.
-        const routeRoot = COLLECTION_ROUTE_ROOTS[slug];
-        if (routeRoot) safelyRevalidate(() => revalidatePath(routeRoot, 'layout'));
+        // Deleting must never leave a cached copy of the document behind. The
+        // targeted paths above cover the known slug, but a delete can also be
+        // reached under an old slug, a page slug stored with a prefix, or a
+        // document whose slug is missing from the hook payload. Purging the
+        // root layout clears every prerendered route at once, so no deleted
+        // page, listing entry, feed entry or sitemap entry survives. Deletes are
+        // rare, so the full re-render cost is acceptable.
+        safelyRevalidate(() => revalidatePath('/', 'layout'));
         return doc;
       },
     ],
@@ -201,6 +195,8 @@ export function cmsMediaCacheHooks(): NonNullable<CollectionConfig['hooks']> {
         for (const slug of ['services', 'projects', 'newsletter']) {
           await revalidateCmsCollection(req.payload, slug, undefined, req);
         }
+        // A deleted image can leave a broken or cached figure on any page.
+        safelyRevalidate(() => revalidatePath('/', 'layout'));
         return doc;
       },
     ],
