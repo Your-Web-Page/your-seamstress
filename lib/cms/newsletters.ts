@@ -10,7 +10,10 @@ async function queryNewsletters(draft = false): Promise<NewsletterEntry[]> {
     draft,
     depth: 2,
     where: draft ? undefined : { _status: { equals: 'published' } },
-    sort: 'sortOrder',
+    // Newest first. `sortOrder` is a manual tie-breaker for posts published on
+    // the same day; using it as the only sort pushed new issues to the end of
+    // the listing (and off page 1 of /newsletters).
+    sort: ['-isoDate', 'sortOrder', '-createdAt'],
     limit: 100,
     overrideAccess: draft,
   });

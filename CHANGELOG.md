@@ -6,7 +6,15 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Newsletter archives are ordered by publication date, newest first. A newly
+  published issue now appears on the first page of `/newsletters`, in the home
+  page's reading block and at the top of the RSS feed instead of following the
+  manual `sortOrder` value to the end of the list.
+- Renaming a newsletter category now also clears the cached newsletter
+  documents, so category labels update immediately instead of after the
+  five-minute TTL.
 
 ## [2026.11.23.13] - 2026-11-23
 

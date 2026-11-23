@@ -52,7 +52,11 @@ export const Newsletter: CollectionConfig = {
       name: 'sortOrder',
       type: 'number',
       defaultValue: 0,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description:
+          'Optional tie-breaker for issues published on the same day. The archive is ordered by publication date, newest first.',
+      },
     },
     {
       name: 'lastSentAt',

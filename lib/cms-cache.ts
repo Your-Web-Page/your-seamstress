@@ -122,6 +122,12 @@ export async function revalidateCmsCollection(
   // `{ expire: 0 }` instead of the stale-while-revalidate 'max' profile: the
   // next visitor gets freshly rendered HTML while the page stays prerendered.
   safelyRevalidate(() => revalidateTag(`collection-${slug}`, { expire: 0 }));
+  // Newsletter documents are cached with their category populated (depth 2), so
+  // a category rename has to clear the newsletter cache as well. Without this
+  // the listing showed the old category label until the 5-minute TTL expired.
+  if (slug === 'newsletter-categories') {
+    safelyRevalidate(() => revalidateTag('collection-newsletter', { expire: 0 }));
+  }
   safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
 
   const paths = new Set<string>(COLLECTION_LISTING_PATHS[slug] ?? []);

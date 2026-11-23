@@ -658,6 +658,9 @@ export interface Newsletter {
    * Defaults to the signed-in user who creates this article.
    */
   author?: (string | null) | User;
+  /**
+   * Optional tie-breaker for issues published on the same day. The archive is ordered by publication date, newest first.
+   */
   sortOrder?: number | null;
   /**
    * Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.

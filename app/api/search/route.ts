@@ -35,7 +35,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       }
       const result = await payload.find({
         collection: 'newsletter', where: { and: conditions }, limit: 100,
-        depth: 1, sort: 'sortOrder', overrideAccess: false,
+        depth: 1, sort: ['-isoDate', 'sortOrder', '-createdAt'], overrideAccess: false,
       });
       return NextResponse.json({
         docs: result.docs.map((doc) => ({
