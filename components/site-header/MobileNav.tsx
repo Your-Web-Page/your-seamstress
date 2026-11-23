@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { isSectionActive, type NavItem } from './nav';
@@ -58,7 +58,10 @@ export function MobileNav({
                           <li key={id || link.href}>
                             <Accordion type="single" collapsible className="w-full">
                               <AccordionItem className="border-b-0" value={id || link.href}>
-                                <AccordionTrigger variant="nav" className={cn(active && 'border-primary/40 bg-primary/10 text-primary-strong')}>
+                                <AccordionTrigger
+                                  aria-current={active ? 'page' : undefined}
+                                  className={cn(buttonVariants({ variant: 'outline', size: 'auto' }), 'justify-between')}
+                                >
                                   {link.label}
                                 </AccordionTrigger>
                                 <AccordionContent>
