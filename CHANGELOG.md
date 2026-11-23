@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.5] - 2026-11-23
+
 ### Fixed
 
 - The 404 page now has a real `h1` and a `noindex` robots directive, so it is
@@ -123,7 +127,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.4...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.5...HEAD
+[2026.11.23.5]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.5
 [2026.11.23.4]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.4
 [2026.11.23.3]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.3
 [2026.11.23.2]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.2
