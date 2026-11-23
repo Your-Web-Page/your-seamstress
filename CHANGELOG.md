@@ -1,14 +1,10 @@
 # Changelog
 
 Notable changes to this project are documented here. This changelog follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and uses dated
+versions.
 
 ## [Unreleased]
-
-No unreleased changes yet.
-
-## [1.0.0] - 2026-11-23
 
 ### Added
 
@@ -22,6 +18,8 @@ No unreleased changes yet.
   crawler-facing content routes.
 - Added local Docker-based development services and a GitHub Actions pipeline
   for linting, tests, container publishing, and production deployment.
+- Automated releases: a push to `main` that adds entries here tags the commit,
+  publishes a GitHub Release with those entries, and records the version below.
 
 ### Changed
 
@@ -40,12 +38,14 @@ No unreleased changes yet.
 
 ## Releasing
 
-Update this changelog before a release, adding a dated `## [X.Y.Z]` section for
-the version and starting a fresh `## [Unreleased]` list above it. Push a version
-tag from the commit containing that changelog update, in the form
-`vMAJOR.MINOR.PATCH` (for example, `v1.0.0`), to run validation and publish a
-GitHub Release. The release notes come from that version's changelog section,
-and the release fails if the section is missing.
+Releases are automatic. Describe what changed under `## [Unreleased]` and push
+to `main`: when that section has entries, CI validates the code, tags the commit
+with a `YEAR.MONTH.DAY.ITERATION` version such as `2026.11.23.0` (the iteration
+counts up within a day), publishes a GitHub Release whose notes are those
+entries, then rewrites this file with the released version section and a fresh
+`## [Unreleased]` list.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/abdulmalik813/your-web-page/releases/tag/v1.0.0
+Pushes with no unreleased entries publish nothing, including the changelog
+commit CI makes itself.
+
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/commits/main

@@ -1,20 +1,19 @@
 /**
- * Records a published release in CHANGELOG.md.
+ * Records an automatic release in CHANGELOG.md.
  *
- * Runs in the release GitHub Actions job after the GitHub Release is created:
- * dates the version heading, points the [Unreleased] comparison at the new tag,
- * and adds the release link reference. The workflow commits the file back to
- * the default branch when it changes.
+ * Runs in the release GitHub Actions job before the GitHub Release is created:
+ * turns the [Unreleased] entries into the tag's dated version section, starts a
+ * fresh [Unreleased] list, and points the changelog links at the new tag.
  *
- * Usage: update-changelog.mjs <version> <tag> <repo-url> <date>
+ * Usage: update-changelog.mjs <tag> <repo-url> <date>
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
 
-const [version, tag, repoUrl, date] = process.argv.slice(2);
+const [tag, repoUrl, date] = process.argv.slice(2);
 
-if (!version || !tag || !repoUrl || !date) {
-  console.error('Usage: update-changelog.mjs <version> <tag> <repo-url> <date>');
+if (!tag || !repoUrl || !date) {
+  console.error('Usage: update-changelog.mjs <tag> <repo-url> <date>');
   process.exit(1);
 }
 
@@ -23,31 +22,41 @@ const original = await readFile(changelogPath, 'utf8');
 const eol = original.includes('\r\n') ? '\r\n' : '\n';
 const lines = original.split(/\r?\n/);
 
-const heading = `## [${version}]`;
-const headingIndex = lines.findIndex(
-  (line) => line.trimEnd() === heading || line.startsWith(`${heading} - `),
-);
+const unreleasedHeading = '## [Unreleased]';
+const start = lines.findIndex((line) => line.trimEnd() === unreleasedHeading);
 
-if (headingIndex === -1) {
-  console.error(`CHANGELOG.md has no "${heading}" section for ${tag}.`);
+if (start === -1) {
+  console.error('CHANGELOG.md has no "## [Unreleased]" section.');
   process.exit(1);
 }
 
-if (lines[headingIndex].trimEnd() === heading) {
-  lines[headingIndex] = `${heading} - ${date}`;
+let end = start + 1;
+while (end < lines.length && !/^## /.test(lines[end])) end += 1;
+
+const content = lines.slice(start + 1, end);
+while (content.length && content[0].trim() === '') content.shift();
+while (content.length && content.at(-1).trim() === '') content.pop();
+
+if (!content.some((line) => line.startsWith('- '))) {
+  console.error('The [Unreleased] section has no entries to release.');
+  process.exit(1);
 }
 
-// Keep a fresh Unreleased list above the released versions.
-const unreleasedHeading = '## [Unreleased]';
-if (!lines.some((line) => line.trimEnd() === unreleasedHeading)) {
-  const firstVersionIndex = lines.findIndex((line) => /^## \[/.test(line));
-  const insertAt = firstVersionIndex === -1 ? lines.length : firstVersionIndex;
-  lines.splice(insertAt, 0, unreleasedHeading, '', 'No unreleased changes yet.', '');
-}
+lines.splice(
+  start,
+  end - start,
+  unreleasedHeading,
+  '',
+  'No unreleased changes yet.',
+  '',
+  `## [${tag}] - ${date}`,
+  '',
+  ...content,
+  '',
+);
 
 const isReference = (line) => /^\[[^\]]+\]:\s/.test(line);
 const blockStart = lines.findIndex(isReference);
-const block = blockStart === -1 ? [] : lines.slice(blockStart);
 const body = (blockStart === -1 ? lines : lines.slice(0, blockStart)).filter(
   (line) => !isReference(line),
 );
@@ -56,20 +65,19 @@ while (body.length && body.at(-1).trim() === '') body.pop();
 
 const references = [
   `[Unreleased]: ${repoUrl}/compare/${tag}...HEAD`,
-  `[${version}]: ${repoUrl}/releases/tag/${tag}`,
-  ...block.filter(
-    (line) =>
-      isReference(line) &&
-      !line.startsWith('[Unreleased]:') &&
-      !line.startsWith(`[${version}]:`),
-  ),
+  `[${tag}]: ${repoUrl}/releases/tag/${tag}`,
+  ...(blockStart === -1
+    ? []
+    : lines
+        .slice(blockStart)
+        .filter(
+          (line) =>
+            isReference(line) &&
+            !line.startsWith('[Unreleased]:') &&
+            !line.startsWith(`[${tag}]:`),
+        )),
 ];
 
 const updated = [...body, '', ...references].join(eol) + eol;
-
-if (updated !== original) {
-  await writeFile(changelogPath, updated, 'utf8');
-  console.log(`Recorded ${tag} in CHANGELOG.md.`);
-} else {
-  console.log(`CHANGELOG.md is already current for ${tag}.`);
-}
+await writeFile(changelogPath, updated, 'utf8');
+console.log(`Recorded ${tag} in CHANGELOG.md.`);
