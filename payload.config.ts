@@ -19,6 +19,7 @@ import { createSeoPlugin } from './payload/plugins/seo';
 import { Faqs } from './payload/collections/Faqs';
 import { Media } from './payload/collections/Media';
 import { Newsletter } from './payload/collections/Newsletter';
+import { NewsletterCategories } from './payload/collections/NewsletterCategories';
 import { Pages } from './payload/collections/Pages';
 import { Projects } from './payload/collections/Projects';
 import { Services } from './payload/collections/Services';
@@ -71,6 +72,7 @@ export default buildConfig({
     Services,
     Projects,
     Newsletter,
+    NewsletterCategories,
     Subscribers,
     Faqs,
     Testimonials,

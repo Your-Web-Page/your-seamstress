@@ -20,6 +20,10 @@ or global you are about to touch, and match its fields exactly.
 - findDocuments: { slug, where, limit, page, sort, select, draft }. The collection
   argument is called slug, not collection.
 - Upload collections take file beside data.
+- Every collection and global has full CRUD: findDocuments, countDocuments,
+  createDocuments, updateDocument, deleteDocuments, plus findGlobal and
+  updateGlobal for globals. Only delete when the user asked for it: deleting
+  removes the document from the public site.
 
 ## Slugs
 Send slug yourself when creating: the auto-slug hook runs after MCP validates,
@@ -51,7 +55,10 @@ All of these are required except image, sortOrder and slug:
 - title, excerpt (textarea), category, tags (array of { tag }), publishDate
   (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
   readTime (number, at least 1), content (lexical rich text).
-- category must be one of: Guide, Checklist, Tutorial, Case Study, Notes.
+- category is a relationship to the newsletter-categories collection: call
+  findDocuments on newsletter-categories first and pass the category document id.
+  To add a new category, create it there (title is required, slug is generated)
+  and then use its id.
 - image is an optional upload relationship to media.
 - Sending happens through the sendNewsletter tool, only for a published newsletter,
   and it refuses a second send unless resend is true. Never call it unless the user
@@ -127,42 +134,54 @@ export function createMcpPlugin() {
       pages: {
         description:
           'Website pages: title, slug, SEO, and a layout array of hero/content/cta/cardGrid/testimonials/form/legal blocks. Drafts are versioned.',
-        tools: { delete: false },
+
       },
       newsletter: {
         description:
           'Newsletter issues: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Drafts and scheduled publish are supported.',
-        tools: { delete: false },
+
       },
       services: {
         description:
           'Service detail pages: short summary, meta description, intro, overview, what is included, who it is for, and numbered steps.',
-        tools: { delete: false },
+
       },
       projects: {
         description:
           'Case studies / our-work entries: type (Website, Software, SaaS), tags, role, summary, challenge, approach and outcomes.',
-        tools: { delete: false },
+
       },
       faqs: {
         description:
           'FAQ entries with a unique keyId, a groupTitle, question, answer and a featuredOnHome flag. Feeds the FAQ page and FAQPage JSON-LD.',
-        tools: { delete: false },
+
       },
       testimonials: {
         description:
           'Client quotes. Only entries with approved checked appear publicly; never invent quotes.',
-        tools: { delete: false },
+
       },
       media: {
         description:
           'Image library with required alt text and optional licence metadata. Use uploadMedia with base64 image bytes for a direct upload without HTTP PUT; use getUploadInstructions only when you can send its HTTP request.',
-        tools: { delete: false },
+
+      },
+      'newsletter-categories': {
+        description:
+          'Newsletter categories: title, slug and sortOrder. Newsletter issues reference a category; add rows here to extend the category filter on /newsletters.',
+      },
+      subscribers: {
+        description:
+          'Newsletter subscribers: email, status (subscribed or unsubscribed) and a hidden unsubscribe token. Only add an email address the user has given you.',
+      },
+      users: {
+        description:
+          'CMS users who can sign in to the admin panel. Creating one needs an email and password; treat every user as an administrator.',
       },
       forms: {
         description:
-          'Form definitions referenced by the form block on pages. Read-only: find an id here, then reference it from a page block.',
-        tools: { create: false, update: false, delete: false },
+          'Form definitions used by the form block on pages: title, fields, notification emails and confirmation behaviour. Create or edit a form here, then reference its id from a page block.',
+
       },
     },
     globals: {

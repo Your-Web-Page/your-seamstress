@@ -8,7 +8,9 @@ async function queryApprovedTestimonials(draft = false): Promise<Testimonial[]> 
     collection: 'testimonials',
     draft,
     where: { approved: { equals: true } },
-    sort: 'sortOrder',
+    // Newest first, so a newly approved quote appears on /testimonials and in
+    // the home page block (which shows only its first few).
+    sort: '-createdAt',
     limit: 50,
     overrideAccess: draft,
   });

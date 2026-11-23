@@ -2,7 +2,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { NewsletterBrowser } from '@/components/NewsletterBrowser';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { PageHeader } from '@/components/PageHeader';
-import { getCmsNewsletters, getCmsPage, getCmsSettings } from '@/lib/cms';
+import { getCmsNewsletterCategories, getCmsNewsletters, getCmsPage, getCmsSettings } from '@/lib/cms';
 import { breadcrumbNode, itemListNode, webPageNode } from '@/lib/schema';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -30,8 +30,9 @@ export async function generateMetadata() {
 }
 
 export default async function NewslettersPage() {
-  const [newsletter, page, settings] = await Promise.all([
+  const [newsletter, categories, page, settings] = await Promise.all([
     getCmsNewsletters(),
+    getCmsNewsletterCategories(),
     getCmsPage('newsletters'),
     getCmsSettings(),
   ]);
@@ -59,7 +60,7 @@ export default async function NewslettersPage() {
       <section className="border-b border-border py-8 md:py-16">
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11">
           <NewsletterForm />
-          <NewsletterBrowser newsletter={newsletter} />
+          <NewsletterBrowser newsletter={newsletter} categoryOptions={categories.map((category) => category.title)} />
         </div>
       </section>
     </>

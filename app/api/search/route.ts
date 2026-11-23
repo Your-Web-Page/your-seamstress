@@ -1,5 +1,6 @@
 import config from '@payload-config';
 import { getPayload, type Where } from 'payload';
+import { categoryTitle } from '@/lib/cms/mappers';
 import { type NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest): Promise<Response> {
@@ -18,13 +19,30 @@ export async function GET(request: NextRequest): Promise<Response> {
         { 'meta.title': { contains: q } }, { 'meta.description': { contains: q } },
         { 'tags.tag': { contains: q } },
       ] });
-      if (category && category !== 'All') conditions.push({ category: { equals: category } });
+      if (category && category !== 'All') {
+        const matchedCategory = await payload.find({
+          collection: 'newsletter-categories',
+          where: { title: { equals: category } },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+        });
+        const categoryId = matchedCategory.docs[0]?.id;
+        if (!categoryId) {
+          return NextResponse.json({ docs: [], totalDocs: 0, source: 'collection' });
+        }
+        conditions.push({ category: { equals: categoryId } });
+      }
       const result = await payload.find({
         collection: 'newsletter', where: { and: conditions }, limit: 100,
         depth: 1, sort: 'sortOrder', overrideAccess: false,
       });
       return NextResponse.json({
-        docs: result.docs.map((doc) => ({ ...doc, tags: (doc.tags || []).map((tag) => tag.tag) })),
+        docs: result.docs.map((doc) => ({
+          ...doc,
+          category: categoryTitle(doc.category),
+          tags: (doc.tags || []).map((tag) => tag.tag),
+        })),
         totalDocs: result.totalDocs,
         source: 'collection',
       });

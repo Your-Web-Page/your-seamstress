@@ -6,7 +6,40 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Newsletter categories are now their own Payload collection, so editors can
+  add, rename and reorder the categories newsletter issues use and the
+  `/newsletters` filter shows; existing select values are migrated
+  automatically the next time the server boots.
+- Testimonials, FAQ, projects and services pages show an empty state ("No
+  testimonials yet", "No FAQs yet", "No projects yet", "No services yet") when
+  their collection has nothing published, while other pages stay silent.
+
+### Changed
+
+- Public CMS pages stay prerendered with the five-minute ISR cache, and a save
+  revalidates only the pages that show the changed collection: the listing
+  page, the edited document's own page, and every other page whose layout uses
+  that collection (found from the page blocks), so the next visit is fresh.
+- CMS writes expire their collection cache tags immediately, and the admin
+  "Bust All Cache" button stays for a manual full refresh.
+- Approved testimonials are listed newest first, so a newly approved quote
+  appears on `/testimonials` and in the home page block.
+- MCP can now create, update and delete every collection and global, with
+  descriptions for newsletter categories, subscribers, users and forms, and a
+  content guide that documents the full CRUD toolset.
+- Seeding creates newsletter categories, reports them in the seed status and
+  admin banner, and publishes seeded services, projects and testimonials.
+
+### Fixed
+
+- Published content no longer needs a manual reload: the first visit after a
+  save shows the new testimonial, FAQ, project or service while pages stay
+  cached.
+- Newsletter issues that still stored a category name from the old select field
+  broke relationship reads (Cast to ObjectId failed); they are linked to
+  category documents at startup and by the migration script.
 
 ## [2026.11.23.1] - 2026-11-23
 

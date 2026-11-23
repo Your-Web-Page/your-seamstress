@@ -37,7 +37,7 @@ function getPageEntries(currentPage: number, pageCount: number): PageEntry[] {
   return entries;
 }
 
-export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[] }) {
+export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter: NewsletterEntry[]; categoryOptions: string[] }) {
   const resultsRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(1);
   const [activeCategory, setActiveCategory] = useState<NewsletterFilter>('All');
@@ -88,7 +88,7 @@ export function NewsletterBrowser({ newsletter }: { newsletter: NewsletterEntry[
 
   const categories: NewsletterFilter[] = [
     'All',
-    ...Array.from(new Set(newsletter.map((entry) => entry.category))),
+    ...Array.from(new Set([...categoryOptions, ...newsletter.map((entry) => entry.category)].filter(Boolean))),
   ];
 
   const isDefaultView = !query.trim() && activeCategory === 'All';

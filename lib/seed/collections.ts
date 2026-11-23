@@ -1,6 +1,7 @@
 import type { Payload } from 'payload';
 import { FAQ_GROUPS } from '@/data/faqs';
-import { NEWSLETTERS } from '@/data/newsletters';
+import { NEWSLETTER_CATEGORIES, NEWSLETTERS } from '@/data/newsletters';
+import { toSlug } from '@/payload/fields/slug';
 import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
 import { TESTIMONIALS } from '@/data/testimonials';
@@ -24,6 +25,7 @@ export async function seedServices(payload: Payload): Promise<number> {
           title: step.title,
           description: step.description,
         })),
+        _status: 'published' as const,
       },
       overrideAccess: true,
     });
@@ -47,6 +49,7 @@ export async function seedProjects(payload: Payload): Promise<number> {
         challenge: project.challenge,
         approach: project.approach,
         outcomes: project.outcomes.map((text) => ({ text })),
+        _status: 'published' as const,
       },
       overrideAccess: true,
     });
@@ -55,8 +58,50 @@ export async function seedProjects(payload: Payload): Promise<number> {
   return PROJECTS.length;
 }
 
-export async function seedNewsletters(payload: Payload, authorId: string): Promise<number> {
+/** Categories live in their own collection, so seed them before the issues. */
+export async function seedNewsletterCategories(
+  payload: Payload,
+): Promise<{ count: number; ids: Map<string, string> }> {
+  // Every category the seed uses, including any not in the standard list.
+  const titles = Array.from(
+    new Set([
+      ...NEWSLETTER_CATEGORIES.filter((title) => title !== 'All'),
+      ...NEWSLETTERS.map((newsletter) => newsletter.category),
+    ]),
+  );
+  const ids = new Map<string, string>();
+  let sortOrder = 1;
+
+  for (const title of titles) {
+    const existing = await payload.find({
+      collection: 'newsletter-categories',
+      where: { title: { equals: title } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    });
+    const doc =
+      existing.docs[0] ??
+      (await payload.create({
+        collection: 'newsletter-categories',
+        data: { title, slug: toSlug(String(title)), sortOrder },
+        overrideAccess: true,
+      }));
+    ids.set(title, String(doc.id));
+    sortOrder += 1;
+  }
+
+  return { count: titles.length, ids };
+}
+
+export async function seedNewsletters(
+  payload: Payload,
+  authorId: string,
+  categoryIds: Map<string, string>,
+): Promise<number> {
   for (const [index, newsletter] of NEWSLETTERS.entries()) {
+    const category = categoryIds.get(newsletter.category);
+    if (!category) throw new Error(`Missing newsletter category: ${newsletter.category}`);
     await payload.create({
       collection: 'newsletter',
       data: {
@@ -65,7 +110,7 @@ export async function seedNewsletters(payload: Payload, authorId: string): Promi
         sortOrder: index + 1,
         title: newsletter.title,
         excerpt: newsletter.excerpt,
-        category: newsletter.category,
+        category,
         tags: newsletter.tags.map((tag) => ({ tag })),
         publishDate: newsletter.publishDate,
         isoDate: newsletter.isoDate,
@@ -118,6 +163,7 @@ export async function seedTestimonials(payload: Payload): Promise<number> {
         roleAndCompany: testimonial.roleAndCompany,
         location: testimonial.location,
         approved: testimonial.approved,
+        _status: 'published' as const,
       },
       overrideAccess: true,
     });

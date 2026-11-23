@@ -8,6 +8,7 @@ interface SeedStatusResponse {
   counts: {
     services: number;
     projects: number;
+    newsletterCategories: number;
     newsletter: number;
     faqs: number;
     testimonials: number;
@@ -17,6 +18,7 @@ interface SeedStatusResponse {
   totals: {
     services: number;
     projects: number;
+    newsletterCategories: number;
     newsletter: number;
     faqs: number;
     testimonials: number;
@@ -30,6 +32,7 @@ interface SeedPostResponse {
   report?: {
     services: number;
     projects: number;
+    newsletterCategories: number;
     newsletter: number;
     faqs: number;
     testimonials: number;
@@ -110,7 +113,7 @@ export const SeedBanner: React.FC = () => {
 
       const r = data.report;
       setFeedback(
-        `Seed complete: ${r.services} services, ${r.projects} projects, ${r.newsletter} newsletters, ${r.faqs} FAQs, ${r.testimonials} testimonials, ${r.pages} pages and ${r.forms} forms created.`
+        `Seed complete: ${r.services} services, ${r.projects} projects, ${r.newsletterCategories} newsletter categories, ${r.newsletter} newsletters, ${r.faqs} FAQs, ${r.testimonials} testimonials, ${r.pages} pages and ${r.forms} forms created.`
       );
       router.refresh();
     } catch {
@@ -124,9 +127,12 @@ export const SeedBanner: React.FC = () => {
     status &&
       status.counts.services >= status.totals.services &&
       status.counts.projects >= status.totals.projects &&
+      status.counts.newsletterCategories >= status.totals.newsletterCategories &&
       status.counts.newsletter >= status.totals.newsletter &&
       status.counts.faqs >= status.totals.faqs &&
-      status.counts.pages >= status.totals.pages
+      status.counts.pages >= status.totals.pages &&
+      status.counts.forms >= status.totals.forms &&
+      status.counts.testimonials >= status.totals.testimonials
   );
 
   return (
@@ -164,7 +170,7 @@ export const SeedBanner: React.FC = () => {
             {allSeeded ? 'Site content is seeded' : 'Seed site content into Payload CMS'}
           </h2>
           <p style={{ margin: 0, fontSize: '14px', color: 'var(--theme-elevation-700)' }}>
-            Replaces pages, services, projects, newsletters, FAQs, testimonials and forms with the seed source. Media and subscribers are kept.
+            Replaces pages, services, projects, newsletters, newsletter categories, FAQs, testimonials and forms with the seed source. Media and subscribers are kept.
           </p>
         </div>
 
@@ -204,6 +210,9 @@ export const SeedBanner: React.FC = () => {
           </span>
           <span>
             <strong>Newsletters:</strong> {status.counts.newsletter} / {status.totals.newsletter}
+          </span>
+          <span>
+            <strong>Newsletter categories:</strong> {status.counts.newsletterCategories} / {status.totals.newsletterCategories}
           </span>
           <span>
             <strong>FAQs:</strong> {status.counts.faqs} / {status.totals.faqs}

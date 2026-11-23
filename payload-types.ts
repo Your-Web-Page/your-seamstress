@@ -99,21 +99,22 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_DD77CDE5".
+ * via the `definition` "LexicalNodes_2233B3E7".
  */
-export type LexicalNodes_DD77CDE5 =
+export type LexicalNodes_2233B3E7 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_DD77CDE5>
+  | SerializedParagraphNode<LexicalNodes_2233B3E7>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_DD77CDE5>
+  | SerializedQuoteNode<LexicalNodes_2233B3E7>
   | SerializedRelationshipNode<
       | 'pages'
       | 'services'
       | 'projects'
       | 'newsletter'
+      | 'newsletter-categories'
       | 'subscribers'
       | 'faqs'
       | 'testimonials'
@@ -125,11 +126,11 @@ export type LexicalNodes_DD77CDE5 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_DD77CDE5, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_DD77CDE5, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_DD77CDE5>
-  | SerializedListItemNode<LexicalNodes_DD77CDE5>
-  | SerializedHeadingNode<LexicalNodes_DD77CDE5>;
+  | SerializedAutoLinkNode<LexicalNodes_2233B3E7, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_2233B3E7, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_2233B3E7>
+  | SerializedListItemNode<LexicalNodes_2233B3E7>
+  | SerializedHeadingNode<LexicalNodes_2233B3E7>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_CF7EE84F".
@@ -171,6 +172,7 @@ export interface Config {
     services: Service;
     projects: Project;
     newsletter: Newsletter;
+    'newsletter-categories': NewsletterCategory;
     subscribers: Subscriber;
     faqs: Faq;
     testimonials: Testimonial;
@@ -193,6 +195,7 @@ export interface Config {
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     newsletter: NewsletterSelect<false> | NewsletterSelect<true>;
+    'newsletter-categories': NewsletterCategoriesSelect<false> | NewsletterCategoriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -662,7 +665,10 @@ export interface Newsletter {
    */
   image?: (string | null) | Media;
   excerpt: string;
-  category: 'Guide' | 'Checklist' | 'Tutorial' | 'Case Study' | 'Notes';
+  /**
+   * Add or rename categories in the Newsletter Categories collection.
+   */
+  category: string | NewsletterCategory;
   tags: {
     tag: string;
     id?: string | null;
@@ -692,13 +698,35 @@ export interface Newsletter {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Categories newsletter issues can be filed under. Add a row here and it appears in the category filter on /newsletters.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-categories".
+ */
+export interface NewsletterCategory {
+  id: string;
+  slug: string;
+  sortOrder?: number | null;
+  title: string;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
   eyebrow?: string | null;
   heading?: string | null;
-  content?: LexicalRichText<LexicalNodes_DD77CDE5> | null;
+  content?: LexicalRichText<LexicalNodes_2233B3E7> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -833,7 +861,7 @@ export interface FormBlock {
   form: string | Form;
   eyebrow?: string | null;
   heading?: string | null;
-  description?: LexicalRichText<LexicalNodes_DD77CDE5> | null;
+  description?: LexicalRichText<LexicalNodes_2233B3E7> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -848,7 +876,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Date)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_DD77CDE5>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_2233B3E7>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -869,7 +897,7 @@ export interface Form {
         emailFrom?: string | null;
         subject: string;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_DD77CDE5> | null;
+        message?: LexicalRichText<LexicalNodes_2233B3E7> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -930,7 +958,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_DD77CDE5> | null;
+  message?: LexicalRichText<LexicalNodes_2233B3E7> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1371,6 +1399,10 @@ export interface PayloadLockedDocument {
         value: string | Newsletter;
       } | null)
     | ({
+        relationTo: 'newsletter-categories';
+        value: string | NewsletterCategory;
+      } | null)
+    | ({
         relationTo: 'subscribers';
         value: string | Subscriber;
       } | null)
@@ -1781,6 +1813,19 @@ export interface NewsletterSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-categories_select".
+ */
+export interface NewsletterCategoriesSelect<T extends boolean = true> {
+  slug?: T;
+  sortOrder?: T;
+  title?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2700,6 +2745,7 @@ export interface CollectionQueryWidget {
       | 'services'
       | 'projects'
       | 'newsletter'
+      | 'newsletter-categories'
       | 'subscribers'
       | 'faqs'
       | 'testimonials'
@@ -2736,6 +2782,7 @@ export interface ActivityWidget {
           | 'services'
           | 'projects'
           | 'newsletter'
+          | 'newsletter-categories'
           | 'subscribers'
           | 'faqs'
           | 'testimonials'

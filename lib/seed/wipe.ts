@@ -7,6 +7,7 @@ type SeedableCollection =
   | 'services'
   | 'projects'
   | 'newsletter'
+  | 'newsletter-categories'
   | 'faqs'
   | 'testimonials';
 
@@ -16,6 +17,7 @@ const SEEDED_COLLECTIONS: SeedableCollection[] = [
   'services',
   'projects',
   'newsletter',
+  'newsletter-categories',
   'faqs',
   'testimonials',
   'forms',

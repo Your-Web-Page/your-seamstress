@@ -89,9 +89,12 @@ export const Newsletter: CollectionConfig = {
     },
     {
       name: 'category',
-      type: 'select',
+      type: 'relationship',
+      relationTo: 'newsletter-categories',
       required: true,
-      options: ['Guide', 'Checklist', 'Tutorial', 'Case Study', 'Notes'],
+      admin: {
+        description: 'Add or rename categories in the Newsletter Categories collection.',
+      },
     },
     {
       name: 'tags',

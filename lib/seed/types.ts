@@ -1,6 +1,7 @@
 export interface SeedReport {
   services: number;
   projects: number;
+  newsletterCategories: number;
   newsletter: number;
   faqs: number;
   testimonials: number;
@@ -13,6 +14,7 @@ export interface SeedStatus {
   counts: {
     services: number;
     projects: number;
+    newsletterCategories: number;
     newsletter: number;
     faqs: number;
     testimonials: number;
@@ -22,6 +24,7 @@ export interface SeedStatus {
   totals: {
     services: number;
     projects: number;
+    newsletterCategories: number;
     newsletter: number;
     faqs: number;
     testimonials: number;

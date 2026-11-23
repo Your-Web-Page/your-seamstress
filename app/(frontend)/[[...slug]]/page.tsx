@@ -11,7 +11,7 @@ export const revalidate = 300;
 /**
  * Pre-render every CMS page, service detail, project detail, and newsletter detail
  * as static HTML at build time. Next.js ISR handles revalidation automatically
- * via the cache tags set in cms.ts.
+ * via the cache tags and the page paths revalidated in cms-cache.ts.
  */
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   try {

@@ -1,4 +1,4 @@
-import { type MediaAsset, type NewsletterCategory, type NewsletterEntry, type Project, type ProjectType, type Service } from './types';
+import { type MediaAsset, type NewsletterEntry, type Project, type ProjectType, type Service } from './types';
 
 function textRows(rows: unknown): string[] {
   if (!Array.isArray(rows)) return [];
@@ -103,6 +103,17 @@ export function toProject(value: unknown): Project {
   };
 }
 
+/** Category is a relationship now: read its populated title, or a plain string
+ * left over from the old select field. */
+export function categoryTitle(value: unknown): string {
+  if (typeof value === 'string') return value;
+  if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+    const title = (value as { title?: unknown }).title;
+    if (typeof title === 'string') return title;
+  }
+  return '';
+}
+
 export function toNewsletter(value: unknown): NewsletterEntry {
   const doc = value as Record<string, unknown>;
   const author =
@@ -117,7 +128,7 @@ export function toNewsletter(value: unknown): NewsletterEntry {
     ...(authorName ? { author: { name: authorName } } : {}),
     image: mediaAsset(doc.image),
     excerpt: String(doc.excerpt),
-    category: String(doc.category) as NewsletterCategory,
+    category: categoryTitle(doc.category),
     tags: tagRows(doc.tags),
     publishDate: String(doc.publishDate),
     isoDate: String(doc.isoDate),

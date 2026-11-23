@@ -1,5 +1,12 @@
 export type ProjectType = 'Website' | 'Software' | 'SaaS';
-export type NewsletterCategory = 'Guide' | 'Checklist' | 'Tutorial' | 'Case Study' | 'Notes';
+/** A category title from the newsletter-categories collection. */
+export type NewsletterCategory = string;
+
+export interface NewsletterCategoryEntry {
+  id: string;
+  title: string;
+  slug: string;
+}
 
 export type MediaImageSize = 'square' | 'large' | 'og';
 

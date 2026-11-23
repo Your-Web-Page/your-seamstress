@@ -9,6 +9,7 @@ import { NewsletterCard } from '@/components/NewsletterCard';
 import { ServiceCard } from '@/components/ServiceCard';
 import { WorkBrowser } from '@/components/WorkBrowser';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
+import { EmptyState } from '@/components/EmptyState';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { PayloadForm } from '@/components/PayloadForm';
 import { HeroScene } from '@/components/HeroScene';
@@ -51,6 +52,18 @@ function pageSchemaType(path: string): 'WebPage' | 'CollectionPage' | 'AboutPage
 export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome: boolean; draft: boolean }) {
   const layout = Array.isArray(page.layout) ? page.layout : [];
   const pagePath = isHome ? '/' : `/${page.slug}`;
+  /** Listing pages name the collection they exist to show, so an empty
+   * collection gets an explanation there but stays silent on the home page. */
+  const ownCollection =
+    pagePath === '/services'
+      ? 'services'
+      : pagePath === '/our-work'
+        ? 'projects'
+        : pagePath === '/faq'
+          ? 'faqs'
+          : pagePath === '/testimonials'
+            ? 'testimonials'
+            : null;
   const hero = layout.find((block: any) => block.blockType === 'hero');
   const description = page?.meta?.description || hero?.lead || '';
   const hasFaqs = layout.some((block: any) => block.blockType === 'cardGrid' && block.source === 'faqs');
@@ -130,9 +143,9 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
               />
             );
           case 'testimonials':
-            return <TestimonialsSection key={block.id || index} draft={draft} />;
+            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} />;
           case 'cardGrid':
-            return <CardGrid key={block.id || index} block={block} draft={draft} />;
+            return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} />;
           case 'form':
             return <FormBlock key={block.id || index} block={block} />;
           case 'legal':
@@ -151,7 +164,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
   );
 }
 
-async function CardGrid({ block, draft }: { block: any; draft: boolean }) {
+async function CardGrid({ block, draft, showEmpty }: { block: any; draft: boolean; showEmpty: boolean }) {
   const limit = Number(block.limit || 6);
   const heading = block.eyebrow || block.heading ? (
     <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -163,22 +176,35 @@ async function CardGrid({ block, draft }: { block: any; draft: boolean }) {
   ) : null;
   if (block.source === 'services') {
     const items = (await getCmsServices(draft)).slice(0, limit);
+    if (!items.length) {
+      if (!showEmpty) return null;
+      return <section className={pageTightSection}><div className={pageWrap}>{heading}<EmptyState title="No services yet" description="Published services will appear here." /></div></section>;
+    }
     return <section className={pageTightSection}><div className={pageWrap}>{heading}<Grid columns={3}>{items.map((item) => <ServiceCard key={item.slug} service={item} />)}</Grid></div></section>;
   }
   if (block.source === 'projects') {
     const items = (await getCmsProjects(draft)).slice(0, limit);
+    if (!items.length) {
+      if (!showEmpty) return null;
+      return <section className={pageTightSection}><div className={pageWrap}>{heading}<EmptyState title="No projects yet" description="Published projects will appear here." /></div></section>;
+    }
     if (limit > 3) return <section className={pageTightSection}><div className={pageWrap}>{heading}<WorkBrowser projects={items} /></div></section>;
     return <section className={pageTightSection}><div className={pageWrap}>{heading}<Grid columns={3}>{items.map((item) => <ProjectCard key={item.slug} project={item} />)}</Grid></div></section>;
   }
   if (block.source === 'newsletter') {
     const items = (await getCmsNewsletters(draft)).slice(0, limit);
+    if (!items.length) return null;
     return <section className={pageTightSection}><div className={pageWrap}>{heading}<Grid columns={3}>{items.map((item) => <NewsletterCard key={item.slug} newsletter={item} />)}</Grid></div></section>;
   }
   if (block.source === 'faqs') {
     const groups = await getCmsFaqGroups(draft);
+    if (!groups.length) {
+      if (!showEmpty) return null;
+      return <section className={pageTightSection}><div className={pageWrap}>{heading}<EmptyState title="No FAQs yet" description="Published questions and answers will appear here." /></div></section>;
+    }
     return <section className={pageTightSection}><div className={pageWrap}>{heading}<div className="grid gap-10">{groups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
   }
-  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} />;
+  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} />;
   return (
     <section className={pageTightSection}><div className={pageWrap}>{heading}<Grid columns={3}>{(block.cards || []).map((card: any) => {
       const link = resolveLink(card.link) ?? legacyLink(card.href, card.title);

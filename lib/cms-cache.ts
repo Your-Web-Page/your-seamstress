@@ -1,5 +1,5 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
-import type { CollectionConfig, GlobalConfig } from 'payload';
+import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
 
 const EXPECTED_OUTSIDE_REQUEST = [
   "can't be called during render",
@@ -25,17 +25,124 @@ function safelyRevalidate(run: () => void): void {
   }
 }
 
-export function revalidateCmsCollection(slug: string): void {
-  safelyRevalidate(() => revalidateTag(`collection-${slug}`, 'max'));
-  safelyRevalidate(() => revalidateTag('site-sitemap', 'max'));
-  safelyRevalidate(() => revalidatePath('/', 'layout'));
+/** The public listing page each collection feeds, refreshed on every change. */
+const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
+  services: ['/services'],
+  projects: ['/our-work'],
+  newsletter: ['/newsletters'],
+  'newsletter-categories': ['/newsletters'],
+  faqs: ['/faq'],
+  testimonials: ['/testimonials'],
+};
+
+/** `cardGrid` sources (and the dedicated testimonials block) that pull a
+ * collection into a page layout. Used to find every page showing the content. */
+const COLLECTION_BLOCK_SOURCES: Record<string, string[]> = {
+  services: ['services'],
+  projects: ['projects'],
+  newsletter: ['newsletter'],
+  'newsletter-categories': ['newsletter'],
+  faqs: ['faqs'],
+  testimonials: ['testimonials'],
+};
+
+/** The public page for a single document, when the collection has one. */
+function documentPath(slug: string, doc: unknown): string | null {
+  if (typeof doc !== 'object' || doc === null) return null;
+  const value = (doc as { slug?: unknown }).slug;
+  if (typeof value !== 'string' || !value) return null;
+  switch (slug) {
+    case 'pages':
+      return value === 'home' ? '/' : `/${value}`;
+    case 'services':
+      return `/services/${value}`;
+    case 'projects':
+      return `/our-work/${value}`;
+    case 'newsletter':
+      return `/newsletters/${value}`;
+    default:
+      return null;
+  }
+}
+
+/**
+ * Every published page whose layout renders this collection — for example any
+ * page with a `cardGrid` whose source is `services`, plus the dedicated
+ * testimonials block. These are the pages whose cached HTML must be refreshed
+ * when a document in the collection changes.
+ */
+async function pagesUsingCollection(
+  payload: Payload,
+  req: PayloadRequest | undefined,
+  slug: string,
+): Promise<string[]> {
+  const sources = COLLECTION_BLOCK_SOURCES[slug];
+  if (!sources?.length) return [];
+
+  const conditions: Where[] = sources.map((source) => ({ 'layout.source': { equals: source } }));
+  if (slug === 'testimonials') {
+    conditions.push({ 'layout.blockType': { equals: 'testimonials' } });
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'pages',
+      where: { or: conditions },
+      limit: 200,
+      pagination: false,
+      depth: 0,
+      draft: false,
+      overrideAccess: true,
+      select: { slug: true },
+      ...(req ? { req } : {}),
+    });
+
+    return result.docs
+      .map((doc) => String((doc as { slug?: unknown }).slug ?? '').trim())
+      .filter(Boolean)
+      .map((pageSlug) => (pageSlug === 'home' ? '/' : `/${pageSlug}`));
+  } catch (error) {
+    console.error(`[cms-cache] could not list pages using ${slug}:`, error);
+    return [];
+  }
+}
+
+/**
+ * Refreshes the cache for one collection change: its cache tag, the listing
+ * page, the changed document's page, and every other page whose layout shows
+ * that collection.
+ */
+export async function revalidateCmsCollection(
+  payload: Payload,
+  slug: string,
+  doc?: unknown,
+  req?: PayloadRequest,
+): Promise<void> {
+  // `{ expire: 0 }` instead of the stale-while-revalidate 'max' profile: the
+  // next visitor gets freshly rendered HTML while the page stays prerendered.
+  safelyRevalidate(() => revalidateTag(`collection-${slug}`, { expire: 0 }));
+  safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
+
+  const paths = new Set<string>(COLLECTION_LISTING_PATHS[slug] ?? []);
+
+  const detail = documentPath(slug, doc);
+  if (detail) paths.add(detail);
+
+  for (const path of await pagesUsingCollection(payload, req, slug)) {
+    paths.add(path);
+  }
+
+  for (const path of paths) {
+    safelyRevalidate(() => revalidatePath(path));
+  }
+
   safelyRevalidate(() => revalidatePath('/sitemap.xml'));
   safelyRevalidate(() => revalidatePath('/feed.xml'));
   safelyRevalidate(() => revalidatePath('/news-sitemap.xml'));
 }
 
 export function revalidateCmsGlobal(slug: string): void {
-  safelyRevalidate(() => revalidateTag(`global-${slug}`, 'max'));
+  safelyRevalidate(() => revalidateTag(`global-${slug}`, { expire: 0 }));
   safelyRevalidate(() => revalidatePath('/', 'layout'));
 }
 
@@ -44,14 +151,14 @@ export function cmsCollectionCacheHooks(
 ): NonNullable<CollectionConfig['hooks']> {
   return {
     afterChange: [
-      ({ doc }) => {
-        revalidateCmsCollection(slug);
+      async ({ doc, req }) => {
+        await revalidateCmsCollection(req.payload, slug, doc, req);
         return doc;
       },
     ],
     afterDelete: [
-      ({ doc }) => {
-        revalidateCmsCollection(slug);
+      async ({ doc, req }) => {
+        await revalidateCmsCollection(req.payload, slug, doc, req);
         return doc;
       },
     ],
@@ -61,17 +168,19 @@ export function cmsCollectionCacheHooks(
 export function cmsMediaCacheHooks(): NonNullable<CollectionConfig['hooks']> {
   return {
     afterChange: [
-      ({ doc }) => {
-        for (const slug of ['media', 'services', 'projects', 'newsletter']) {
-          revalidateCmsCollection(slug);
+      async ({ doc, req }) => {
+        await revalidateCmsCollection(req.payload, 'media', doc, req);
+        for (const slug of ['services', 'projects', 'newsletter']) {
+          await revalidateCmsCollection(req.payload, slug, undefined, req);
         }
         return doc;
       },
     ],
     afterDelete: [
-      ({ doc }) => {
-        for (const slug of ['media', 'services', 'projects', 'newsletter']) {
-          revalidateCmsCollection(slug);
+      async ({ doc, req }) => {
+        await revalidateCmsCollection(req.payload, 'media', doc, req);
+        for (const slug of ['services', 'projects', 'newsletter']) {
+          await revalidateCmsCollection(req.payload, slug, undefined, req);
         }
         return doc;
       },

@@ -3,6 +3,7 @@ export type {
   FaqItem,
   MediaAsset,
   NewsletterCategory,
+  NewsletterCategoryEntry,
   NewsletterEntry,
   NewsletterSection,
   Project,
@@ -13,6 +14,7 @@ export type {
 
 export { getCmsFaqGroups, getCmsFeaturedFaqs } from './cms/faqs';
 export { getCmsFooter, getCmsNavigation, getCmsSettings } from './cms/globals';
+export { getCmsNewsletterCategories } from './cms/newsletterCategories';
 export { getCmsNewsletterBySlug, getCmsNewsletters } from './cms/newsletters';
 export { getCmsPage, getCmsPages } from './cms/pages';
 export { getCmsProjectBySlug, getCmsProjects } from './cms/projects';
