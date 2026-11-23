@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.23.15] - 2026-11-23
+
 ### Fixed
 
 - Newsletter archives are ordered strictly by publication date, newest first
@@ -230,7 +234,8 @@ entries, then rewrites this file with the released version section and a fresh
 Pushes with no unreleased entries publish nothing, including the changelog
 commit CI makes itself.
 
-[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.14...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-web-page/compare/2026.11.23.15...HEAD
+[2026.11.23.15]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.15
 [2026.11.23.14]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.14
 [2026.11.23.13]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.13
 [2026.11.23.12]: https://github.com/abdulmalik813/your-web-page/releases/tag/2026.11.23.12
