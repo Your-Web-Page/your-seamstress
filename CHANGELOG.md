@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- The admin panel now shows the site's own favicon in the browser tab instead of
+  Payload's default dark and light icons.
+- The README introduces Your Web Page and what the site includes instead of the
+  AI Studio starter text.
 
 ## [2026.11.23.10] - 2026-11-23
 

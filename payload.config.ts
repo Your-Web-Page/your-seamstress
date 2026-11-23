@@ -37,7 +37,18 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: '— Your Web Page CMS' },
+    meta: {
+      titleSuffix: '— Your Web Page CMS',
+      // Payload falls back to its own favicons unless `icons` is provided, so
+      // point the admin tab at the site's icons.
+      icons: {
+        icon: [
+          { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+          { url: '/favicon.ico', type: 'image/x-icon', sizes: '32x32' },
+        ],
+        apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
+      },
+    },
     timezones: {
       defaultTimezone: 'America/Halifax',
       supportedTimezones: [

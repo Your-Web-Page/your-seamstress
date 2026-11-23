@@ -1,16 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/20def3c1-8af7-47c9-bd81-53477d76e1e6
-
 # Your Web Page
 
-A Next.js 16 website and Payload 4 CMS for Your Web Page.
+Your Web Page is the website and content platform for a web design and
+development studio in Charlottetown, Prince Edward Island. It is one Next.js 16
+application: the public marketing site and the Payload 4 CMS that powers it are
+served from the same origin.
+
+Visitors can browse services and past projects, read the newsletter, see
+testimonials, and get answers from the FAQ before sending the contact form. The
+studio edits every one of those pages from a branded admin panel at `/admin` —
+no code changes and no separate CMS deployment.
+
+## What the site includes
+
+- CMS-composed pages: Home, About, Contact, Our Work, FAQ, Privacy, plus any new
+  page an editor adds.
+- Services and projects, each with a detail page, media-library images, and SEO
+  metadata.
+- A newsletter archive with article pages, an RSS feed, a news sitemap, and
+  subscriber signup and unsubscribe handled through Payload.
+- Testimonials, grouped FAQs, and a form-builder contact form.
+- Live preview and draft mode, so editors can review changes before publishing.
+- Incremental static regeneration: public pages revalidate every five minutes,
+  and publishing, updating, unpublishing or deleting content invalidates the
+  affected routes immediately, with a "Bust All Cache" button in the admin.
+- SEO plumbing: sitemap, robots, canonical URLs, structured data, and generated
+  Open Graph images.
+- An MCP endpoint at `/api/mcp`, so an agent with an API token can manage content
+  and upload media within the same permissions as the admin panel.
+
+## Stack
+
+- Next.js 16 (App Router, React 19, ISR) with Tailwind CSS
+- Payload 4 on MongoDB, with Lexical rich text, drafts, versions, and live preview
+- S3-compatible media storage with Sharp image variants
+- Nodemailer and Resend adapters for transactional email
+- A Docker image published to GitHub Container Registry and deployed by Dokploy
 
 ## CMS data and preview
 
