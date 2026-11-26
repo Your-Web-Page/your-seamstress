@@ -30,6 +30,36 @@ test('CMS newsletter image mapping preserves SEO image variants', () => {
   assert.equal(newsletter.image?.sizes?.square?.width, 500);
 });
 
+test('SEO images remain separate from content images and keep their variants', () => {
+  const thread = toThread({
+    slug: 'seo-image-guide',
+    title: 'SEO image guide',
+    image: {
+      url: '/media/content.jpg',
+      alt: 'Content image',
+      sizes: { og: { url: '/media/content-og.jpg', width: 1200, height: 630 } },
+    },
+    meta: {
+      title: 'SEO image guide',
+      description: 'A guide to SEO images',
+      image: {
+        url: '/media/seo.jpg',
+        alt: 'SEO image',
+        sizes: { og: { url: '/media/seo-og.jpg', width: 1200, height: 630 } },
+      },
+    },
+    excerpt: 'A guide',
+    category: 'Guide',
+    tags: [],
+    publishDate: 'Nov 22, 2026',
+    isoDate: '2026-11-22',
+    readTime: 3,
+  });
+
+  assert.equal(thread.image?.sizes?.og?.url, '/media/content-og.jpg');
+  assert.equal(thread.meta?.image?.sizes?.og?.url, '/media/seo-og.jpg');
+});
+
 test('structured article images use absolute URLs for all available variants', () => {
   const previousServerUrl = process.env.NEXT_PUBLIC_SERVER_URL;
   process.env.NEXT_PUBLIC_SERVER_URL = 'https://example.com';

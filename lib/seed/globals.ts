@@ -2,6 +2,12 @@ import type { Payload } from 'payload';
 import { COMPANY } from '@/data/company';
 import { SERVICES } from '@/data/services';
 
+export const SETTINGS_SEO = {
+  title: 'Tailoring and Custom Embroidery | Your Seamstress PEI',
+  description:
+    'Tailoring, alterations and custom embroidery in Charlottetown, Prince Edward Island. Over eight years of experience, by appointment only.',
+};
+
 export async function seedSettings(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'settings',
@@ -9,11 +15,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
       brand: COMPANY.brand,
       shortMark: COMPANY.shortMark,
       domain: COMPANY.domain,
-      meta: {
-        title: 'Tailoring & custom embroidery in Charlottetown, PEI',
-        description:
-          'Your Seamstress offers alterations, custom clothing and machine embroidery in Charlottetown, Prince Edward Island. Over 8 years of experience, by appointment only.',
-      },
+      meta: SETTINGS_SEO,
       email: COMPANY.email,
       phone: COMPANY.phone,
       phoneHref: COMPANY.phoneHref,

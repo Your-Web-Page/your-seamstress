@@ -1,5 +1,6 @@
 import { revalidatePath } from 'next/cache';
 import type { Endpoint } from 'payload';
+import { CMS_METADATA_REVALIDATE_PATHS } from '@/lib/cms-cache';
 import { getPayloadSeedStatus, seedAllPayloadData } from '@/lib/seed';
 
 export const seedEndpoints: Endpoint[] = [
@@ -24,6 +25,9 @@ export const seedEndpoints: Endpoint[] = [
       try {
         const report = await seedAllPayloadData(req.payload, req.user.id);
         revalidatePath('/', 'layout');
+        for (const path of CMS_METADATA_REVALIDATE_PATHS) {
+          revalidatePath(path);
+        }
         return Response.json({
           ok: true,
           report,

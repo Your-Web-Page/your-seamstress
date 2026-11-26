@@ -7,7 +7,7 @@ import { normalizeThreadCopy } from '@/lib/links';
 import { breadcrumbNode, itemListNode, webPageNode } from '@/lib/schema';
 import { buildPageMetadata } from '@/lib/seo';
 
-export const revalidate = 300;
+export const revalidate = false;
 
 async function getThreadListingPage() {
   return (await getCmsPage('threads')) ?? (await getCmsPage('newsletters'));
@@ -17,10 +17,14 @@ export async function generateMetadata() {
   const [page, settings] = await Promise.all([getThreadListingPage(), getCmsSettings()]);
   const hero = page?.layout?.find((block: { blockType?: string }) => block.blockType === 'hero');
   return buildPageMetadata({
-    title: normalizeThreadCopy(page?.meta?.title || page?.title) || 'Threads',
+    title:
+      normalizeThreadCopy(page?.meta?.title || settings?.meta?.title || page?.title) ||
+      'Threads',
     brand: settings?.brand,
     description:
-      normalizeThreadCopy(page?.meta?.description || hero?.lead) ||
+      normalizeThreadCopy(
+        page?.meta?.description || settings?.meta?.description || hero?.lead,
+      ) ||
       'Threads: notes on fittings, alterations, embroidery and care from Your Seamstress.',
     path: '/threads',
     image: page?.meta?.image,

@@ -19,7 +19,7 @@ async function queryProjects(draft = false): Promise<Project[]> {
 
 const getCachedProjects = unstable_cache(queryProjects, ['cms-projects'], {
   tags: ['collection-projects'],
-  revalidate: 300,
+  revalidate: false,
 });
 
 export function getCmsProjects(draft = false): Promise<Project[]> {
@@ -45,7 +45,7 @@ async function queryProjectBySlug(slug: string, draft = false): Promise<Project 
 const getCachedProjectBySlug = unstable_cache(
   async (slug: string) => queryProjectBySlug(slug),
   ['cms-project'],
-  { tags: ['collection-projects'], revalidate: 300 },
+  { tags: ['collection-projects'], revalidate: false },
 );
 
 export function getCmsProjectBySlug(slug: string, draft = false): Promise<Project | undefined> {

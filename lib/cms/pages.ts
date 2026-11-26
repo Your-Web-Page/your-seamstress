@@ -20,7 +20,7 @@ async function queryPage(slug: string, draft = false): Promise<any | null> {
 const getCachedPage = unstable_cache(
   async (slug: string) => queryPage(slug),
   ['cms-page'],
-  { tags: ['collection-pages'], revalidate: 300 },
+  { tags: ['collection-pages'], revalidate: false },
 );
 
 export function getCmsPage(slug: string, draft = false): Promise<any | null> {
@@ -44,5 +44,5 @@ async function queryPages(): Promise<any[]> {
 
 export const getCmsPages = unstable_cache(queryPages, ['cms-pages'], {
   tags: ['collection-pages'],
-  revalidate: 300,
+  revalidate: false,
 });

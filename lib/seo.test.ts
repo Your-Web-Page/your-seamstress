@@ -71,6 +71,7 @@ test('social metadata appends the company name to the page title', () => {
       description: 'Contact us',
       path: '/contact',
     });
+    assert.deepEqual(metadata.title, { absolute: 'Contact | Your Seamstress' });
     assert.equal(metadata.openGraph?.title, 'Contact | Your Seamstress');
     assert.equal(metadata.twitter?.title, 'Contact | Your Seamstress');
     assert.equal(metadata.openGraph?.siteName, 'Your Seamstress');
@@ -81,6 +82,7 @@ test('social metadata appends the company name to the page title', () => {
       description: 'Contact us',
       path: '/contact',
     });
+    assert.deepEqual(alreadyBranded.title, { absolute: 'Contact | Your Seamstress' });
     assert.equal(alreadyBranded.openGraph?.title, 'Contact | Your Seamstress');
   } finally {
     if (previousServerUrl === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;

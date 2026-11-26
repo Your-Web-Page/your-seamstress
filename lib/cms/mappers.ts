@@ -22,12 +22,16 @@ function tagRows(rows: unknown): string[] {
     .filter(Boolean);
 }
 
-function metaFields(value: unknown): { title?: string | null; description?: string | null } | undefined {
+function metaFields(
+  value: unknown,
+): { title?: string | null; description?: string | null; image?: MediaAsset | null } | undefined {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
   const meta = value as Record<string, unknown>;
+  const image = mediaAsset(meta.image);
   return {
     title: typeof meta.title === 'string' ? meta.title : undefined,
     description: typeof meta.description === 'string' ? meta.description : undefined,
+    ...(image ? { image } : {}),
   };
 }
 

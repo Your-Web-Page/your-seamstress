@@ -34,7 +34,7 @@ export interface Service {
   forWho: string[];
   steps: { title: string; description: string }[];
   content?: unknown | null;
-  meta?: { title?: string | null; description?: string | null };
+  meta?: { title?: string | null; description?: string | null; image?: MediaAsset | null };
   updatedAt?: string;
 }
 
@@ -49,7 +49,7 @@ export interface Project {
   challenge: string;
   approach: string;
   outcomes: string[];
-  meta?: { title?: string | null; description?: string | null };
+  meta?: { title?: string | null; description?: string | null; image?: MediaAsset | null };
   updatedAt?: string;
 }
 
@@ -76,7 +76,7 @@ export interface ThreadEntry {
   isoDate: string;
   readTime: number;
   content?: unknown;
-  meta?: { title?: string | null; description?: string | null };
+  meta?: { title?: string | null; description?: string | null; image?: MediaAsset | null };
   updatedAt?: string;
 }
 

@@ -4,14 +4,14 @@ import { buildPageMetadata } from '@/lib/seo';
 import { CmsPageLayout } from './CmsPageLayout';
 import { DetailPage } from './DetailPage';
 
-/** Public pages are prerendered and refreshed in the background, never
- * rendered per request. Draft previews live under /preview instead. */
-export const revalidate = 300;
+/** Public pages are prerendered and stay cached until a CMS edit or a new
+ * deployment invalidates them. Draft previews live under /preview instead. */
+export const revalidate = false;
 
 /**
  * Pre-render every CMS page, service detail, project detail, and newsletter detail
- * as static HTML at build time. Next.js ISR handles revalidation automatically
- * via the cache tags and the page paths revalidated in cms-cache.ts.
+ * as static HTML at build time. Next.js caches them until the CMS hooks
+ * revalidate the relevant cache tags and paths in cms-cache.ts.
  */
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   try {
@@ -53,16 +53,17 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;
   const [page, settings] = await Promise.all([getCmsPage(slug.join('/')), getCmsSettings()]);
-  const fallbackImage = settings?.meta?.image;
+  const settingsMeta = settings?.meta;
+  const fallbackImage = settingsMeta?.image;
   if (!page && slug.length === 2) {
     if (slug[0] === 'services') {
       const service = await getCmsServiceBySlug(slug[1]);
       if (service) return buildPageMetadata({
-        title: service.meta?.title || service.title,
+        title: service.meta?.title || settingsMeta?.title || service.title,
         brand: settings?.brand,
-        description: service.meta?.description || service.metaDescription,
+        description: service.meta?.description || settingsMeta?.description || service.metaDescription,
         path: `/services/${service.slug}`,
-        image: service.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
+        image: service.meta?.image,
         fallbackImage,
         keywords: [service.title, 'Charlottetown', 'Prince Edward Island', 'Canada'],
       });
@@ -70,11 +71,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     if (slug[0] === 'our-work') {
       const project = await getCmsProjectBySlug(slug[1]);
       if (project) return buildPageMetadata({
-        title: project.meta?.title || project.title,
+        title: project.meta?.title || settingsMeta?.title || project.title,
         brand: settings?.brand,
-        description: project.meta?.description || project.summary,
+        description: project.meta?.description || settingsMeta?.description || project.summary,
         path: `/our-work/${project.slug}`,
-        image: project.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
+        image: project.meta?.image,
         fallbackImage,
         keywords: [project.title, project.type, ...project.tags, 'Prince Edward Island'],
       });
@@ -82,11 +83,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     if (slug[0] === 'threads') {
       const entry = await getCmsThreadBySlug(slug[1]);
       if (entry) return buildPageMetadata({
-        title: entry.meta?.title || entry.title,
+        title: entry.meta?.title || settingsMeta?.title || entry.title,
         brand: settings?.brand,
-        description: entry.meta?.description || entry.excerpt,
+        description: entry.meta?.description || settingsMeta?.description || entry.excerpt,
         path: `/threads/${entry.slug}`,
-        image: entry.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
+        image: entry.meta?.image,
         fallbackImage,
         type: 'article',
         keywords: entry.tags,
@@ -104,9 +105,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     ? page.layout.find((block: { blockType?: string }) => block.blockType === 'hero')
     : undefined;
   return buildPageMetadata({
-    title: meta?.title || page.title,
+    title: meta?.title || settingsMeta?.title || page.title,
     brand: settings?.brand,
-    description: meta?.description || hero?.lead || '',
+    description: meta?.description || settingsMeta?.description || hero?.lead || '',
     path: slug.length ? `/${slug.join('/')}` : '/',
     image: meta?.image,
     fallbackImage,

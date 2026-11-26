@@ -1,5 +1,9 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { request as httpRequest } from 'node:http';
 import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
+
+let cacheRefresh: Promise<void> | null = null;
+let cacheRefreshBlockedUntil = 0;
 
 const EXPECTED_OUTSIDE_REQUEST = [
   "can't be called during render",
@@ -8,9 +12,64 @@ const EXPECTED_OUTSIDE_REQUEST = [
 ];
 
 /**
+ * Next's revalidation APIs require an active request. Payload jobs run without
+ * one, so ask the running server to perform the same cache bust over HTTP.
+ * The endpoint authenticates with the existing server-only Payload secret.
+ */
+function requestCacheRefresh(): Promise<void> {
+  if (cacheRefresh) return cacheRefresh;
+  if (Date.now() < cacheRefreshBlockedUntil) return Promise.resolve();
+
+  const secret = process.env.PAYLOAD_SECRET;
+  if (!secret) {
+    console.warn('[cms-cache] PAYLOAD_SECRET is missing; scheduled changes cannot bust the cache');
+    return Promise.resolve();
+  }
+
+  // One publish triggers several hook revalidations. Coalesce the burst into
+  // one server request instead of firing a request for every failed tag/path.
+  cacheRefreshBlockedUntil = Date.now() + 5_000;
+
+  const port = process.env.PORT?.trim();
+  const base = `http://127.0.0.1:${port && port !== '0' ? port : 3001}`;
+  cacheRefresh = new Promise<void>((resolve, reject) => {
+    const request = httpRequest(
+      `${base}/api/revalidate-all`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${secret}` },
+      },
+      (response) => {
+        response.resume();
+        response.on('end', () => {
+          if (response.statusCode && response.statusCode >= 200 && response.statusCode < 300) {
+            resolve();
+            return;
+          }
+          reject(new Error(`status ${response.statusCode ?? 'unknown'}`));
+        });
+      },
+    );
+
+    request.setTimeout(10_000, () => request.destroy(new Error('timed out')));
+    request.on('error', reject);
+    request.end();
+  })
+    .catch((error) => {
+      console.error('[cms-cache] remote cache refresh failed:', error);
+    })
+    .finally(() => {
+      cacheRefresh = null;
+    });
+
+  return cacheRefresh;
+}
+
+/**
  * Payload jobs (scheduled publish, cron tasks) run outside a Next.js request,
- * where revalidateTag/revalidatePath are not allowed. The CMS caches all carry
- * a 5-minute TTL, so the site still picks the change up shortly after.
+ * where revalidateTag/revalidatePath are not allowed. Content caches have no
+ * time-based TTL, so those jobs ask the running server to perform an
+ * authenticated cache bust over HTTP.
  */
 function safelyRevalidate(run: () => void): void {
   try {
@@ -18,12 +77,21 @@ function safelyRevalidate(run: () => void): void {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (EXPECTED_OUTSIDE_REQUEST.some((fragment) => message.includes(fragment))) {
-      console.warn('[cms-cache] revalidation skipped outside a request; TTL will refresh the cache');
+      console.warn('[cms-cache] revalidation skipped outside a request; requesting a server cache refresh');
+      void requestCacheRefresh();
       return;
     }
     console.error('[cms-cache] revalidation failed:', message);
   }
 }
+
+/** Content endpoints assembled from several CMS collections or settings. */
+export const CMS_METADATA_REVALIDATE_PATHS = [
+  '/sitemap.xml',
+  '/feed.xml',
+  '/news-sitemap.xml',
+  '/llms.txt',
+] as const;
 
 /** The public listing page each collection feeds, refreshed on every change. */
 const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
@@ -129,8 +197,7 @@ export async function revalidateCmsCollection(
   // next visitor gets freshly rendered HTML while the page stays prerendered.
   safelyRevalidate(() => revalidateTag(`collection-${slug}`, { expire: 0 }));
   // Newsletter documents are cached with their category populated (depth 2), so
-  // a category rename has to clear the newsletter cache as well. Without this
-  // the listing showed the old category label until the 5-minute TTL expired.
+  // a category rename has to clear the newsletter cache as well.
   if (slug === 'newsletter-categories') {
     safelyRevalidate(() => revalidateTag('collection-newsletter', { expire: 0 }));
   }
@@ -153,14 +220,17 @@ export async function revalidateCmsCollection(
     safelyRevalidate(() => revalidatePath(path));
   }
 
-  safelyRevalidate(() => revalidatePath('/sitemap.xml'));
-  safelyRevalidate(() => revalidatePath('/feed.xml'));
-  safelyRevalidate(() => revalidatePath('/news-sitemap.xml'));
+  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
+    safelyRevalidate(() => revalidatePath(path));
+  }
 }
 
 export function revalidateCmsGlobal(slug: string): void {
   safelyRevalidate(() => revalidateTag(`global-${slug}`, { expire: 0 }));
   safelyRevalidate(() => revalidatePath('/', 'layout'));
+  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
+    safelyRevalidate(() => revalidatePath(path));
+  }
 }
 
 export function cmsCollectionCacheHooks(

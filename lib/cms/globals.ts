@@ -8,7 +8,7 @@ async function querySettings(draft = false): Promise<any> {
 
 const getCachedSettings = unstable_cache(() => querySettings(false), ['cms-global-settings'], {
   tags: ['global-settings'],
-  revalidate: 300,
+    revalidate: false,
 });
 
 export function getCmsSettings(draft = false): Promise<any> {
@@ -22,7 +22,7 @@ async function queryNavigation(draft = false): Promise<any> {
 
 const getCachedNavigation = unstable_cache(() => queryNavigation(false), ['cms-global-navigation'], {
   tags: ['global-navigation'],
-  revalidate: 300,
+    revalidate: false,
 });
 
 export function getCmsNavigation(draft = false): Promise<any> {
@@ -36,7 +36,7 @@ async function queryFooter(draft = false): Promise<any> {
 
 const getCachedFooter = unstable_cache(() => queryFooter(false), ['cms-global-footer'], {
   tags: ['global-footer'],
-  revalidate: 300,
+    revalidate: false,
 });
 
 export function getCmsFooter(draft = false): Promise<any> {

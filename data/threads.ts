@@ -13,6 +13,8 @@ export interface ThreadSection {
 export interface ThreadEntry {
   slug: string;
   title: string;
+  metaTitle: string;
+  metaDescription: string;
   excerpt: string;
   category: ThreadCategory;
   tags: string[];
@@ -34,6 +36,9 @@ export const THREADS: ThreadEntry[] = [
   {
     slug: 'how-to-prepare-for-a-fitting',
     title: 'How to prepare for a fitting',
+    metaTitle: 'How to Prepare for a Fitting | Your Seamstress PEI',
+    metaDescription:
+      'What to bring, what to wear and the one detail that decides where a hem actually falls, with practical advice from Your Seamstress.',
     excerpt:
       'What to bring, what to wear and the one detail that decides where a hem actually falls.',
     category: 'Alterations',
@@ -83,6 +88,9 @@ export const THREADS: ThreadEntry[] = [
   {
     slug: 'choosing-embroidery-thread-colours',
     title: 'Choosing embroidery thread colours',
+    metaTitle: 'Choosing Embroidery Thread Colours | Your Seamstress',
+    metaDescription:
+      'How fabric, lighting and thread finish change the colour you thought you picked, and how to choose with confidence.',
     excerpt:
       'How fabric, lighting and thread finish change the colour you thought you picked, and how to choose with confidence.',
     category: 'Embroidery',
@@ -132,6 +140,9 @@ export const THREADS: ThreadEntry[] = [
   {
     slug: 'alteration-timelines-for-weddings-and-prom',
     title: 'Alteration timelines for weddings and prom',
+    metaTitle: 'Wedding and Prom Alteration Timelines | Your Seamstress',
+    metaDescription:
+      'A realistic schedule for bridal and formal alterations at Your Seamstress, from the first fitting through to the final pickup.',
     excerpt:
       'A realistic schedule for bridal and formal alterations, from the first fitting to the final pickup.',
     category: 'Alterations',
@@ -181,6 +192,9 @@ export const THREADS: ThreadEntry[] = [
   {
     slug: 'caring-for-embroidered-pieces',
     title: 'Caring for embroidered pieces',
+    metaTitle: 'Caring for Embroidered Pieces | Your Seamstress PEI',
+    metaDescription:
+      'Simple washing, drying and storage habits that keep embroidered pieces looking crisp for years, from the workroom at Your Seamstress.',
     excerpt:
       'Simple washing, drying and storage habits that keep embroidery looking crisp for years.',
     category: 'Care',
@@ -229,6 +243,9 @@ export const THREADS: ThreadEntry[] = [
   {
     slug: 'studio-note-embroidery-orders-only',
     title: 'An update: embroidery orders only, for now',
+    metaTitle: 'Embroidery Orders Only for Now | Your Seamstress PEI',
+    metaDescription:
+      'Sana is taking care of her health and expecting. Tailoring will be back soon, and embroidery remains open.',
     excerpt:
       'Sana is taking care of her health and expecting. Tailoring will be back soon, and embroidery remains open.',
     category: 'News',

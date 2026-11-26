@@ -19,7 +19,7 @@ async function queryServices(draft = false): Promise<Service[]> {
 
 const getCachedServices = unstable_cache(queryServices, ['cms-services'], {
   tags: ['collection-services'],
-  revalidate: 300,
+  revalidate: false,
 });
 
 export function getCmsServices(draft = false): Promise<Service[]> {
@@ -46,7 +46,7 @@ async function queryServiceBySlug(slug: string, draft = false): Promise<Service 
 const getCachedServiceBySlug = unstable_cache(
   async (slug: string) => queryServiceBySlug(slug),
   ['cms-service'],
-  { tags: ['collection-services'], revalidate: 300 },
+  { tags: ['collection-services'], revalidate: false },
 );
 
 export function getCmsServiceBySlug(slug: string, draft = false): Promise<Service | undefined> {

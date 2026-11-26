@@ -26,7 +26,7 @@ const getCachedThreadCategories = unstable_cache(
   ['cms-thread-categories'],
   {
     tags: ['collection-newsletter-categories'],
-    revalidate: 300,
+    revalidate: false,
   },
 );
 

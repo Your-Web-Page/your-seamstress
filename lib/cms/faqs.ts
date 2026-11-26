@@ -31,7 +31,7 @@ async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
 
 const getCachedFaqGroups = unstable_cache(queryFaqGroups, ['cms-faq-groups'], {
   tags: ['collection-faqs'],
-  revalidate: 300,
+  revalidate: false,
 });
 
 export function getCmsFaqGroups(draft = false): Promise<FaqGroup[]> {

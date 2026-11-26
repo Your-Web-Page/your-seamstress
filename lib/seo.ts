@@ -104,7 +104,10 @@ export function buildPageMetadata({
   const socialTitle = buildSeoTitle(title, siteName);
 
   return {
-    title,
+    // Page titles are already written to the final 50–60 character length,
+    // including the brand. The absolute form keeps the root layout's
+    // "%s | Brand" template from appending the company a second time.
+    title: { absolute: socialTitle },
     description,
     ...(cleanKeywords?.length ? { keywords: cleanKeywords } : {}),
     ...(authors?.length ? { authors: authors.map((name) => ({ name })) } : {}),

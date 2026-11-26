@@ -36,7 +36,7 @@ async function queryApprovedTestimonials(draft = false): Promise<Testimonial[]> 
 
 const getCachedApprovedTestimonials = unstable_cache(queryApprovedTestimonials, ['cms-testimonials'], {
   tags: ['collection-testimonials'],
-  revalidate: 300,
+  revalidate: false,
 });
 
 export function getCmsApprovedTestimonials(draft = false): Promise<Testimonial[]> {

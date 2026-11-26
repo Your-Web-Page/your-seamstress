@@ -4,11 +4,11 @@ import { resolveImageUrl, type PayloadMediaObject } from '@/lib/media';
 import { getBaseUrl } from '@/lib/seo';
 
 /**
- * Prerendered at build time, then revalidated hourly or whenever CMS content
- * changes (the collection hooks call revalidatePath('/sitemap.xml')).
+ * Prerendered at build time, then refreshed only when CMS content changes or
+ * a new deployment replaces the build (the collection hooks invalidate it).
  */
 export const dynamic = 'force-static';
-export const revalidate = 3600;
+export const revalidate = false;
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 

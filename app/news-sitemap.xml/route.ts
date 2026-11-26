@@ -2,7 +2,8 @@ import { getCmsThreads, getCmsSettings } from '@/lib/cms';
 import { buildNewsSitemap } from '@/lib/news-feed';
 import { getBaseUrl } from '@/lib/seo';
 
-export const revalidate = 900;
+export const dynamic = 'force-static';
+export const revalidate = false;
 
 export async function GET() {
   const base = getBaseUrl();
@@ -13,7 +14,7 @@ export async function GET() {
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=900, s-maxage=900',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
     },
   });
 }

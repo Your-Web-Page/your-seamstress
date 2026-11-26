@@ -21,7 +21,7 @@ async function queryThreads(draft = false): Promise<ThreadEntry[]> {
 
 const getCachedThreads = unstable_cache(queryThreads, ['cms-threads'], {
   tags: ['collection-newsletter'],
-  revalidate: 300,
+  revalidate: false,
 });
 
 export function getCmsThreads(draft = false): Promise<ThreadEntry[]> {
@@ -45,7 +45,7 @@ async function queryThreadBySlug(slug: string, draft = false): Promise<ThreadEnt
 const getCachedThreadBySlug = unstable_cache(
   async (slug: string) => queryThreadBySlug(slug),
   ['cms-thread-item'],
-  { tags: ['collection-newsletter'], revalidate: 300 },
+  { tags: ['collection-newsletter'], revalidate: false },
 );
 
 export function getCmsThreadBySlug(slug: string, draft = false): Promise<ThreadEntry | undefined> {

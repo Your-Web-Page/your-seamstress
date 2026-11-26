@@ -7,6 +7,7 @@ export interface Service {
   slug: string;
   title: string;
   short: string;
+  metaTitle: string;
   metaDescription: string;
   intro: string;
   overview: string[];
@@ -26,10 +27,11 @@ export const SERVICES: Service[] = [
   {
     slug: 'tailoring',
     title: 'Tailoring & Alterations',
+    metaTitle: 'Tailoring and Alterations in Charlottetown | Your Seamstress',
     short:
       'Alterations, special-occasion tailoring and custom clothing, fitted by appointment in Charlottetown.',
     metaDescription:
-      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery. By appointment.',
+      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery, all fitted by appointment.',
     intro:
       'From a hem that finally sits right to a bridal gown built around you, every piece starts with a proper fitting, a clear quote and a pickup date you can plan around.',
     content: [
@@ -92,10 +94,11 @@ export const SERVICES: Service[] = [
   {
     slug: 'custom-sewing',
     title: 'Custom Sewing',
+    metaTitle: 'Custom Sewing in Charlottetown, PEI | Your Seamstress',
     short:
       'Custom sewing made to your measurements, from one-off garments and linings to repairs that need a proper rebuild.',
     metaDescription:
-      'Custom sewing in Charlottetown, PEI: made-to-measure garments, linings, structure and one-off repairs. By appointment at Your Seamstress.',
+      'Custom sewing in Charlottetown, PEI: made-to-measure garments, linings, structure and one-off repairs, all fitted by appointment at Your Seamstress.',
     intro:
       'Some pieces cannot be fixed with a standard alteration. We cut, fit and sew them properly, with the construction and finish worked out around you.',
     content: [
@@ -158,10 +161,11 @@ export const SERVICES: Service[] = [
   {
     slug: 'embroidery',
     title: 'Embroidery',
+    metaTitle: 'Custom Embroidery in Charlottetown | Your Seamstress',
     short:
       'Custom machine embroidery for logos, monograms, gifts and uniforms, with 200+ thread colours and Canada-wide delivery.',
     metaDescription:
-      'Custom embroidery in Charlottetown, PEI: corporate logos, monograms, caps, hoodies and gifts. 200+ colours, Canada-wide shipping and quotes within 48 hours.',
+      'Custom embroidery in Charlottetown, PEI: logos, monograms, caps, hoodies and gifts. Over 200 colours, Canada-wide shipping and quotes in 48 hours.',
     intro:
       'Your logo, name or design stitched cleanly onto the things you actually wear and use, with a quote inside 48 hours and shipping across Canada.',
     content: [

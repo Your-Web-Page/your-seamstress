@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { revalidateTag, revalidatePath } from 'next/cache';
+import { CMS_METADATA_REVALIDATE_PATHS } from '@/lib/cms-cache';
 
 /**
  * POST /api/revalidate-all
@@ -12,15 +13,22 @@ import { revalidateTag, revalidatePath } from 'next/cache';
  *  - Sitemap + redirects
  *  - Layout paths
  *
- * Requires an authenticated Payload session (cookie-based).
+ * Requires either an authenticated Payload session (cookie-based) or the
+ * server-only Payload secret used by scheduled jobs.
  */
 export async function POST(request: NextRequest) {
   try {
     const payload = await getPayload({ config });
 
-    const { user } = await payload.auth({ headers: request.headers });
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const secret = process.env.PAYLOAD_SECRET;
+    const internalRequest =
+      Boolean(secret) && request.headers.get('authorization') === `Bearer ${secret}`;
+
+    if (!internalRequest) {
+      const { user } = await payload.auth({ headers: request.headers });
+      if (!user) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      }
     }
 
     const collectionSlugs = payload.config.collections.map((c) => c.slug);
@@ -37,7 +45,9 @@ export async function POST(request: NextRequest) {
     revalidateTag('redirects', { expire: 0 });
 
     revalidatePath('/', 'layout');
-    revalidatePath('/sitemap.xml');
+    for (const path of CMS_METADATA_REVALIDATE_PATHS) {
+      revalidatePath(path);
+    }
 
     return NextResponse.json({
       ok: true,
