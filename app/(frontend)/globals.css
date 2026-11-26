@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
+@import "tw-animate-css";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 /* Only the UI primitives imported by the app need generated utilities.

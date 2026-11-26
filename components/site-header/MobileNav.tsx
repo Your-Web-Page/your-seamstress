@@ -40,7 +40,7 @@ export function MobileNav({
               </SheetTrigger>
               <SheetContent
                 side="bottom"
-                className="max-h-[min(86vh,44rem)] gap-0 overflow-hidden rounded-[2rem] border border-border/80 bg-background/95 p-0 text-foreground shadow-[0_30px_90px_-25px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+                className="max-h-[min(86vh,44rem)] gap-0 overflow-hidden rounded-[2rem] border border-border/80 bg-background/95 p-0 text-foreground shadow-[0_30px_90px_-25px_rgba(0,0,0,0.7)] backdrop-blur-xl data-open:duration-400 data-closed:duration-300 motion-reduce:animate-none motion-reduce:transition-none"
                 style={{
                   left: 'max(0.75rem, calc((100vw - 34rem) / 2))',
                   right: 'max(0.75rem, calc((100vw - 34rem) / 2))',
