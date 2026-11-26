@@ -79,6 +79,18 @@ const FORM_DEFINITIONS = [
       { name: 'phone', label: 'Phone (optional)', blockType: 'text', required: false, width: 50 },
       { name: 'type', label: 'What can we help with?', blockType: 'select', required: true, width: 50, options: [{ label: 'Alterations', value: 'Alterations' }, { label: 'Special occasion', value: 'Special occasion' }, { label: 'Custom sewing', value: 'Custom sewing' }, { label: 'Embroidery', value: 'Embroidery' }, { label: 'Upholstery', value: 'Upholstery' }, { label: 'Not sure yet', value: 'Not sure yet' }] },
       { name: 'message', label: 'Message', blockType: 'textarea', required: true, width: 100 },
+      {
+        name: 'references',
+        label: 'Reference photos (optional)',
+        blockType: 'upload',
+        uploadCollection: 'form-uploads',
+        mimeTypes: [{ mimeType: 'image/*' }, { mimeType: 'application/pdf' }],
+        maxFileSize: 10 * 1024 * 1024,
+        maxFiles: 3,
+        multiple: true,
+        required: false,
+        width: 100,
+      },
     ],
   },
 ];

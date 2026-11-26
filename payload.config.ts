@@ -17,6 +17,7 @@ import { createMediaStoragePlugin } from './payload/plugins/mediaStorage';
 import { createSearchPlugin } from './payload/plugins/search';
 import { createSeoPlugin } from './payload/plugins/seo';
 import { Faqs } from './payload/collections/Faqs';
+import { FormUploads } from './payload/collections/FormUploads';
 import { Media } from './payload/collections/Media';
 import { Newsletter } from './payload/collections/Newsletter';
 import { NewsletterCategories } from './payload/collections/NewsletterCategories';
@@ -92,6 +93,7 @@ export default buildConfig({
     Subscribers,
     Faqs,
     Testimonials,
+    FormUploads,
     Media,
     Users,
   ],

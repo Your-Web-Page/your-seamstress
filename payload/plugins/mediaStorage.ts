@@ -7,6 +7,7 @@ export function createMediaStoragePlugin(): Plugin {
     bucket: requireEnv('S3_BUCKET'),
     collections: {
       media: { prefix: 'media' },
+      'form-uploads': { prefix: 'form-uploads' },
     },
     config: {
       credentials: {

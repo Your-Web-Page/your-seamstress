@@ -69,6 +69,16 @@ services:
         policy="{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadImages\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::$$S3_BUCKET/*\"}]}"
         aws --endpoint-url http://silo:9000 s3api put-bucket-policy --bucket "$$S3_BUCKET" --policy "$$policy"
 
+  # ClamAV daemon for scanning public form uploads
+  clamav:
+    image: clamav/clamav:stable
+    container_name: your-seamstress-clamav
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3310:3310"
+    volumes:
+      - ys_clamav_data:/var/lib/clamav
+
   # Local catch-all SMTP inbox (web UI: http://localhost:8025)
   mailpit:
     image: axllent/mailpit:latest
@@ -83,4 +93,7 @@ volumes:
     driver: local
 
   ys_silo_data:
+    driver: local
+
+  ys_clamav_data:
     driver: local

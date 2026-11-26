@@ -33,6 +33,7 @@ no code changes and no separate CMS deployment.
 - Next.js 16 (App Router, React 19, ISR) with Tailwind CSS
 - Payload 4 on MongoDB, with Lexical rich text, drafts, versions, and live preview
 - S3-compatible media storage with Sharp image variants
+- ClamAV virus scanning for form uploads
 - Nodemailer and Resend adapters for transactional email
 - A Docker image published to GitHub Container Registry and deployed by Dokploy
 
@@ -56,8 +57,8 @@ to enable or exit preview mode.
 **Prerequisites:** Node.js 24.22.3 or newer, pnpm, and Docker Compose.
 
 1. If `.env` does not exist, copy `.env.example` to `.env`; otherwise merge its required values into your existing file.
-2. Start MongoDB, Silo, and the local Mailpit inbox:
-   `docker compose -f docker-compose.dev.yml up -d mongodb silo-s3-init mailpit`
+2. Start MongoDB, Silo, ClamAV, and the local Mailpit inbox:
+   `docker compose -f docker-compose.dev.yml up -d mongodb silo-s3-init clamav mailpit`
 3. Install dependencies:
    `pnpm install`
 4. Start the development server:
@@ -71,9 +72,12 @@ All outgoing local email is captured by Mailpit at `http://localhost:8026`; no r
 MongoDB is the only supported Payload database. Local development uses the
 single-node replica set in `docker-compose.dev.yml`; production uses the
 MongoDB connection string configured in `DATABASE_URI`. Payload media files
-are stored in the S3-compatible bucket configured by `S3_BUCKET`. Local
-development uses Silo at `http://localhost:9002`; its console is available at
-`http://localhost:9003`.
+are stored in the S3-compatible bucket configured by `S3_BUCKET`. Form uploads
+use the same bucket under the `form-uploads/` path and are scanned by ClamAV
+before they are stored. Each upload field in the form builder has a **Maximum
+files** setting, which is enforced by both the public form and the submission
+API. Local development uses Silo at `http://localhost:9002`; its console is
+available at `http://localhost:9003`.
 
 The Payload admin includes a shared Media collection. Upload an image there,
 then select it in the Image field on a service, project, or thread. Those
@@ -89,6 +93,11 @@ SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
 variables. The runtime image uses Next.js standalone output, packaging only
 traced runtime dependencies and required assets to reduce registry upload size.
+It also includes ClamAV and starts clamd on `127.0.0.1:3310` before the app, so
+the image works without a separate ClamAV container or Compose file. ClamAV
+signatures are downloaded during the image build; if they are unavailable then,
+the entrypoint downloads them on first start. Set `CLAMAV_EMBEDDED=false` and
+point `CLAMAV_HOST`/`CLAMAV_PORT` at an external clamd to use that instead.
 
 See [CHANGELOG.md](./CHANGELOG.md) for notable changes. To publish a release,
 update the changelog and push a `vMAJOR.MINOR.PATCH` tag. The release workflow
@@ -106,7 +115,19 @@ and `[DB_PORT]` placeholders, and set `TUNNEL_TARGET_PORT_NETWORK` to
 `container,port,docker-network`. In Dokploy, configure the actual internal
 MongoDB URI (without placeholders) and the S3 settings. `S3_ENDPOINT` must be
 reachable by both the app server and visitors’ browsers, and the bucket must
-allow public reads for the site’s public images.
+allow public reads for the site’s public images. The image starts its own ClamAV
+daemon, so `CLAMAV_HOST` and `CLAMAV_PORT` are not required. If you prefer an
+external scanner, set `CLAMAV_EMBEDDED=false` and point those variables at it;
+form uploads fail closed if the scanner is unavailable.
+
+For a Compose deployment, copy `.env.production.example` to `.env.production`,
+fill in the values, and run:
+
+`docker compose -f docker-compose.prod.yml up -d`
+
+That file pulls `ghcr.io/abdulmalik813/your-seamstress:latest` and does not need
+a separate ClamAV service. Authenticate Docker to GHCR first if the package is
+private. Edit the Compose port mapping if port 3001 is already in use.
 
 ## Build
 

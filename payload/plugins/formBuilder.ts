@@ -1,16 +1,63 @@
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder';
-import type { Field } from 'payload';
+import { APIError, type CollectionBeforeValidateHook, type Field } from 'payload';
 import { formEmailService } from '@/lib/email/FormEmailService';
+
+type MutableBlock = {
+  fields?: MutableField[];
+  slug?: string;
+  [key: string]: unknown;
+};
 
 type MutableField = {
   admin?: Record<string, unknown>;
+  blocks?: MutableBlock[];
   fields?: MutableField[];
   name?: string;
   [key: string]: unknown;
 };
 
+type UploadFormField = {
+  blockType?: string;
+  label?: string;
+  maxFiles?: number | null;
+  multiple?: boolean;
+  name?: string;
+};
+
 const emailsDescription =
   "Send custom emails when the form submits. Use comma separated lists to send the same email to multiple recipients. To reference a value from this form, wrap that field's name with double curly brackets, i.e. {{firstName}}. Handlebars expressions are supported.";
+
+function extendUploadField(field: MutableField): MutableField {
+  if (field.name !== 'fields' || !Array.isArray(field.blocks)) return field;
+
+  return {
+    ...field,
+    blocks: field.blocks.map((block) => {
+      if (block.slug !== 'upload') return block;
+      if (block.fields?.some((child) => child.name === 'maxFiles')) return block;
+
+      return {
+        ...block,
+        fields: [
+          ...(block.fields ?? []),
+          {
+            name: 'maxFiles',
+            type: 'number',
+            label: 'Maximum files',
+            defaultValue: 3,
+            min: 1,
+            admin: {
+              description: 'Maximum number of files allowed for this field.',
+              condition: (_: unknown, siblingData: { multiple?: boolean }) =>
+                Boolean(siblingData?.multiple),
+              width: '50%',
+            },
+          },
+        ],
+      };
+    }),
+  };
+}
 
 function extendEmailsField(field: MutableField): MutableField {
   if (field.name !== 'emails') return field;
@@ -55,17 +102,60 @@ function extendEmailsField(field: MutableField): MutableField {
   };
 }
 
+const validateUploadCount: CollectionBeforeValidateHook = async ({ data, req }) => {
+  const formRef = data?.form;
+  const formId = typeof formRef === 'string' ? formRef : formRef?.id;
+  if (!formId) return data;
+
+  let form: { fields?: UploadFormField[] | null };
+  try {
+    form = (await req.payload.findByID({
+      collection: 'forms',
+      id: formId,
+      depth: 0,
+      overrideAccess: true,
+      req,
+    })) as { fields?: UploadFormField[] | null };
+  } catch {
+    return data;
+  }
+
+  const files = req.files ?? {};
+  for (const field of form.fields ?? []) {
+    if (field.blockType !== 'upload' || !field.name) continue;
+
+    const value = files[field.name];
+    const count = Array.isArray(value) ? value.length : value ? 1 : 0;
+    const configured = Number(field.maxFiles);
+    const limit = !field.multiple
+      ? 1
+      : Number.isFinite(configured) && configured >= 1
+        ? configured
+        : 3;
+
+    if (count > limit) {
+      throw new APIError(
+        `${field.label || field.name} allows up to ${limit} ${limit === 1 ? 'file' : 'files'}.`,
+        400,
+      );
+    }
+  }
+
+  return data;
+};
+
 export function createFormBuilderPlugin() {
   return formBuilderPlugin({
     defaultToEmail: process.env.EMAIL_TO,
     redirectRelationships: ['pages'],
+    uploadCollections: ['form-uploads'],
     fields: {
       payment: false,
       state: false,
       country: true,
       date: true,
       time: true,
-      upload: false,
+      upload: true,
     },
     formSubmissionOverrides: {
       access: {
@@ -74,11 +164,16 @@ export function createFormBuilderPlugin() {
         update: ({ req }) => Boolean(req.user),
         delete: ({ req }) => Boolean(req.user),
       },
+      hooks: {
+        beforeValidate: [validateUploadCount],
+      },
     },
     beforeEmail: (emails, params) => formEmailService.build(emails, params),
     formOverrides: {
       fields: ({ defaultFields }) =>
-        (defaultFields as unknown as MutableField[]).map(extendEmailsField) as unknown as Field[],
+        (defaultFields as unknown as MutableField[])
+          .map(extendUploadField)
+          .map(extendEmailsField) as unknown as Field[],
     },
   });
 }

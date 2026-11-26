@@ -99,16 +99,17 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_2233B3E7".
+ * via the `definition` "LexicalNodes_5AA0DAFD".
  */
-export type LexicalNodes_2233B3E7 =
+export type LexicalNodes_5AA0DAFD =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_2233B3E7>
+  | SerializedParagraphNode<LexicalNodes_5AA0DAFD>
   | SerializedHorizontalRuleNode
+  | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_2233B3E7>
+  | SerializedQuoteNode<LexicalNodes_5AA0DAFD>
   | SerializedRelationshipNode<
       | 'pages'
       | 'services'
@@ -126,29 +127,30 @@ export type LexicalNodes_2233B3E7 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_2233B3E7, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_2233B3E7, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_2233B3E7>
-  | SerializedListItemNode<LexicalNodes_2233B3E7>
-  | SerializedHeadingNode<LexicalNodes_2233B3E7>;
+  | SerializedAutoLinkNode<LexicalNodes_5AA0DAFD, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_5AA0DAFD, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_5AA0DAFD>
+  | SerializedListItemNode<LexicalNodes_5AA0DAFD>
+  | SerializedHeadingNode<LexicalNodes_5AA0DAFD>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_1DBA53E0".
+ * via the `definition` "LexicalNodes_2BB88722".
  */
-export type LexicalNodes_1DBA53E0 =
+export type LexicalNodes_2BB88722 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_1DBA53E0>
+  | SerializedParagraphNode<LexicalNodes_2BB88722>
   | SerializedBlockNode<ThreadMediaBlock | ThreadLinkBlock>
+  | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media', LexicalUploadFields_EDEBC1E9>
-  | SerializedAutoLinkNode<LexicalNodes_1DBA53E0, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_1DBA53E0, LexicalLinkFields>
+  | SerializedAutoLinkNode<LexicalNodes_2BB88722, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_2BB88722, LexicalLinkFields>
   | SerializedHorizontalRuleNode
-  | SerializedQuoteNode<LexicalNodes_1DBA53E0>
-  | SerializedListNode<LexicalNodes_1DBA53E0>
-  | SerializedListItemNode<LexicalNodes_1DBA53E0>
-  | SerializedHeadingNode<LexicalNodes_1DBA53E0, 'h2' | 'h3' | 'h4'>;
+  | SerializedQuoteNode<LexicalNodes_2BB88722>
+  | SerializedListNode<LexicalNodes_2BB88722>
+  | SerializedListItemNode<LexicalNodes_2BB88722>
+  | SerializedHeadingNode<LexicalNodes_2BB88722, 'h2' | 'h3' | 'h4'>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -176,6 +178,7 @@ export interface Config {
     subscribers: Subscriber;
     faqs: Faq;
     testimonials: Testimonial;
+    'form-uploads': FormUpload;
     media: Media;
     users: User;
     redirects: Redirect;
@@ -199,6 +202,7 @@ export interface Config {
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -385,7 +389,7 @@ export interface Service {
   /**
    * Long-form detail for this service. Supports links, lists, headings and images from the media library.
    */
-  content?: LexicalRichText<LexicalNodes_2233B3E7> | null;
+  content?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
   overview: {
     text: string;
     id?: string | null;
@@ -679,7 +683,7 @@ export interface Newsletter {
   publishDate: string;
   isoDate: string;
   readTime: number;
-  content: LexicalRichText<LexicalNodes_1DBA53E0>;
+  content: LexicalRichText<LexicalNodes_2BB88722>;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -729,7 +733,7 @@ export interface NewsletterCategory {
 export interface ContentBlock {
   eyebrow?: string | null;
   heading?: string | null;
-  content?: LexicalRichText<LexicalNodes_2233B3E7> | null;
+  content?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -864,7 +868,7 @@ export interface FormBlock {
   form: string | Form;
   eyebrow?: string | null;
   heading?: string | null;
-  description?: LexicalRichText<LexicalNodes_2233B3E7> | null;
+  description?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -876,10 +880,10 @@ export interface FormBlock {
 export interface Form {
   id: string;
   title: string;
-  fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Date)[] | null;
+  fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_2233B3E7>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_5AA0DAFD>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -900,7 +904,7 @@ export interface Form {
         emailFrom?: string | null;
         subject: string;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_2233B3E7> | null;
+        message?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -961,7 +965,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_2233B3E7> | null;
+  message?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1029,6 +1033,32 @@ export interface Textarea {
   id?: string | null;
   blockName?: string | null;
   blockType: 'textarea';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Upload".
+ */
+export interface Upload {
+  name: string;
+  label?: string | null;
+  uploadCollection: 'form-uploads';
+  mimeTypes?:
+    | {
+        mimeType: string;
+        id?: string | null;
+      }[]
+    | null;
+  width?: number | null;
+  maxFileSize?: number | null;
+  required?: boolean | null;
+  multiple?: boolean | null;
+  /**
+   * Maximum number of files allowed for this field.
+   */
+  maxFiles?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'upload';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1151,6 +1181,49 @@ export interface Testimonial {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Files uploaded through public forms. These are kept separate from the media library.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-uploads".
+ */
+export interface FormUpload {
+  id: string;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  _stored?: boolean | null;
+  _transforms?: UploadTransforms;
+  original?: {
+    filename?: string | null;
+    url?: string | null;
+    mimeType?: string | null;
+    filesize?: number | null;
+    width?: number | null;
+    height?: number | null;
+    prefix?: string | null;
+    _objectKey?: string | null;
+    _stored?: boolean | null;
+  };
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
@@ -1237,6 +1310,16 @@ export interface FormSubmission {
     | {
         field: string;
         value: string;
+        id?: string | null;
+      }[]
+    | null;
+  submissionUploads?:
+    | {
+        field: string;
+        value: {
+          relationTo: 'form-uploads';
+          value: string | FormUpload;
+        }[];
         id?: string | null;
       }[]
     | null;
@@ -1416,6 +1499,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonials';
         value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'form-uploads';
+        value: string | FormUpload;
       } | null)
     | ({
         relationTo: 'media';
@@ -1886,6 +1973,42 @@ export interface TestimonialsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-uploads_select".
+ */
+export interface FormUploadsSelect<T extends boolean = true> {
+  prefix?: T;
+  _objectKey?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  _stored?: T;
+  _transforms?: T;
+  original?:
+    | T
+    | {
+        filename?: T;
+        url?: T;
+        mimeType?: T;
+        filesize?: T;
+        width?: T;
+        height?: T;
+        prefix?: T;
+        _objectKey?: T;
+        _stored?: T;
+      };
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -2187,6 +2310,26 @@ export interface FormsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        upload?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              uploadCollection?: T;
+              mimeTypes?:
+                | T
+                | {
+                    mimeType?: T;
+                    id?: T;
+                  };
+              width?: T;
+              maxFileSize?: T;
+              required?: T;
+              multiple?: T;
+              maxFiles?: T;
+              id?: T;
+              blockName?: T;
+            };
         date?:
           | T
           | {
@@ -2235,6 +2378,13 @@ export interface FormsSelect<T extends boolean = true> {
 export interface FormSubmissionsSelect<T extends boolean = true> {
   form?: T;
   submissionData?:
+    | T
+    | {
+        field?: T;
+        value?: T;
+        id?: T;
+      };
+  submissionUploads?:
     | T
     | {
         field?: T;
@@ -2781,6 +2931,7 @@ export interface CollectionQueryWidget {
       | 'subscribers'
       | 'faqs'
       | 'testimonials'
+      | 'form-uploads'
       | 'media'
       | 'users'
       | 'redirects'
@@ -2818,6 +2969,7 @@ export interface ActivityWidget {
           | 'subscribers'
           | 'faqs'
           | 'testimonials'
+          | 'form-uploads'
           | 'media'
           | 'users'
           | 'redirects'
@@ -2835,7 +2987,7 @@ export interface ActivityWidget {
  */
 export interface UploadDropzoneWidget {
   data?: {
-    excludedCollections?: 'media'[] | null;
+    excludedCollections?: ('form-uploads' | 'media')[] | null;
   };
   width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

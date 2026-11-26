@@ -12,6 +12,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { FileUpload } from '@/components/ui/file-upload';
 import {
   Select,
   SelectContent,
@@ -33,27 +34,46 @@ export function PayloadForm({ form }: PayloadFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [filesByField, setFilesByField] = useState<Record<string, File[]>>({});
   const fields = Array.isArray(form.fields) ? form.fields : [];
   const inputFields = fields.filter((field: any) => field.blockType !== 'message');
+  const uploadFields = inputFields.filter((field: any) => field.blockType === 'upload');
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
+
+    const missingUpload = uploadFields.find(
+      (field: any) => field.required && !(filesByField[field.name]?.length),
+    );
+    if (missingUpload) {
+      setError(`${missingUpload.label || missingUpload.name} is required.`);
+      return;
+    }
+
     setSubmitting(true);
 
     const data = new FormData(event.currentTarget);
-    const submissionData = inputFields.map((field: any) => ({
-      field: field.name,
-      value: field.blockType === 'checkbox'
-        ? data.getAll(field.name).length > 0
-        : String(data.get(field.name) || ''),
-    }));
+    const submissionData = inputFields
+      .filter((field: any) => field.blockType !== 'upload')
+      .map((field: any) => ({
+        field: field.name,
+        value: field.blockType === 'checkbox'
+          ? data.getAll(field.name).length > 0
+          : String(data.get(field.name) || ''),
+      }));
+    const body = new FormData();
+    body.append('_payload', JSON.stringify({ form: form.id, submissionData }));
+    for (const field of uploadFields) {
+      for (const file of filesByField[field.name] ?? []) {
+        body.append(field.name, file);
+      }
+    }
 
     try {
       const response = await fetch('/api/form-submissions', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ form: form.id, submissionData }),
+        body,
       });
       if (!response.ok) throw new Error('Submission failed');
       setSubmitted(true);
@@ -91,6 +111,33 @@ export function PayloadForm({ form }: PayloadFormProps) {
             const label = field.label || field.name;
             const fieldClass = Number(field.width || 100) > 50 ? 'md:col-span-2' : 'md:col-span-1';
             const id = `form-${field.id || field.name}`;
+
+            if (field.blockType === 'upload') {
+              const accept = Array.isArray(field.mimeTypes)
+                ? field.mimeTypes.map((mime: any) => mime.mimeType).filter(Boolean).join(',')
+                : undefined;
+
+              return (
+                <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+                  <FieldLabel className={labelClass} htmlFor={id}>{label}</FieldLabel>
+                  <FileUpload
+                    accept={accept}
+                    disabled={submitting}
+                    files={filesByField[field.name] ?? []}
+                    id={id}
+                    label={label}
+                    maxFileSize={Number(field.maxFileSize) || undefined}
+                    maxFiles={Number(field.maxFiles) || undefined}
+                    multiple={Boolean(field.multiple)}
+                    onFilesChange={(files) => setFilesByField((current) => ({
+                      ...current,
+                      [field.name]: files,
+                    }))}
+                    required={Boolean(field.required)}
+                  />
+                </Field>
+              );
+            }
 
             if (field.blockType === 'select') {
               return (

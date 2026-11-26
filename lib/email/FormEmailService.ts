@@ -1,7 +1,9 @@
 import type { FormattedEmail } from '@payloadcms/plugin-form-builder/types';
 import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html';
 import Handlebars from 'handlebars';
-import type { Payload } from 'payload';
+import { readFile } from 'node:fs/promises';
+import { basename } from 'node:path';
+import type { Payload, PayloadRequest } from 'payload';
 
 type SubmissionField = { field: string; value: unknown };
 
@@ -17,12 +19,46 @@ type FormEmailConfig = {
   subject?: string | null;
 };
 
+type UploadedFile = {
+  data?: Buffer;
+  mimetype?: string;
+  name?: string;
+  tempFilePath?: string;
+};
+
+type UploadReference = {
+  relationTo?: string;
+  value?: string | number | { id?: string | number };
+};
+
+type FormSubmission = {
+  id?: number | string;
+  submissionUploads?: Array<{
+    field?: string;
+    value?: UploadReference | UploadReference[];
+  }>;
+};
+
 type FormEmailHookArgs = {
   data?: {
     form?: string | { id?: string };
     submissionData?: SubmissionField[];
   };
-  req?: { payload?: Payload };
+  doc?: FormSubmission;
+  req?: Partial<PayloadRequest> & {
+    files?: Record<string, UploadedFile | UploadedFile[]>;
+    payload?: Payload;
+  };
+};
+
+type FormattedAttachment = {
+  content: Buffer;
+  contentType?: string;
+  filename: string;
+};
+
+type EmailWithAttachments = FormattedEmail & {
+  attachments?: FormattedAttachment[];
 };
 
 Handlebars.registerHelper('now', () =>
@@ -54,7 +90,7 @@ function renderTemplate(template: string, fields: SubmissionField[]): string {
 
 export class FormEmailService {
   async build(emailsToSend: FormattedEmail[], params: unknown): Promise<FormattedEmail[]> {
-    const { data, req } = (params ?? {}) as FormEmailHookArgs;
+    const { data, doc, req } = (params ?? {}) as FormEmailHookArgs;
     const formRef = data?.form;
     const formId = typeof formRef === 'string' ? formRef : formRef?.id;
 
@@ -73,9 +109,158 @@ export class FormEmailService {
     }
 
     const fields = data?.submissionData ?? [];
-    const emails = (form.emails ?? []).map((config) => this.render(config, fields));
+    const requestAttachments = await this.attachmentsFromRequest(req);
+    const attachments = requestAttachments.length
+      ? requestAttachments
+      : await this.attachmentsFromSubmission({ doc, req, submissionId: doc?.id });
+    const submitterEmail = String(
+      fields.find(({ field }) => field === 'email')?.value ?? '',
+    ).trim().toLowerCase();
+    const emails = (form.emails ?? []).map((config) => {
+      const email: EmailWithAttachments = this.render(config, fields);
+      const isSubmitter = submitterEmail
+        ? email.to.toLowerCase().includes(submitterEmail)
+        : false;
 
-    return emails.length ? emails : emailsToSend;
+      return attachments.length && !isSubmitter
+        ? { ...email, attachments }
+        : email;
+    });
+
+    return emails.length ? (emails as FormattedEmail[]) : emailsToSend;
+  }
+
+  private async attachmentsFromSubmission({
+    doc,
+    req,
+    submissionId,
+  }: {
+    doc?: FormSubmission;
+    req?: FormEmailHookArgs['req'];
+    submissionId?: FormSubmission['id'];
+  }): Promise<FormattedAttachment[]> {
+    const payload = req?.payload;
+    if (!payload || !submissionId) return [];
+
+    let submissionUploads = doc?.submissionUploads;
+    if (!submissionUploads?.length) {
+      try {
+        const submission = (await payload.findByID({
+          collection: 'form-submissions',
+          id: submissionId,
+          depth: 0,
+          overrideAccess: true,
+        })) as FormSubmission;
+        submissionUploads = submission.submissionUploads;
+      } catch {
+        return [];
+      }
+    }
+
+    if (!submissionUploads?.length) return [];
+
+    const ids = new Set<string>();
+    for (const field of submissionUploads) {
+      const refs = Array.isArray(field.value) ? field.value : [field.value];
+      for (const ref of refs) {
+        if (
+          ref &&
+          typeof ref === 'object' &&
+          ref.relationTo &&
+          ref.relationTo !== 'form-uploads'
+        ) {
+          continue;
+        }
+
+        const rawValue = ref && typeof ref === 'object' ? ref.value : ref;
+        const id =
+          rawValue && typeof rawValue === 'object' ? rawValue.id : rawValue;
+        if (id !== undefined && id !== null) ids.add(String(id));
+      }
+    }
+
+    const collection = payload.collections['form-uploads'];
+    const handler =
+      collection && typeof collection.config.upload === 'object'
+        ? collection.config.upload.handlers?.[0]
+        : undefined;
+    if (!handler) return [];
+
+    const attachments = await Promise.all(
+      [...ids].map(async (id): Promise<FormattedAttachment | null> => {
+        try {
+          const upload = await payload.findByID({
+            collection: 'form-uploads',
+            id,
+            depth: 0,
+            overrideAccess: true,
+          });
+          if (!('filename' in upload) || !upload.filename) return null;
+
+          const response = await handler(req as PayloadRequest, {
+            doc: upload,
+            headers: new Headers(),
+            params: {
+              collection: 'form-uploads',
+              filename: upload.filename,
+              isOriginal: true,
+              operation: 'read',
+            },
+          });
+          if (!response?.ok) return null;
+
+          const content = Buffer.from(await response.arrayBuffer());
+          if (!content.length) return null;
+
+          return {
+            content,
+            contentType: upload.mimeType || undefined,
+            filename: basename(upload.filename),
+          };
+        } catch {
+          return null;
+        }
+      }),
+    );
+
+    return attachments.filter((attachment): attachment is FormattedAttachment =>
+      Boolean(attachment),
+    );
+  }
+
+  private async attachmentsFromRequest(
+    req?: FormEmailHookArgs['req'],
+  ): Promise<FormattedAttachment[]> {
+    const files = Object.values(req?.files ?? {}).flatMap((file) =>
+      Array.isArray(file) ? file : [file],
+    );
+
+    const attachments = await Promise.all(
+      files.map(async (file): Promise<FormattedAttachment | null> => {
+        if (!file?.name) return null;
+
+        let content = file.data;
+        if ((!content || content.length === 0) && file.tempFilePath) {
+          try {
+            content = await readFile(file.tempFilePath);
+          } catch {
+            return null;
+          }
+        }
+
+        if (!content?.length) return null;
+
+        return {
+          content,
+          contentType: file.mimetype,
+          filename: basename(file.name),
+        };
+      }),
+    );
+
+    return attachments.filter((attachment): attachment is FormattedAttachment =>
+      Boolean(attachment),
+    );
   }
 
   private render(config: FormEmailConfig, fields: SubmissionField[]): FormattedEmail {

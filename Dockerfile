@@ -96,9 +96,31 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME="0.0.0.0"
 ENV PORT=3001
 
+# The runtime image is self-contained: clamd runs on loopback and the app
+# reaches it at the default host/port. Set CLAMAV_EMBEDDED=false to use an
+# external scanner instead.
+ENV CLAMAV_EMBEDDED=true
+ENV CLAMAV_HOST=127.0.0.1
+ENV CLAMAV_PORT=3310
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      ca-certificates \
+      clamav-daemon \
+      clamav-freshclam \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /run/clamav /var/lib/clamav /var/log/clamav \
+    && (freshclam --stdout || echo "ClamAV signatures will be downloaded at container startup.") \
+    && chmod -R a+rX /var/lib/clamav
+
+COPY docker/clamd.conf /etc/clamav/clamd.conf
+COPY docker/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 
 EXPOSE 3001
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["node", "server.js"]

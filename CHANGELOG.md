@@ -6,7 +6,11 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Added optional reference-photo and PDF uploads to the Contact form, with a configurable per-field file limit, ClamAV scanning before storage, and attachments on the shop notification email.
+- Bundled ClamAV into the runtime Docker image so form uploads can be scanned without a separate ClamAV service.
+- Added a GHCR-backed production Compose file and production environment template.
 
 ## [2026.11.26.1] - 2026-11-26
 
