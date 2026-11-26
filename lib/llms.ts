@@ -36,7 +36,7 @@ export async function buildLlmsTxt(): Promise<string> {
     getCmsNewsletters(),
   ]);
 
-  const brand = clean(settings?.brand) || 'Your Web Page';
+  const brand = clean(settings?.brand) || 'Your Seamstress';
   const description = clean(settings?.meta?.description);
   const city = clean(settings?.location?.city);
   const province = clean(settings?.location?.province);
@@ -82,7 +82,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
   const latest = [...newsletters].slice(0, 20);
   if (latest.length) {
-    lines.push('## Latest newsletters', '');
+    lines.push('## Latest from The Thread', '');
     for (const item of latest) {
       const date = new Date(item.isoDate);
       const when = Number.isNaN(date.getTime())
@@ -100,7 +100,7 @@ export async function buildLlmsTxt(): Promise<string> {
   }
 
   const pageNotes: Record<string, string> = {
-    about: 'The studio, the people and how we work.',
+    about: 'The workroom, the people and how we work.',
     services: 'Design, development, ecommerce, custom software and care plans.',
     'our-work': 'Selected websites, online stores and software.',
     process: 'How projects run from first call to launch.',
@@ -110,7 +110,7 @@ export async function buildLlmsTxt(): Promise<string> {
     contact: 'Start a project or ask a question.',
     privacy: 'Privacy policy.',
     terms: 'Terms of service.',
-    newsletters: 'Every published newsletter, newest first.',
+    newsletters: 'Every issue of The Thread, newest first.',
   };
 
   const listed = (pages as any[])
@@ -133,7 +133,7 @@ export async function buildLlmsTxt(): Promise<string> {
     '',
     entry('Sitemap', `${base}/sitemap.xml`, 'every indexable URL'),
     entry('News sitemap', `${base}/news-sitemap.xml`, 'articles from the last 48 hours'),
-    entry('RSS feed', `${base}/feed.xml`, 'latest newsletters'),
+    entry('RSS feed', `${base}/feed.xml`, 'latest from The Thread'),
     '',
   );
 

@@ -50,7 +50,7 @@ export function HeroCard({ className = '' }: { className?: string }) {
             aria-hidden="true"
           />
           <div
-            className="absolute bottom-[13%] left-[12%] h-[44%] w-[68%] border border-white/40 bg-card/65"
+            className="absolute bottom-[13%] left-[12%] h-[44%] w-[68%] border border-foreground/40 bg-card/65"
             aria-hidden="true"
           />
           <div className="absolute bottom-[22%] left-[21%] grid gap-[clamp(0.25rem,1.2cqw,0.5rem)]" aria-hidden="true">

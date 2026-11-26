@@ -1,6 +1,7 @@
 import type { Payload } from 'payload';
 import type { Newsletter, Setting } from '@/payload-types';
 import { getSocialLinks } from '@/data/company';
+import { EMAIL_FONT_STYLE, emailWordmarkHtml } from '@/lib/email/brand';
 import { escapeHtml, safeUrl } from './html';
 import { renderNewsletterContent } from './content';
 
@@ -22,7 +23,6 @@ type NewsletterEmailParts = {
   publishDate: string;
   socialHtml: string;
   title: string;
-  wordmark: string;
 };
 
 export class NewsletterEmail {
@@ -66,7 +66,6 @@ export class NewsletterEmail {
       publishDate: escapeHtml(newsletter.publishDate),
       socialHtml,
       title: escapeHtml(newsletter.title),
-      wordmark: escapeHtml(settings.shortMark || settings.brand),
     });
   }
 
@@ -82,24 +81,23 @@ export class NewsletterEmail {
       publishDate,
       socialHtml,
       title,
-      wordmark,
     } = this.parts;
 
     return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>${EMAIL_FONT_STYLE}</head>
 <body style="margin:0;padding:0;background:#f4f4f4;color:#000000;font-family:Arial,Helvetica,sans-serif;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${excerpt}</div>
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f4f4;"><tr><td align="center" style="padding:24px 12px;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #000000;">
-      <tr><td style="padding:24px 30px;border-bottom:1px solid #000000;"><a href="${escapeHtml(base)}" style="display:inline-block;border:1px solid #000000;padding:10px 12px;color:#000000;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;letter-spacing:0.04em;text-decoration:none;">${wordmark}</a></td></tr>
-      <tr><td style="padding:36px 30px 24px;background:#fff7ed;border-bottom:1px solid #000000;">
-        <p style="margin:0 0 14px;color:#9a3412;font-family:Courier New,monospace;font-size:12px;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;">Newsletter${publishDate ? ` &nbsp; / &nbsp; ${publishDate}` : ''}</p>
+      <tr><td align="center" style="padding:22px 30px;border-bottom:1px solid #000000;background:#fce6ef;">${emailWordmarkHtml({ brand, href: escapeHtml(base) })}</td></tr>
+      <tr><td style="padding:36px 30px 24px;background:#fce6ef;border-bottom:1px solid #000000;">
+        <p style="margin:0 0 14px;color:#b11852;font-family:Courier New,monospace;font-size:12px;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;">The Thread${publishDate ? ` &nbsp; / &nbsp; ${publishDate}` : ''}</p>
         <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:36px;line-height:1.12;font-weight:normal;letter-spacing:-0.03em;color:#000000;">${title}</h1>
         <p style="margin:0;color:#262626;font-size:17px;line-height:1.6;">${excerpt}</p>
       </td></tr>
       ${hero ? `<tr><td style="padding:30px 30px 0;">${hero}</td></tr>` : ''}
       <tr><td style="padding:32px 30px;color:#262626;font-size:16px;line-height:1.75;">${contentHtml}
-        <p style="margin:32px 0 0;"><a href="${escapeHtml(articleUrl)}" style="display:inline-block;background:#f97316;color:#000000;font-size:14px;font-weight:bold;text-decoration:none;padding:14px 20px;">Read online &rarr;</a></p>
+        <p style="margin:32px 0 0;"><a href="${escapeHtml(articleUrl)}" style="display:inline-block;background:#b11852;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:14px 20px;">Read online &rarr;</a></p>
       </td></tr>
       <tr><td style="padding:24px 30px;border-top:1px solid #000000;background:#f4f4f4;color:#525252;font-size:13px;line-height:1.6;">
         <p style="margin:0 0 8px;color:#000000;font-weight:bold;">${brand}</p>

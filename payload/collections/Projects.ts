@@ -50,7 +50,7 @@ export const Projects: CollectionConfig = {
       name: 'type',
       type: 'select',
       required: true,
-      options: ['Website', 'Software', 'SaaS'],
+      options: ['Tailoring', 'Embroidery'],
     },
     {
       name: 'tags',

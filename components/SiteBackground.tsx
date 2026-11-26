@@ -7,7 +7,8 @@ interface Particle {
   y: number;
   vx: number;
   vy: number;
-  radius: number;
+  angle: number;
+  length: number;
   colorType: 'primary' | 'signal' | 'ink';
   baseAlpha: number;
 }
@@ -39,7 +40,8 @@ export function SiteBackground() {
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
-        radius: Math.random() * 1.8 + 1.0,
+        angle: Math.random() * Math.PI,
+        length: Math.random() * 4 + 3.5,
         colorType: typeRand < 0.35 ? 'primary' : typeRand < 0.7 ? 'signal' : 'ink',
         baseAlpha: Math.random() * 0.25 + 0.25,
       });
@@ -80,16 +82,17 @@ export function SiteBackground() {
       ctx.clearRect(0, 0, width, height);
 
       const dark = isDarkMode();
-      // High-contrast clean palette: orange accent, white/black signals
+      // Fine thread and stitch palette: blush on burgundy, magenta on blush.
       const colors = {
-        primary: 'rgba(249, 115, 22, ',
-        signal:  dark ? 'rgba(255, 255, 255, ' : 'rgba(0, 0, 0, ',
-        ink:     dark ? 'rgba(180, 180, 180, ' : 'rgba(40, 40, 40, ',
-        line:    dark ? 'rgba(249, 115, 22, ' : 'rgba(249, 115, 22, ',
+        primary: dark ? 'rgba(252, 230, 239, ' : 'rgba(177, 24, 82, ',
+        signal: dark ? 'rgba(243, 191, 211, ' : 'rgba(138, 18, 64, ',
+        ink: dark ? 'rgba(252, 230, 239, ' : 'rgba(177, 24, 82, ',
+        line: dark ? 'rgba(231, 182, 201, ' : 'rgba(177, 24, 82, ',
       };
 
       scrollVelocity *= 0.92;
 
+      ctx.lineCap = 'round';
       const len = particles.length;
       for (let i = 0; i < len; i++) {
         const p = particles[i];
@@ -113,20 +116,24 @@ export function SiteBackground() {
           if (p.y > height + 20) p.y = -20;
         }
 
-        const alphaScale = dark ? 0.75 : 0.45;
-        ctx.fillStyle = `${colors[p.colorType]}${p.baseAlpha * alphaScale})`;
+        const alphaScale = dark ? 0.8 : 0.45;
+        const stitchX = Math.cos(p.angle) * p.length * 0.5;
+        const stitchY = Math.sin(p.angle) * p.length * 0.5;
+        ctx.strokeStyle = `${colors[p.colorType]}${p.baseAlpha * alphaScale})`;
+        ctx.lineWidth = 1.35;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(p.x - stitchX, p.y - stitchY);
+        ctx.lineTo(p.x + stitchX, p.y + stitchY);
+        ctx.stroke();
 
         for (let j = i + 1; j < len; j++) {
           const p2 = particles[j];
           const distSq = (p.x - p2.x) ** 2 + (p.y - p2.y) ** 2;
           const maxDist = 120;
           if (distSq < maxDist * maxDist) {
-            const lineAlpha = (1 - Math.sqrt(distSq) / maxDist) * (dark ? 0.14 : 0.08);
+            const lineAlpha = (1 - Math.sqrt(distSq) / maxDist) * (dark ? 0.12 : 0.08);
             ctx.strokeStyle = `${colors.line}${lineAlpha})`;
-            ctx.lineWidth = 0.85;
+            ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
@@ -134,12 +141,11 @@ export function SiteBackground() {
           }
         }
       }
-
     };
 
-    // The constellation is decoration. Start it on the first real activity so
-    // its frames never compete with hydration, LCP or a performance trace of
-    // the initial page load.
+    // The stitched constellation is decoration. Start it on the first real
+    // activity so its frames never compete with hydration, LCP or a
+    // performance trace of the initial page load.
     let started = false;
     const start = () => {
       if (started) return;
@@ -179,54 +185,106 @@ export function SiteBackground() {
       {/* 0. Clean Base layer */}
       <div className="absolute inset-0 bg-background" />
 
-      {/* ── LIGHT MODE: Soft, restrained orange ambient warmth (not vibrant or washed out) ── */}
+      {/* ── LIGHT MODE: Magenta warmth on pale pink ── */}
       <div
         className="ambient-1 absolute -right-24 -top-32 h-[550px] w-[550px] rounded-full opacity-30 blur-[110px] dark:opacity-0 sm:h-[700px] sm:w-[700px]"
-        style={{ background: 'radial-gradient(circle, #f97316 0%, transparent 68%)' }}
+        style={{ background: 'radial-gradient(circle, #f9c9dd 0%, transparent 68%)' }}
       />
       <div
-        className="ambient-2 absolute -left-20 top-[40%] h-[450px] w-[450px] rounded-full opacity-20 blur-[100px] dark:opacity-0 sm:h-[600px] sm:w-[600px]"
-        style={{ background: 'radial-gradient(circle, #fb923c 0%, transparent 65%)' }}
-      />
-
-      {/* ── DARK MODE: Subtle restrained orange ambient warmth ── */}
-      <div
-        className="ambient-1 absolute -right-20 -top-24 hidden h-[550px] w-[550px] rounded-full blur-[110px] dark:block dark:opacity-25 sm:h-[700px] sm:w-[700px]"
-        style={{ background: 'radial-gradient(circle, #f97316 0%, transparent 68%)' }}
-      />
-      <div
-        className="ambient-2 absolute -left-20 top-[40%] hidden h-[450px] w-[450px] rounded-full blur-[100px] dark:block dark:opacity-15 sm:h-[600px] sm:w-[600px]"
-        style={{ background: 'radial-gradient(circle, #f97316 0%, transparent 65%)' }}
+        className="ambient-2 absolute -left-20 top-[40%] h-[450px] w-[450px] rounded-full opacity-[0.14] blur-[100px] dark:opacity-0 sm:h-[600px] sm:w-[600px]"
+        style={{ background: 'radial-gradient(circle, #b11852 0%, transparent 65%)' }}
       />
 
-      {/* Architectural Micro-Grid (restrained opacity) */}
+      {/* ── DARK MODE: Blush light and deep wine warmth on burgundy ── */}
       <div
-        className="absolute inset-0 opacity-[0.04] dark:opacity-[0.07]"
+        className="ambient-1 absolute -right-20 -top-24 hidden h-[550px] w-[550px] rounded-full blur-[110px] dark:block dark:opacity-20 sm:h-[700px] sm:w-[700px]"
+        style={{ background: 'radial-gradient(circle, #f9c9dd 0%, transparent 68%)' }}
+      />
+      <div
+        className="ambient-2 absolute -left-20 top-[40%] hidden h-[450px] w-[450px] rounded-full blur-[100px] dark:block dark:opacity-40 sm:h-[600px] sm:w-[600px]"
+        style={{ background: 'radial-gradient(circle, #a23b63 0%, transparent 65%)' }}
+      />
+      <div
+        className="ambient-2 absolute -bottom-40 left-[30%] hidden h-[520px] w-[820px] rounded-full blur-[130px] dark:block dark:opacity-20"
+        style={{ background: 'radial-gradient(ellipse, #651631 0%, transparent 68%)' }}
+      />
+
+      {/* Woven fabric texture */}
+      <div
+        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.055]"
         style={{
           backgroundImage: `
-            linear-gradient(to right, currentColor 1px, transparent 1px),
-            linear-gradient(to bottom, currentColor 1px, transparent 1px)
+            repeating-linear-gradient(0deg, transparent 0 9px, currentColor 9px 10px),
+            repeating-linear-gradient(90deg, transparent 0 9px, currentColor 9px 10px)
           `,
-          backgroundSize: '64px 64px',
         }}
       />
 
-      {/* Dot grid */}
-      <div
-        className="absolute inset-0 opacity-[0.08] dark:opacity-[0.12]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
-          backgroundSize: '32px 32px',
-        }}
-      />
+      {/* Tailor's running stitch grid */}
+      <svg
+        className="absolute inset-0 h-full w-full text-foreground opacity-[0.09] dark:opacity-[0.11]"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="site-running-stitch" width="180" height="180" patternUnits="userSpaceOnUse">
+            <path
+              d="M0 90h180M90 0v180"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeDasharray="7 9"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#site-running-stitch)" />
+      </svg>
 
-      {/* Interactive Constellation Canvas */}
+      {/* Loose thread paths */}
+      <svg
+        className="absolute inset-0 h-full w-full text-foreground opacity-[0.05] dark:opacity-[0.075]"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="none"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M-80 690C210 520 430 810 720 650S1150 330 1520 500"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeDasharray="11 10"
+        />
+        <path
+          d="M-60 210C260 330 430 70 720 190S1160 430 1500 300"
+          stroke="currentColor"
+          strokeWidth="0.8"
+          strokeDasharray="2 11"
+        />
+        <path
+          d="M-120 1010C170 820 410 1090 730 900S1210 610 1560 820"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="2 15"
+        />
+        <circle
+          cx="1180"
+          cy="250"
+          r="210"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="1 13"
+        />
+      </svg>
+
+      {/* Selvage edge: the finished edge of a bolt of cloth. */}
+      <div className="absolute inset-y-0 left-0 hidden w-3 border-r border-dashed border-primary/20 lg:block" />
+
+      {/* Interactive thread-and-stitch canvas */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 size-full opacity-80 dark:opacity-90"
       />
 
-      {/* Fine Paper Texture */}
+      {/* Fine fabric grain */}
       <div
         className="absolute inset-0 opacity-[0.02] mix-blend-overlay dark:opacity-[0.03]"
         style={{

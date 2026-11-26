@@ -16,52 +16,118 @@ type PageBlueprint = { slug: string; title: string; layout: any[] };
 
 const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', layout: [
-      { blockType: 'hero', eyebrow: 'Web studio · Based in Charlottetown, Canada', title: 'Websites, software & SaaS.', highlight: 'Built properly.', lead: 'Your Web Page designs and builds websites, online stores and custom software from Charlottetown. You work directly with the people doing the work: fixed scope in writing, clean code, and a phone number that reaches someone on the Island.', primaryLink: { type: 'external', url: '/contact', label: 'Start a project' }, secondaryLink: { type: 'external', url: '/our-work', label: 'See our work' }, facts: [{ text: 'Based in Charlottetown, PEI' }, { text: 'Clients across Canada & worldwide' }, { text: 'Remote-first, in person on the Island' }] },
-      { blockType: 'cardGrid', eyebrow: '01 — Services', heading: 'What we build', source: 'services', limit: 6 },
-      { blockType: 'cardGrid', eyebrow: '02 — Selected work', heading: 'Recent projects', source: 'projects', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: '03 — How we work', heading: 'Four steps, no surprises', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
-      { blockType: 'content', eyebrow: '04 — Local roots, global reach', heading: 'Based in Charlottetown. Working worldwide.', content: { root: { type: 'root', format: '', indent: 0, version: 1, direction: 'ltr', children: [{ type: 'paragraph', version: 1, children: [{ type: 'text', text: 'We know Island businesses inside out, from busy summers to quiet winters. We also work remote-first, with video calls, private previews and clear written updates, so clients anywhere get the same hands-on service.', version: 1 }] }] } }, columns: 'two' },
-      { blockType: 'cardGrid', eyebrow: 'What clients say', heading: 'In their words', source: 'testimonials', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: '05 — Newsletters', heading: 'Useful reading', source: 'newsletter', limit: 3 },
+      { blockType: 'hero', eyebrow: 'Tailoring & embroidery · Charlottetown, PEI', title: 'Your Seamstress', highlight: 'Your Vision, Our Artistry', lead: 'Professional alterations, custom clothing and machine embroidery from a workroom on Beach Grove Road. Eight years of experience, fitted by appointment only.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/our-work', label: 'View our work' }, facts: [{ text: '8+ years of experience' }, { text: '100+ happy customers' }, { text: '5.0 average rating' }, { text: 'Embroidery shipped Canada-wide' }] },
+      { blockType: 'content', eyebrow: 'Update', heading: 'Embroidery orders only, for now.', content: sectionsToLexical([{ paragraphs: ['Sana is taking care of her health and expecting a new arrival, so tailoring and alteration appointments are paused. Embroidery remains open, with quotes within 48 hours and Canada-wide delivery. Tailoring will be back soon.'] }]), columns: 'two' },
+      { blockType: 'cardGrid', eyebrow: '01 — Services', heading: 'Our expertise', source: 'services', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: '02 — Gallery', heading: 'Recent pieces', source: 'projects', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: '03 — How it works', heading: 'Four steps to a perfect fit', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
+      { blockType: 'content', eyebrow: 'By appointment', heading: 'Your time, set aside.', content: sectionsToLexical([{ paragraphs: ['We work by appointment only, 9 AM to 8 PM daily. That means a fitting gets a proper time slot, with room to try the piece on more than once and talk through the details without rushing.', 'Book one to two weeks ahead for special occasions. For custom work or a gown with several fittings, earlier is better — it leaves room for a calm final check before the date.'] }]), columns: 'two' },
+      { blockType: 'cardGrid', eyebrow: 'What customers say', heading: 'In their words', source: 'testimonials', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: '04 — The Thread', heading: 'Notes from the workroom', source: 'newsletter', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'FAQ', heading: 'Quick answers', source: 'faqs', limit: 4 },
-      { blockType: 'cta', eyebrow: 'Start here', title: 'Have a project in mind?', text: 'Tell us what you are building. We will come back with questions, ideas and a clear plan.', primaryLink: { type: 'external', url: '/contact', label: 'Start a project' } },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Ready for your perfect fit?', text: 'Tell us about the piece, the date and how you want it to fit. We will reply with the next available appointment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
     ] },
-  { slug: 'about', title: 'About', layout: [{ blockType: 'hero', eyebrow: 'About', title: 'A Charlottetown web studio', lead: 'A small studio in Charlottetown, building websites, stores and custom software since 2019.' }, { blockType: 'content', eyebrow: 'The studio', heading: 'Small team, direct contact', content: sectionsToLexical([
+  { slug: 'about', title: 'About', layout: [
+      { blockType: 'hero', eyebrow: 'About', title: 'A tailoring practice built on precision and care.', lead: 'Founded in 2016, Your Seamstress brings eight years of tailoring and embroidery experience to Charlottetown.', facts: [{ text: '8+ years of experience' }, { text: '100+ happy customers' }, { text: '5.0 average rating' }, { text: '500+ projects completed' }] },
+      { blockType: 'content', eyebrow: 'Our story', heading: 'From a passion project to a full-service workroom', content: sectionsToLexical([
         { paragraphs: [
-          'Most of our work comes from referrals: a plumber who saw a competitor’s site, a retailer tired of reconciling stock by hand, a founder who needs a first version of an app built properly. We take on a handful of projects at a time so the person you meet is the person writing the code.',
-          'We build with Next.js, TypeScript and Payload, and we keep a short list of tools we know well rather than chasing whatever shipped last month. Every project ends with the domain, hosting and repository in your name, whether or not you stay on a care plan.',
+          'Your Seamstress began in 2016 with a simple goal: exceptional tailoring and embroidery, with the attention to detail that off-the-rack clothing rarely gets. What started as a passion project grew into a trusted business serving customers across Prince Edward Island and beyond.',
+          'Sana spent years honing her skills and building relationships with clients before moving to PEI in 2024. In 2025 she opened Your Seamstress — a full-service tailoring and embroidery workroom built on nearly a decade of experience.',
         ] },
-      ]), columns: 'two' }, { blockType: 'cardGrid', source: 'custom', cards: ABOUT_VALUES.map((item) => ({ number: item.number, title: item.title, description: item.description })) }] },
-  { slug: 'process', title: 'Process', layout: [{ blockType: 'hero', eyebrow: 'Process', title: 'How we work', lead: 'Five stages, plain language at every step, and no surprises.' }, { blockType: 'cardGrid', source: 'custom', cards: PROCESS_STAGES.map((item) => ({ number: item.number, title: item.title, description: item.whatHappens })) }] },
-  { slug: 'where-we-work', title: 'Where We Work', layout: [{ blockType: 'hero', eyebrow: 'Where we work', title: 'Charlottetown-based. Working worldwide.', lead: 'Local roots, remote-first working.' }, { blockType: 'cardGrid', source: 'custom', cards: REGION_TIERS.map((item) => ({ number: item.number, title: item.title, description: `${item.subtitle} — ${item.description}` })) }, { blockType: 'cardGrid', eyebrow: 'Remote work', heading: 'How a remote project actually runs', source: 'custom', cards: REMOTE_PRACTICES.map((item) => ({ number: item.number, title: item.title, description: item.description })) }] },
-  { slug: 'testimonials', title: 'Testimonials', layout: [
-      { blockType: 'hero', eyebrow: 'Client Feedback', title: 'What our clients say about working with us', lead: 'Real feedback and honest words from founders, executives, and product leaders who trusted us with their websites and applications.', facts: [{ text: '100% verified client reviews' }, { text: 'Partnerships across North America' }, { text: 'Long-term ongoing care' }] },
-      { blockType: 'testimonials', eyebrow: 'What clients say', heading: 'In their words', limit: 12 },
-      { blockType: 'cta', eyebrow: 'Start here', title: 'Have a project in mind?', text: 'Tell us what you are building. We will come back with questions, ideas and a clear plan.', primaryLink: { type: 'external', url: '/contact', label: 'Start a project' } },
+        { paragraphs: [
+          'Every customer receives individual attention. That is why we work by appointment: it gives each piece the time it needs for a proper consultation, fitting and finish.',
+        ] },
+      ]), columns: 'two' },
+      { blockType: 'content', eyebrow: 'Our commitment', heading: 'What you can count on', content: sectionsToLexical([
+        { bullets: [
+          'Appointment-only service, so every fitting gets proper time',
+          'Quality materials and professional techniques',
+          'Clear quotes and honest timelines',
+          'Workmanship guaranteed, with corrections made at no extra charge',
+        ] },
+      ]), columns: 'two' },
+      { blockType: 'cardGrid', eyebrow: 'Our values', heading: 'What guides the work', source: 'custom', cards: ABOUT_VALUES.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
+      { blockType: 'content', eyebrow: 'Our philosophy', heading: 'Every piece tells a story', content: sectionsToLexical([
+        { paragraphs: [
+          'A wedding dress that needs the perfect fit, a uniform that represents a team, or a favourite garment that needs careful repair — each one gets the same respect and attention.',
+          'Your vision becomes our mission, and your satisfaction is our success.',
+        ] },
+      ]), columns: 'two' },
+      { blockType: 'cta', eyebrow: 'Visit us', title: 'Let’s talk about your piece.', text: 'Book a consultation and we will talk through the fit, the fabric and the timeline.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
     ] },
-  { slug: 'services', title: 'Services', layout: [{ blockType: 'hero', eyebrow: 'Services', title: 'Everything your website needs', lead: 'Design, development, online stores, custom software and ongoing care.' }, { blockType: 'cardGrid', source: 'services', limit: 50 }, { blockType: 'cardGrid', eyebrow: 'Who we build for', heading: 'Businesses we know well', source: 'custom', cards: SECTORS.map((item) => ({ number: item.number, title: item.title, description: item.description })) }] },
-  { slug: 'our-work', title: 'Our Work', layout: [{ blockType: 'hero', eyebrow: 'Our work', title: 'Websites, software and products', lead: 'A selection of the kinds of projects we build.' }, { blockType: 'cardGrid', source: 'projects', limit: 50 }] },
-  { slug: 'newsletters', title: 'Newsletters', layout: [{ blockType: 'hero', eyebrow: 'Newsletters', title: 'Newsletters', lead: 'Practical reading for anyone planning, building or looking after a website.' }] },
-  { slug: 'faq', title: 'FAQ', layout: [{ blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered', lead: 'Cannot find what you are looking for? Get in touch.' }, { blockType: 'cardGrid', source: 'faqs', limit: 100 }] },
+  { slug: 'process', title: 'Our Process', layout: [
+      { blockType: 'hero', eyebrow: 'Our process', title: 'From first fitting to final stitch.', lead: 'Four clear stages, a clear quote agreed up front and no surprises at pickup.' },
+      { blockType: 'cardGrid', source: 'custom', cards: PROCESS_STAGES.map((item) => ({ number: item.number, title: item.title, description: item.whatHappens })) },
+      { blockType: 'content', eyebrow: 'Before you arrive', heading: 'What to bring to a fitting', content: sectionsToLexical([
+        { bullets: [
+          'The garment, clean and ready to try on',
+          'The shoes you plan to wear with it',
+          'The undergarments or shapewear you will use',
+          'Photos or a reference piece that shows the fit you want',
+          'The date you need it by, if there is one',
+        ] },
+      ]), columns: 'two' },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Start with a consultation.', text: 'Every service begins with a conversation about the piece, the fit and the timeline.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
+    ] },
+  { slug: 'where-we-work', title: 'Visit', layout: [
+      { blockType: 'hero', eyebrow: 'Visit us', title: 'Find us on Beach Grove Road.', lead: `${COMPANY.mapAddress}. By appointment only, 9 AM – 8 PM daily.` },
+      { blockType: 'cardGrid', source: 'custom', cards: REGION_TIERS.map((item) => ({ number: item.number, title: item.title, description: `${item.subtitle} — ${item.description}` })) },
+      { blockType: 'cardGrid', eyebrow: 'At your appointment', heading: 'What to expect', source: 'custom', cards: REMOTE_PRACTICES.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
+      { blockType: 'content', eyebrow: 'Getting here', heading: 'The details', content: sectionsToLexical([
+        { paragraphs: [
+          `You’ll find us at ${COMPANY.mapAddress}. Appointments run from 9 AM to 8 PM daily, and the door is by appointment only.`,
+          `Call ${COMPANY.phone} or email ${COMPANY.email} to book. Local pickup and delivery can be arranged for the Charlottetown area, and embroidery orders can be shipped anywhere in Canada.`,
+        ] },
+      ]), columns: 'two' },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Plan your visit.', text: 'Tell us what you are bringing and when you need it, and we will find a time that works.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
+    ] },
+  { slug: 'testimonials', title: 'Testimonials', layout: [
+      { blockType: 'hero', eyebrow: 'Customer reviews', title: 'What our customers say', lead: 'A 5.0 average across Google, Yelp and Facebook, from customers across Charlottetown and PEI.', facts: [{ text: '5.0 average rating' }, { text: '100+ happy customers' }, { text: '8+ years of experience' }] },
+      { blockType: 'testimonials', eyebrow: 'In their words', heading: 'Real reviews, real fittings', limit: 12 },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Ready to join our customers?', text: 'Book an appointment and see the difference a proper fit makes.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
+    ] },
+  { slug: 'services', title: 'Services', layout: [
+      { blockType: 'hero', eyebrow: 'Services', title: 'Tailoring and embroidery, under one roof.', lead: 'Alterations, special-occasion tailoring, custom clothing and machine embroidery — all by appointment.' },
+      { blockType: 'cardGrid', source: 'services', limit: 50 },
+      { blockType: 'cardGrid', eyebrow: 'Perfect for', heading: 'Who we work with', source: 'custom', cards: SECTORS.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
+      { blockType: 'content', eyebrow: 'Not sure where to start?', heading: 'Tell us about the piece.', content: sectionsToLexical([
+        { paragraphs: ['Send a photo or describe what you have in mind. We will tell you whether it is a tailoring or embroidery job, what the quote will cover and how long it will take.'] },
+      ]), columns: 'two' },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Start with a consultation.', text: 'Every service begins with a conversation about the piece, the fit and the timeline.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
+    ] },
+  { slug: 'our-work', title: 'Gallery', layout: [
+      { blockType: 'hero', eyebrow: 'Gallery', title: 'Pieces made to fit.', lead: 'A selection of custom garments, alterations and finishing work from the workroom.' },
+      { blockType: 'cardGrid', source: 'projects', limit: 50 },
+      { blockType: 'cta', eyebrow: 'Your piece next', title: 'Have something in mind?', text: 'Bring a photo, a fabric or a garment that almost fits. We will take it from there.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
+    ] },
+  { slug: 'newsletters', title: 'The Thread', layout: [
+      { blockType: 'hero', eyebrow: 'The Thread', title: 'Notes from the workroom.', lead: 'Practical guides on fittings, alterations, embroidery and caring for the pieces you love.' },
+    ] },
+  { slug: 'faq', title: 'FAQ', layout: [
+      { blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered.', lead: 'Hours, booking, quotes and what to expect at your fitting.' },
+      { blockType: 'cardGrid', source: 'faqs', limit: 100 },
+      { blockType: 'cta', eyebrow: 'Still wondering?', title: 'Ask us directly.', text: 'Send a photo of the piece or describe what you need. We will give you a straight answer.', primaryLink: { type: 'external', url: '/contact', label: 'Contact us' } },
+    ] },
   { slug: 'contact', title: 'Contact', layout: [
-      { blockType: 'hero', eyebrow: 'Contact', title: "Let's talk", lead: 'Tell us a little about what you are working on.' },
+      { blockType: 'hero', eyebrow: 'Contact', title: 'Book your fitting.', lead: 'Call, email or send a message. Appointments are available 9 AM – 8 PM daily.' },
+      { blockType: 'content', eyebrow: 'Update', heading: 'Embroidery orders only, for now.', content: sectionsToLexical([{ paragraphs: ['Tailoring and alteration appointments are paused while Sana takes care of her health and prepares for a new arrival. Embroidery orders are open, with quotes within 48 hours and Canada-wide delivery.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Get in touch', heading: 'Contact us your way', source: 'custom', cards: [
-        { title: 'Email', description: `Send your questions or project ideas to ${COMPANY.email}.`, link: { type: 'external', url: `mailto:${COMPANY.email}` } },
+        { title: 'Email', description: `Send your questions, photos or project details to ${COMPANY.email}.`, link: { type: 'external', url: `mailto:${COMPANY.email}` } },
         { title: 'Phone', description: `Prefer to talk? Call us at ${COMPANY.phone}.`, link: { type: 'external', url: COMPANY.phoneHref } },
-        { title: 'Where we work', description: `${COMPANY.reach.summary} ${COMPANY.reach.workingStyle}` },
+        { title: 'Visit', description: `${COMPANY.mapAddress}. By appointment only, 9 AM – 8 PM daily.` },
       ] },
-      { blockType: 'form', eyebrow: 'Contact form', heading: 'Send us a message' },
-      { blockType: 'cardGrid', eyebrow: 'Getting started', heading: 'What to include in your message', source: 'custom', cards: [
-        { title: 'Your goals', description: 'Tell us about your business or organization, what you are working on and what you would like to achieve.' },
-        { title: 'Your project', description: 'Share a link to your current site, features you have in mind, or examples you like. It is fine if you are not sure yet.' },
-        { title: 'Timing and budget', description: 'If you have a target date or a budget range, include them so we can discuss a suitable approach.' },
+      { blockType: 'form', eyebrow: 'Appointment request', heading: 'Tell us about your piece' },
+      { blockType: 'cardGrid', eyebrow: 'Helpful details', heading: 'What to include in your message', source: 'custom', cards: [
+        { title: 'The piece', description: 'Tell us what it is — a garment for alteration, a custom design, an embroidery order or an upholstery project.' },
+        { title: 'The fit or design', description: 'Describe what you want changed or made. Photos, inspiration and measurements are welcome, but not required.' },
+        { title: 'The date', description: 'Tell us when you need it. For weddings, proms and events, include the date so we can plan the fittings.' },
       ] },
       { blockType: 'content', eyebrow: 'Next steps', heading: 'What happens after you reach out', content: sectionsToLexical([
-        { paragraphs: ['We will review your message and follow up with any questions needed to understand your goals. You do not need finished designs or copy to start the conversation.', 'Every project is scoped individually. Before work starts, we will provide a written plan covering the scope and next steps.'] },
+        { paragraphs: ['We will reply within one business day to confirm availability and answer any questions. If a fitting is needed, we will book a time and give you a clear quote before work starts.', 'Embroidery orders receive a detailed quote within 48 hours, including the digitizing fee and delivery options.'] },
       ]) },
     ] },
-  { slug: 'privacy', title: 'Privacy Policy', layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled.' }, { blockType: 'legal', sections: PRIVACY_SECTIONS.map((section) => ({ heading: section.heading, paragraphs: (section.paragraphs || []).map((text) => ({ text })), bullets: (section.bullets || []).map((text) => ({ text })) })) }] },
-  { slug: 'terms', title: 'Terms of Service', layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and services.' }, { blockType: 'legal', sections: TERMS_SECTIONS.map((section) => ({ heading: section.heading, paragraphs: (section.paragraphs || []).map((text) => ({ text })), bullets: (section.bullets || []).map((text) => ({ text })) })) }] },
+  { slug: 'privacy', title: 'Privacy Policy', layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled at Your Seamstress.' }, { blockType: 'legal', sections: PRIVACY_SECTIONS.map((section) => ({ heading: section.heading, paragraphs: (section.paragraphs || []).map((text) => ({ text })), bullets: (section.bullets || []).map((text) => ({ text })) })) }] },
+  { slug: 'terms', title: 'Terms of Service', layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and our services.' }, { blockType: 'legal', sections: TERMS_SECTIONS.map((section) => ({ heading: section.heading, paragraphs: (section.paragraphs || []).map((text) => ({ text })), bullets: (section.bullets || []).map((text) => ({ text })) })) }] },
   ];
 
 export const PAGE_COUNT = PAGE_BLUEPRINTS.length;

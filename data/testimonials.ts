@@ -11,47 +11,92 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
     quote:
-      'Our old site took almost nine seconds to load on a phone. The new one opens straight onto the tour list, and the enquiry email lands in our inbox every time. July was our best month since we opened: 41 bookings, up from 26 the year before.',
-    authorName: 'Marla Deighan',
-    roleAndCompany: 'Owner, Brackley Beach Bike Rentals',
-    location: 'Brackley Beach, PE',
+      'I had my cultural outfit altered at Your Seamstress. The length and cuff button were adjusted perfectly now it fits just right. Excellent, precise tailoring.',
+    authorName: 'Muhammad Fayyaz',
+    roleAndCompany: 'Google review',
+    location: 'Charlottetown, PE',
     approved: true,
   },
   {
     id: '2',
     quote:
-      'We only found out our domain was registered to a former developer when he stopped answering his phone. Getting the registrar and hosting back into our name was the first thing we fixed. Now I get a short note whenever something needs a decision, and nothing changes on the site without us knowing.',
-    authorName: 'Corey MacAusland',
-    roleAndCompany: 'General Manager, MacAusland Plumbing & Heating',
-    location: 'Summerside, PE',
+      'Great service. Very professional. Wonderful people. Excellent eye for detail. Did quality alterations very fast!!!',
+    authorName: 'Lisa M Blanchard',
+    roleAndCompany: 'Google review',
+    location: 'Charlottetown, PE',
     approved: true,
   },
   {
     id: '3',
     quote:
-      'I run the shop on my own, so I do not have time to fight with a website. Adding a product takes about two minutes, and the stock count matches between the online store and the market stall. That was the whole reason we moved.',
-    authorName: 'Priya Raman',
-    roleAndCompany: 'Founder, Rossignol Candle Co.',
+      'I called last minute and she was able to book me in to alter my ball dress gown. Very professional and understandable and the dress was ready to pick up by end of day. Thank you so much!',
+    authorName: 'Shanti',
+    roleAndCompany: 'Google review',
     location: 'Charlottetown, PE',
     approved: true,
   },
   {
     id: '4',
     quote:
-      'They asked us to cut two pages we were attached to. They were right. Six pages that answer real questions bring in more enquiries than the twenty-page site we had before.',
-    authorName: 'Andrew Bell',
-    roleAndCompany: 'Partner, Bell & Whitlock Law',
+      'Got an abaya altered here and couldn’t be happier. She shortened it by about 3 inches and did it so neatly.',
+    authorName: 'Omair Imtiaz',
+    roleAndCompany: 'Google review',
     location: 'Charlottetown, PE',
     approved: true,
   },
   {
     id: '5',
     quote:
-      'The scheduling tool replaced a whiteboard and four group chats. Managers post the week on Thursday afternoon, staff check their phones, and swaps get approved in one place. We stopped double-booking shifts in the first month.',
-    authorName: 'Dana Keough',
-    roleAndCompany: 'Operations Manager, The Kettle & Creel',
-    location: 'Halifax, NS',
-    approved: false,
+      'You have stitched my clothes very well, thank you Sana. Really you are a very good professional tailor.',
+    authorName: 'Saima Zeba Qadri',
+    roleAndCompany: 'Google review',
+    location: 'Charlottetown, PE',
+    approved: true,
+  },
+  {
+    id: '6',
+    quote:
+      'Had a dress made here and it was done professionally. Exceptional work — highly recommend.',
+    authorName: 'Khadija Mohamed',
+    roleAndCompany: 'Google review',
+    location: 'Charlottetown, PE',
+    approved: true,
+  },
+  {
+    id: '7',
+    quote:
+      'I took my work skirt in to be hemmed up. Not only did Sana do an amazing job, she had it completed ahead of time. I would highly recommend her. I will be taking other items in for sure.',
+    authorName: 'Michelle',
+    roleAndCompany: 'Google review',
+    location: 'Charlottetown, PE',
+    approved: true,
+  },
+  {
+    id: '8',
+    quote:
+      'Such amazing service! I came in with my prom dress last minute and she got it fully done in an hour. But the work wasn’t rushed and the dress was hemmed and altered perfectly. I couldn’t have asked for it to be done better.',
+    authorName: 'Callie P.',
+    roleAndCompany: 'Yelp review',
+    location: 'Charlottetown, PE',
+    approved: true,
+  },
+  {
+    id: '9',
+    quote:
+      'I cannot say enough good things about this place. She did my daughter’s prom dress in a pinch. Very friendly and very professional. Absolutely the place to go.',
+    authorName: 'David Whitlock',
+    roleAndCompany: 'Facebook review',
+    location: 'Charlottetown, PE',
+    approved: true,
+  },
+  {
+    id: '10',
+    quote:
+      'Absolutely recommend! Dropped off my daughter’s prom dress for hemming and it was ready the next day. Price was very reasonable.',
+    authorName: 'Shannon Hutton MacQuarrie',
+    roleAndCompany: 'Facebook review',
+    location: 'Charlottetown, PE',
+    approved: true,
   },
 ];
 

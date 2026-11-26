@@ -10,9 +10,9 @@ export async function seedSettings(payload: Payload): Promise<void> {
       shortMark: COMPANY.shortMark,
       domain: COMPANY.domain,
       meta: {
-        title: 'Web design, development and care in Charlottetown, PEI',
+        title: 'Tailoring & custom embroidery in Charlottetown, PEI',
         description:
-          'Your Web Page designs and builds fast websites, online stores and custom software from Charlottetown, Prince Edward Island. Fixed scope, clean code and direct support from the people doing the work.',
+          'Your Seamstress offers alterations, custom clothing and machine embroidery in Charlottetown, Prince Edward Island. Over 8 years of experience, by appointment only.',
       },
       email: COMPANY.email,
       phone: COMPANY.phone,
@@ -30,11 +30,13 @@ export async function seedSettings(payload: Payload): Promise<void> {
         postalCode: COMPANY.location.postalCode,
         summary: COMPANY.location.summary,
       },
+      map: { address: COMPANY.mapAddress },
       legal: {
         entity: COMPANY.legal.entity,
         tradeNameStatement: COMPANY.legal.tradeNameStatement,
         copyrightHolder: COMPANY.legal.copyrightHolder,
       },
+      credit: COMPANY.credit,
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       social: COMPANY.social,
     },
@@ -77,16 +79,16 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
           ? {
               ...servicesNavItem,
               dropdownEyebrow: 'Services',
-              dropdownHeading: 'Websites, stores and software, built by the people you talk to.',
+              dropdownHeading: 'Tailoring and embroidery, made to measure.',
               dropdownCtaLabel: 'Explore all services',
               children: servicesDropdownItems,
             }
           : null,
-        pageItem('our-work', 'Our Work'),
-        pageItem('process', 'Process'),
-        pageItem('testimonials', 'Testimonials'),
-        pageItem('newsletters', 'Newsletters'),
+        pageItem('our-work', 'Gallery'),
         pageItem('about', 'About'),
+        pageItem('testimonials', 'Testimonials'),
+        pageItem('newsletters', 'The Thread'),
+        pageItem('faq', 'FAQ'),
       ]),
     },
     overrideAccess: true,
@@ -95,10 +97,10 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'footer',
     data: {
-      tagline: `Websites, software and SaaS, built in ${COMPANY.location.city}, ${COMPANY.location.province}, for clients worldwide.`,
+      tagline: `Tailoring and custom embroidery in ${COMPANY.location.city}, ${COMPANY.location.province}. By appointment only, 9 AM – 8 PM daily.`,
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
-        { label: 'Company', items: present(['about', 'our-work', 'process', 'where-we-work', 'testimonials', 'newsletters', 'faq'].map((slug) => pageItem(slug))) },
+        { label: 'Explore', items: present(['about', 'our-work', 'process', 'where-we-work', 'testimonials', 'newsletters', 'faq'].map((slug) => pageItem(slug))) },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },
       ],
     },

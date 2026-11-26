@@ -86,7 +86,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                                   <NavigationMenuLink asChild className="block h-full rounded-sm p-0">
                                     <Link
                                       className={cn(
-                                        'group flex h-full min-h-16 min-w-0 items-center justify-between gap-3 bg-popover px-4 py-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-muted hover:text-foreground',
+                                        'group flex h-full min-h-16 min-w-0 items-center justify-between gap-3 bg-popover px-4 py-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground',
                                         childIsActive && 'bg-primary/10 text-primary-strong',
                                       )}
                                       href={child.href}

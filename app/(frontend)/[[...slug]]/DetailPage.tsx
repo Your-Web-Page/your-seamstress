@@ -20,7 +20,7 @@ import { absoluteUrl } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
 import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@/lib/schema';
 
-const pageSection = 'relative overflow-x-clip border-b border-border bg-muted/20 py-8 md:py-10 lg:py-14';
+const pageSection = 'theme-band-wine relative overflow-x-clip border-b border-border py-8 md:py-10 lg:py-14';
 const pageContainer = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';
 const pageLabel = 'font-mono text-xs font-medium uppercase leading-5 tracking-[0.14em]';
 const pageCell = `${siteCardClass} ${siteCardHoverClass} flex flex-col gap-4 p-6 md:p-8`;
@@ -84,7 +84,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                 ]}
               />
               <PageHeader label="Service" title={item.title} lead={item.intro} breadcrumbs={serviceCrumbs}>
-                <div className="mt-7 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/contact">Start a project</Link></Button></div>
+                <div className="mt-7 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/contact">Book an appointment</Link></Button></div>
               </PageHeader>
               {item.image ? <section className={pageSection}><div className={pageContainer}><MediaFigure image={item.image} alt={item.title} aspect="wide" priority sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)" /></div></section> : null}
               <section className={pageSection}><div className={pageContainer}><div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.8fr_1.2fr]">
@@ -109,7 +109,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           const all = await getCmsProjects(draft);
           const more = all.filter((project) => project.slug !== item.slug).slice(0, 3);
                     const projectPath = `/our-work/${item.slug}`;
-          const projectCrumbs = [{ label: 'Home', href: '/' }, { label: 'Our Work', href: '/our-work' }, { label: item.title }];
+          const projectCrumbs = [{ label: 'Home', href: '/' }, { label: 'Gallery', href: '/our-work' }, { label: item.title }];
           return (
             <>
               <JsonLd
@@ -125,11 +125,11 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                   projectNode(item, projectPath),
                 ]}
               />
-              <PageHeader label="Project" title={item.title} lead={item.summary} breadcrumbs={projectCrumbs} />
+              <PageHeader label="Gallery piece" title={item.title} lead={item.summary} breadcrumbs={projectCrumbs} />
               {item.image ? <section className={pageSection}><div className={pageContainer}><MediaFigure image={item.image} alt={item.title} aspect="wide" priority sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)" /></div></section> : null}
               <section className={pageSection}><div className={pageContainer}><div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.8fr_1.2fr]">
-                <Reveal className="h-full"><Card className={pageCell}><dl className="m-0 grid gap-0">{[['Type', item.type], ['Our role', item.role], ['Built with', item.tags.join(', ')]].map(([label, value], index) => <div className={`border-t border-border py-4 ${index === 0 ? 'border-t-0 pt-0' : ''}`} key={label}><dt className={`${pageLabel} mb-1 text-muted-foreground`}>{label}</dt><dd className="m-0 break-words font-semibold [overflow-wrap:anywhere]">{value}</dd></div>)}</dl></Card></Reveal>
-                <Reveal className="h-full"><Card className={`${pageCell} max-w-[68ch] text-base leading-[1.7] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0`}><h2>The challenge</h2><p>{item.challenge}</p><h2>The approach</h2><p>{item.approach}</p><h2>What it delivered</h2><ul className="mb-5 grid list-none gap-2.5">{item.outcomes.map((outcome) => <li className="relative pl-6 before:absolute before:left-0 before:top-[0.68em] before:size-[7px] before:bg-primary before:content-['']" key={outcome}>{outcome}</li>)}</ul></Card></Reveal>
+                <Reveal className="h-full"><Card className={pageCell}><dl className="m-0 grid gap-0">{[['Type', item.type], ['Our role', item.role], ['Techniques', item.tags.join(', ')]].map(([label, value], index) => <div className={`border-t border-border py-4 ${index === 0 ? 'border-t-0 pt-0' : ''}`} key={label}><dt className={`${pageLabel} mb-1 text-muted-foreground`}>{label}</dt><dd className="m-0 break-words font-semibold [overflow-wrap:anywhere]">{value}</dd></div>)}</dl></Card></Reveal>
+                <Reveal className="h-full"><Card className={`${pageCell} max-w-[68ch] text-base leading-[1.7] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0`}><h2>The brief</h2><p>{item.challenge}</p><h2>The work</h2><p>{item.approach}</p><h2>The details</h2><ul className="mb-5 grid list-none gap-2.5">{item.outcomes.map((outcome) => <li className="relative pl-6 before:absolute before:left-0 before:top-[0.68em] before:size-[7px] before:bg-primary before:content-['']" key={outcome}>{outcome}</li>)}</ul></Card></Reveal>
               </div></div></section>
               <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep looking</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More work</h2></div><Button asChild variant="outline"><Link href="/our-work">All work</Link></Button></Reveal><Grid columns={3}>{more.map((project) => <ProjectCard key={project.slug} project={project} />)}</Grid></div></section>
               <CtaBand />
@@ -143,7 +143,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           const all = await getCmsNewsletters(draft);
           const more = all.filter((entry) => entry.slug !== item.slug).slice(0, 3);
           const articlePath = `/newsletters/${item.slug}`;
-          const articleCrumbs = [{ label: 'Home', href: '/' }, { label: 'Newsletters', href: '/newsletters' }, { label: item.title }];
+          const articleCrumbs = [{ label: 'Home', href: '/' }, { label: 'The Thread', href: '/newsletters' }, { label: item.title }];
           return (
             <>
               <JsonLd
@@ -161,12 +161,12 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                   articleNode({ entry: item, settings, path: articlePath }),
                 ]}
               />
-              <PageHeader label="Newsletter" title={item.title} lead={item.excerpt} breadcrumbs={articleCrumbs}>
+              <PageHeader label="The Thread" title={item.title} lead={item.excerpt} breadcrumbs={articleCrumbs}>
                 <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground"><span>{item.publishDate}</span><span>{item.readTime} min read</span>{item.tags.length ? <span>{item.tags.join(' · ')}</span> : null}</div>
               </PageHeader>
               {item.image ? <section className={pageSection}><div className={pageContainer}><MediaFigure image={item.image} alt={item.title} aspect="wide" priority sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)" /></div></section> : null}
               <section className={pageSection}><div className={pageContainer}><Reveal className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_p]:mb-4 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5"><article>{item.content ? <RichText data={item.content as any} converters={newsletterConverters as any} /> : null}</article></Reveal></div></section>
-              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep reading</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More newsletters</h2></div><Button asChild variant="outline" className="rounded-sm border-border bg-card"><Link href="/newsletters">All newsletters</Link></Button></Reveal><Grid columns={3}>{more.map((entry) => <NewsletterCard key={entry.slug} newsletter={entry} />)}</Grid></div></section>
+              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep reading</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More from The Thread</h2></div><Button asChild variant="outline" className="border-border bg-card"><Link href="/newsletters">All issues</Link></Button></Reveal><Grid columns={3}>{more.map((entry) => <NewsletterCard key={entry.slug} newsletter={entry} />)}</Grid></div></section>
               <CtaBand />
             </>
           );

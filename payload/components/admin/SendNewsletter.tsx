@@ -24,11 +24,11 @@ export function SendNewsletter() {
 
   function requestSend() {
     if (!id) {
-      setMessage('Save and publish this newsletter before sending it.');
+      setMessage('Save and publish this issue before sending it.');
       return;
     }
     if (!hasPublishedDoc) {
-      setMessage('This newsletter is still a draft. Publish it before sending.');
+      setMessage('This issue is still a draft. Publish it before sending.');
       return;
     }
     setMessage('');
@@ -46,7 +46,7 @@ export function SendNewsletter() {
         body: JSON.stringify({ id }),
       });
       const result = await response.json();
-      setMessage(result.message || 'Could not send the newsletter.');
+      setMessage(result.message || 'Could not send this issue.');
       if (typeof result.lastSentAt === 'string') {
         dispatchFields({
           type: 'UPDATE',
@@ -75,20 +75,20 @@ export function SendNewsletter() {
       </button>
       <p>
         {!id
-          ? 'Save and publish this newsletter before sending.'
+          ? 'Save and publish this issue before sending.'
           : !hasPublishedDoc
-            ? 'This newsletter is a draft. Publish it before sending.'
-            : 'This sends the published version to all subscribers.'}
+            ? 'This issue is a draft. Publish it before sending.'
+            : 'This sends the published issue to all subscribers.'}
       </p>
       <p role="status">{message}</p>
 
       <ConfirmationModal
         modalSlug={MODAL_SLUG}
-        heading={alreadySent ? 'This newsletter was already sent' : 'Send this newsletter?'}
+        heading={alreadySent ? 'This issue was already sent' : 'Send this issue?'}
         body={
           alreadySent
             ? `It was sent on ${formatSentAt(sentAt as string)}. Sending again emails every subscriber a second time, and it cannot be recalled.`
-            : 'This sends the published version to every subscribed person. It cannot be recalled once it is sent.'
+            : 'This sends the published issue to every subscriber. It cannot be recalled once it is sent.'
         }
         confirmLabel={alreadySent ? 'Send again' : 'Send to subscribers'}
         confirmingLabel="Sending…"

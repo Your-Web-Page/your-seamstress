@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export async function GET() {
   const base = getBaseUrl();
   const [newsletters, settings] = await Promise.all([getCmsNewsletters(), getCmsSettings()]);
-  const brand = settings?.brand || 'Your Web Page';
+  const brand = settings?.brand || 'Your Seamstress';
   const description =
     settings?.meta?.description || 'Practical reading on websites, online stores and custom software.';
 

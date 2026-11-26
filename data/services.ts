@@ -24,292 +24,200 @@ export interface ServiceContentSection {
 
 export const SERVICES: Service[] = [
   {
-    slug: 'web-design',
-    title: 'Web Design',
+    slug: 'tailoring',
+    title: 'Tailoring & Alterations',
     short:
-      'Page structure, layout and a visual system for sites that need to look credible and answer questions fast.',
+      'Alterations, special-occasion tailoring and custom clothing, fitted by appointment in Charlottetown.',
     metaDescription:
-      'Web design for Charlottetown and PEI businesses: page structure, responsive layouts, accessible typography and a design system you can extend.',
+      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery. By appointment.',
     intro:
-      'Most visitors decide whether to trust a business within the first screen. We design that screen, and the four or five after it, around what a customer needs to know: what you do, who it is for, roughly what it costs, and how to get in touch.',
+      'From a hem that finally sits right to a bridal gown built around you, every piece starts with a proper fitting, a clear quote and a pickup date you can plan around.',
     content: [
       {
-        heading: 'What a design engagement looks like',
+        heading: 'Tailoring services and quotes',
         paragraphs: [
-          'Every project starts with a short discovery call and a written scope. You get a page map, two rounds of layout review, and a design system your team can reuse when you add pages later.',
-          'If you already have brand material we work with it. If not, we set type, colour and spacing that will still look intentional in a few years.',
+          'Every quote depends on the garment, fabric and amount of work involved. We confirm it after your consultation, before any work begins. There is no appointment or consultation fee.',
+          'Bring the shoes and undergarments you plan to wear with the piece. That is the difference between a hem that looks right on the stand and one that falls correctly when you move.',
         ],
         bullets: [
-          'Fixed scope agreed in writing before work starts',
-          'Reviews on real devices, not just a desktop mock-up',
-          'Files handed over in Figma and as a coded style guide',
+          'Daily wear: dress pants, shirts, skirts and basic repairs',
+          'Special occasions: bridal gowns, prom dresses, formal wear and funeral attire',
+          'Custom clothing: dresses, gowns, trousers, skirts and tops',
+          'Upholstery: window treatments, linens, chair covers and cushions',
+          'Standard turnaround is 3–7 days; rush work is available when the schedule allows',
+          'Every quote and pickup date is confirmed before cutting begins',
         ],
       },
     ],
     overview: [
-      'We start with a page-by-page outline in plain text. If a page has no job, it does not get designed. That usually means a home page, one page per service, a work or menu page, an about page, and contact details that are easy to find on a phone.',
-      'Layouts are built for three widths from the start: a 360 px phone, a tablet and a desktop screen. Type sizes, contrast and tap targets are checked before the first review, so what you approve is what gets built. If you have a logo, we redraw it cleanly for screens; if not, we set a simple wordmark that will still look right in two years.',
+      'Every appointment starts with the garment on and a conversation about how you want it to fit. We pin, measure and mark together, then agree on the work, the quote and the date it will be ready. Nothing is cut until you are comfortable with the plan.',
+      'For weddings, proms and other fixed dates, book one to two weeks ahead where possible. Complex gowns and custom pieces need more than one fitting, and the earlier we start, the more room there is for a calm, precise finish.',
     ],
     included: [
-      'A written page map with the job of each page',
-      'Desktop, tablet and phone layouts for every template',
-      'Type, colour, spacing and button styles documented for reuse',
-      'Logo clean-up and favicon exports',
-      'Clickable prototype reviewed page by page before build',
-      'Contrast and keyboard checks on navigation, forms and cards',
+      'Professional fittings for everyday, formal and bridal wear',
+      'Hemming, taking in, letting out and sleeve adjustments',
+      'Bridal gown and prom dress alterations',
+      'Custom dresses, skirts, trousers and tops',
+      'Upholstery and home fabric items',
+      'A clear quote and pickup date before work begins',
     ],
     forWho: [
-      'A business launching a first site that needs to look established from day one',
-      'A site that works on a laptop but is awkward to use on a phone',
-      'A team whose pages have grown apart and no longer look related',
+      'Anyone with a garment that fits everywhere except one important place',
+      'Brides and graduates who need a special-occasion piece to fit perfectly',
+      'Customers who want a garment made from scratch rather than altered',
     ],
     steps: [
       {
-        title: 'Review',
+        title: 'Consultation',
         description:
-          'About a week. We read your current site, two or three competitors and the questions customers actually email you.',
+          'Try the piece on, talk through the fit and agree what needs changing, what the quote covers and when it will be ready.',
       },
       {
-        title: 'Sketch',
+        title: 'Measure and fit',
         description:
-          'We write the page map and sketch layouts in greyscale, so structure is settled before colour or photography.',
+          'We pin and measure with the shoes and undergarments you will wear, so the finished piece sits correctly in real life.',
       },
       {
-        title: 'Refine',
+        title: 'Craftsmanship',
         description:
-          'We apply type, colour and imagery to the key templates, then work through two rounds of review with you.',
+          'The work is completed with careful stitching, pressed and checked against the fitting notes before you see it again.',
+      },
+      {
+        title: 'Final fitting',
+        description:
+          'Try it on once more, check comfort and movement, and take it home with care notes for the fabric.',
       },
     ],
   },
   {
-    slug: 'web-development',
-    title: 'Web Development',
+    slug: 'custom-sewing',
+    title: 'Custom Sewing',
     short:
-      'Fast, accessible builds in Next.js and TypeScript, with a CMS your team can use without calling a developer.',
+      'Custom sewing made to your measurements, from one-off garments and linings to repairs that need a proper rebuild.',
     metaDescription:
-      'Web development in Charlottetown, PEI: Next.js and TypeScript builds, Payload CMS, Core Web Vitals, accessibility and a clean handover.',
+      'Custom sewing in Charlottetown, PEI: made-to-measure garments, linings, structure and one-off repairs. By appointment at Your Seamstress.',
     intro:
-      'We build with Next.js and TypeScript, and use Payload as the content layer when a team needs to edit pages. No drag-and-drop page builder, no stack of twenty plugins, and no dependency added unless it earns its place.',
+      'Some pieces cannot be fixed with a standard alteration. We cut, fit and sew them properly, with the construction and finish worked out around you.',
     content: [
       {
-        heading: 'How the build is handled',
+        heading: 'Custom sewing and finishing',
         paragraphs: [
-          'Pages are built as reusable components, so a new section is a content edit rather than a redesign. Every template is checked for keyboard access, readable contrast and sensible page weight before launch.',
-          'Your team gets a walkthrough of the CMS and a short written guide. If something needs a developer later, the code and infrastructure stay in your name.',
+          'Custom sewing covers pieces that are made or rebuilt rather than simply adjusted: a garment cut to your measurements, a lining fitted and finished properly, structure added to hold a shape, or a favourite piece repaired beyond a quick fix.',
+          'Bring the fabric, the garment you want copied, or reference photos. We will talk through construction, fit and finish, then confirm the quote and timeline before any cutting begins.',
         ],
         bullets: [
-          'Next.js and TypeScript, with Payload CMS for content',
-          'Core Web Vitals checked on a throttled phone connection',
-          'Deployments scripted, with no manual FTP steps',
+          'Made-to-measure garments and one-off pieces',
+          'Linings, interlining and internal support',
+          'Custom clothing, costumes and special-occasion pieces',
+          'Rebuilding or repairing garments that need more than a standard alteration',
+          'Pattern work, fittings and finish checks',
+          'A clear quote and pickup date before work begins',
         ],
       },
     ],
     overview: [
-      'Performance is part of the spec, not a cleanup task at the end. We size images at build time, serve modern formats, keep client-side JavaScript small and test on a throttled connection rather than office wifi. A typical marketing page ships under 200 KB of JavaScript.',
-      'Editing is planned alongside the build. You get fields for the things you change — hours, menus, service copy, staff, seasonal notices — and not much else. We record a short walkthrough for your team and leave setup notes in the repository, so the next developer is not starting from scratch.',
+      'Every custom sewing project starts with the piece or the idea. We talk about how it needs to fit, how it will be worn and what the finished inside should look like. Then we measure, make a plan and confirm the quote before cutting.',
+      'Some projects need more than one fitting, especially structured garments or pieces made from delicate fabric. We build those checks into the timeline so the finished piece sits properly and feels comfortable.',
     ],
     included: [
-      'Next.js and TypeScript build with a reusable component set',
-      'Payload collections and globals for the content you actually edit',
-      'Image sizing, lazy loading and Core Web Vitals checks',
-      'Page titles, meta descriptions, canonical URLs, sitemap and LocalBusiness schema',
-      'Forms with server-side validation, spam filtering and delivery tests',
-      'DNS, SSL, redirects and a launch checklist signed off before go-live',
+      'Custom garments sewn from your measurements',
+      'Linings, structure and internal finishing',
+      'Pattern adjustments and mock-up fittings',
+      'Special-occasion and everyday custom pieces',
+      'Repairs and rebuilds beyond a standard alteration',
+      'A clear quote and pickup date before work begins',
     ],
     forWho: [
-      'A business that wants to change its own hours and copy without a monthly invoice',
-      'A site built on a plugin stack that breaks every time it updates',
-      'A team adding booking, map, CRM or payment integrations to an existing site',
+      'Customers who have fabric or a design they want made into a finished piece',
+      'Anyone who needs a lining, structure or interior finish added properly',
+      'People with a garment that needs rebuilding rather than a simple alteration',
     ],
     steps: [
       {
-        title: 'Plan',
+        title: 'Consultation',
         description:
-          'We agree the page map, data model, integrations and who supplies what before any code is written.',
+          'Bring the fabric, garment or reference. We talk through the fit, construction and finish you want, and agree on the scope.',
       },
       {
-        title: 'Build',
+        title: 'Measure and plan',
         description:
-          'Work ships in stages to a private preview URL you can open on your own phone and laptop at any point.',
+          'We take measurements, plan the construction and confirm the quote and timeline before cutting begins.',
       },
       {
-        title: 'Test and launch',
+        title: 'Sew and fit',
         description:
-          'Forms, redirects, keyboard paths and screen sizes are checked, then we switch DNS and verify the live site.',
+          'The piece is cut and sewn, with a fitting along the way to check proportion, comfort and movement.',
+      },
+      {
+        title: 'Final finish',
+        description:
+          'Try it on once more, check the inside finish and take it home with care notes for the fabric.',
       },
     ],
   },
   {
-    slug: 'ecommerce',
-    title: 'E-commerce Websites',
+    slug: 'embroidery',
+    title: 'Embroidery',
     short:
-      'Online stores with one stock count, Canadian tax handled properly and a checkout that works on a phone.',
+      'Custom machine embroidery for logos, monograms, gifts and uniforms, with 200+ thread colours and Canada-wide delivery.',
     metaDescription:
-      'E-commerce design and development for Canadian retailers and makers: catalogues, variants, HST, local pickup, shipping and tested checkout.',
+      'Custom embroidery in Charlottetown, PEI: corporate logos, monograms, caps, hoodies and gifts. 200+ colours, Canada-wide shipping and quotes within 48 hours.',
     intro:
-      'An online store has to survive real conditions: a customer buying two sizes, a product selling out while it sits in a cart, and HST that has to be right on the receipt. We set those details up before the store opens.',
+      'Your logo, name or design stitched cleanly onto the things you actually wear and use, with a quote inside 48 hours and shipping across Canada.',
     content: [
       {
-        heading: 'Running the store after launch',
+        heading: 'Embroidery setup and turnaround',
         paragraphs: [
-          'A store is an operational tool, not a brochure. We set up products, variants, shipping rates and tax rules so orders arrive with the information you need to fulfil them, including HST for Canadian customers.',
-          'Before launch we place test orders with real card details and refund them, so you know the full path works.',
+          'New artwork needs a one-time digitizing fee to convert it into an embroidery file. We include the fee in your detailed quote and confirm it before production begins. There is no appointment or consultation fee. Send your design and we will reply within 48 hours.',
+          'Choose from more than 200 thread colours, including 12 glow-in-the-dark shades. Single items are welcome, and finished orders can be picked up in Charlottetown or shipped anywhere in Canada.',
         ],
         bullets: [
-          'Product and variant structure that survives a growing catalogue',
-          'Shipping, local pickup and tax rules configured and tested',
-          'Transaction emails checked in Gmail, Outlook and on a phone',
+          'One-time digitizing fee for new artwork, included in your quote',
+          'Detailed quote within 48 hours',
+          '200+ thread colours, including 12 glow-in-the-dark options',
+          'Single items and bulk orders both welcome',
+          'Canada-wide shipping available',
+          'Designs approved before production begins',
         ],
       },
     ],
     overview: [
-      'Catalogue work comes first. Product names, variants, SKUs, weights and box sizes are cleaned up so shipping rates and stock counts behave. Products that are out of stock are hidden or clearly marked, not left to fail at checkout.',
-      'For PEI and Canadian sellers, the operational details matter most. We set up HST and provincial rules, local pickup, Canada Post or courier rates, and international shipping only where it makes sense. Then we run test orders covering a single item, a mixed cart, pickup and a refund before anyone pays real money.',
+      'Embroidery starts with a good file. We review your artwork, digitize it for the fabric and stitch direction, and send a quote that covers setup, production and delivery. You approve the design before anything is sewn.',
+      'From company uniforms and caps to monogrammed towels and gifts, we match thread colours as closely as possible and check every piece before it is packed. Low-resolution artwork may need cleaning up first; we will tell you before the order starts.',
     ],
     included: [
-      'Product catalogue with categories, variants, SKUs and search',
-      'Payment setup with card and wallet support',
-      'HST and provincial tax rules, local pickup and shipping zones',
-      'Inventory counts and low-stock behaviour',
-      'Order confirmation, shipping and refund emails',
-      'Test orders across phone and desktop before launch',
+      'Design review, digitizing and setup',
+      'Company logos on uniforms, caps and workwear',
+      'Names, monograms and personal designs',
+      'Hoodies, sweatshirts, shirts, polos and aprons',
+      'Towels, napkins, bags and specialty items',
+      'Quality inspection, packaging and Canada-wide shipping',
     ],
     forWho: [
-      'Makers and retailers moving from market stalls and DMs to a real storefront',
-      'An existing store with a checkout that loses customers on mobile',
-      'A shop that has outgrown a template and needs its own product structure',
+      'Businesses and teams that need branded uniforms or staff apparel',
+      'Customers ordering a personal gift, monogram or keepsake',
+      'Event organizers, sports teams and fundraisers ordering in quantity',
     ],
     steps: [
       {
-        title: 'Map',
+        title: 'Submit your design',
         description:
-          'We review the product range, variants, tax registration, pickup rules and how an order gets packed and shipped.',
+          'Send your logo, name or idea through the contact form. Tell us the item, quantity and date you need it.',
       },
       {
-        title: 'Build',
+        title: 'Digitize and quote',
         description:
-          'We set up the storefront, payment provider, shipping rates and the emails that go out after checkout.',
+          'We convert the artwork into an embroidery file and send a detailed quote within 48 hours.',
       },
       {
-        title: 'Test',
+        title: 'Production',
         description:
-          'Sandbox orders cover tax, shipping, pickup and refunds. Only then does the store take a real payment.',
+          'Once you approve the design and quote, the items are embroidered with the threads and placement you chose.',
       },
-    ],
-  },
-  {
-    slug: 'saas-software',
-    title: 'SaaS & Custom Software',
-    short:
-      'Web applications, internal tools and subscription products scoped around the work your team does every day.',
-    metaDescription:
-      'Custom web applications, internal tools and SaaS software built in Charlottetown, PEI for teams across Canada and worldwide.',
-    intro:
-      'Some problems do not fit an off-the-shelf tool. We build the web application that replaces the spreadsheet, the shared inbox and the manual copy-paste between two systems that were never meant to talk.',
-    content: [
       {
-        heading: 'Working together on software',
-        paragraphs: [
-          'Software work is split into short milestones, each with something you can click. You see progress weekly instead of waiting months for a reveal.',
-          'Access, hosting and repositories are created under your accounts from day one, so you are never locked in to us.',
-        ],
-        bullets: [
-          'A written scope with milestones, not an open-ended retainer',
-          'Weekly demos on a staging URL you can share',
-          'Documentation and a handover walkthrough at the end',
-        ],
-      },
-    ],
-    overview: [
-      'The first job is deciding what version one is not. We map the workflow as it happens now, find the three or four steps that cost the most time, and build those. Reports, permissions edge cases and nice-to-have dashboards go on a list for later.',
-      'From there the work runs in two-week milestones against a staging environment. You click through real screens, test with the people who will use the software daily, and reprioritise based on what you see. Authentication, roles, backups and error monitoring are set up before launch rather than bolted on afterwards.',
-    ],
-    included: [
-      'Workflow mapping and a written scope for the first release',
-      'Authentication, user accounts and role-based permissions',
-      'Database design, server-side validation and a documented API',
-      'Integrations with payments, email, accounting or existing internal systems',
-      'Staging environment, error monitoring and automated backups',
-      'A handover session and written notes for your team',
-    ],
-    forWho: [
-      'A team running critical work through spreadsheets and group chats',
-      'A founder who needs a first release real customers can use and pay for',
-      'An organization that needs a portal no off-the-shelf product covers',
-    ],
-    steps: [
-      {
-        title: 'Scope',
+        title: 'Quality check and delivery',
         description:
-          'We define the smallest version that solves the real problem, and write down what is deliberately left out.',
-      },
-      {
-        title: 'Build in stages',
-        description:
-          'Features ship every two weeks to staging, with a short demo and a chance to change priorities.',
-      },
-      {
-        title: 'Launch and iterate',
-        description:
-          'We deploy, watch how the first users work, and fix the friction that only shows up in real use.',
-      },
-    ],
-  },
-  {
-    slug: 'care-support',
-    title: 'Website Care & Support',
-    short:
-      'Hosting, updates, tested backups and a person to email when something needs changing.',
-    metaDescription:
-      'Website care in Charlottetown, PEI: managed hosting, dependency updates, verified backups, uptime monitoring and direct support.',
-    intro:
-      'A website is not finished on launch day. Certificates expire, dependencies age and forms quietly stop delivering email. Care & Support is a monthly arrangement that keeps those things from becoming an emergency.',
-    content: [
-      {
-        heading: 'What ongoing care covers',
-        paragraphs: [
-          'Care is a monthly block of work, not an emergency hotline. Updates, backups, uptime checks and small content or code changes are handled in a predictable window, and anything larger is quoted before it starts.',
-          'You get a short monthly note describing what changed, including dependency and security updates.',
-        ],
-        bullets: [
-          'Framework, dependency and security updates applied monthly',
-          'Uptime and backup checks with a restore tested twice a year',
-          'A named person to email, with a response window in writing',
-        ],
-      },
-    ],
-    overview: [
-      'Most site failures are boring and preventable: a domain registered to someone who has left, a form sending to a mailbox nobody reads, or a backup that has never been restored. We start with an audit of the domain, hosting, code and email setup, then fix what is fragile.',
-      'After that, upkeep runs on a schedule. Updates are applied on a copy of the site first, backups are stored off the production server, and a restore is tested rather than assumed. When you need a price changed, a staff member added or a seasonal notice posted, you email the people who built the site.',
-    ],
-    included: [
-      'Domain, DNS and SSL oversight, with records in your name',
-      'Monthly dependency and security updates, tested on a copy first',
-      'Off-site backups with a restore check, not just a green tick',
-      'Uptime and form delivery monitoring with alerts to a real inbox',
-      'Small content changes, seasonal notices and staff updates',
-      'Email and phone support from the people who know the codebase',
-    ],
-    forWho: [
-      'A business that does not want to think about servers, updates or certificates',
-      'A site left behind by a developer who has moved on',
-      'A team that needs occasional changes without a new project each time',
-    ],
-    steps: [
-      {
-        title: 'Audit',
-        description:
-          'We check the domain, hosting, code, email records and backups, and list anything that could fail soon.',
-      },
-      {
-        title: 'Set up',
-        description:
-          'Backups, monitoring and an update routine go in place, with access documented in your own accounts.',
-      },
-      {
-        title: 'Look after',
-        description:
-          'Updates, checks and small changes run monthly, with a short note on anything that needed attention.',
+          'Every piece is inspected and packed, then collected in Charlottetown or shipped across Canada.',
       },
     ],
   },

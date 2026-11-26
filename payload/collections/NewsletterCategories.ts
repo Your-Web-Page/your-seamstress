@@ -4,12 +4,12 @@ import { makeSlugHook, slugField } from '../fields/slug';
 
 export const NewsletterCategories: CollectionConfig = {
   slug: 'newsletter-categories',
-  labels: { singular: 'Newsletter Category', plural: 'Newsletter Categories' },
+  labels: { singular: 'Thread Topic', plural: 'Thread Topics' },
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'sortOrder'],
     description:
-      'Categories newsletter issues can be filed under. Add a row here and it appears in the category filter on /newsletters.',
+      'Topics issues of The Thread can be filed under. Add a row here and it appears in the category filter on /newsletters.',
   },
   access: {
     read: () => true,

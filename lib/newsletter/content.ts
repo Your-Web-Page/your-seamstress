@@ -108,7 +108,7 @@ export async function renderNewsletterContent({
       },
       quote: async ({ node, nodesToHTML, providedCSSString, providedDirAttribute }) => {
         const children = (await nodesToHTML({ nodes: node.children })).join('');
-        return `<blockquote${providedDirAttribute} style="margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid #f97316;color:#262626;${providedCSSString}">${children}</blockquote>`;
+        return `<blockquote${providedDirAttribute} style="margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid #b11852;color:#262626;${providedCSSString}">${children}</blockquote>`;
       },
       upload: async ({ node, populate }) => {
         const image = (
@@ -151,7 +151,7 @@ export async function renderNewsletterContent({
           const style =
             fields.style === 'link'
               ? 'color:#000000;text-decoration:underline;font-weight:bold;'
-              : 'display:inline-block;background:#f97316;color:#000000;text-decoration:none;font-weight:bold;padding:14px 20px;';
+              : 'display:inline-block;background:#b11852;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 20px;';
           const target = resolved.newTab
             ? ' target="_blank" rel="noopener noreferrer"'
             : '';

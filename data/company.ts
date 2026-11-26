@@ -28,15 +28,23 @@ export function getSocialLinks(social?: Partial<{ [K in keyof SocialLinks]: stri
 }
 
 export const COMPANY = {
-  brand: 'Your Web Page',
-  shortMark: 'YOUR WEB PAGE',
-  domain: 'yourwebpage.ca',
-  url: 'https://yourwebpage.ca',
-  email: 'hello@yourwebpage.ca',
-  phone: '(902) 629-9691',
-  phoneHref: 'tel:+19026299691',
-  schemaTelephone: '+1-902-629-9691',
-  priceRange: '$$',
+  brand: 'Your Seamstress',
+  shortMark: 'YOUR SEAMSTRESS',
+  tagline: 'Your Vision, Our Artistry',
+  domain: 'yourseamstress.ca',
+  url: 'https://yourseamstress.ca',
+  email: 'info@yourseamstress.ca',
+  phone: '902-315-3691',
+  phoneHref: 'tel:+19023153691',
+  schemaTelephone: '+1-902-315-3691',
+  priceRange: '',
+  credit: {
+    label: 'Made by',
+    name: 'Your Seamstress',
+    url: 'https://yourseamstress.ca',
+  },
+  hours: '9 AM – 8 PM daily, by appointment',
+  mapAddress: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5',
   location: {
     streetNumber: '44',
     streetAddress: 'Beach Grove Rd #3',
@@ -50,21 +58,21 @@ export const COMPANY = {
     short: 'Charlottetown, PEI',
   },
   legal: {
-    entity: 'NightTech Services Inc.',
-    tradeNameStatement: 'Your Web Page is a trade name of NightTech Services Inc.',
-    copyrightHolder: 'NightTech Services Inc.',
+    entity: 'Your Seamstress',
+    tradeNameStatement: 'Tailoring and custom embroidery in Charlottetown, PEI.',
+    copyrightHolder: 'Your Seamstress',
     jurisdiction:
       'the laws of Prince Edward Island and the federal laws of Canada that apply there',
   },
   reach: {
     summary:
-      'Based in Charlottetown, serving Prince Edward Island, the rest of Canada and clients worldwide.',
-    workingStyle: 'Remote-first, with in-person meetings available around Charlottetown.',
-    areaServed: ['Prince Edward Island', 'Canada', 'Worldwide'] as const,
+      'A tailoring and embroidery workroom on Beach Grove Road in Charlottetown, serving Prince Edward Island and shipping embroidery orders across Canada.',
+    workingStyle: 'By appointment only, 9 AM – 8 PM daily.',
+    areaServed: ['Prince Edward Island', 'Canada'] as const,
   },
   social: {
-    facebook: '',
-    instagram: '',
+    facebook: 'https://www.facebook.com/people/Your-Seamstress/61575495053065',
+    instagram: 'https://www.instagram.com/your.seamstress/',
     linkedin: '',
     github: '',
     x: '',

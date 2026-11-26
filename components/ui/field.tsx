@@ -52,7 +52,7 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const fieldVariants = cva(
-  "group/field flex w-full gap-2 data-[invalid=true]:text-oklch(0.577 0.245 27.325) dark:data-[invalid=true]:text-oklch(0.704 0.191 22.216)",
+  "group/field flex w-full gap-2 data-[invalid=true]:text-destructive",
   {
     variants: {
       orientation: {
@@ -106,7 +106,7 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-oklch(0.205 0 0)/30 has-data-checked:bg-oklch(0.205 0 0)/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-oklch(0.97 0 0)/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-oklch(0.708 0 0) has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-oklch(0.708 0 0)/50 *:data-[slot=field]:p-2.5 dark:has-data-checked:border-oklch(0.205 0 0)/20 dark:has-data-checked:bg-oklch(0.205 0 0)/10 dark:has-data-checked:border-oklch(0.922 0 0)/30 dark:has-data-checked:bg-oklch(0.922 0 0)/5 dark:has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-oklch(0.269 0 0)/50 dark:has-[>[data-slot=field]]:has-[:focus-visible]:border-oklch(0.556 0 0) dark:has-[>[data-slot=field]]:has-[:focus-visible]:ring-oklch(0.556 0 0)/50 dark:dark:has-data-checked:border-oklch(0.922 0 0)/20 dark:dark:has-data-checked:bg-oklch(0.922 0 0)/10",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50 *:data-[slot=field]:p-2.5",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className
       )}
@@ -133,9 +133,9 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="field-description"
       className={cn(
-        "text-left text-sm leading-normal font-normal text-oklch(0.556 0 0) group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5 dark:text-oklch(0.708 0 0)",
+        "text-left text-sm leading-normal font-normal text-muted-foreground group-has-data-horizontal/field:text-balance [[data-variant=legend]+&]:-mt-1.5",
         "last:mt-0 nth-last-2:-mt-1",
-        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-oklch(0.205 0 0) dark:[&>a:hover]:text-oklch(0.922 0 0)",
+        "[&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground",
         className
       )}
       {...props}
@@ -163,7 +163,7 @@ function FieldSeparator({
       <Separator className="absolute inset-0 top-1/2" />
       {children && (
         <span
-          className="relative mx-auto block w-fit bg-oklch(1 0 0) px-2 text-oklch(0.556 0 0) dark:bg-oklch(0.145 0 0) dark:text-oklch(0.708 0 0)"
+          className="relative mx-auto block w-fit bg-card px-2 text-muted-foreground"
           data-slot="field-separator-content"
         >
           {children}
@@ -216,7 +216,7 @@ function FieldError({
     <div
       role="alert"
       data-slot="field-error"
-      className={cn("text-sm font-normal text-oklch(0.577 0.245 27.325) dark:text-oklch(0.704 0.191 22.216)", className)}
+      className={cn("text-sm font-normal text-destructive", className)}
       {...props}
     >
       {content}

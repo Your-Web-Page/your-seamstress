@@ -38,7 +38,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
-      titleSuffix: '— Your Web Page CMS',
+      titleSuffix: '— Your Seamstress CMS',
       // Payload falls back to its own favicons unless `icons` is provided, so
       // point the admin tab at the site's icons.
       icons: {

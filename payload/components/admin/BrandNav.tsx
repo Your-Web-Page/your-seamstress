@@ -9,7 +9,7 @@ export function BrandNav() {
   return (
     <Link
       href="/admin"
-      aria-label="Your Web Page dashboard"
+      aria-label="Your Seamstress dashboard"
       style={{
         display: 'flex',
         alignItems: 'center',

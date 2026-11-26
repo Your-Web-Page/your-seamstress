@@ -8,7 +8,7 @@ import { stampNewsletterAuthor, stampPublishDate } from './newsletter/hooks';
 export const Newsletter: CollectionConfig = {
   slug: 'newsletter',
   dbName: 'newsletter',
-  labels: { singular: 'Newsletter', plural: 'Newsletters' },
+  labels: { singular: 'Issue', plural: 'The Thread' },
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishDate', 'readTime'],
@@ -60,7 +60,7 @@ export const Newsletter: CollectionConfig = {
           displayFormat: 'MMM d, yyyy, h:mm a',
         },
         description:
-          'Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.',
+          'Stamped automatically after this issue is emailed. Stops accidental duplicate sends.',
       },
     },
     {
@@ -73,7 +73,7 @@ export const Newsletter: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       admin: {
-        description: 'Optional image shown on newsletter cards and its detail page.',
+        description: 'Optional image shown on The Thread cards and its detail page.',
       },
     },
     {
@@ -87,7 +87,7 @@ export const Newsletter: CollectionConfig = {
       relationTo: 'newsletter-categories',
       required: true,
       admin: {
-        description: 'Add or rename categories in the Newsletter Categories collection.',
+        description: 'Add or rename topics in the Thread Topics collection.',
       },
     },
     {

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { Alex_Brush, Archivo, JetBrains_Mono } from 'next/font/google';
 import { ScrollReset } from '@/components/ScrollReset';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -19,6 +19,14 @@ const archivo = Archivo({
   display: 'swap',
 });
 
+// The wordmark's script face, also used for the home-page hero and email logo.
+const alexBrush = Alex_Brush({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-alex-brush',
+  display: 'swap',
+});
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
@@ -30,31 +38,34 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#f5f3ed',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fce6ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#1c040e' },
+  ],
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCmsSettings();
-  const brand = settings?.brand || '';
+  const brand = settings?.brand?.trim() || 'Your Seamstress';
   const description = settings?.meta?.description || '';
   const title = settings?.meta?.title || brand;
   const image = resolveOgImageUrl(settings?.meta?.image) ?? buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH);
   return {
     metadataBase: new URL(getBaseUrl()),
     applicationName: brand,
-    category: 'technology',
+    category: 'shopping',
     title: {
       default: title,
       template: brand ? `%s | ${brand}` : '%s',
     },
     keywords: [
-      'web design Charlottetown',
-      'web development Prince Edward Island',
-      'website design PEI',
-      'ecommerce development Canada',
-      'custom software Charlottetown',
-      'SaaS development Canada',
-      'website care and support PEI',
+      'tailoring Charlottetown',
+      'embroidery Prince Edward Island',
+      'clothing alterations PEI',
+      'custom clothing Charlottetown',
+      'bridal alterations Charlottetown',
+      'embroidery services Canada',
+      'seamstress Charlottetown',
     ],
     authors: brand ? [{ name: brand, url: buildCanonicalUrl('/') }] : undefined,
     creator: brand || undefined,
@@ -68,7 +79,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     icons: {
       apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
-      other: [{ rel: 'mask-icon', url: '/brand/safari-pinned-tab.svg', color: '#f97316' }],
     },
     description,
     openGraph: {
@@ -100,7 +110,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
 
   return (
-    <html lang="en-CA" className={`${archivo.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={`${archivo.variable} ${jetbrainsMono.variable} ${alexBrush.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans text-foreground" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <SiteBackground />

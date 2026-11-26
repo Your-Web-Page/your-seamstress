@@ -1,7 +1,7 @@
-# Your Web Page
+# Your Seamstress
 
-Your Web Page is the website and content platform for a web design and
-development studio in Charlottetown, Prince Edward Island. It is one Next.js 16
+Your Seamstress is the website and content platform for a tailoring and
+embroidery workroom in Charlottetown, Prince Edward Island. It is one Next.js 16
 application: the public marketing site and the Payload 4 CMS that powers it are
 served from the same origin.
 
@@ -53,7 +53,7 @@ to enable or exit preview mode.
 
 ## Run locally
 
-**Prerequisites:** Node.js 20.9 or newer, pnpm, and Docker Compose.
+**Prerequisites:** Node.js 24.22.3 or newer, pnpm, and Docker Compose.
 
 1. If `.env` does not exist, copy `.env.example` to `.env`; otherwise merge its required values into your existing file.
 2. Start MongoDB, Silo, and the local Mailpit inbox:
@@ -62,9 +62,9 @@ to enable or exit preview mode.
    `pnpm install`
 4. Start the development server:
    `pnpm dev`
-5. Open `http://localhost:3000`.
+5. Open `http://localhost:3001`.
 
-All outgoing local email is captured by Mailpit at `http://localhost:8025`; no real mail is sent.
+All outgoing local email is captured by Mailpit at `http://localhost:8026`; no real mail is sent.
 
 ## Database
 
@@ -72,8 +72,8 @@ MongoDB is the only supported Payload database. Local development uses the
 single-node replica set in `docker-compose.dev.yml`; production uses the
 MongoDB connection string configured in `DATABASE_URI`. Payload media files
 are stored in the S3-compatible bucket configured by `S3_BUCKET`. Local
-development uses Silo at `http://localhost:9000`; its console is available at
-`http://localhost:9001`.
+development uses Silo at `http://localhost:9002`; its console is available at
+`http://localhost:9003`.
 
 The Payload admin includes a shared Media collection. Upload an image there,
 then select it in the Image field on a service, project, or newsletter. Those

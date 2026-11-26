@@ -30,8 +30,8 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={subscribe} className="mb-12 max-w-xl border border-border bg-card p-6 sm:p-8">
-      <h2 className="font-heading text-2xl font-medium">Subscribe to our newsletter</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Get our latest updates in your inbox. Unsubscribe at any time.</p>
+      <h2 className="font-heading text-2xl font-medium">Subscribe to The Thread</h2>
+      <p className="mt-2 text-sm text-muted-foreground">Get each new issue in your inbox. Unsubscribe at any time.</p>
       <Label htmlFor="newsletter-email" className="mt-5 block">Email address</Label>
       <div className="mt-2 flex flex-wrap gap-3">
         <Input id="newsletter-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="min-w-0 flex-1" />

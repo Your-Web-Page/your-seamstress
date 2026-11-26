@@ -614,7 +614,7 @@ export interface Project {
    * Optional image shown on project cards and its detail page.
    */
   image?: (string | null) | Media;
-  type: 'Website' | 'Software' | 'SaaS';
+  type: 'Tailoring' | 'Embroidery';
   tags: {
     tag: string;
     id?: string | null;
@@ -659,17 +659,17 @@ export interface Newsletter {
    */
   author?: (string | null) | User;
   /**
-   * Stamped automatically after this newsletter is emailed. Stops accidental duplicate sends.
+   * Stamped automatically after this issue is emailed. Stops accidental duplicate sends.
    */
   lastSentAt?: string | null;
   title: string;
   /**
-   * Optional image shown on newsletter cards and its detail page.
+   * Optional image shown on The Thread cards and its detail page.
    */
   image?: (string | null) | Media;
   excerpt: string;
   /**
-   * Add or rename categories in the Newsletter Categories collection.
+   * Add or rename topics in the Thread Topics collection.
    */
   category: string | NewsletterCategory;
   tags: {
@@ -701,7 +701,7 @@ export interface Newsletter {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Categories newsletter issues can be filed under. Add a row here and it appears in the category filter on /newsletters.
+ * Topics issues of The Thread can be filed under. Add a row here and it appears in the category filter on /newsletters.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "newsletter-categories".
@@ -1097,7 +1097,7 @@ export interface Faq {
   id: string;
   keyId: string;
   sortOrder?: number | null;
-  groupTitle: 'Getting started' | 'Working with us from anywhere' | 'Building your site' | 'After launch';
+  groupTitle: 'General' | 'Tailoring' | 'Embroidery';
   question: string;
   answer: string;
   featuredOnHome?: boolean | null;
@@ -2367,10 +2367,27 @@ export interface Setting {
     postalCode?: string | null;
     summary: string;
   };
+  /**
+   * Address used for the Google Map on the contact page.
+   */
+  map?: {
+    /**
+     * Paste a street address or place name, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5. Google Maps builds the embed from this text.
+     */
+    address?: string | null;
+  };
   legal: {
     entity: string;
     tradeNameStatement: string;
     copyrightHolder: string;
+  };
+  /**
+   * Small footer backlink for the website designer.
+   */
+  credit?: {
+    label?: string | null;
+    name?: string | null;
+    url?: string | null;
   };
   areaServed?:
     | {
@@ -2594,12 +2611,24 @@ export interface SettingsSelect<T extends boolean = true> {
         postalCode?: T;
         summary?: T;
       };
+  map?:
+    | T
+    | {
+        address?: T;
+      };
   legal?:
     | T
     | {
         entity?: T;
         tradeNameStatement?: T;
         copyrightHolder?: T;
+      };
+  credit?:
+    | T
+    | {
+        label?: T;
+        name?: T;
+        url?: T;
       };
   areaServed?:
     | T

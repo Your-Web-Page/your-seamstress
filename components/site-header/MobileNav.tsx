@@ -5,6 +5,7 @@ import { Menu } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { ThreadRule } from '@/components/ThreadRule';
 import { cn } from '@/lib/utils';
 import { isSectionActive, type NavItem } from './nav';
 
@@ -38,16 +39,24 @@ export function MobileNav({
                 </Button>
               </SheetTrigger>
               <SheetContent
-                side="right"
-                className="w-[min(90vw,26rem)] gap-0 border-l border-border bg-background p-0 text-foreground sm:max-w-none"
+                side="bottom"
+                className="max-h-[min(86vh,44rem)] gap-0 overflow-hidden rounded-[2rem] border border-border/80 bg-background/95 p-0 text-foreground shadow-[0_30px_90px_-25px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+                style={{
+                  left: 'max(0.75rem, calc((100vw - 34rem) / 2))',
+                  right: 'max(0.75rem, calc((100vw - 34rem) / 2))',
+                  bottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+                }}
               >
-                <SheetHeader className="border-b border-border px-6 py-5 pr-16 text-left">
-                  <SheetTitle className="break-words text-lg font-semibold tracking-tight [overflow-wrap:anywhere]">{brand}</SheetTitle>
-                  <SheetDescription className="text-sm text-muted-foreground">
-                    Explore our work and services.
-                  </SheetDescription>
+                <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
+                <SheetHeader className="border-b border-border/70 px-5 pb-5 pt-2 pr-14 text-left">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-strong">
+                    Menu
+                  </p>
+                  <SheetTitle className="mt-1 break-words font-script text-3xl font-normal leading-none text-primary-strong [overflow-wrap:anywhere]">{brand}</SheetTitle>
+                  <SheetDescription className="sr-only">Explore our work and services.</SheetDescription>
+                  <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
                 </SheetHeader>
-                <nav aria-label="Mobile primary" className="overflow-y-auto px-4 py-4">
+                <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto px-3 py-3">
                   <ul className="m-0 grid list-none gap-2 p-0">
                     {items.map(({ id, link, children, dropdown }) => {
                       const active = isSectionActive(pathname, link.href);
@@ -135,7 +144,7 @@ export function MobileNav({
                     })}
                   </ul>
                 </nav>
-                <div className="mt-auto grid gap-2 border-t border-border p-4">
+                <div className="mt-auto grid gap-2 border-t border-border/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                   <Button asChild>
                     <Link href="/contact" onClick={() => onNavigate()}>
                       Contact

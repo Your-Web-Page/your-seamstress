@@ -7,7 +7,7 @@ export const getServerSideURL = (): string => {
 
   if (process.env.NODE_ENV !== 'production') {
     const port = process.env.PORT?.trim();
-    return `http://localhost:${port && port !== '0' ? port : '3000'}`;
+    return `http://localhost:${port && port !== '0' ? port : '3001'}`;
   }
 
   return '';
@@ -27,8 +27,8 @@ export const getAllowedOrigins = (): string[] => {
   }
 
   if (process.env.NODE_ENV !== 'production') {
-    origins.add('http://localhost:3000');
-    origins.add('http://127.0.0.1:3000');
+    origins.add('http://localhost:3001');
+    origins.add('http://127.0.0.1:3001');
   }
 
   return [...origins];

@@ -34,193 +34,183 @@ export interface LegalSection {
 export const HOME_PROCESS_STEPS = [
   {
     number: '01',
-    title: 'Discover',
-    description: 'A call, your numbers and a written scope with a fixed price.',
+    title: 'Consultation',
+    description: 'Try the piece on and talk through the fit, the timeline and the quote.',
   },
   {
     number: '02',
-    title: 'Design',
-    description: 'Page structure first, then layouts you review on your own phone.',
+    title: 'Measure and fit',
+    description: 'We pin and measure with the shoes and undergarments you will wear.',
   },
   {
     number: '03',
-    title: 'Build',
-    description: 'Clean code on a private preview, updated in weekly stages.',
+    title: 'Craftsmanship',
+    description: 'Careful stitching, pressing and checks against your fitting notes.',
   },
   {
     number: '04',
-    title: 'Launch & support',
-    description: 'Tested launch, a CMS walkthrough, then help when you need it.',
+    title: 'Final fitting',
+    description: 'One last try-on, then home with care notes for the fabric.',
   },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     number: '01',
-    title: 'Discover',
+    title: 'Consultation',
     whatHappens:
-      'A 45-minute call about your business, your customers and what the site has to achieve. Before it, we read your current site, your Google listing and two or three competitors. Within two working days you get a written summary of the scope, page list, features, timeline and price.',
+      'You try the piece on and we talk through how it should feel and look. We look at the seams, lining and fabric, agree what needs changing, and give you a quote and pickup date before any work begins.',
     whatWeNeed:
-      'Your goals in plain terms, links to sites you like and why, plus any logo files, photography or existing copy you already have.',
+      'The garment, the shoes and undergarments you plan to wear with it, and any photos or references that show the fit you want.',
     whatYouGet:
-      'A written scope with a fixed price, a page map and a start date. No deposit until you have read it and said yes.',
+      'A clear quote, a timeline and a fitting plan. Nothing is cut until you are comfortable with all three.',
   },
   {
     number: '02',
-    title: 'Design',
+    title: 'Measure and fit',
     whatHappens:
-      'We settle navigation and page structure in text before opening a design tool. Then we design the key templates at phone, tablet and desktop widths, and you review a clickable prototype rather than flat images. Two rounds of revisions are included; most projects use both.',
+      'We pin and mark the adjustments with the piece on, checking how it sits when you stand, sit and move. For custom work, we take a full set of measurements and may build a test bodice or pattern first.',
     whatWeNeed:
-      'One decision-maker who can gather internal opinions into a single set of comments, and feedback within about three working days.',
+      'Time to try the piece on more than once, and an honest note about any area that feels tight, loose or uncomfortable.',
     whatYouGet:
-      'Approved templates, a documented type and colour system, and content lengths you can write to.',
+      'Fitting notes we work from, and a realistic idea of how the finished piece will sit.',
   },
   {
     number: '03',
-    title: 'Build',
+    title: 'Craftsmanship',
     whatHappens:
-      'Development runs in weekly stages. Each Friday the preview link shows what changed, and you can test it on your own devices. Content goes into the CMS as we build, so the site is never waiting on a last-minute data entry marathon.',
+      'The alterations or construction are completed with careful stitching and pressing. Structured pieces are worked in stages so the shape stays balanced, and embroidery designs are approved before production starts.',
     whatWeNeed:
-      'Final text and images by the dates in the scope, or a decision to have us write and source them.',
+      'A quick reply if we have a question about the fit or design, and approval of embroidery artwork before we stitch.',
     whatYouGet:
-      'A complete, responsive site on a private preview URL, plus a list of what is finished and what is still open.',
+      'Work checked against the fitting notes, with the seams, hem and finish inspected before you see it again.',
   },
   {
     number: '04',
-    title: 'Launch',
+    title: 'Final fitting',
     whatHappens:
-      'A pre-launch pass covers every form, redirect, page title, sitemap entry, SSL certificate and screen size. We lower DNS TTL a day ahead, switch the domain during a quiet window, then test the live site from a phone on mobile data rather than the office network.',
+      'Try the piece on once more. We check comfort, movement and the finished length, make any small final adjustment, then press and pack it. You leave with care notes for the fabric.',
     whatWeNeed:
-      'Final sign-off and registrar access if you manage the domain yourself.',
+      'The shoes you will wear with the piece, and time for a final try-on.',
     whatYouGet:
-      'A live site, a tested 301 map from old URLs, a CMS walkthrough recording and the completed launch checklist.',
-  },
-  {
-    number: '05',
-    title: 'Support',
-    whatHappens:
-      'The first 30 days cover fixes at no charge. After that, Care & Support handles hosting oversight, dependency updates on a copy of the site, off-site backups with a restore check, uptime monitoring and small content changes. Larger additions are quoted separately.',
-    whatWeNeed:
-      'Nothing routine. Email or call when something needs changing, and tell us early if a seasonal deadline is coming.',
-    whatYouGet:
-      'A site that stays patched and backed up, with a short monthly note on anything that needed attention.',
+      'A finished piece that fits, plus simple instructions for storing and cleaning it.',
   },
 ];
 
 export const ABOUT_VALUES: ValueCard[] = [
   {
     number: '01',
-    title: 'Plain answers',
+    title: 'Excellence',
     description:
-      'If a cheaper approach will do the job, we say so. If a feature you asked for will not earn its keep, we say that too, before it is built.',
+      'We are committed to the highest quality workmanship in every project, whether it is a simple hem or a fully custom gown.',
   },
   {
     number: '02',
-    title: 'Built to be handed over',
+    title: 'Passion',
     description:
-      'Domains in your name, hosting in your account, code in a repository you control. Nothing about your site depends on us being reachable forever.',
+      'A love for the craft drives us to keep improving, solve fitting problems properly and exceed what you expected.',
   },
   {
     number: '03',
-    title: 'Accessibility is not an extra',
+    title: 'Dedication',
     description:
-      'Semantic headings, visible focus states, 4.5:1 body contrast and forms that work with a keyboard. These are checked before launch, not after a complaint.',
+      'Every appointment gets our full attention. That is why we work by appointment only, with time set aside for you.',
   },
   {
     number: '04',
-    title: 'Small, local, accountable',
+    title: 'Community',
     description:
-      'You deal with the people doing the work. No account manager relay, no offshore handoff, and a phone number that reaches someone in Charlottetown.',
+      'We build lasting relationships with customers through trust, clear communication and work that speaks for itself.',
   },
 ];
 
 export const REGION_TIERS: RegionTier[] = [
   {
     number: '01',
-    title: 'On the Island',
-    subtitle: 'Charlottetown and across PEI',
+    title: 'At the workroom',
+    subtitle: '44 Beach Grove Road, Charlottetown',
     description:
-      'We meet in person in Charlottetown, Summerside, Montague or wherever you work. For local projects that usually means a kickoff meeting, one design review and a launch walkthrough at your desk.',
+      'Fittings, consultations and pickups happen at the workroom by appointment, 9 AM to 8 PM daily. Book ahead so the time is yours.',
   },
   {
     number: '02',
-    title: 'Across Canada',
-    subtitle: 'Remote, with visits when they help',
+    title: 'Local pickup and delivery',
+    subtitle: 'Charlottetown and surrounding area',
     description:
-      'Clients from Halifax to Victoria work over video calls and a shared preview link. We keep at least four hours of overlap with your working day and put decisions in writing after each call.',
+      'If getting to the workroom is difficult, ask about local pickup and delivery when you book. We will confirm what is possible for your piece and timeline.',
   },
   {
     number: '03',
-    title: 'Worldwide',
-    subtitle: 'Remote-first, any time zone',
+    title: 'Canada-wide embroidery',
+    subtitle: 'Shipping from Prince Edward Island',
     description:
-      'We have built for teams in the United States and the UK. Calls are booked in your working hours, and written handover notes mean progress does not depend on overlapping calendars.',
+      'Embroidery orders can be shipped anywhere in Canada. We confirm the quote, production date and shipping details before the order begins.',
   },
 ];
 
 export const SECTORS: SectorItem[] = [
   {
     number: '01',
-    title: 'Tourism & hospitality',
+    title: 'Brides',
     description:
-      'Seasonal dates, phone-first browsing and a booking enquiry that works on hotel wifi. We build for the July rush and the quiet January.',
+      'Bridal gown alterations and custom bridalwear, fitted over several appointments so the dress feels right through the ceremony and reception.',
   },
   {
     number: '02',
-    title: 'Trades & contractors',
+    title: 'Professionals',
     description:
-      'Service areas, licence details, an emergency phone number that is tappable, and photos of finished work rather than stock imagery.',
+      'Workwear, suits, skirts and trousers adjusted so they sit cleanly through a full day at the office or on site.',
   },
   {
     number: '03',
-    title: 'Restaurants & cafés',
+    title: 'Fashion enthusiasts',
     description:
-      'Menus as real text instead of a PDF, hours that can be changed from a phone, and a map link that opens the right app.',
+      'A favourite piece that never quite fit, or a design you have pictured but cannot buy off the rack.',
   },
   {
     number: '04',
-    title: 'Retail & makers',
+    title: 'Corporate teams',
     description:
-      'One stock count across shop and website, HST set up correctly, local pickup and shipping rates that match what the post office charges.',
+      'Logo embroidery on uniforms, caps, shirts, hoodies and aprons, with consistent placement across every item.',
   },
   {
     number: '05',
-    title: 'Professional services',
+    title: 'Gift givers',
     description:
-      'Clear explanations of what you handle, who you serve and how a first meeting works, without a wall of legal jargon on the home page.',
+      'Monograms and personal designs on towels, napkins, bags and keepsakes, with a quote inside 48 hours.',
   },
   {
     number: '06',
-    title: 'Startups & non-profits',
+    title: 'Home and upholstery',
     description:
-      'A first release that real users can sign up for, member portals, donation flows and campaign pages that can be updated by volunteers.',
+      'Cushions, linens, chair covers and window treatments finished to fit the space rather than the nearest standard size.',
   },
 ];
 
 export const REMOTE_PRACTICES: ValueCard[] = [
   {
     number: '01',
-    title: 'Video calls that start on time',
+    title: 'Book ahead',
     description:
-      'A short agenda before each call and a written recap after, so nobody has to remember what was decided.',
+      'Appointments only, 9 AM to 8 PM daily. One to two weeks ahead is ideal for special occasions and fixed dates.',
   },
   {
     number: '02',
-    title: 'Private previews',
+    title: 'Bring the right pieces',
     description:
-      'A link you can open on your phone, tablet or laptop at any hour. No staging password to dig up.',
+      'The garment, the shoes and the undergarments you plan to wear with it. That is how the final length and fit are decided.',
   },
   {
     number: '03',
-    title: 'Written decisions',
+    title: 'Start with a consultation',
     description:
-      'Scope changes, prices and dates go in writing. If it is not in the recap, it is not agreed.',
+      'Every service begins with a conversation about fit, fabric and timeline, followed by a clear quote before work starts.',
   },
   {
     number: '04',
-    title: 'A real handover',
+    title: 'Leave with a plan',
     description:
-      'Domains, hosting, repositories, analytics and CMS accounts transferred to you, with the credentials documented.',
+      'You will know what is being changed, what the quote covers and when it will be ready. No surprises at pickup.',
   },
 ];
 
@@ -228,59 +218,66 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '1. Who we are',
     paragraphs: [
-      'This website is operated by NightTech Services Inc., doing business under the trade name Your Web Page ("we", "us", "our"), based in Charlottetown, Prince Edward Island, Canada.',
+      'This website is operated by Your Seamstress, an independent tailoring and embroidery workroom in Charlottetown, Prince Edward Island, Canada.',
       'This Privacy Policy explains how we collect, use, disclose and safeguard personal information in accordance with Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable provincial privacy law.',
     ],
   },
   {
     heading: '2. Information we collect',
     bullets: [
-      'Information you provide directly: such as your name, business name, email address, telephone number, location, current website URL and project notes submitted through our Contact form, or sent to us by email or phone.',
-      'Technical and operational data: basic server logs (such as request timestamps, browser user-agent and requested paths) used strictly for security, reliability and spam prevention.',
-      'Essential technical storage required for standard site security and form submission handling.',
+      'Information you provide when booking or enquiring: your name, phone number, email address, garment or project details, measurements, fitting notes and appointment preferences.',
+      'Payment information, which is processed securely by our payment providers. We do not store full card numbers ourselves.',
+      'Communication records, such as emails, messages and notes from appointments, used to deliver and follow up on your service.',
+      'Basic technical data, such as server logs and request timestamps, used for site security, reliability and spam prevention.',
     ],
   },
   {
     heading: '3. How we use personal information',
     paragraphs: [
-      'We use the personal information we collect solely to respond to enquiries, scope and deliver requested website or software projects, maintain site security and reliability, and satisfy Canadian legal, tax and accounting obligations.',
+      'We use personal information to schedule and manage appointments, provide tailoring and embroidery services, communicate about your project, process payments, maintain business and tax records, and keep the website secure.',
       'We do not sell, rent or trade your personal information to third parties.',
     ],
   },
   {
-    heading: '4. Sharing with service providers',
-    paragraphs: [
-      'We share personal information only with trusted infrastructure, hosting and email delivery providers acting on our behalf to operate this website and communicate with you, or where disclosure is required by Canadian law.',
+    heading: '4. Cookies and tracking',
+    bullets: [
+      'Essential cookies keep the website working, including forms and security features.',
+      'Analytics cookies, where enabled, help us understand how visitors use the site.',
+      'We do not use third-party advertising cookies on this website.',
+      'You can control or clear cookies through your browser settings.',
     ],
   },
   {
-    heading: '5. Cross-border processing',
+    heading: '5. Sharing with service providers',
     paragraphs: [
-      'While we operate from Prince Edward Island, Canada, some third-party hosting, cloud infrastructure and email delivery providers we use may store or process information outside Canada (including in the United States or other jurisdictions). While outside Canada, information may be subject to the laws of those jurisdictions.',
+      'We share personal information only with trusted providers that help us operate our workroom and website, such as payment processors, shipping providers, email delivery and hosting. They act on our behalf and only for the purposes we specify.',
+      'We may also disclose information where required by Canadian law or to protect our legal rights.',
     ],
   },
   {
     heading: '6. Retention and safeguards',
     paragraphs: [
-      'We retain personal information only for as long as necessary to fulfill the purposes described in this policy or as required by applicable law. We maintain reasonable administrative, technical and physical safeguards against unauthorized access or disclosure, though no method of electronic transmission or storage is completely immune to risk.',
+      'We keep customer information for as long as needed to provide the service, comply with tax and business records requirements, resolve disputes and enforce agreements. Customer records are typically retained for seven years after the last service interaction.',
+      'We use reasonable administrative, technical and physical safeguards to protect personal information. No method of transmission or storage is completely secure, but we work to limit access to those who need it.',
     ],
   },
   {
-    heading: '7. Access, correction and consent',
+    heading: '7. Your rights',
     paragraphs: [
-      'Under Canadian privacy law, you may request access to the personal information we hold about you, ask us to correct inaccuracies, or withdraw consent to further use subject to legal or contractual restrictions.',
+      'You may request access to the personal information we hold about you, ask us to correct inaccuracies, request deletion subject to legal requirements, ask for a copy in a commonly used format, or withdraw consent for non-essential communications.',
+      'To make a request, contact us using the details below. We may need to verify your identity before acting.',
     ],
   },
   {
     heading: '8. Privacy contact',
     paragraphs: [
-      'To make a privacy request or ask a question about how NightTech Services Inc. (operating as Your Web Page) handles personal information, please email hello@yourwebpage.ca or call (902) 629-9691.',
+      'For privacy questions or requests, email info@yourseamstress.ca, call 902-315-3691, or write to 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
     ],
   },
   {
     heading: '9. Updates to this policy',
     paragraphs: [
-      'We may update this Privacy Policy from time to time to reflect operational or legal changes. When we do, we will post the updated version on this page with a revised date.',
+      'We may update this Privacy Policy to reflect changes in our practices or the law. The current version will always be posted on this page with its updated date.',
     ],
   },
 ];
@@ -289,55 +286,70 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '1. Acceptance of terms',
     paragraphs: [
-      'This website is operated by NightTech Services Inc., doing business as Your Web Page ("we", "us", "our"), in Charlottetown, Prince Edward Island, Canada. By accessing or using this website, you agree to these Terms of Service. If you do not agree, please discontinue use of the site.',
+      'These Terms of Service govern your use of this website and the tailoring and embroidery services provided by Your Seamstress in Charlottetown, Prince Edward Island. By using the site or booking a service, you agree to these terms.',
     ],
   },
   {
-    heading: '2. Scope of services',
-    paragraphs: [
-      'Descriptions of services on this website are provided for general informational purposes. Every client engagement is scoped individually and governed by a separate written agreement outlining project deliverables, timelines, ownership and responsibilities.',
+    heading: '2. Appointments',
+    bullets: [
+      'All services are by appointment only, during business hours of 9 AM to 8 PM daily.',
+      'Book at least 24 hours ahead where possible. For weddings, proms and other fixed dates, one to two weeks is recommended.',
+      'Please give at least 24 hours notice to cancel or reschedule. Late cancellations may incur a fee.',
+      'Late arrivals may need to be rescheduled so other appointments are not delayed.',
     ],
   },
   {
-    heading: '3. Intellectual property',
-    paragraphs: [
-      'Unless stated otherwise, all copy, layout structure, graphics and source code published on this website belong to NightTech Services Inc. You may view and print pages for personal or prospective business evaluation, but you may not reproduce, republish or redistribute site materials for commercial use without prior written permission.',
+    heading: '3. Quotes and payment',
+    bullets: [
+      'Quotes are prepared after consultation and depend on the garment, fabric, complexity and work required. We confirm the quote before work begins. There is no appointment or consultation fee.',
+      'Payment is due when the service is complete unless we agree otherwise in writing.',
+      'We accept cash, credit cards (Visa, MasterCard, American Express) and e-transfers.',
+      'New embroidery artwork requires a one-time digitizing fee, which is included in your quote.',
     ],
   },
   {
-    heading: '4. Project information',
-    paragraphs: [
-      'Information about services and project work is provided for general reference. Engagement details, deliverables and outcomes are defined in the applicable written agreement.',
+    heading: '4. Tailoring terms',
+    bullets: [
+      'Complex alterations may require more than one fitting. Standard fittings are included in the quote.',
+      'We take great care, but we are not responsible for fabric shrinkage, colour bleeding, weakened fabric or pre-existing damage that shows up during normal alteration work.',
+      'Standard turnaround is three to seven days. Rush work may be available when the schedule allows; we will confirm the timing before work begins.',
+      'Please collect finished items within 30 days of completion; long-term storage may not be available.',
     ],
   },
   {
-    heading: '5. Disclaimer of warranties',
-    paragraphs: [
-      'This website is provided on an "as is" and "as available" basis. While we make every reasonable effort to keep information accurate and reliable, we make no warranty that the site will be uninterrupted, error-free or entirely up to date at all times.',
+    heading: '5. Embroidery terms',
+    bullets: [
+      'All designs must be approved before production begins. Changes after approval may require a new quote.',
+      'We match thread colours as closely as possible, but exact matches cannot be guaranteed because of thread availability and fabric variation.',
+      'High-resolution artwork produces the best result. Low-quality images may limit the finished detail.',
+      'We may decline an order that does not meet our quality standards or cannot be produced properly.',
     ],
   },
   {
-    heading: '6. Limitation of liability',
+    heading: '6. Workmanship and liability',
     paragraphs: [
-      'To the fullest extent permitted by applicable law, NightTech Services Inc., its directors, officers and contractors are not liable for any indirect, incidental or consequential damages arising from your use of, or inability to use, this website or its contents.',
+      'We stand behind our workmanship and will correct mistakes in the work at no additional charge. Liability is limited to the value of the service provided.',
+      'We are not liable for consequential, indirect or special damages, loss of business or profits, the sentimental value of an item, or pre-existing damage or defects in a garment.',
     ],
   },
   {
-    heading: '7. External links',
-    paragraphs: [
-      'Any links to third-party websites are provided solely for convenience. We do not endorse and are not responsible for the content, availability or privacy practices of external sites.',
+    heading: '7. Cancellations and refunds',
+    bullets: [
+      'Services may be cancelled up to 24 hours before the appointment without penalty. Later cancellations may be charged for work already completed.',
+      'Once work has begun, cancellations may be charged for the work completed.',
+      'Refunds are available for services not yet started. Custom embroidery and tailoring work is non-refundable once production begins because it is made specifically for you.',
     ],
   },
   {
     heading: '8. Governing law',
     paragraphs: [
-      'These Terms of Service and any dispute arising out of your use of this website are governed by the laws of Prince Edward Island and the applicable federal laws of Canada, without regard to conflict-of-law principles.',
+      'These terms and any dispute arising from your use of the website or services are governed by the laws of Prince Edward Island and the applicable federal laws of Canada.',
     ],
   },
   {
     heading: '9. Contact',
     paragraphs: [
-      'Questions regarding these Terms of Service may be sent to NightTech Services Inc. (operating as Your Web Page) at hello@yourwebpage.ca or by telephone at (902) 629-9691.',
+      'Questions about these terms can be sent to info@yourseamstress.ca, by phone at 902-315-3691, or by mail to 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
     ],
   },
 ];

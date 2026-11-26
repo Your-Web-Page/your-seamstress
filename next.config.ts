@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  async redirects() {
+    return [
+      {
+        source: '/services/custom-sew-in',
+        destination: '/services/custom-sewing',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
     return [
@@ -27,7 +36,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'yourwebpage.ca',
+        hostname: 'yourseamstress.ca',
         port: '',
         pathname: '/**',
       },

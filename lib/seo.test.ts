@@ -14,9 +14,9 @@ test('canonical URLs use the configured application URL', () => {
 test('getServerSideURL resolves NEXT_PUBLIC_SERVER_URL', () => {
   const prevApp = process.env.NEXT_PUBLIC_SERVER_URL;
 
-  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourwebpage.ca/';
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca/';
 
-  assert.equal(getServerSideURL(), 'https://yourwebpage.ca');
+  assert.equal(getServerSideURL(), 'https://yourseamstress.ca');
 
   if (prevApp === undefined) {
     delete process.env.NEXT_PUBLIC_SERVER_URL;
@@ -27,7 +27,7 @@ test('getServerSideURL resolves NEXT_PUBLIC_SERVER_URL', () => {
 
 test('page metadata uses the Settings image as a fallback and prefers a page image', () => {
   const previousServerUrl = process.env.NEXT_PUBLIC_SERVER_URL;
-  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourwebpage.ca';
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca';
 
   try {
     const fallbackMetadata = buildPageMetadata({
@@ -36,7 +36,7 @@ test('page metadata uses the Settings image as a fallback and prefers a page ima
       path: '/contact',
       fallbackImage: { url: '/api/media/file/default.jpg' },
     });
-    assert.ok(JSON.stringify(fallbackMetadata).includes('https://yourwebpage.ca/api/media/file/default.jpg'));
+    assert.ok(JSON.stringify(fallbackMetadata).includes('https://yourseamstress.ca/api/media/file/default.jpg'));
 
     const pageMetadata = buildPageMetadata({
       title: 'Contact',
@@ -45,7 +45,7 @@ test('page metadata uses the Settings image as a fallback and prefers a page ima
       image: { url: '/api/media/file/contact.jpg' },
       fallbackImage: { url: '/api/media/file/default.jpg' },
     });
-    assert.ok(JSON.stringify(pageMetadata).includes('https://yourwebpage.ca/api/media/file/contact.jpg'));
+    assert.ok(JSON.stringify(pageMetadata).includes('https://yourseamstress.ca/api/media/file/contact.jpg'));
     assert.equal(JSON.stringify(pageMetadata).includes('default.jpg'), false);
   } finally {
     if (previousServerUrl === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
@@ -54,34 +54,34 @@ test('page metadata uses the Settings image as a fallback and prefers a page ima
 });
 
 test('buildSeoTitle adds the company name once', () => {
-  assert.equal(buildSeoTitle('About', 'Your Web Page'), 'About | Your Web Page');
-  assert.equal(buildSeoTitle('About | Your Web Page', 'Your Web Page'), 'About | Your Web Page');
+  assert.equal(buildSeoTitle('About', 'Your Seamstress'), 'About | Your Seamstress');
+  assert.equal(buildSeoTitle('About | Your Seamstress', 'Your Seamstress'), 'About | Your Seamstress');
   assert.equal(buildSeoTitle('About', ''), 'About');
   assert.equal(buildSeoTitle('  About  ', null), 'About');
 });
 
 test('social metadata appends the company name to the page title', () => {
   const previousServerUrl = process.env.NEXT_PUBLIC_SERVER_URL;
-  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourwebpage.ca';
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca';
 
   try {
     const metadata = buildPageMetadata({
       title: 'Contact',
-      brand: 'Your Web Page',
+      brand: 'Your Seamstress',
       description: 'Contact us',
       path: '/contact',
     });
-    assert.equal(metadata.openGraph?.title, 'Contact | Your Web Page');
-    assert.equal(metadata.twitter?.title, 'Contact | Your Web Page');
-    assert.equal(metadata.openGraph?.siteName, 'Your Web Page');
+    assert.equal(metadata.openGraph?.title, 'Contact | Your Seamstress');
+    assert.equal(metadata.twitter?.title, 'Contact | Your Seamstress');
+    assert.equal(metadata.openGraph?.siteName, 'Your Seamstress');
 
     const alreadyBranded = buildPageMetadata({
-      title: 'Contact | Your Web Page',
-      brand: 'Your Web Page',
+      title: 'Contact | Your Seamstress',
+      brand: 'Your Seamstress',
       description: 'Contact us',
       path: '/contact',
     });
-    assert.equal(alreadyBranded.openGraph?.title, 'Contact | Your Web Page');
+    assert.equal(alreadyBranded.openGraph?.title, 'Contact | Your Seamstress');
   } finally {
     if (previousServerUrl === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
     else process.env.NEXT_PUBLIC_SERVER_URL = previousServerUrl;

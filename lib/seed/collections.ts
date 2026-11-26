@@ -136,11 +136,7 @@ export async function seedFaqs(payload: Payload): Promise<number> {
         data: {
           keyId: item.id,
           sortOrder: sortOrder++,
-          groupTitle: group.title as
-            | 'Getting started'
-            | 'Working with us from anywhere'
-            | 'Building your site'
-            | 'After launch',
+          groupTitle: group.title as 'General' | 'Tailoring' | 'Embroidery',
           question: item.question,
           answer: item.answer,
           featuredOnHome: Boolean(item.featuredOnHome),

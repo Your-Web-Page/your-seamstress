@@ -37,7 +37,7 @@ export function webPageNode({
   const url = absoluteUrl(path);
   return {
     '@type': type,
-    '@id': `${url}#webpage`,
+    '@id': `${url}#seamstress`,
     url,
     name: title,
     ...(description ? { description } : {}),
@@ -90,7 +90,7 @@ export function articleNode({
   const logo = resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) || `${base}/icon.png`;
   const published = entry.isoDate ? new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString() : undefined;
   const modified = entry.updatedAt ? new Date(entry.updatedAt).toISOString() : published;
-  const publisherName = settings?.brand || 'Your Web Page';
+  const publisherName = settings?.brand || 'Your Seamstress';
   const sameAs = getSocialLinks(settings?.social).map(({ href }) => href);
 
   return {
@@ -114,7 +114,7 @@ export function articleNode({
     },
     isPartOf: { '@id': websiteId() },
     about: { '@id': organizationId() },
-    mainEntityOfPage: { '@id': `${url}#webpage` },
+    mainEntityOfPage: { '@id': `${url}#seamstress` },
     articleSection: entry.category,
     ...(entry.tags?.length ? { keywords: entry.tags.join(', ') } : {}),
     isAccessibleForFree: true,

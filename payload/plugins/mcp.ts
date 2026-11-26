@@ -8,7 +8,7 @@ import { NewsletterMailer } from '@/lib/newsletter/NewsletterMailer';
  * rules that matter to an agent (required fields, allowed select values, draft
  * status) are stated once instead of inferred from a schema dump.
  */
-const contentGuide = `# yourwebpage.ca content rules
+const contentGuide = `# yourseamstress.ca content rules
 
 Call getConfigInfo, then getCollectionSchema / getGlobalSchema for the collection
 or global you are about to touch, and match its fields exactly.
@@ -72,10 +72,9 @@ All of these are required except image and slug:
 - services: title, short, metaDescription, intro, overview[], included[],
   forWho[], steps[{ title, description }] are all required.
 - projects: title, type, tags[{ tag }], role, summary, challenge, approach,
-  outcomes[] are required. type must be Website, Software or SaaS.
+  outcomes[] are required. type must be Tailoring or Embroidery.
 - faqs: keyId (unique string), groupTitle, question, answer required. groupTitle
-  must be one of: Getting started, Working with us from anywhere, Building your
-  site, After launch.
+  must be one of: General, Tailoring, Embroidery.
 - testimonials: keyId (unique), quote, authorName, roleAndCompany, location
   required, approved checkbox. Never write a testimonial that is not a real,
   client-approved quote, and leave approved false unless you were told the client
@@ -130,7 +129,7 @@ export function createMcpPlugin() {
   return mcpPlugin({
     mcp: {
       serverOptions: {
-        serverInfo: { name: 'yourwebpage.ca CMS', version: '1.0.0' },
+        serverInfo: { name: 'yourseamstress.ca CMS', version: '1.0.0' },
       },
     },
     collections: {
@@ -151,7 +150,7 @@ export function createMcpPlugin() {
       },
       projects: {
         description:
-          'Case studies / our-work entries: type (Website, Software, SaaS), tags, role, summary, challenge, approach and outcomes.',
+          'Gallery / our-work entries: type (Tailoring, Embroidery), tags, role, summary, challenge, approach and outcomes.',
 
       },
       faqs: {

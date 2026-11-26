@@ -28,7 +28,7 @@ function formatCollectionLabel(collection: string | null): string {
     case 'projects':
       return 'Project';
     case 'newsletter':
-      return 'Newsletter';
+      return 'The Thread';
     case 'faqs':
       return 'FAQ';
     case 'testimonials':

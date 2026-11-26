@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { filterProjects, filterNewsletters } from './filters';
 
 const projects = [
-  { id: 1, slug: 'one', title: 'One', type: 'Website', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
-  { id: 2, slug: 'two', title: 'Two', type: 'Software', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
-  { id: 3, slug: 'three', title: 'Three', type: 'SaaS', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
+  { id: 1, slug: 'one', title: 'One', type: 'Tailoring', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
+  { id: 2, slug: 'two', title: 'Two', type: 'Embroidery', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
+  { id: 3, slug: 'three', title: 'Three', type: 'Embroidery', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
 ] as any;
 
 const newsletter = [
@@ -15,7 +15,7 @@ const newsletter = [
 
 test('filters CMS documents by type and category', () => {
   assert.equal(filterProjects(projects, 'All').length, 3);
-  assert.equal(filterProjects(projects, 'Website').length, 1);
+  assert.equal(filterProjects(projects, 'Tailoring').length, 1);
   assert.equal(filterNewsletters(newsletter, 'All', '').length, 2);
   assert.equal(filterNewsletters(newsletter, 'Guide', 'Charlottetown').length, 1);
   assert.equal(filterNewsletters(newsletter, 'All', 'not-found').length, 0);

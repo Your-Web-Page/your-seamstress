@@ -7,7 +7,7 @@ export const revalidate = 900;
 export async function GET() {
   const base = getBaseUrl();
   const [newsletters, settings] = await Promise.all([getCmsNewsletters(), getCmsSettings()]);
-  const publicationName = settings?.brand || 'Your Web Page';
+  const publicationName = settings?.brand || 'Your Seamstress';
   const xml = await buildNewsSitemap(newsletters, base, publicationName);
 
   return new Response(xml, {

@@ -12,123 +12,118 @@ export interface FaqGroup {
 
 export const FAQ_GROUPS: FaqGroup[] = [
   {
-    title: 'Getting started',
+    title: 'General',
     items: [
       {
-        id: 'who-we-work-with',
-        question: 'Who do you work with?',
+        id: 'business-hours',
+        question: 'What are your business hours?',
         answer:
-          'Small and mid-sized businesses, non-profits and founders, mostly on Prince Edward Island and across Canada. Recent work includes a bike rental shop in Brackley Beach, a plumbing company in Summerside, a candle maker on Queen Street and a three-location café group in Halifax.',
+          'We are open 9 AM to 8 PM daily, but we operate by appointment only so every customer gets personal attention. Call, email or send a message through the contact page to book a time.',
         featuredOnHome: true,
       },
       {
-        id: 'what-to-prepare',
-        question: 'What do I need before we start?',
+        id: 'how-to-book',
+        question: 'How do I book an appointment?',
         answer:
-          'A rough idea of what the site should do and who it is for. Links to two or three sites you like, and a note on what works about each, are more useful than a written brief. We will ask for the rest during the first call.',
-      },
-      {
-        id: 'how-projects-are-scoped',
-        question: 'How long does a project take, and how is it priced?',
-        answer:
-          'A five-page marketing site usually takes four to six weeks from kickoff. A store with a hundred or more products takes six to ten. Custom software ships a first usable version in six to eight weeks and continues in two-week milestones. Every project gets a fixed written quote for a defined scope, with the payment schedule set out in that quote.',
+          'Call 902-315-3691, email info@yourseamstress.ca, or use the form on the contact page. Tell us what the piece is and when you need it, and we will confirm a fitting time.',
         featuredOnHome: true,
       },
       {
-        id: 'how-to-get-in-touch',
-        question: 'How do I get in touch?',
+        id: 'payment-methods',
+        question: 'What payment methods do you accept?',
         answer:
-          'Use the contact form, email hello@yourwebpage.ca, or call (902) 629-9691. Messages sent during the week get a reply within one business day.',
+          'We accept cash, credit cards (Visa, MasterCard and American Express) and e-transfers. Payment is due when the work is complete unless we have agreed otherwise.',
+      },
+      {
+        id: 'pickup-delivery',
+        question: 'Do you offer pickup and delivery services?',
+        answer:
+          'Yes, we offer local pickup and delivery in the Charlottetown area. Embroidery orders can also be shipped anywhere in Canada.',
+      },
+      {
+        id: 'how-far-ahead',
+        question: 'How far in advance should I book?',
+        answer:
+          'We recommend booking at least one to two weeks ahead, especially for weddings, proms and other fixed dates. Complex gowns and custom pieces may need more than one fitting.',
+        featuredOnHome: true,
+      },
+      {
+        id: 'consultations',
+        question: 'Do you provide consultations?',
+        answer:
+          'Every service starts with a free consultation. We look at the garment or design together, talk through what you want, and explain how the quote is prepared. There is no appointment or consultation fee.',
+      },
+      {
+        id: 'appointment-fees',
+        question: 'Is there a fee for an appointment or consultation?',
+        answer:
+          'No. Appointments and consultations are free. If you decide to go ahead, you receive a clear quote before any work begins.',
+        featuredOnHome: true,
+      },
+      {
+        id: 'studio-pets',
+        question: 'Do you have pets in your workroom?',
+        answer:
+          'Yes, we have Aya, our friendly workroom cat. Please let us know when booking if you have allergies or concerns.',
+        featuredOnHome: true,
       },
     ],
   },
   {
-    title: 'Working with us from anywhere',
+    title: 'Tailoring',
     items: [
       {
-        id: 'clients-outside-pei',
-        question: 'Do you work with clients outside PEI?',
+        id: 'what-to-bring-fitting',
+        question: 'What should I bring to my fitting?',
         answer:
-          'Yes. About half our work is outside the Island, including Ontario, BC and the United States. Calls happen over video, and in-person meetings are easy if you are in or visiting Charlottetown.',
-        featuredOnHome: true,
+          'Bring the garment, the shoes and undergarments you plan to wear with it, and any inspiration photos. If you are having something made, bring the fabric and any reference pieces you already own.',
       },
       {
-        id: 'how-remote-work-runs',
-        question: 'How does remote work run day to day?',
+        id: 'alteration-pricing',
+        question: 'How are alteration quotes calculated?',
         answer:
-          'Each stage gets a short call, a private preview link and a written summary of what changed and what we need from you. You can open the preview on your own phone at any time; you do not need a staging login or a developer to look at it.',
+          'The quote depends on the garment, fabric, complexity and work involved. We confirm it after your consultation, before any work begins. There is no appointment or consultation fee.',
       },
       {
-        id: 'time-zones',
-        question: 'What about time zones?',
+        id: 'alteration-turnaround',
+        question: 'How long do alterations take?',
         answer:
-          'We keep at least four hours of overlap with your working day. Written updates carry the detail, so a decision never waits for the next live call.',
+          'Standard turnaround is three to seven days. Rush work is available when the schedule allows, and bridal or heavily structured pieces may need extra fittings.',
       },
       {
-        id: 'multilingual-sites',
-        question: 'Can you build a site in more than one language?',
+        id: 'custom-garment',
+        question: 'Can you make a custom garment from scratch?',
         answer:
-          'Yes. We have built English and French sites with separate URLs and language switching. You supply or commission the translation; we structure the routing so both versions stay in sync when content changes.',
+          'Yes. We make custom dresses, gowns, trousers, skirts and tops. We start with a consultation, take measurements, and build in fittings so the finished piece fits the way you pictured it.',
       },
     ],
   },
   {
-    title: 'Building your site',
+    title: 'Embroidery',
     items: [
       {
-        id: 'website-ownership',
-        question: 'Do I own my website?',
+        id: 'embroidery-minimum',
+        question: 'Do you have a minimum embroidery order?',
         answer:
-          'Yes. Domains are registered in your name, hosting sits in your account, and the code repository transfers to you at handover. Ownership terms are written into the project agreement so there is no ambiguity later.',
-        featuredOnHome: true,
+          'No. Single items are welcome. New artwork needs a one-time digitizing fee to prepare it for embroidery; the fee is included in your quote.',
       },
       {
-        id: 'self-editing',
-        question: 'Can I edit the site myself?',
+        id: 'embroidery-colours',
+        question: 'How many thread colours can I choose from?',
         answer:
-          'Yes. Pages, services, projects, newsletters and the navigation menu are edited in the CMS. You get a walkthrough recording and a short written guide. If you would rather not touch it, we handle changes as part of Care & Support.',
+          'More than 200 colours, including 12 glow-in-the-dark shades. We match your artwork as closely as possible, though exact matches can vary with thread availability and fabric.',
       },
       {
-        id: 'mobile-compatibility',
-        question: 'Will it work on phones?',
+        id: 'embroidery-turnaround',
+        question: 'How long does an embroidery order take?',
         answer:
-          'Every layout is designed at 360 px first, then checked on a phone, tablet and desktop before launch. We also test on a throttled connection, which is closer to a real phone on the road than office wifi.',
+          'You will receive a detailed quote within 48 hours of sending your design. Production usually takes three to seven days after you approve the quote, and Canada-wide shipping is available.',
       },
       {
-        id: 'redesign-existing-site',
-        question: 'Can you redesign or take over an existing site?',
+        id: 'what-can-be-embroidered',
+        question: 'What items can you embroider?',
         answer:
-          'Yes. We start with an audit of the code, hosting, domain records and content, then tell you honestly whether an update or a rebuild costs less over the next two years. We have taken over sites from three different agencies and two absent developers.',
-      },
-    ],
-  },
-  {
-    title: 'After launch',
-    items: [
-      {
-        id: 'after-launch-support',
-        question: 'What happens after launch?',
-        answer:
-          'You get a walkthrough of the CMS, a copy of the launch checklist and the repository. For the first 30 days we fix anything that breaks at no charge. After that, Care & Support covers hosting, updates, backups and small changes.',
-        featuredOnHome: true,
-      },
-      {
-        id: 'who-hosts',
-        question: 'Who hosts the site?',
-        answer:
-          'Usually us, on Cloudflare or a comparable host, billed through your Care & Support plan. If your organization already has a host and a reason to stay, we deploy there instead and document the setup.',
-      },
-      {
-        id: 'adding-features-later',
-        question: 'Can you add features later?',
-        answer:
-          'Yes. Because the code is ours from the start, adding a booking flow, a store or a client portal later does not mean rebuilding the site. We quote it as a separate piece of work with its own scope.',
-      },
-      {
-        id: 'international-support',
-        question: 'Do you support clients outside Canada after launch?',
-        answer:
-          'Yes. Support runs over email and scheduled calls, and the CMS works from any browser. Time zone differences have not been a problem for clients in the UK or on the US west coast.',
+          'Caps, hats and beanies; hoodies and sweatshirts; shirts and polos; aprons and workwear; handkerchiefs and napkins; dresses and formal wear; sports jerseys; bags and accessories. If you are not sure about an item, ask us.',
       },
     ],
   },

@@ -118,7 +118,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
         <ContentFilters
           options={categories}
           value={activeCategory}
-          label="Filter newsletters by category"
+          label="Filter The Thread by topic"
           onChange={(cat) => {
             setActiveCategory(cat);
             setPage(1);
@@ -127,7 +127,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
         />
         <div className="flex min-w-[min(100%,280px)] flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <Label className="font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em]" htmlFor="newsletter-search">Search newsletters</Label>
+            <Label className="font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em]" htmlFor="newsletter-search">Search The Thread</Label>
             {isSearching && (
               <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
                 <Loader2 className="size-3 animate-spin" aria-hidden="true" />
@@ -154,7 +154,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
           <Grid columns={3}>{pageItems.map((entry) => <NewsletterCard key={entry.slug} newsletter={entry} />)}</Grid>
           {pageCount > 1 ? (
             <nav
-              aria-label="Newsletter pagination"
+              aria-label="The Thread pagination"
               className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5"
             >
               <p className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
@@ -213,7 +213,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
       ) : (
         <Empty className="min-h-56 rounded-sm border border-dashed border-border bg-card p-8">
           <EmptyHeader>
-            <EmptyTitle>No newsletters found</EmptyTitle>
+            <EmptyTitle>No issues found</EmptyTitle>
             <EmptyDescription>Nothing matches that search. Try a different keyword or category.</EmptyDescription>
           </EmptyHeader>
         </Empty>

@@ -1,4 +1,4 @@
-export type ProjectType = 'Website' | 'Software' | 'SaaS';
+export type ProjectType = 'Tailoring' | 'Embroidery';
 /** A category title from the newsletter-categories collection. */
 export type NewsletterCategory = string;
 

@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
         fallbackImage,
         type: 'article',
         keywords: entry.tags,
-        authors: [entry.author?.name || settings?.brand || 'Your Web Page'],
+        authors: [entry.author?.name || settings?.brand || 'Your Seamstress'],
         publishedTime: new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString(),
         modifiedTime: entry.updatedAt,
         section: entry.category,

@@ -43,12 +43,7 @@ export const Faqs: CollectionConfig = {
       name: 'groupTitle',
       type: 'select',
       required: true,
-      options: [
-        'Getting started',
-        'Working with us from anywhere',
-        'Building your site',
-        'After launch',
-      ],
+      options: ['General', 'Tailoring', 'Embroidery'],
     },
     {
       name: 'question',

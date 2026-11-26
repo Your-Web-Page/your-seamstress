@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
+import { Button } from '@/components/ui/button';
 import { getSocialLinks } from '@/data/company';
 import { resolveLink } from '@/lib/links';
 
@@ -27,38 +29,59 @@ const socialIconHoverStyles = {
 export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = getSocialLinks(settings.social);
+  const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
+  const streetLine = [settings.location?.streetNumber, settings.location?.streetAddress].filter(Boolean).join(' ');
+  const regionLine = [settings.location?.provinceCode, settings.location?.postalCode].filter(Boolean).join(' ');
+  const cityLine = [settings.location?.city, regionLine].filter(Boolean).join(', ');
+  const credit = settings.credit;
+  const creditLabel = credit?.label?.trim() || 'Made by';
+  const creditName = credit?.name?.trim() || 'Your Seamstress';
+  const creditUrl = credit?.url?.trim() || 'https://yourseamstress.ca';
 
   return (
-    <footer className="relative z-10 border-t border-border bg-background/90 backdrop-blur-md text-foreground">
+    <footer className="theme-site-footer relative z-10 border-t border-border backdrop-blur-md text-foreground">
       <div className="mx-auto w-full max-w-[1360px] px-4 py-12 sm:px-6 md:py-16 lg:px-11">
         <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
           <div className="flex min-w-0 flex-col items-start gap-4 py-6 sm:pr-6 lg:py-8 lg:pr-10">
-            <Link className="flex items-center gap-3 border border-border/70 bg-background px-2 py-2 text-foreground no-underline transition-colors hover:border-primary/50" href="/">
+            <Link aria-label={`${brandName} — home`} className="flex items-center no-underline" href="/">
               <span className="grid gap-0.5">
-                <span className="text-sm font-black uppercase tracking-wide">{settings.shortMark}</span>
+                <BrandLogo className="h-9 sm:h-10" />
               </span>
             </Link>
             <p className="max-w-[34ch] break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
             <address className="grid gap-1 not-italic font-mono text-xs font-medium uppercase leading-5 tracking-[0.1em]">
               <a className={footerLink} href={`mailto:${settings.email}`}>{settings.email}</a>
               <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>
+              {streetLine || cityLine ? (
+                <span className="mt-2 block max-w-[32ch] font-sans text-sm normal-case leading-relaxed tracking-normal text-muted-foreground">
+                  {streetLine}
+                  {streetLine && cityLine ? <br /> : null}
+                  {cityLine}
+                </span>
+              ) : null}
             </address>
             {socialLinks.length > 0 ? (
               <nav aria-label="Social media" className="flex flex-wrap gap-3">
                 {socialLinks.map(({ key, label, href }) => {
                   const Icon = socialIcons[key];
                   return (
-                    <a
+                    <Button
+                      asChild
                       key={key}
-                      aria-label={label}
-                      title={label}
-                      className={`inline-flex size-10 items-center justify-center border border-border bg-background text-foreground transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${socialIconHoverStyles[key]}`}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      variant="outline"
+                      size="icon"
+                      className={socialIconHoverStyles[key]}
                     >
-                      <Icon aria-hidden="true" className="size-5" strokeWidth={2.25} />
-                    </a>
+                      <a
+                        aria-label={label}
+                        title={label}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Icon aria-hidden="true" className="size-5" strokeWidth={2.25} />
+                      </a>
+                    </Button>
                   );
                 })}
               </nav>
@@ -92,6 +115,17 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
           <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
           <p>{settings.legal?.tradeNameStatement}</p>
           <p>{settings.location?.summary}</p>
+          <p>
+            {creditLabel}{' '}
+            <a
+              className="underline decoration-border underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current"
+              href={creditUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {creditName}
+            </a>
+          </p>
         </div>
       </div>
     </footer>

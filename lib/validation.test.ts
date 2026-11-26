@@ -25,7 +25,7 @@ test('validateContactPayload accepts valid submission and trims values', () => {
     name: '  Alex MacLeod  ',
     email: ' alex@example.ca ',
     phone: ' (902) 555-0100 ',
-    type: 'Website',
+    type: 'Tailoring',
     message: 'Looking for a new website.',
   });
   assert.equal(res.valid, true);

@@ -18,7 +18,7 @@ export function Grid({ columns, children, className = '' }: GridProps) {
   return (
     <div
       className={cn(
-        'grid min-w-0 grid-cols-1 gap-5',
+        'card-tone-grid grid min-w-0 grid-cols-1 gap-5',
         columnClasses,
         className
       )}

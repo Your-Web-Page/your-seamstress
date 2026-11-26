@@ -1,33 +1,36 @@
 /**
- * Admin wordmark. Matches the site header: a bordered box with the business
- * name in bold uppercase, so the CMS carries the brand instead of "Payload".
- * Inline SVG keeps the border and lettering intact against Payload's resets and
- * follows the admin theme through `currentColor`.
+ * Admin wordmark. Uses the transparent logo sets: set 2 (magenta) when the
+ * admin is light and set 1 (pale pink) when it is dark. Payload applies
+ * `data-theme` to the document element, so the switch is pure CSS.
  */
+const themeStyles = `
+  .ys-admin-logo-light { display: block; }
+  .ys-admin-logo-dark { display: none; }
+  html[data-theme='dark'] .ys-admin-logo-light { display: none; }
+  html[data-theme='dark'] .ys-admin-logo-dark { display: block; }
+`;
+
 export function BrandLogo() {
   return (
-    <svg
-      viewBox="0 0 196 40"
-      width="196"
-      height="40"
-      role="img"
-      aria-label="Your Web Page"
-      style={{ display: 'block', color: 'var(--theme-text)' }}
-    >
-      <rect x="0.75" y="0.75" width="194.5" height="38.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <text
-        x="98"
-        y="20"
-        textAnchor="middle"
-        dominantBaseline="central"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="15"
-        fontWeight="800"
-        letterSpacing="1.1"
-        fill="currentColor"
-      >
-        YOUR WEB PAGE
-      </text>
-    </svg>
+    <>
+      <style>{themeStyles}</style>
+      <img
+        className="ys-admin-logo-light"
+        src="/brand/your-seamstress-on-light.png"
+        alt="Your Seamstress"
+        width={1467}
+        height={483}
+        style={{ width: '100%', maxWidth: 230, height: 'auto' }}
+      />
+      <img
+        className="ys-admin-logo-dark"
+        src="/brand/your-seamstress-on-dark.png"
+        alt=""
+        aria-hidden="true"
+        width={1467}
+        height={483}
+        style={{ width: '100%', maxWidth: 230, height: 'auto' }}
+      />
+    </>
   );
 }

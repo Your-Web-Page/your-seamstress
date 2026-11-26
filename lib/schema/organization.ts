@@ -83,7 +83,6 @@ export function organizationNode(
         }
       : {}),
     ...(address ? { address } : {}),
-    ...(settings?.priceRange ? { priceRange: settings.priceRange } : {}),
     ...(areaServed.length ? { areaServed } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(knowsAbout.length ? { knowsAbout } : {}),
