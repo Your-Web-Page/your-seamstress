@@ -8,41 +8,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  async redirects() {
-    return [
-      {
-        source: '/services/custom-sew-in',
-        destination: '/services/custom-sewing',
-        permanent: true,
-      },
-      {
-        source: '/newsletters',
-        destination: '/threads',
-        permanent: true,
-      },
-      {
-        source: '/newsletters/:slug',
-        destination: '/threads/:slug',
-        permanent: true,
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: '/api/newsletter/send',
-        destination: '/api/threads/send',
-      },
-      {
-        source: '/api/newsletter/subscribe',
-        destination: '/api/threads/subscribe',
-      },
-      {
-        source: '/api/newsletter/unsubscribe',
-        destination: '/api/threads/unsubscribe',
-      },
-    ];
-  },
   async headers() {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
     return [

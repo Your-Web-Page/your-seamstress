@@ -43,9 +43,9 @@ export function PageHeader({
       <Reveal className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11">
         {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
         {preTitle}
-        <div className="max-w-5xl">
+        <div className="w-full">
           {label ? <p className="mb-4 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong [overflow-wrap:anywhere]">{normalizeThreadCopy(label)}</p> : null}
-          <h1 className="my-4 max-w-[13ch] break-words font-heading text-[clamp(3rem,7.5vw,7.3rem)] font-medium leading-[0.88] tracking-[-0.06em] [overflow-wrap:anywhere]">
+          <h1 className="my-4 max-w-none break-words font-heading text-[clamp(3rem,7.5vw,7.3rem)] font-medium leading-[0.88] tracking-[-0.06em] [overflow-wrap:anywhere]">
             {normalizedTitle}
             {normalizedHighlight ? <> <mark className="bg-transparent italic text-primary-strong">{normalizedHighlight}</mark></> : null}
           </h1>
