@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.26.1] - 2026-11-26
+
 ### Added
 
 - Added the embroidery-only update directly below “Contact us your way” on the Contact page.
@@ -49,5 +53,6 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.26.0...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.26.1...HEAD
+[2026.11.26.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.1
 [2026.11.26.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.0
