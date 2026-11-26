@@ -1,7 +1,7 @@
 # Your Seamstress
 
 Your Seamstress is the website and content platform for a tailoring and
-embroidery workroom in Charlottetown, Prince Edward Island. It is one Next.js 16
+embroidery shop in Charlottetown, Prince Edward Island. It is one Next.js 16
 application: the public marketing site and the Payload 4 CMS that powers it are
 served from the same origin.
 

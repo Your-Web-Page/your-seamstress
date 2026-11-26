@@ -1,5 +1,5 @@
 /**
- * The workroom pin for 44 Beach Grove Road Unit 3, Charlottetown.
+ * The shop pin for 44 Beach Grove Road Unit 3, Charlottetown.
  * Keep this in sync with COMPANY.mapAddress if the business moves.
  */
 export const MAP_LOCATION = {

@@ -5,7 +5,7 @@ import { SERVICES } from '@/data/services';
 export const SETTINGS_SEO = {
   title: 'Tailoring and Custom Embroidery | Your Seamstress PEI',
   description:
-    'Tailoring, alterations and custom embroidery in Charlottetown, Prince Edward Island. Over eight years of experience, by appointment only.',
+    'Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open 9 AM to 8 PM daily, by appointment only.',
 };
 
 export async function seedSettings(payload: Payload): Promise<void> {
@@ -105,7 +105,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'footer',
     data: {
-      tagline: `Tailoring and custom embroidery in ${COMPANY.location.city}, ${COMPANY.location.province}. By appointment only, 9 AM to 8 PM daily.`,
+      tagline: 'A tailoring and embroidery shop on Beach Grove Road, Charlottetown.',
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
         { label: 'Explore', items: present(['where-we-work', 'about', 'our-work', 'process', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },

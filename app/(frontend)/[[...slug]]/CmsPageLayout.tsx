@@ -14,6 +14,7 @@ import { WorkBrowser } from '@/components/WorkBrowser';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { EmptyState } from '@/components/EmptyState';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { COMPANY } from '@/data/company';
 import { PayloadForm } from '@/components/PayloadForm';
 import { Reveal } from '@/components/Reveal';
 import { ThreadRule } from '@/components/ThreadRule';
@@ -170,7 +171,8 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                           {primary ? <Button asChild size="lg"><Link href={primary.href} target={primary.newTab ? '_blank' : undefined} rel={primary.newTab ? 'noopener noreferrer' : undefined}>{primary.label}<ArrowRight size={15} aria-hidden="true" /></Link></Button> : null}
                           {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
                         </div>
-                        <p className="mt-7 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.14em] text-muted-foreground">Open 9 AM to 8 PM daily · Appointments only</p>
+                        <p className="mt-7 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-semibold leading-tight text-foreground">{COMPANY.hours}</p>
+                        <p className="mt-1.5 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.14em] text-muted-foreground">44 Beach Grove Road · Charlottetown</p>
                       </div>
                     </div>
                     <FactStrip facts={block.facts} className="mt-8" />

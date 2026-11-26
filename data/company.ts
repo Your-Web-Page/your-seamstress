@@ -43,7 +43,7 @@ export const COMPANY = {
     name: 'Your Web Page',
     url: 'https://yourwebpage.ca',
   },
-  hours: '9 AM to 8 PM daily, by appointment',
+  hours: '9 AM to 8 PM daily, by appointment only',
   mapAddress: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5',
   location: {
     streetNumber: '44',
@@ -66,8 +66,8 @@ export const COMPANY = {
   },
   reach: {
     summary:
-      'A tailoring and embroidery workroom on Beach Grove Road in Charlottetown, serving Prince Edward Island and shipping embroidery orders across Canada.',
-    workingStyle: 'By appointment only, 9 AM to 8 PM daily.',
+      'A tailoring and embroidery shop on Beach Grove Road in Charlottetown, serving Prince Edward Island and shipping embroidery orders across Canada.',
+    workingStyle: '9 AM to 8 PM daily, by appointment only.',
     areaServed: ['Prince Edward Island', 'Canada'] as const,
   },
   social: {

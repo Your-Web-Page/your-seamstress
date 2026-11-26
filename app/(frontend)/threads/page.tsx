@@ -54,7 +54,7 @@ export default async function ThreadsPage() {
   const title = normalizeThreadCopy(hero?.title || page?.title) || 'Threads';
   const description =
     normalizeThreadCopy(hero?.lead) ||
-    'Notes from the workroom on fittings, alterations, embroidery and care.';
+    'Notes from the shop on fittings, alterations, embroidery and care.';
 
   return (
     <>

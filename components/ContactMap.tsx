@@ -9,7 +9,7 @@ interface ContactMapProps {
 
 /**
  * Interactive OpenFreeMap built with MapLibre. The address comes from
- * Settings → Map, while the workroom pin is configured in lib/map.ts.
+ * Settings → Map, while the shop pin is configured in lib/map.ts.
  */
 export function ContactMap({ address }: ContactMapProps) {
   const query = address?.trim();
@@ -22,7 +22,7 @@ export function ContactMap({ address }: ContactMapProps) {
           <div>
             <span className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.14em]">Find us</span>
             <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]">
-              Come by the workroom
+              Come by the shop
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-3">

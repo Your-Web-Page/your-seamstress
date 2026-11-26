@@ -29,16 +29,16 @@ export const SERVICES: Service[] = [
     title: 'Tailoring & Alterations',
     metaTitle: 'Tailoring and Alterations in Charlottetown | Your Seamstress',
     short:
-      'Alterations, special-occasion tailoring and custom clothing, fitted by appointment in Charlottetown.',
+      'Everyday alterations, bridal and formal fitting, custom clothing and upholstery from the Charlottetown shop.',
     metaDescription:
-      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery, all fitted by appointment.',
+      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery. Clear quotes before work begins.',
     intro:
       'From a hem that finally sits right to a bridal gown built around you, every piece starts with a proper fitting, a clear quote and a pickup date you can plan around.',
     content: [
       {
         heading: 'Tailoring services and quotes',
         paragraphs: [
-          'Every quote depends on the garment, fabric and amount of work involved. We confirm it after your consultation, before any work begins. There is no appointment or consultation fee.',
+          'Every quote depends on the garment, fabric and amount of work involved. We confirm it after your consultation, before any work begins.',
           'Bring the shoes and undergarments you plan to wear with the piece. That is the difference between a hem that looks right on the stand and one that falls correctly when you move.',
         ],
         bullets: [
@@ -53,7 +53,7 @@ export const SERVICES: Service[] = [
     ],
     overview: [
       'Every appointment starts with the garment on and a conversation about how you want it to fit. We pin, measure and mark together, then agree on the work, the quote and the date it will be ready. Nothing is cut until you are comfortable with the plan.',
-      'For weddings, proms and other fixed dates, book one to two weeks ahead where possible. Complex gowns and custom pieces need more than one fitting, and the earlier we start, the more room there is for a calm, precise finish.',
+      'Complex gowns and custom pieces usually need more than one fitting. We plan those appointments into the timeline so the final check is calm rather than rushed.',
     ],
     included: [
       'Professional fittings for everyday, formal and bridal wear',
@@ -61,7 +61,7 @@ export const SERVICES: Service[] = [
       'Bridal gown and prom dress alterations',
       'Custom dresses, skirts, trousers and tops',
       'Upholstery and home fabric items',
-      'A clear quote and pickup date before work begins',
+      'Care notes for the finished fabric',
     ],
     forWho: [
       'Anyone with a garment that fits everywhere except one important place',
@@ -98,7 +98,7 @@ export const SERVICES: Service[] = [
     short:
       'Custom sewing made to your measurements, from one-off garments and linings to repairs that need a proper rebuild.',
     metaDescription:
-      'Custom sewing in Charlottetown, PEI: made-to-measure garments, linings, structure and one-off repairs, all fitted by appointment at Your Seamstress.',
+      'Custom sewing in Charlottetown, PEI: made-to-measure garments, linings, structure and one-off repairs from the Beach Grove Road shop.',
     intro:
       'Some pieces cannot be fixed with a standard alteration. We cut, fit and sew them properly, with the construction and finish worked out around you.',
     content: [
@@ -114,13 +114,13 @@ export const SERVICES: Service[] = [
           'Custom clothing, costumes and special-occasion pieces',
           'Rebuilding or repairing garments that need more than a standard alteration',
           'Pattern work, fittings and finish checks',
-          'A clear quote and pickup date before work begins',
+          'Care notes for the finished piece',
         ],
       },
     ],
     overview: [
       'Every custom sewing project starts with the piece or the idea. We talk about how it needs to fit, how it will be worn and what the finished inside should look like. Then we measure, make a plan and confirm the quote before cutting.',
-      'Some projects need more than one fitting, especially structured garments or pieces made from delicate fabric. We build those checks into the timeline so the finished piece sits properly and feels comfortable.',
+      'Structured garments and delicate fabrics get an extra fitting so the shape and inside finish can be checked before the final stitch.',
     ],
     included: [
       'Custom garments sewn from your measurements',
@@ -128,7 +128,7 @@ export const SERVICES: Service[] = [
       'Pattern adjustments and mock-up fittings',
       'Special-occasion and everyday custom pieces',
       'Repairs and rebuilds beyond a standard alteration',
-      'A clear quote and pickup date before work begins',
+      'Care notes and storage guidance',
     ],
     forWho: [
       'Customers who have fabric or a design they want made into a finished piece',
@@ -165,14 +165,14 @@ export const SERVICES: Service[] = [
     short:
       'Custom machine embroidery for logos, monograms, gifts and uniforms, with 200+ thread colours and Canada-wide delivery.',
     metaDescription:
-      'Custom embroidery in Charlottetown, PEI: logos, monograms, caps, hoodies and gifts. Over 200 colours, Canada-wide shipping and quotes in 48 hours.',
+      'Custom embroidery in Charlottetown, PEI: logos, monograms, caps, hoodies and gifts. Over 200 colours, with shipping across Canada.',
     intro:
       'Your logo, name or design stitched cleanly onto the things you actually wear and use, with a quote inside 48 hours and shipping across Canada.',
     content: [
       {
         heading: 'Embroidery setup and turnaround',
         paragraphs: [
-          'New artwork needs a one-time digitizing fee to convert it into an embroidery file. We include the fee in your detailed quote and confirm it before production begins. There is no appointment or consultation fee. Send your design and we will reply within 48 hours.',
+          'New artwork needs a one-time digitizing fee to convert it into an embroidery file. We include the fee in your detailed quote and confirm it before production begins. Send your design and we will reply with a quote and a production date.',
           'Choose from more than 200 thread colours, including 12 glow-in-the-dark shades. Single items are welcome, and finished orders can be picked up in Charlottetown or shipped anywhere in Canada.',
         ],
         bullets: [

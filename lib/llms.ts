@@ -100,7 +100,7 @@ export async function buildLlmsTxt(): Promise<string> {
   }
 
   const pageNotes: Record<string, string> = {
-    about: 'The workroom, the people and how we work.',
+    about: 'The shop, the people and how we work.',
     services: 'Design, development, ecommerce, custom software and care plans.',
     'our-work': 'Selected websites, online stores and software.',
     process: 'How projects run from first call to launch.',

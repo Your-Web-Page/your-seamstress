@@ -44,7 +44,7 @@ export const HOME_PROCESS_STEPS = [
   },
   {
     number: '03',
-    title: 'Craftsmanship',
+    title: 'Sewing',
     description: 'Careful stitching, pressing and checks against your fitting notes.',
   },
   {
@@ -77,7 +77,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
   },
   {
     number: '03',
-    title: 'Craftsmanship',
+    title: 'Sewing',
     whatHappens:
       'The alterations or construction are completed with careful stitching and pressing. Structured pieces are worked in stages so the shape stays balanced, and embroidery designs are approved before production starts.',
     whatWeNeed:
@@ -97,47 +97,20 @@ export const PROCESS_STAGES: ProcessStage[] = [
   },
 ];
 
-export const ABOUT_VALUES: ValueCard[] = [
-  {
-    number: '01',
-    title: 'Excellence',
-    description:
-      'We are committed to the highest quality workmanship in every project, whether it is a simple hem or a fully custom gown.',
-  },
-  {
-    number: '02',
-    title: 'Passion',
-    description:
-      'A love for the craft drives us to keep improving, solve fitting problems properly and exceed what you expected.',
-  },
-  {
-    number: '03',
-    title: 'Dedication',
-    description:
-      'Every appointment gets our full attention. That is why we work by appointment only, with time set aside for you.',
-  },
-  {
-    number: '04',
-    title: 'Community',
-    description:
-      'We build lasting relationships with customers through trust, clear communication and work that speaks for itself.',
-  },
-];
-
 export const REGION_TIERS: RegionTier[] = [
   {
     number: '01',
-    title: 'At the workroom',
+    title: 'At the shop',
     subtitle: '44 Beach Grove Road, Charlottetown',
     description:
-      'Fittings, consultations and pickups happen at the workroom by appointment, 9 AM to 8 PM daily. Book ahead so the time is yours.',
+      'Fittings, consultations and pickups happen at the shop. Book ahead so the space and time are set aside for your piece.',
   },
   {
     number: '02',
     title: 'Local pickup and delivery',
     subtitle: 'Charlottetown and surrounding area',
     description:
-      'If getting to the workroom is difficult, ask about local pickup and delivery when you book. We will confirm what is possible for your piece and timeline.',
+      'If getting to the shop is difficult, ask about local pickup and delivery when you book. We will confirm what is possible for your piece and timeline.',
   },
   {
     number: '03',
@@ -192,7 +165,7 @@ export const REMOTE_PRACTICES: ValueCard[] = [
     number: '01',
     title: 'Book ahead',
     description:
-      'Appointments only, 9 AM to 8 PM daily. One to two weeks ahead is ideal for special occasions and fixed dates.',
+      'One to two weeks ahead is ideal for special occasions and fixed dates. Custom work and gowns with several fittings need more.',
   },
   {
     number: '02',
@@ -218,7 +191,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '1. Who we are',
     paragraphs: [
-      'This website is operated by Your Seamstress, an independent tailoring and embroidery workroom in Charlottetown, Prince Edward Island, Canada.',
+      'This website is operated by Your Seamstress, an independent tailoring and embroidery shop in Charlottetown, Prince Edward Island, Canada.',
       'This Privacy Policy explains how we collect, use, disclose and safeguard personal information in accordance with Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable provincial privacy law.',
     ],
   },
@@ -250,7 +223,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '5. Sharing with service providers',
     paragraphs: [
-      'We share personal information only with trusted providers that help us operate our workroom and website, such as payment processors, shipping providers, email delivery and hosting. They act on our behalf and only for the purposes we specify.',
+      'We share personal information only with trusted providers that help us operate our shop and website, such as payment processors, shipping providers, email delivery and hosting. They act on our behalf and only for the purposes we specify.',
       'We may also disclose information where required by Canadian law or to protect our legal rights.',
     ],
   },
@@ -292,7 +265,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '2. Appointments',
     bullets: [
-      'All services are by appointment only, during business hours of 9 AM to 8 PM daily.',
+      'All services are by appointment only, 9 AM to 8 PM daily.',
       'Book at least 24 hours ahead where possible. For weddings, proms and other fixed dates, one to two weeks is recommended.',
       'Please give at least 24 hours notice to cancel or reschedule. Late cancellations may incur a fee.',
       'Late arrivals may need to be rescheduled so other appointments are not delayed.',

@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
     title: 'Custom Indian Bridal Wear',
     metaTitle: 'Custom Indian Bridal Wear | Your Seamstress in PEI',
     metaDescription:
-      'A bespoke bridal outfit built around the customer’s fabric, embroidery and vision, with a precise, comfortable fit for a long celebration.',
+      'How a custom Indian bridal outfit was fitted over several appointments in Charlottetown, with hand-finished details and room to move.',
     type: 'Tailoring',
     tags: ['Bridal', 'Custom', 'Hand-finished'],
     role: 'Design consultation, fittings and construction',
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     title: 'Wildflower Grace Maxi Dress',
     metaTitle: 'Custom Wildflower Grace Maxi Dress | Your Seamstress',
     metaDescription:
-      'A flowing floral maxi dress with a shaped bodice and a hem finished to move cleanly, made by Your Seamstress in Charlottetown, PEI.',
+      'A floral maxi with a shaped, lined bodice and an even hem, built and fitted at the Charlottetown shop.',
     type: 'Tailoring',
     tags: ['Custom dress', 'Floral', 'Maxi'],
     role: 'Pattern work, fittings and construction',
@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
     title: 'Magenta Gown with Sheer Overlay',
     metaTitle: 'Magenta Gown with Sheer Overlay | Your Seamstress PEI',
     metaDescription:
-      'A statement evening gown with a sheer overlay, adjusted through the bodice and hem for a clean, floor-skimming finish at Your Seamstress.',
+      'A sheer-overlay evening gown stabilised at the waist and re-hemmed so the layers move together, altered in Charlottetown.',
     type: 'Tailoring',
     tags: ['Evening wear', 'Gown', 'Formal'],
     role: 'Alterations, structure and finishing',
@@ -83,7 +83,7 @@ export const PROJECTS: Project[] = [
     title: 'Patterned V-neck Tunic Dress',
     metaTitle: 'Patterned V-Neck Tunic Dress | Your Seamstress PEI',
     metaDescription:
-      'A relaxed patterned tunic dress adjusted through the shoulders and body for comfortable everyday wear at Your Seamstress in Charlottetown, PEI.',
+      'A printed tunic dress taken in through the shoulders and sides while keeping the pattern aligned, altered in Charlottetown.',
     type: 'Tailoring',
     tags: ['Everyday', 'Tunic', 'Alterations'],
     role: 'Fit alterations and finishing',
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     title: 'Square Neck Floral Midi Dress',
     metaTitle: 'Square Neck Floral Midi Dress | Your Seamstress PEI',
     metaDescription:
-      'A square-neck floral midi with a structured bodice and a hem measured exactly for the customer, made at Your Seamstress in Charlottetown, PEI.',
+      'A square-neck floral midi with a test bodice, an adjusted neckline and a hem set for the customer’s shoes.',
     type: 'Tailoring',
     tags: ['Midi', 'Floral', 'Custom'],
     role: 'Pattern work, fittings and construction',
@@ -125,7 +125,7 @@ export const PROJECTS: Project[] = [
     title: 'Floral Jacket Maxi Dress',
     metaTitle: 'Custom Floral Jacket Maxi Dress | Your Seamstress PEI',
     metaDescription:
-      'A floor-length floral maxi with a matching jacket, fitted as a two-piece so the layers sit together, made at Your Seamstress in Charlottetown.',
+      'A matching floral maxi and jacket fitted as a two-piece so the print lines up and the jacket closes cleanly.',
     type: 'Tailoring',
     tags: ['Two-piece', 'Jacket', 'Custom'],
     role: 'Design consultation, fittings and construction',

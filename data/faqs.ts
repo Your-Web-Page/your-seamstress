@@ -18,7 +18,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'business-hours',
         question: 'What are your business hours?',
         answer:
-          'We are open 9 AM to 8 PM daily, but we operate by appointment only so every customer gets personal attention. Call, email or send a message through the contact page to book a time.',
+          'We are open 9 AM to 8 PM daily, by appointment only. Call, email or send a message through the contact page to book a time.',
         featuredOnHome: true,
       },
       {
@@ -51,7 +51,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'consultations',
         question: 'Do you provide consultations?',
         answer:
-          'Every service starts with a free consultation. We look at the garment or design together, talk through what you want, and explain how the quote is prepared. There is no appointment or consultation fee.',
+          'Every service starts with a consultation. We look at the garment or design together, talk through what you want, and explain how the quote is prepared.',
       },
       {
         id: 'appointment-fees',
@@ -62,9 +62,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: 'studio-pets',
-        question: 'Do you have pets in your workroom?',
+        question: 'Do you have pets in your shop?',
         answer:
-          'Yes, we have Aya, our friendly workroom cat. Please let us know when booking if you have allergies or concerns.',
+          'Yes, we have Aya, our friendly cat. Please let us know when booking if you have allergies or concerns.',
         featuredOnHome: true,
       },
     ],

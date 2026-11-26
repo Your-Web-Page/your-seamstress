@@ -44,7 +44,7 @@ export const Settings: GlobalConfig = {
           type: 'text',
           admin: {
             description:
-              'Paste the workroom address shown beside the OpenStreetMap map, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
+              'Paste the shop address shown beside the OpenStreetMap map, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
           },
         },
       ],

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Button } from '@/components/ui/button';
-import { getSocialLinks } from '@/data/company';
+import { COMPANY, getSocialLinks } from '@/data/company';
 import { resolveLink } from '@/lib/links';
 
 interface SiteFooterProps {
@@ -49,6 +49,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
               </span>
             </Link>
             <p className="max-w-[34ch] break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
+            <p className="font-heading text-lg font-medium leading-snug text-foreground sm:text-xl">{COMPANY.hours}</p>
             <address className="grid gap-1 not-italic font-mono text-xs font-medium uppercase leading-5 tracking-[0.1em]">
               <a className={footerLink} href={`mailto:${settings.email}`}>{settings.email}</a>
               <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>

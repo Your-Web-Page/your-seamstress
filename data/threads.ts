@@ -38,7 +38,7 @@ export const THREADS: ThreadEntry[] = [
     title: 'How to prepare for a fitting',
     metaTitle: 'How to Prepare for a Fitting | Your Seamstress PEI',
     metaDescription:
-      'What to bring, what to wear and the one detail that decides where a hem actually falls, with practical advice from Your Seamstress.',
+      'A practical fitting checklist: the shoes, undergarments and references that decide hem length, plus when to book a second fitting.',
     excerpt:
       'What to bring, what to wear and the one detail that decides where a hem actually falls.',
     category: 'Alterations',
@@ -90,7 +90,7 @@ export const THREADS: ThreadEntry[] = [
     title: 'Choosing embroidery thread colours',
     metaTitle: 'Choosing Embroidery Thread Colours | Your Seamstress',
     metaDescription:
-      'How fabric, lighting and thread finish change the colour you thought you picked, and how to choose with confidence.',
+      'Why thread colour changes between the screen, the fabric and the shop lights, and how to choose a shade that reads at a distance.',
     excerpt:
       'How fabric, lighting and thread finish change the colour you thought you picked, and how to choose with confidence.',
     category: 'Embroidery',
@@ -109,7 +109,7 @@ export const THREADS: ThreadEntry[] = [
         heading: 'Start with the fabric, not the logo file',
         paragraphs: [
           'Bring the actual item, or a swatch of the same fabric, whenever possible. A logo designed for white paper often needs a lighter or darker thread to stay legible on a dark garment.',
-          'We lay threads against the fabric in daylight and under the workroom lights, because the colour that works in one can disappear in the other.',
+          'We lay threads against the fabric in daylight and under the shop lights, because the colour that works in one can disappear in the other.',
         ],
       },
       {
@@ -142,7 +142,7 @@ export const THREADS: ThreadEntry[] = [
     title: 'Alteration timelines for weddings and prom',
     metaTitle: 'Wedding and Prom Alteration Timelines | Your Seamstress',
     metaDescription:
-      'A realistic schedule for bridal and formal alterations at Your Seamstress, from the first fitting through to the final pickup.',
+      'A week-by-week alteration schedule for wedding and prom dresses, from the first consultation to the final pickup.',
     excerpt:
       'A realistic schedule for bridal and formal alterations, from the first fitting to the final pickup.',
     category: 'Alterations',
@@ -194,7 +194,7 @@ export const THREADS: ThreadEntry[] = [
     title: 'Caring for embroidered pieces',
     metaTitle: 'Caring for Embroidered Pieces | Your Seamstress PEI',
     metaDescription:
-      'Simple washing, drying and storage habits that keep embroidered pieces looking crisp for years, from the workroom at Your Seamstress.',
+      'How to wash, dry, press and store embroidered garments so the threads stay smooth and the backing stays comfortable.',
     excerpt:
       'Simple washing, drying and storage habits that keep embroidery looking crisp for years.',
     category: 'Care',
@@ -245,7 +245,7 @@ export const THREADS: ThreadEntry[] = [
     title: 'An update: embroidery orders only, for now',
     metaTitle: 'Embroidery Orders Only for Now | Your Seamstress PEI',
     metaDescription:
-      'Sana is taking care of her health and expecting. Tailoring will be back soon, and embroidery remains open.',
+      'Why tailoring is paused, what embroidery orders are still available, and how existing appointments are being handled.',
     excerpt:
       'Sana is taking care of her health and expecting. Tailoring will be back soon, and embroidery remains open.',
     category: 'News',
@@ -256,7 +256,7 @@ export const THREADS: ThreadEntry[] = [
     sections: [
       {
         paragraphs: [
-          'A short update from the workroom: our seamstress is taking care of her health and expecting a new arrival. Tailoring and alteration appointments are paused for now, and will return as soon as she is ready.',
+          'A short update from the shop: our seamstress is taking care of her health and expecting a new arrival. Tailoring and alteration appointments are paused for now, and will return as soon as she is ready.',
           'Embroidery orders remain open. If you have a design, a monogram or a batch of uniforms to stitch, we can still quote it and complete it.',
         ],
       },
@@ -279,7 +279,7 @@ export const THREADS: ThreadEntry[] = [
       {
         heading: 'Thank you',
         paragraphs: [
-          'Thank you to everyone who has sent kind messages. We are looking forward to getting back to the full workroom, and to fitting all the pieces that are waiting.',
+          'Thank you to everyone who has sent kind messages. We are looking forward to getting back to full appointments, and to fitting all the pieces that are waiting.',
         ],
       },
     ],
