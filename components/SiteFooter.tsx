@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Button } from '@/components/ui/button';
-import { COMPANY, getSocialLinks } from '@/data/company';
+import { getSocialLinks } from '@/data/company';
 import { resolveLink } from '@/lib/links';
 
 interface SiteFooterProps {
@@ -30,9 +30,6 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = getSocialLinks(settings.social);
   const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
-  const streetLine = [settings.location?.streetNumber, settings.location?.streetAddress].filter(Boolean).join(' ');
-  const regionLine = [settings.location?.provinceCode, settings.location?.postalCode].filter(Boolean).join(' ');
-  const cityLine = [settings.location?.city, regionLine].filter(Boolean).join(', ');
   const credit = settings.credit;
   const creditLabel = credit?.label?.trim() || 'Made by';
   const creditName = credit?.name?.trim() || 'Your Web Page';
@@ -49,17 +46,9 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
               </span>
             </Link>
             <p className="max-w-[34ch] break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
-            <p className="font-heading text-lg font-medium leading-snug text-foreground sm:text-xl">{COMPANY.hours}</p>
             <address className="grid gap-1 not-italic font-mono text-xs font-medium uppercase leading-5 tracking-[0.1em]">
               <a className={footerLink} href={`mailto:${settings.email}`}>{settings.email}</a>
               <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>
-              {streetLine || cityLine ? (
-                <span className="mt-2 block max-w-[32ch] font-sans text-sm normal-case leading-relaxed tracking-normal text-muted-foreground">
-                  {streetLine}
-                  {streetLine && cityLine ? <br /> : null}
-                  {cityLine}
-                </span>
-              ) : null}
             </address>
             {socialLinks.length > 0 ? (
               <nav aria-label="Social media" className="flex flex-wrap gap-3">

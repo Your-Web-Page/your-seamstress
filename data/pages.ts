@@ -101,7 +101,7 @@ export const REGION_TIERS: RegionTier[] = [
   {
     number: '01',
     title: 'At the shop',
-    subtitle: '44 Beach Grove Road, Charlottetown',
+    subtitle: 'Charlottetown',
     description:
       'Fittings, consultations and pickups happen at the shop. Book ahead so the space and time are set aside for your piece.',
   },

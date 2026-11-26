@@ -6,16 +6,48 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
 
-## [2026.11.26.0] - 2026-11-26
+- Added the embroidery-only update directly below “Contact us your way” on the Contact page.
 
 ### Changed
 
+- Removed the street address from the homepage hero and footer; Contact and Visit carry the full address.
+- Balanced four-card sections with a four-column desktop layout.
+
+### Fixed
+
+- Removed the duplicate paused-tailoring notice from the Contact hero so the update block carries it once.
+
+## [2026.11.26.0] - 2026-11-26
+
+### Added
+
+- Launched the Your Seamstress site on Next.js 16 and Payload 4, with CMS-managed Home, About, Our Process, Visit, Testimonials, Services, Gallery, Threads, FAQ, Contact, Privacy, and Terms pages.
+- Added CMS collections for services, projects, Threads posts, FAQs, testimonials, forms, navigation, footer, and site settings.
+- Added the contact form with validation, spam protection, and email notifications.
+- Added the Payload admin with media uploads, live preview, draft mode, and an MCP endpoint for content management.
+- Added SEO foundations: page metadata, canonical URLs, structured data, Open Graph images, sitemap, robots, RSS, and a news sitemap.
+- Added event-driven cache invalidation, incremental static regeneration, and a “Bust All Cache” action in the admin.
+- Added CMS-managed redirects and a Docker-based local stack for MongoDB, S3-compatible storage, and Mailpit.
+- Added the Docker image and GitHub Actions deployment workflow.
+
+### Changed
+
+- Built the visual system around the Your Seamstress brand: wine and rose palette, script headings, stitched backgrounds, rounded cards, and responsive navigation.
 - Made “9 AM to 8 PM daily, by appointment only” prominent in the home hero and footer, and consistent across Contact, Visit, FAQ, and Terms.
 - Replaced “workroom” with the simpler “shop” throughout the site copy and CMS seed.
 - Renamed the “Craftsmanship” process step to “Sewing”.
 - Removed repeated hours, stats, and call-to-action copy from the page seeds.
+- Refreshed page copy and metadata for services, projects, Threads, FAQs, testimonials, and page headers.
+- Widened page headers and removed the Next.js redirect and rewrite table while keeping CMS redirect support.
+- Improved testimonials and gallery pagination, unified card styling, and replaced the contact map.
+- Updated email sender formatting and normalized punctuation across the site.
+- Refined desktop and mobile navigation styling and animations.
+
+### Fixed
+
+- Corrected the About page timeline and the shop naming used across the site.
 
 [Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.26.0...HEAD
 [2026.11.26.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.0

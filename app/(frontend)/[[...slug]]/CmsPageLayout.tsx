@@ -172,7 +172,6 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                           {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
                         </div>
                         <p className="mt-7 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-semibold leading-tight text-foreground">{COMPANY.hours}</p>
-                        <p className="mt-1.5 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.14em] text-muted-foreground">44 Beach Grove Road · Charlottetown</p>
                       </div>
                     </div>
                     <FactStrip facts={block.facts} className="mt-8" />
@@ -308,8 +307,9 @@ async function CardGrid({
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<div className="grid gap-10">{groups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
   }
   if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
+  const cardColumns = (block.cards || []).length === 4 ? 4 : 3;
   return (
-    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={3}>{(block.cards || []).map((card: any) => {
+    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={cardColumns}>{(block.cards || []).map((card: any) => {
       const link = resolveLink(card.link) ?? legacyLink(card.href, card.title);
       return (
       <Reveal className="h-full" key={card.id || card.title}>

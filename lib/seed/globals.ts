@@ -105,7 +105,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'footer',
     data: {
-      tagline: 'A tailoring and embroidery shop on Beach Grove Road, Charlottetown.',
+      tagline: 'A tailoring and embroidery shop in Charlottetown.',
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
         { label: 'Explore', items: present(['where-we-work', 'about', 'our-work', 'process', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },

@@ -19,20 +19,20 @@ type PageBlueprint = {
 };
 
 export const PAGE_BLUEPRINTS: PageBlueprint[] = [
-  { slug: 'home', title: 'Home', meta: { title: 'Tailoring and Embroidery in Charlottetown | Your Seamstress', description: 'Alterations, custom clothing and machine embroidery from a shop on Beach Grove Road in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Tailoring & embroidery · Charlottetown, PEI', title: 'Your Seamstress', highlight: 'Your Vision, Our Artistry', lead: 'Alterations, custom clothing and machine embroidery from a small shop on Beach Grove Road, Charlottetown.', primaryLink: { type: 'external', url: '/contact', label: 'Book a fitting' }, secondaryLink: { type: 'external', url: '/our-work', label: 'See recent work' }, facts: [{ text: 'Tailoring since 2016' }, { text: '5.0 across 10 public reviews' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
+  { slug: 'home', title: 'Home', meta: { title: 'Tailoring and Embroidery in Charlottetown | Your Seamstress', description: 'Alterations, custom clothing and machine embroidery from a shop in Charlottetown, PEI.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Tailoring & embroidery · Charlottetown, PEI', title: 'Your Seamstress', highlight: 'Your Vision, Our Artistry', lead: 'Alterations, custom clothing and machine embroidery from a small shop.', primaryLink: { type: 'external', url: '/contact', label: 'Book a fitting' }, secondaryLink: { type: 'external', url: '/our-work', label: 'See recent work' }, facts: [{ text: 'Tailoring since 2016' }, { text: '5.0 across 10 public reviews' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup available' }] },
       { blockType: 'content', eyebrow: 'Update', heading: 'Embroidery orders only, for now.', content: sectionsToLexical([{ paragraphs: ['Sana is taking care of her health and expecting a new arrival, so tailoring and alteration appointments are paused. Embroidery is still open, with quotes within 48 hours and delivery across Canada. Tailoring will return as soon as she is ready.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Services', heading: 'Our expertise', source: 'services', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'Gallery', heading: 'Recent pieces', source: 'projects', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'How it works', heading: 'Four steps to a perfect fit', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
-      { blockType: 'content', eyebrow: 'By appointment', heading: 'Your time, set aside.', content: sectionsToLexical([{ paragraphs: ['A fitting is a working appointment, not a counter drop-off. The shop stays quiet, the piece goes on more than once, and there is time to talk through the details without rushing.', 'For weddings, proms and other fixed dates, book one to two weeks ahead. Custom work and gowns with several fittings need more room, so earlier is better.'] }]), columns: 'two' },
+      { blockType: 'content', eyebrow: 'Fittings', heading: 'Your time, set aside.', content: sectionsToLexical([{ paragraphs: ['A fitting is a working appointment, not a counter drop-off. The shop stays quiet, the piece goes on more than once, and there is time to talk through the details without rushing.', 'For weddings, proms and other fixed dates, book one to two weeks ahead. Custom work and gowns with several fittings need more room, so earlier is better.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'What customers say', heading: 'In their words', source: 'testimonials', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'Threads', heading: 'Notes from the shop', source: 'newsletter', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'FAQ', heading: 'Quick answers', source: 'faqs', limit: 4 },
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Tell us what you are bringing.', text: 'Send the piece, the date and what you want changed. We will reply with the next fitting time and a clear quote.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
     ] },
   { slug: 'about', title: 'About', meta: { title: 'About Your Seamstress | Tailoring in Charlottetown', description: 'Meet Sana and the Charlottetown shop behind Your Seamstress, with a focus on careful fitting, custom clothing and embroidery.' }, layout: [
-      { blockType: 'hero', eyebrow: 'About', title: 'A tailoring practice built on precision and care.', lead: 'Sana has been tailoring since 2016 and opened the Beach Grove Road shop in 2025.', facts: [{ text: 'Shop opened in 2025' }, { text: 'Beach Grove Road' }, { text: 'Custom and bridal work' }, { text: 'Embroidery in-house' }] },
+      { blockType: 'hero', eyebrow: 'About', title: 'A tailoring practice built on precision and care.', lead: 'Sana has been tailoring since 2016 and opened the shop after moving to PEI.', facts: [{ text: 'Shop opened in 2025' }, { text: 'Charlottetown, PEI' }, { text: 'Custom and bridal work' }, { text: 'Embroidery in-house' }] },
       { blockType: 'content', eyebrow: 'Our story', heading: 'From a passion project to a full-service shop', content: sectionsToLexical([
         { paragraphs: [
           'Sana began sewing professionally in 2016. What started as a passion project grew into a full-time tailoring practice, and in 2024 she moved to Prince Edward Island.',
@@ -63,8 +63,8 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       ]), columns: 'two' },
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Book the first fitting.', text: 'Bring the piece and the date. We will confirm the fitting plan, quote and pickup window before any work starts.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
     ] },
-  { slug: 'where-we-work', title: 'Visit', meta: { title: 'Visit the Shop | Your Seamstress in Charlottetown', description: 'Find the Your Seamstress shop on Beach Grove Road in Charlottetown. Open 9 AM to 8 PM daily, by appointment only.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Visit us', title: 'Find us on Beach Grove Road.', lead: `${COMPANY.mapAddress}. Open 9 AM to 8 PM daily, by appointment only.` },
+  { slug: 'where-we-work', title: 'Visit', meta: { title: 'Visit the Shop | Your Seamstress in Charlottetown', description: 'Find the Your Seamstress shop in Charlottetown. Open 9 AM to 8 PM daily, by appointment only.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Visit us', title: 'Find us in Charlottetown.', lead: 'Open 9 AM to 8 PM daily, by appointment only.' },
       { blockType: 'cardGrid', source: 'custom', cards: REGION_TIERS.map((item) => ({ number: item.number, title: item.title, description: `${item.subtitle}: ${item.description}` })) },
       { blockType: 'cardGrid', eyebrow: 'At your appointment', heading: 'What to expect', source: 'custom', cards: REMOTE_PRACTICES.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
       { blockType: 'content', eyebrow: 'Getting here', heading: 'The details', content: sectionsToLexical([
@@ -98,17 +98,18 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'hero', eyebrow: 'Threads', title: 'Notes from the shop.', lead: 'Practical guides on fittings, alterations, embroidery and caring for the pieces you love.' },
     ] },
   { slug: 'faq', title: 'FAQ', meta: { title: 'Tailoring FAQs | Your Seamstress in Charlottetown, PEI', description: 'Find answers about booking, fittings, alterations, embroidery, turnaround times and pricing at Your Seamstress in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered.', lead: 'Hours, booking, quotes and what to expect at your fitting.' },
+      { blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered.', lead: 'Open 9 AM to 8 PM daily, by appointment only. Booking, quotes and what to expect at your fitting.' },
       { blockType: 'cardGrid', source: 'faqs', limit: 100 },
       { blockType: 'cta', eyebrow: 'Still wondering?', title: 'Ask us directly.', text: 'Send a photo of the piece or describe what you need. We will give you a straight answer.', primaryLink: { type: 'external', url: '/contact', label: 'Contact us' } },
     ] },
   { slug: 'contact', title: 'Contact', meta: { title: 'Book a Fitting Today | Contact Your Seamstress PEI', description: 'Contact the Charlottetown shop about alterations, custom sewing or embroidery. Open 9 AM to 8 PM daily, by appointment only.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Contact', title: 'Book your fitting.', lead: 'Call, email or send the form. Open 9 AM to 8 PM daily, by appointment only. Embroidery orders are open; tailoring appointments are paused for now.' },
+      { blockType: 'hero', eyebrow: 'Contact', title: 'Book your fitting.', lead: 'Call, email or send the form. Open 9 AM to 8 PM daily, by appointment only.' },
       { blockType: 'cardGrid', eyebrow: 'Get in touch', heading: 'Contact us your way', source: 'custom', cards: [
         { title: 'Email', description: `Send your questions, photos or project details to ${COMPANY.email}.`, link: { type: 'external', url: `mailto:${COMPANY.email}` } },
         { title: 'Phone', description: `Prefer to talk? Call us at ${COMPANY.phone}.`, link: { type: 'external', url: COMPANY.phoneHref } },
-        { title: 'Visit', description: `${COMPANY.mapAddress}. Visits are by appointment only.` },
+        { title: 'Visit', description: 'Find us on the map below.' },
       ] },
+      { blockType: 'content', eyebrow: 'Update', heading: 'Embroidery orders only, for now.', content: sectionsToLexical([{ paragraphs: ['Sana is taking care of her health and expecting a new arrival, so tailoring and alteration appointments are paused. Embroidery is still open, with quotes within 48 hours and delivery across Canada. Tailoring will return as soon as she is ready.'] }]), columns: 'two' },
       { blockType: 'form', eyebrow: 'Appointment request', heading: 'Tell us about your piece' },
       { blockType: 'cardGrid', eyebrow: 'Helpful details', heading: 'What to include in your message', source: 'custom', cards: [
         { title: 'The piece', description: 'Tell us what it is: a garment for alteration, a custom design, an embroidery order or an upholstery project.' },
