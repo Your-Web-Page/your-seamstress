@@ -51,7 +51,7 @@ export const contactCustomerHtml = `<!doctype html>
       </table>
       <div style="margin-top:18px;border-left:4px solid #b11852;padding:4px 0 4px 16px;white-space:pre-wrap;">{{message}}</div>
       <p style="margin:26px 0 0;">You can also call us on ${COMPANY.phone} or email <a href="mailto:${COMPANY.email}" style="color:#b11852;">${COMPANY.email}</a>.</p>
-      <p style="margin:22px 0 0;">— ${COMPANY.brand}, ${COMPANY.location.summary}</p>
+      <p style="margin:22px 0 0;">- ${COMPANY.brand}, ${COMPANY.location.summary}</p>
     </td></tr>
     <tr><td style="padding:20px 30px;border-top:1px solid #000000;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#525252;">This is an automated confirmation of your message. Replies go to <a href="mailto:${COMPANY.email}" style="color:#262626;">${COMPANY.email}</a>.</td></tr>
   </table>
@@ -111,7 +111,7 @@ export async function seedForms(
           emailTo: inboxMailbox,
           replyTo: '"{{name}}" <{{email}}>',
           emailFrom: COMPANY.email,
-          subject: `New enquiry — {{name}}`,
+          subject: `New enquiry - {{name}}`,
           messageType: 'html',
           htmlMessage: contactAdminHtml,
         },
@@ -119,7 +119,7 @@ export async function seedForms(
           emailTo: '"{{name}}" <{{email}}>',
           replyTo: inboxMailbox,
           emailFrom: COMPANY.email,
-          subject: `Thanks for getting in touch — ${COMPANY.brand}`,
+          subject: `Thanks for getting in touch - ${COMPANY.brand}`,
           messageType: 'html',
           htmlMessage: contactCustomerHtml,
         },

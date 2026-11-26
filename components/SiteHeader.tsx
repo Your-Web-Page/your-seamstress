@@ -43,7 +43,7 @@ export function SiteHeader({ settings, navigation }: SiteHeaderProps) {
           <Link
             className="group flex min-w-0 shrink-0 items-center no-underline"
             href="/"
-            aria-label={`${brandName} — home`}
+            aria-label={`${brandName} - home`}
             onClick={() => setMobileOpen(false)}
           >
             <span className="grid min-w-0 max-w-[48vw] gap-0.5 break-words sm:max-w-48 [overflow-wrap:anywhere]">

@@ -7,7 +7,7 @@ served from the same origin.
 
 Visitors can browse services and past projects, read the newsletter, see
 testimonials, and get answers from the FAQ before sending the contact form. The
-studio edits every one of those pages from a branded admin panel at `/admin` —
+studio edits every one of those pages from a branded admin panel at `/admin` -
 no code changes and no separate CMS deployment.
 
 ## What the site includes

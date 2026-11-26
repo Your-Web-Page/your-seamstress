@@ -164,7 +164,7 @@ export const SeedBanner: React.FC = () => {
               color: 'var(--theme-elevation-700)',
             }}
           >
-            Your Seamstress — Content Seeding
+            Your Seamstress - Content Seeding
           </div>
           <h2 style={{ margin: '0 0 8px', fontSize: '20px', lineHeight: 1.2 }}>
             {allSeeded ? 'Site content is seeded' : 'Seed site content into Payload CMS'}

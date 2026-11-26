@@ -31,7 +31,7 @@ export function buildRssFeed(
   const updated = updatedDates.sort((a, b) => b.getTime() - a.getTime())[0] ?? new Date();
   const feedUrl = `${base}/feed.xml`;
   const feed = new Feed({
-    title: `${brand} — The Thread`,
+    title: `${brand} - The Thread`,
     id: `${base}/newsletters`,
     link: `${base}/newsletters`,
     feed: feedUrl,

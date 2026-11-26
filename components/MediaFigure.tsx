@@ -78,7 +78,7 @@ export function MediaFigure({
     );
   }
 
-  // Full Payload media object — resolve the right size
+  // Full Payload media object - resolve the right size
   const { src, width, height, alt: mediaAlt } = resolveMediaForDisplay(image, aspect === 'thumb' ? 'thumb' : aspect);
   if (!src) return null;
 

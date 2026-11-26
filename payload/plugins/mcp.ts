@@ -46,7 +46,7 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
   faqs, testimonials, process, custom. When source is "custom", fill cards with
   { eyebrow, title (required), description, link, number }. limit defaults to 6.
 - testimonials: eyebrow, heading, limit.
-- form: form is a required relationship to the forms collection — look the id up
+- form: form is a required relationship to the forms collection - look the id up
   with findDocuments on forms first; do not invent one.
 - legal: sections is required, each { heading (required), paragraphs[],
   bullets[] }.
@@ -82,7 +82,7 @@ All of these are required except image and slug:
 
 ## Link groups
 - type is required: "internal" or "external".
-- internal: relationship to pages, services, projects or newsletter — pass the
+- internal: relationship to pages, services, projects or newsletter - pass the
   document id. external: url must be a full URL or start with /, mailto: or tel:.
 - label is optional (falls back to the linked document title); newTab is boolean.
 

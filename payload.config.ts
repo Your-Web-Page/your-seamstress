@@ -38,7 +38,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: {
-      titleSuffix: '— Your Seamstress CMS',
+      titleSuffix: '- Your Seamstress CMS',
       // Payload falls back to its own favicons unless `icons` is provided, so
       // point the admin tab at the site's icons.
       icons: {
@@ -52,12 +52,12 @@ export default buildConfig({
     timezones: {
       defaultTimezone: 'America/Halifax',
       supportedTimezones: [
-        { label: 'Atlantic — Halifax', value: 'America/Halifax' },
-        { label: 'Newfoundland — St. John’s', value: 'America/St_Johns' },
-        { label: 'Eastern — Toronto', value: 'America/Toronto' },
-        { label: 'Central — Winnipeg', value: 'America/Winnipeg' },
-        { label: 'Mountain — Edmonton', value: 'America/Edmonton' },
-        { label: 'Pacific — Vancouver', value: 'America/Vancouver' },
+        { label: 'Atlantic - Halifax', value: 'America/Halifax' },
+        { label: 'Newfoundland - St. John’s', value: 'America/St_Johns' },
+        { label: 'Eastern - Toronto', value: 'America/Toronto' },
+        { label: 'Central - Winnipeg', value: 'America/Winnipeg' },
+        { label: 'Mountain - Edmonton', value: 'America/Edmonton' },
+        { label: 'Pacific - Vancouver', value: 'America/Vancouver' },
         { label: 'UTC', value: 'UTC' },
       ],
     },

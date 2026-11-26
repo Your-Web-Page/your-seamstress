@@ -1,5 +1,5 @@
 /**
- * Media utilities — image size selection & cache-busting.
+ * Media utilities - image size selection & cache-busting.
  *
  * Payload generates these named sizes on upload (see Media.ts):
  *   thumbnail  300w

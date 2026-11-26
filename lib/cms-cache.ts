@@ -66,7 +66,7 @@ function documentPath(slug: string, doc: unknown): string | null {
 }
 
 /**
- * Every published page whose layout renders this collection — for example any
+ * Every published page whose layout renders this collection - for example any
  * page with a `cardGrid` whose source is `services`, plus the dedicated
  * testimonials block. These are the pages whose cached HTML must be refreshed
  * when a document in the collection changes.

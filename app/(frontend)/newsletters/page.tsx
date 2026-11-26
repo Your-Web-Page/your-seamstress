@@ -14,7 +14,7 @@ export async function generateMetadata() {
   return buildPageMetadata({
     title: page?.meta?.title || page?.title || 'The Thread',
     brand: settings?.brand,
-    description: page?.meta?.description || hero?.lead || 'The Thread — notes on fittings, alterations, embroidery and care from Your Seamstress.',
+    description: page?.meta?.description || hero?.lead || 'The Thread - notes on fittings, alterations, embroidery and care from Your Seamstress.',
     path: '/newsletters',
     image: page?.meta?.image,
     fallbackImage: settings?.meta?.image,
@@ -51,7 +51,7 @@ export default async function NewslettersPage() {
           webPageNode({ path: '/newsletters', title, description, type: 'CollectionPage', breadcrumb: true }),
           breadcrumbNode([{ label: 'Home', href: '/' }, { label: 'The Thread' }], '/newsletters'),
           itemListNode({
-            name: `${settings?.brand || 'Your Seamstress'} — The Thread`,
+            name: `${settings?.brand || 'Your Seamstress'} - The Thread`,
             items: newsletter.map((entry) => ({ title: entry.title, slug: entry.slug, date: entry.isoDate })),
             path: '/newsletters',
           }),

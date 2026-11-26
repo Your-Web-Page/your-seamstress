@@ -18,12 +18,12 @@ const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', layout: [
       { blockType: 'hero', eyebrow: 'Tailoring & embroidery · Charlottetown, PEI', title: 'Your Seamstress', highlight: 'Your Vision, Our Artistry', lead: 'Professional alterations, custom clothing and machine embroidery from a workroom on Beach Grove Road. Eight years of experience, fitted by appointment only.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/our-work', label: 'View our work' }, facts: [{ text: '8+ years of experience' }, { text: '100+ happy customers' }, { text: '5.0 average rating' }, { text: 'Embroidery shipped Canada-wide' }] },
       { blockType: 'content', eyebrow: 'Update', heading: 'Embroidery orders only, for now.', content: sectionsToLexical([{ paragraphs: ['Sana is taking care of her health and expecting a new arrival, so tailoring and alteration appointments are paused. Embroidery remains open, with quotes within 48 hours and Canada-wide delivery. Tailoring will be back soon.'] }]), columns: 'two' },
-      { blockType: 'cardGrid', eyebrow: '01 — Services', heading: 'Our expertise', source: 'services', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: '02 — Gallery', heading: 'Recent pieces', source: 'projects', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: '03 — How it works', heading: 'Four steps to a perfect fit', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
-      { blockType: 'content', eyebrow: 'By appointment', heading: 'Your time, set aside.', content: sectionsToLexical([{ paragraphs: ['We work by appointment only, 9 AM to 8 PM daily. That means a fitting gets a proper time slot, with room to try the piece on more than once and talk through the details without rushing.', 'Book one to two weeks ahead for special occasions. For custom work or a gown with several fittings, earlier is better — it leaves room for a calm final check before the date.'] }]), columns: 'two' },
+      { blockType: 'cardGrid', eyebrow: '01 - Services', heading: 'Our expertise', source: 'services', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: '02 - Gallery', heading: 'Recent pieces', source: 'projects', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: '03 - How it works', heading: 'Four steps to a perfect fit', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
+      { blockType: 'content', eyebrow: 'By appointment', heading: 'Your time, set aside.', content: sectionsToLexical([{ paragraphs: ['We work by appointment only, 9 AM to 8 PM daily. That means a fitting gets a proper time slot, with room to try the piece on more than once and talk through the details without rushing.', 'Book one to two weeks ahead for special occasions. For custom work or a gown with several fittings, earlier is better - it leaves room for a calm final check before the date.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'What customers say', heading: 'In their words', source: 'testimonials', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: '04 — The Thread', heading: 'Notes from the workroom', source: 'newsletter', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: '04 - The Thread', heading: 'Notes from the workroom', source: 'newsletter', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'FAQ', heading: 'Quick answers', source: 'faqs', limit: 4 },
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Ready for your perfect fit?', text: 'Tell us about the piece, the date and how you want it to fit. We will reply with the next available appointment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
     ] },
@@ -32,7 +32,7 @@ const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'content', eyebrow: 'Our story', heading: 'From a passion project to a full-service workroom', content: sectionsToLexical([
         { paragraphs: [
           'Your Seamstress began in 2016 with a simple goal: exceptional tailoring and embroidery, with the attention to detail that off-the-rack clothing rarely gets. What started as a passion project grew into a trusted business serving customers across Prince Edward Island and beyond.',
-          'Sana spent years honing her skills and building relationships with clients before moving to PEI in 2024. In 2025 she opened Your Seamstress — a full-service tailoring and embroidery workroom built on nearly a decade of experience.',
+          'Sana spent years honing her skills and building relationships with clients before moving to PEI in 2024. In 2025 she opened Your Seamstress - a full-service tailoring and embroidery workroom built on nearly a decade of experience.',
         ] },
         { paragraphs: [
           'Every customer receives individual attention. That is why we work by appointment: it gives each piece the time it needs for a proper consultation, fitting and finish.',
@@ -49,7 +49,7 @@ const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'cardGrid', eyebrow: 'Our values', heading: 'What guides the work', source: 'custom', cards: ABOUT_VALUES.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
       { blockType: 'content', eyebrow: 'Our philosophy', heading: 'Every piece tells a story', content: sectionsToLexical([
         { paragraphs: [
-          'A wedding dress that needs the perfect fit, a uniform that represents a team, or a favourite garment that needs careful repair — each one gets the same respect and attention.',
+          'A wedding dress that needs the perfect fit, a uniform that represents a team, or a favourite garment that needs careful repair - each one gets the same respect and attention.',
           'Your vision becomes our mission, and your satisfaction is our success.',
         ] },
       ]), columns: 'two' },
@@ -71,7 +71,7 @@ const PAGE_BLUEPRINTS: PageBlueprint[] = [
     ] },
   { slug: 'where-we-work', title: 'Visit', layout: [
       { blockType: 'hero', eyebrow: 'Visit us', title: 'Find us on Beach Grove Road.', lead: `${COMPANY.mapAddress}. By appointment only, 9 AM – 8 PM daily.` },
-      { blockType: 'cardGrid', source: 'custom', cards: REGION_TIERS.map((item) => ({ number: item.number, title: item.title, description: `${item.subtitle} — ${item.description}` })) },
+      { blockType: 'cardGrid', source: 'custom', cards: REGION_TIERS.map((item) => ({ number: item.number, title: item.title, description: `${item.subtitle} - ${item.description}` })) },
       { blockType: 'cardGrid', eyebrow: 'At your appointment', heading: 'What to expect', source: 'custom', cards: REMOTE_PRACTICES.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
       { blockType: 'content', eyebrow: 'Getting here', heading: 'The details', content: sectionsToLexical([
         { paragraphs: [
@@ -87,7 +87,7 @@ const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Ready to join our customers?', text: 'Book an appointment and see the difference a proper fit makes.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' } },
     ] },
   { slug: 'services', title: 'Services', layout: [
-      { blockType: 'hero', eyebrow: 'Services', title: 'Tailoring and embroidery, under one roof.', lead: 'Alterations, special-occasion tailoring, custom clothing and machine embroidery — all by appointment.' },
+      { blockType: 'hero', eyebrow: 'Services', title: 'Tailoring and embroidery, under one roof.', lead: 'Alterations, special-occasion tailoring, custom clothing and machine embroidery - all by appointment.' },
       { blockType: 'cardGrid', source: 'services', limit: 50 },
       { blockType: 'cardGrid', eyebrow: 'Perfect for', heading: 'Who we work with', source: 'custom', cards: SECTORS.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
       { blockType: 'content', eyebrow: 'Not sure where to start?', heading: 'Tell us about the piece.', content: sectionsToLexical([
@@ -118,7 +118,7 @@ const PAGE_BLUEPRINTS: PageBlueprint[] = [
       ] },
       { blockType: 'form', eyebrow: 'Appointment request', heading: 'Tell us about your piece' },
       { blockType: 'cardGrid', eyebrow: 'Helpful details', heading: 'What to include in your message', source: 'custom', cards: [
-        { title: 'The piece', description: 'Tell us what it is — a garment for alteration, a custom design, an embroidery order or an upholstery project.' },
+        { title: 'The piece', description: 'Tell us what it is - a garment for alteration, a custom design, an embroidery order or an upholstery project.' },
         { title: 'The fit or design', description: 'Describe what you want changed or made. Photos, inspiration and measurements are welcome, but not required.' },
         { title: 'The date', description: 'Tell us when you need it. For weddings, proms and events, include the date so we can plan the fittings.' },
       ] },

@@ -44,7 +44,7 @@ export const NEWSLETTERS: NewsletterEntry[] = [
     sections: [
       {
         paragraphs: [
-          'A good fitting is mostly preparation. The more accurately you can show us how you will wear the piece, the better the finished fit will be — and the fewer appointments it takes to get there.',
+          'A good fitting is mostly preparation. The more accurately you can show us how you will wear the piece, the better the finished fit will be - and the fewer appointments it takes to get there.',
           'Here is what to bring and what to expect, whether the piece is a pair of work trousers or a wedding gown.',
         ],
       },
@@ -84,7 +84,7 @@ export const NEWSLETTERS: NewsletterEntry[] = [
     slug: 'choosing-embroidery-thread-colours',
     title: 'Choosing embroidery thread colours',
     excerpt:
-      'How fabric, lighting and thread finish change the colour you thought you picked — and how to choose with confidence.',
+      'How fabric, lighting and thread finish change the colour you thought you picked 1- and how to choose with confidence.',
     category: 'Embroidery',
     tags: ['Embroidery', 'Colour', 'Design'],
     publishDate: 'November 10, 2026',
@@ -262,7 +262,7 @@ export const NEWSLETTERS: NewsletterEntry[] = [
       {
         heading: 'Thank you',
         paragraphs: [
-          'Thank you to everyone who has sent kind messages. We are looking forward to getting back to the full workroom — and to fitting all the pieces that are waiting.',
+          'Thank you to everyone who has sent kind messages. We are looking forward to getting back to the full workroom 1- and to fitting all the pieces that are waiting.',
         ],
       },
     ],

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { NavGroup, RefreshIcon, toast } from '@payloadcms/ui';
 
 /**
- * Admin sidebar navigation component — busts every Next.js cache tag in one click.
+ * Admin sidebar navigation component - busts every Next.js cache tag in one click.
  * Registered in payload.config.ts as an `afterNavLinks` component.
  * Uses native Payload UI NavGroup and styling with proper padding to align with the sidebar items.
  */
@@ -28,7 +28,7 @@ export const CacheBustButton: React.FC = () => {
         toast.success(json.message ?? 'All cache tags cleared successfully!');
       }
     } catch (err) {
-      toast.error('Network error — could not reach /api/revalidate-all');
+      toast.error('Network error - could not reach /api/revalidate-all');
       console.error('[CacheBustButton]', err);
     } finally {
       setLoading(false);

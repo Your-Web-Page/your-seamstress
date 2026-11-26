@@ -74,7 +74,7 @@ export async function buildLlmsTxt(): Promise<string> {
   if (projects.length) {
     lines.push('## Selected work', '');
     for (const project of projects) {
-      const note = [project.type, oneLine(project.summary)].filter(Boolean).join(' — ');
+      const note = [project.type, oneLine(project.summary)].filter(Boolean).join(' - ');
       lines.push(entry(project.title, `${base}/our-work/${project.slug}`, note));
     }
     lines.push('');
@@ -93,7 +93,7 @@ export async function buildLlmsTxt(): Promise<string> {
             year: 'numeric',
             timeZone: 'UTC',
           });
-      const note = [item.category, when, oneLine(item.excerpt)].filter(Boolean).join(' — ');
+      const note = [item.category, when, oneLine(item.excerpt)].filter(Boolean).join(' - ');
       lines.push(entry(item.title, `${base}/newsletters/${item.slug}`, note));
     }
     lines.push('');
