@@ -1,23 +1,25 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { getCmsApprovedTestimonials } from '@/lib/cms';
 import { EmptyState } from './EmptyState';
 import { Grid } from './Grid';
 import { Reveal } from './Reveal';
+import { TestimonialCard } from './TestimonialCard';
+import { TestimonialsBrowser } from './TestimonialsBrowser';
 import { ThreadRule } from './ThreadRule';
-import { siteCardClass, siteCardHoverClass } from './siteStyles';
 
 export async function TestimonialsSection({
   draft = false,
   showEmpty = false,
   limit,
+  paginate = false,
   showViewMore = false,
 }: {
   draft?: boolean;
   showEmpty?: boolean;
   limit?: number;
+  paginate?: boolean;
   showViewMore?: boolean;
 }) {
   const approvedAll = await getCmsApprovedTestimonials(draft);
@@ -45,20 +47,17 @@ export async function TestimonialsSection({
           ) : null}
         </Reveal>
         {approved.length ? (
-          <Grid columns={3}>
-            {approved.map((item) => (
-              <Reveal className="h-full" key={item.id}>
-                <Card className={`${siteCardClass} ${siteCardHoverClass} flex h-full flex-col gap-5 p-6`}>
-                  <span className="grid size-11 place-items-center rounded-full bg-primary/10 font-heading text-4xl leading-none text-primary-strong" aria-hidden="true">“</span>
-                  <blockquote className="break-words font-heading text-xl leading-snug [overflow-wrap:anywhere]">{item.quote}</blockquote>
-                  <div className="mt-auto border-t border-border/60 pt-4 text-sm leading-relaxed text-muted-foreground">
-                    <b className="mb-1 block font-sans text-xs font-semibold uppercase tracking-wide text-foreground">{item.authorName}</b>
-                    {item.roleAndCompany}<br />{item.location}
-                  </div>
-                </Card>
-              </Reveal>
-            ))}
-          </Grid>
+          paginate ? (
+            <TestimonialsBrowser testimonials={approved} />
+          ) : (
+            <Grid columns={3}>
+              {approved.map((item) => (
+                <Reveal className="h-full" key={item.id}>
+                  <TestimonialCard item={item} />
+                </Reveal>
+              ))}
+            </Grid>
+          )
         ) : (
           <EmptyState title="No testimonials yet" description="Approved client testimonials will appear here." />
         )}

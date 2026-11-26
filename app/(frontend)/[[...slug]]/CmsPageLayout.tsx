@@ -218,7 +218,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
               />
             );
           case 'testimonials':
-            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} limit={Number(block.limit || 12)} />;
+            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} limit={Number(block.limit || 12)} paginate={ownCollection === 'testimonials'} />;
           case 'cardGrid':
             return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index)} isHome={isHome} />;
           case 'form':
@@ -305,7 +305,7 @@ async function CardGrid({
     }
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<div className="grid gap-10">{groups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
   }
-  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} limit={limit} showViewMore={isHome} />;
+  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
   return (
     <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={3}>{(block.cards || []).map((card: any) => {
       const link = resolveLink(card.link) ?? legacyLink(card.href, card.title);
