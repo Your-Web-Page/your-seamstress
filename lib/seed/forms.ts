@@ -119,7 +119,7 @@ export async function seedForms(
         {
           emailTo: inboxMailbox,
           replyTo: '"{{name}}" <{{email}}>',
-          emailFrom: COMPANY.email,
+          emailFrom: `${COMPANY.brand} <${COMPANY.email}>`,
           subject: 'New enquiry from {{name}}',
           messageType: 'html',
           htmlMessage: contactAdminHtml,
@@ -127,7 +127,7 @@ export async function seedForms(
         {
           emailTo: '"{{name}}" <{{email}}>',
           replyTo: inboxMailbox,
-          emailFrom: COMPANY.email,
+          emailFrom: `${COMPANY.brand} <${COMPANY.email}>`,
           subject: `Thanks for getting in touch with ${COMPANY.brand}`,
           messageType: 'html',
           htmlMessage: contactCustomerHtml,

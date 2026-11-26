@@ -79,6 +79,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
     slug: 'navigation',
     data: {
       items: present([
+        pageItem('where-we-work', 'Visit'),
         servicesNavItem
           ? {
               ...servicesNavItem,
@@ -90,8 +91,9 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
           : null,
         pageItem('our-work', 'Gallery'),
         pageItem('about', 'About'),
+        pageItem('process', 'Our Process'),
         pageItem('testimonials', 'Testimonials'),
-        pageItem('threads', 'Threads'),
+        pageItem('threads', 'The Thread'),
         pageItem('faq', 'FAQ'),
       ]),
     },
@@ -104,7 +106,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
       tagline: `Tailoring and custom embroidery in ${COMPANY.location.city}, ${COMPANY.location.province}. By appointment only, 9 AM to 8 PM daily.`,
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
-        { label: 'Explore', items: present(['about', 'our-work', 'process', 'where-we-work', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },
+        { label: 'Explore', items: present(['where-we-work', 'about', 'our-work', 'process', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },
       ],
     },

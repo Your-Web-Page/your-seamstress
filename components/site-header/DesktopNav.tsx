@@ -18,7 +18,7 @@ type DesktopNavProps = {
 
 export function DesktopNav({ items, pathname }: DesktopNavProps) {
   const navLinkClass =
-    'flex h-10 min-w-0 max-w-48 items-center whitespace-normal rounded-full border border-transparent px-4 text-left font-mono text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30';
+    'flex h-10 min-w-0 max-w-48 items-center whitespace-nowrap rounded-full border border-transparent px-2.5 text-left font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 xl:px-4 xl:text-xs xl:tracking-[0.06em]';
   const activeNavLinkClass =
     'border-border/70 bg-card text-foreground hover:bg-card hover:text-foreground';
 
@@ -27,7 +27,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
             viewport={false}
             className="hidden max-w-none flex-1 justify-start lg:flex"
           >
-            <NavigationMenuList className="justify-start gap-1">
+            <NavigationMenuList className="justify-start gap-0.5 xl:gap-1">
               {items.map(({ id, link, children, dropdown }) => {
                 const active = isSectionActive(pathname, link.href);
                 const ctaLabel = dropdown.ctaLabel?.trim() || link.label;
