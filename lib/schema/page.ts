@@ -1,4 +1,4 @@
-import type { NewsletterEntry } from '@/lib/cms';
+import type { ThreadEntry } from '@/lib/cms';
 import type { JsonLdNode } from './types';
 import { getSocialLinks } from '@/data/company';
 import { organizationId, websiteId } from './ids';
@@ -79,7 +79,7 @@ export function articleNode({
   settings,
   path,
 }: {
-  entry: NewsletterEntry & { updatedAt?: string };
+  entry: ThreadEntry & { updatedAt?: string };
   settings: any;
   path: string;
 }): JsonLdNode {

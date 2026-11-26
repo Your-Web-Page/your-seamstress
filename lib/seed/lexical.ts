@@ -1,6 +1,6 @@
 import type { Newsletter } from '@/payload-types';
 
-interface NewsletterSection {
+interface ThreadSection {
   heading?: string;
   paragraphs?: string[];
   bullets?: string[];
@@ -47,7 +47,7 @@ function lexicalBulletList(items: string[]): LexicalListNode {
   };
 }
 
-export function sectionsToLexical(sections: NewsletterSection[]): Newsletter['content'] {
+export function sectionsToLexical(sections: ThreadSection[]): Newsletter['content'] {
   const children: LexicalNode[] = sections.flatMap((section) => {
     const nodes: LexicalNode[] = [];
     if (section.heading) nodes.push(lexicalHeading('h2', section.heading));

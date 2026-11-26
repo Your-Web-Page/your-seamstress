@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     }
     return Response.json({ message: 'You have been unsubscribed.' });
   } catch (error) {
-    console.error('Newsletter unsubscribe failed:', error);
+    console.error('Thread unsubscribe failed:', error);
     return Response.json({ message: 'Unable to unsubscribe right now. Please try again.' }, { status: 500 });
   }
 }

@@ -1,5 +1,5 @@
 import {
-  getCmsNewsletters,
+  getCmsThreads,
   getCmsPages,
   getCmsProjects,
   getCmsServices,
@@ -28,12 +28,12 @@ function entry(title: string, path: string, note?: string): string {
  */
 export async function buildLlmsTxt(): Promise<string> {
   const base = getBaseUrl();
-  const [settings, pages, services, projects, newsletters] = await Promise.all([
+  const [settings, pages, services, projects, threads] = await Promise.all([
     getCmsSettings(),
     getCmsPages(),
     getCmsServices(),
     getCmsProjects(),
-    getCmsNewsletters(),
+    getCmsThreads(),
   ]);
 
   const brand = clean(settings?.brand) || 'Your Seamstress';
@@ -74,15 +74,15 @@ export async function buildLlmsTxt(): Promise<string> {
   if (projects.length) {
     lines.push('## Selected work', '');
     for (const project of projects) {
-      const note = [project.type, oneLine(project.summary)].filter(Boolean).join(' - ');
+      const note = [project.type, oneLine(project.summary)].filter(Boolean).join(': ');
       lines.push(entry(project.title, `${base}/our-work/${project.slug}`, note));
     }
     lines.push('');
   }
 
-  const latest = [...newsletters].slice(0, 20);
+  const latest = [...threads].slice(0, 20);
   if (latest.length) {
-    lines.push('## Latest from The Thread', '');
+    lines.push('## Latest from Threads', '');
     for (const item of latest) {
       const date = new Date(item.isoDate);
       const when = Number.isNaN(date.getTime())
@@ -93,8 +93,8 @@ export async function buildLlmsTxt(): Promise<string> {
             year: 'numeric',
             timeZone: 'UTC',
           });
-      const note = [item.category, when, oneLine(item.excerpt)].filter(Boolean).join(' - ');
-      lines.push(entry(item.title, `${base}/newsletters/${item.slug}`, note));
+      const note = [item.category, when, oneLine(item.excerpt)].filter(Boolean).join(' / ');
+      lines.push(entry(item.title, `${base}/threads/${item.slug}`, note));
     }
     lines.push('');
   }
@@ -110,15 +110,18 @@ export async function buildLlmsTxt(): Promise<string> {
     contact: 'Start a project or ask a question.',
     privacy: 'Privacy policy.',
     terms: 'Terms of service.',
-    newsletters: 'Every issue of The Thread, newest first.',
+    threads: 'Every issue of Threads, newest first.',
   };
 
   const listed = (pages as any[])
     .filter((page) => typeof page?.slug === 'string' && page.slug !== 'home')
-    .map((page) => ({
-      slug: page.slug as string,
-      title: clean(page.title) || page.slug,
-    }));
+    .map((page) => {
+      const isThreadPage = page.slug === 'threads' || page.slug === 'newsletters';
+      return {
+        slug: isThreadPage ? 'threads' : (page.slug as string),
+        title: isThreadPage ? 'Threads' : clean(page.title) || page.slug,
+      };
+    });
 
   if (listed.length) {
     lines.push('## Pages', '');
@@ -133,7 +136,7 @@ export async function buildLlmsTxt(): Promise<string> {
     '',
     entry('Sitemap', `${base}/sitemap.xml`, 'every indexable URL'),
     entry('News sitemap', `${base}/news-sitemap.xml`, 'articles from the last 48 hours'),
-    entry('RSS feed', `${base}/feed.xml`, 'latest from The Thread'),
+    entry('RSS feed', `${base}/feed.xml`, 'latest from Threads'),
     '',
   );
 

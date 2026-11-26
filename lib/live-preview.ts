@@ -35,7 +35,7 @@ export const livePreviewUrl = (args: LivePreviewUrlArgs = {}) => {
         route = rawSlug ? `/our-work/${rawSlug}` : '/our-work';
         break;
       case 'newsletter':
-        route = rawSlug ? `/newsletters/${rawSlug}` : '/newsletters';
+        route = rawSlug ? `/threads/${rawSlug}` : '/threads';
         break;
       case 'faqs':
         route = '/faq';

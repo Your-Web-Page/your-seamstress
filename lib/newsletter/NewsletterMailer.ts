@@ -58,7 +58,7 @@ export class NewsletterMailer {
         if (current.status !== 'subscribed') continue;
 
         const unsubscribeUrl = `${this.base}/unsubscribe?token=${encodeURIComponent(current.unsubscribeToken)}`;
-        const oneClickUrl = `${this.base}/api/newsletter/unsubscribe?token=${encodeURIComponent(current.unsubscribeToken)}`;
+        const oneClickUrl = `${this.base}/api/threads/unsubscribe?token=${encodeURIComponent(current.unsubscribeToken)}`;
 
         try {
           await this.payload.sendEmail({

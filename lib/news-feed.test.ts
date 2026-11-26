@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildNewsSitemap, buildRssFeed, getNewsletterPublishedDate } from './news-feed';
-import type { NewsletterEntry } from './cms/types';
+import { buildNewsSitemap, buildRssFeed, getThreadPublishedDate } from './news-feed';
+import type { ThreadEntry } from './cms/types';
 
-const entry: NewsletterEntry = {
+const entry: ThreadEntry = {
   slug: 'xml-news',
   title: 'News & updates',
   author: { name: 'Alex Writer' },
@@ -59,5 +59,5 @@ test('news sitemap generation includes news and image extensions, excluding stal
 });
 
 test('feed date conversion rejects invalid publication dates', () => {
-  assert.equal(getNewsletterPublishedDate('not-a-date'), undefined);
+  assert.equal(getThreadPublishedDate('not-a-date'), undefined);
 });

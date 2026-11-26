@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toNewsletter } from './cms/mappers';
+import { toThread } from './cms/mappers';
 import { organizationNode } from './schema/organization';
 import { articleNode } from './schema/page';
 import { resolveOgImageUrl, resolveStructuredImageUrls } from './seo';
 
 test('CMS newsletter image mapping preserves SEO image variants', () => {
-  const newsletter = toNewsletter({
+  const newsletter = toThread({
     slug: 'image-guide',
     title: 'Image guide',
     image: {
@@ -71,7 +71,7 @@ test('article author and publisher use valid social profiles from Settings', () 
         instagram: '',
       },
     };
-    const newsletter = toNewsletter({
+    const newsletter = toThread({
       slug: 'image-guide',
       title: 'Image guide',
       author: { name: 'Alex Writer' },
@@ -83,7 +83,7 @@ test('article author and publisher use valid social profiles from Settings', () 
       isoDate: '2026-11-22',
       readTime: 3,
     });
-    const article = articleNode({ entry: newsletter, settings, path: '/newsletters/image-guide' });
+    const article = articleNode({ entry: newsletter, settings, path: '/threads/image-guide' });
     const author = article.author as Record<string, unknown>;
     const publisher = article.publisher as Record<string, unknown>;
     const expectedSocialUrls = [
@@ -98,7 +98,7 @@ test('article author and publisher use valid social profiles from Settings', () 
     const unattributed = articleNode({
       entry: { ...newsletter, author: undefined },
       settings,
-      path: '/newsletters/image-guide',
+      path: '/threads/image-guide',
     });
     const fallbackAuthor = unattributed.author as Record<string, unknown>;
     assert.equal(fallbackAuthor['@type'], 'Organization');

@@ -1,6 +1,6 @@
 import type { Payload } from 'payload';
 import { FAQ_GROUPS } from '@/data/faqs';
-import { NEWSLETTER_CATEGORIES, NEWSLETTERS } from '@/data/newsletters';
+import { THREAD_CATEGORIES, THREADS } from '@/data/threads';
 import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
 import { TESTIMONIALS } from '@/data/testimonials';
@@ -8,10 +8,10 @@ import { FORM_COUNT } from './forms';
 import { PAGE_COUNT } from './pages';
 import type { SeedStatus } from './types';
 
-/** Mirrors seedNewsletterCategories: the standard list plus any seed category. */
-const NEWSLETTER_CATEGORY_COUNT = new Set([
-  ...NEWSLETTER_CATEGORIES.filter((title) => title !== 'All'),
-  ...NEWSLETTERS.map((newsletter) => newsletter.category),
+/** Mirrors seedThreadCategories: the standard list plus any seed category. */
+const THREAD_CATEGORY_COUNT = new Set([
+  ...THREAD_CATEGORIES.filter((title) => title !== 'All'),
+  ...THREADS.map((thread) => thread.category),
 ]).size;
 
 export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus> {
@@ -41,8 +41,8 @@ export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus
     totals: {
       services: SERVICES.length,
       projects: PROJECTS.length,
-      newsletterCategories: NEWSLETTER_CATEGORY_COUNT,
-      newsletter: NEWSLETTERS.length,
+      newsletterCategories: THREAD_CATEGORY_COUNT,
+      newsletter: THREADS.length,
       faqs: FAQ_GROUPS.reduce((sum, group) => sum + group.items.length, 0),
       testimonials: TESTIMONIALS.length,
       pages: PAGE_COUNT,

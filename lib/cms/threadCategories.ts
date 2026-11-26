@@ -1,8 +1,8 @@
 import { unstable_cache } from 'next/cache';
 import { getPayloadClient } from './client';
-import type { NewsletterCategoryEntry } from './types';
+import type { ThreadCategoryEntry } from './types';
 
-async function queryNewsletterCategories(): Promise<NewsletterCategoryEntry[]> {
+async function queryThreadCategories(): Promise<ThreadCategoryEntry[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({
     collection: 'newsletter-categories',
@@ -21,15 +21,15 @@ async function queryNewsletterCategories(): Promise<NewsletterCategoryEntry[]> {
   });
 }
 
-const getCachedNewsletterCategories = unstable_cache(
-  queryNewsletterCategories,
-  ['cms-newsletter-categories'],
+const getCachedThreadCategories = unstable_cache(
+  queryThreadCategories,
+  ['cms-thread-categories'],
   {
     tags: ['collection-newsletter-categories'],
     revalidate: 300,
   },
 );
 
-export function getCmsNewsletterCategories(): Promise<NewsletterCategoryEntry[]> {
-  return getCachedNewsletterCategories();
+export function getCmsThreadCategories(): Promise<ThreadCategoryEntry[]> {
+  return getCachedThreadCategories();
 }

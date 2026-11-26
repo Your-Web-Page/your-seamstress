@@ -1,9 +1,9 @@
 import { unstable_cache } from 'next/cache';
 import { getPayloadClient } from './client';
-import { toNewsletter } from './mappers';
-import type { NewsletterEntry } from './types';
+import { toThread } from './mappers';
+import type { ThreadEntry } from './types';
 
-async function queryNewsletters(draft = false): Promise<NewsletterEntry[]> {
+async function queryThreads(draft = false): Promise<ThreadEntry[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({
     collection: 'newsletter',
@@ -16,19 +16,19 @@ async function queryNewsletters(draft = false): Promise<NewsletterEntry[]> {
     limit: 100,
     overrideAccess: draft,
   });
-  return result.docs.map(toNewsletter);
+  return result.docs.map(toThread);
 }
 
-const getCachedNewsletters = unstable_cache(queryNewsletters, ['cms-newsletter'], {
+const getCachedThreads = unstable_cache(queryThreads, ['cms-threads'], {
   tags: ['collection-newsletter'],
   revalidate: 300,
 });
 
-export function getCmsNewsletters(draft = false): Promise<NewsletterEntry[]> {
-  return draft ? queryNewsletters(true) : getCachedNewsletters();
+export function getCmsThreads(draft = false): Promise<ThreadEntry[]> {
+  return draft ? queryThreads(true) : getCachedThreads();
 }
 
-async function queryNewsletterBySlug(slug: string, draft = false): Promise<NewsletterEntry | undefined> {
+async function queryThreadBySlug(slug: string, draft = false): Promise<ThreadEntry | undefined> {
   const payload = await getPayloadClient();
   const result = await payload.find({
     collection: 'newsletter',
@@ -38,16 +38,16 @@ async function queryNewsletterBySlug(slug: string, draft = false): Promise<Newsl
     limit: 1,
     overrideAccess: draft,
   });
-  return result.docs[0] ? toNewsletter(result.docs[0]) : undefined;
+  return result.docs[0] ? toThread(result.docs[0]) : undefined;
 }
 
 /** Module-scope wrapper: the slug argument is part of the cache key. */
-const getCachedNewsletterBySlug = unstable_cache(
-  async (slug: string) => queryNewsletterBySlug(slug),
-  ['cms-newsletter-item'],
+const getCachedThreadBySlug = unstable_cache(
+  async (slug: string) => queryThreadBySlug(slug),
+  ['cms-thread-item'],
   { tags: ['collection-newsletter'], revalidate: 300 },
 );
 
-export function getCmsNewsletterBySlug(slug: string, draft = false): Promise<NewsletterEntry | undefined> {
-  return draft ? queryNewsletterBySlug(slug, true) : getCachedNewsletterBySlug(slug);
+export function getCmsThreadBySlug(slug: string, draft = false): Promise<ThreadEntry | undefined> {
+  return draft ? queryThreadBySlug(slug, true) : getCachedThreadBySlug(slug);
 }

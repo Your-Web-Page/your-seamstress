@@ -28,7 +28,7 @@ export const CacheBustButton: React.FC = () => {
         toast.success(json.message ?? 'All cache tags cleared successfully!');
       }
     } catch (err) {
-      toast.error('Network error - could not reach /api/revalidate-all');
+      toast.error('Network error. Could not reach /api/revalidate-all.');
       console.error('[CacheBustButton]', err);
     } finally {
       setLoading(false);

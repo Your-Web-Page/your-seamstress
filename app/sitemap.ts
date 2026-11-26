@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { getCmsNewsletters, getCmsPages, getCmsProjects, getCmsServices } from '@/lib/cms';
+import { getCmsThreads, getCmsPages, getCmsProjects, getCmsServices } from '@/lib/cms';
 import { resolveImageUrl, type PayloadMediaObject } from '@/lib/media';
 import { getBaseUrl } from '@/lib/seo';
 
@@ -14,11 +14,11 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getBaseUrl();
-  const [pages, services, projects, newsletters] = await Promise.all([
+  const [pages, services, projects, threads] = await Promise.all([
     getCmsPages(),
     getCmsServices(),
     getCmsProjects(),
-    getCmsNewsletters(),
+    getCmsThreads(),
   ]);
 
   const entries: MetadataRoute.Sitemap = [];
@@ -55,10 +55,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   add('/', home?.updatedAt, 'daily', 1);
 
+  const threadPage = (pages as any[]).find((page) => page.slug === 'threads' || page.slug === 'newsletters');
+  if (threadPage) add('/threads', threadPage.updatedAt, 'daily', 0.8);
+
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
-    if (!slug || slug === 'home') continue;
-    add(`/${slug}`, page.updatedAt, slug === 'newsletters' ? 'daily' : 'weekly', 0.8);
+    if (!slug || slug === 'home' || slug === 'threads' || slug === 'newsletters') continue;
+    add(`/${slug}`, page.updatedAt, 'weekly', 0.8);
   }
 
   for (const service of services) {
@@ -69,9 +72,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     add(`/our-work/${project.slug}`, project.updatedAt, 'monthly', 0.7, absoluteImage(project.image as PayloadMediaObject | null));
   }
 
-  for (const entry of newsletters) {
+  for (const entry of threads) {
     add(
-      `/newsletters/${entry.slug}`,
+      `/threads/${entry.slug}`,
       entry.updatedAt ?? entry.isoDate,
       'weekly',
       0.75,

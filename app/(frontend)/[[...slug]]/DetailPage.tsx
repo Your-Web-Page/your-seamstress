@@ -5,16 +5,16 @@ import { CtaBand } from '@/components/CtaBand';
 import { Grid } from '@/components/Grid';
 import { PageHeader } from '@/components/PageHeader';
 import { ProjectCard } from '@/components/ProjectCard';
-import { NewsletterCard } from '@/components/NewsletterCard';
-import { NewsletterMediaBlock } from '@/components/NewsletterMediaBlock';
-import { NewsletterLinkBlock } from '@/components/NewsletterLinkBlock';
+import { ThreadCard } from '@/components/ThreadCard';
+import { ThreadMediaBlock } from '@/components/ThreadMediaBlock';
+import { ThreadLinkBlock } from '@/components/ThreadLinkBlock';
 import { MediaFigure } from '@/components/MediaFigure';
 import { ServiceCard } from '@/components/ServiceCard';
 import { Reveal } from '@/components/Reveal';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { siteCardClass, siteCardHoverClass } from '@/components/siteStyles';
-import { getCmsServiceBySlug, getCmsServices, getCmsProjectBySlug, getCmsProjects, getCmsNewsletterBySlug, getCmsNewsletters, getCmsSettings } from '@/lib/cms';
+import { getCmsServiceBySlug, getCmsServices, getCmsProjectBySlug, getCmsProjects, getCmsThreadBySlug, getCmsThreads, getCmsSettings } from '@/lib/cms';
 import { legacyLink, resolveLink } from '@/lib/links';
 import { absoluteUrl } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
@@ -25,10 +25,10 @@ const pageContainer = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';
 const pageLabel = 'font-mono text-xs font-medium uppercase leading-5 tracking-[0.14em]';
 const pageCell = `${siteCardClass} ${siteCardHoverClass} flex flex-col gap-4 p-6 md:p-8`;
 
-const newsletterConverters = {
+const threadConverters = {
   ...defaultJSXConverters,
   upload: ({ node }: any) => (
-    <NewsletterMediaBlock
+    <ThreadMediaBlock
       image={node.value}
       caption={node.fields?.caption}
       size={node.fields?.size}
@@ -36,7 +36,7 @@ const newsletterConverters = {
   ),
   blocks: {
     mediaBlock: ({ node }: any) => (
-      <NewsletterMediaBlock
+      <ThreadMediaBlock
         image={node.fields?.image}
         caption={node.fields?.caption}
         size={node.fields?.size}
@@ -47,7 +47,7 @@ const newsletterConverters = {
       const link = resolveLink(fields.link) ?? legacyLink(fields.href, fields.label, fields.newTab);
       if (!link) return null;
       return (
-        <NewsletterLinkBlock
+        <ThreadLinkBlock
           label={link.label}
           href={link.href}
           style={fields.style}
@@ -137,13 +137,13 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           );
         }
       }
-      if (slug[0] === 'newsletters') {
-        const item = await getCmsNewsletterBySlug(slug[1], draft);
+      if (slug[0] === 'threads') {
+        const item = await getCmsThreadBySlug(slug[1], draft);
         if (item) {
-          const all = await getCmsNewsletters(draft);
+          const all = await getCmsThreads(draft);
           const more = all.filter((entry) => entry.slug !== item.slug).slice(0, 3);
-          const articlePath = `/newsletters/${item.slug}`;
-          const articleCrumbs = [{ label: 'Home', href: '/' }, { label: 'The Thread', href: '/newsletters' }, { label: item.title }];
+          const articlePath = `/threads/${item.slug}`;
+          const articleCrumbs = [{ label: 'Home', href: '/' }, { label: 'Threads', href: '/threads' }, { label: item.title }];
           return (
             <>
               <JsonLd
@@ -161,12 +161,12 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                   articleNode({ entry: item, settings, path: articlePath }),
                 ]}
               />
-              <PageHeader label="The Thread" title={item.title} lead={item.excerpt} breadcrumbs={articleCrumbs}>
+              <PageHeader label="Threads" title={item.title} lead={item.excerpt} breadcrumbs={articleCrumbs}>
                 <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground"><span>{item.publishDate}</span><span>{item.readTime} min read</span>{item.tags.length ? <span>{item.tags.join(' · ')}</span> : null}</div>
               </PageHeader>
               {item.image ? <section className={pageSection}><div className={pageContainer}><MediaFigure image={item.image} alt={item.title} aspect="wide" priority sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)" /></div></section> : null}
-              <section className={pageSection}><div className={pageContainer}><Reveal className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_p]:mb-4 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5"><article>{item.content ? <RichText data={item.content as any} converters={newsletterConverters as any} /> : null}</article></Reveal></div></section>
-              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep reading</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More from The Thread</h2></div><Button asChild variant="outline" className="border-border bg-card"><Link href="/newsletters">All issues</Link></Button></Reveal><Grid columns={3}>{more.map((entry) => <NewsletterCard key={entry.slug} newsletter={entry} />)}</Grid></div></section>
+              <section className={pageSection}><div className={pageContainer}><Reveal className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_p]:mb-4 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5"><article>{item.content ? <RichText data={item.content as any} converters={threadConverters as any} /> : null}</article></Reveal></div></section>
+              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep reading</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More from Threads</h2></div><Button asChild variant="outline" className="border-border bg-card"><Link href="/threads">All issues</Link></Button></Reveal><Grid columns={3}>{more.map((entry) => <ThreadCard key={entry.slug} thread={entry} />)}</Grid></div></section>
               <CtaBand />
             </>
           );

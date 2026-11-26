@@ -51,7 +51,11 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
   ]);
 
   const pageItem = (slug: string, label?: string) => {
-    const doc = pageDocs.docs.find((candidate: any) => candidate.slug === slug);
+    const doc = pageDocs.docs.find(
+      (candidate: any) =>
+        candidate.slug === slug ||
+        (slug === 'threads' && candidate.slug === 'newsletters'),
+    );
     return doc
       ? { link: { type: 'internal' as const, internal: { relationTo: 'pages' as const, value: String(doc.id) }, label: label ?? doc.title } }
       : null;
@@ -87,7 +91,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
         pageItem('our-work', 'Gallery'),
         pageItem('about', 'About'),
         pageItem('testimonials', 'Testimonials'),
-        pageItem('newsletters', 'The Thread'),
+        pageItem('threads', 'Threads'),
         pageItem('faq', 'FAQ'),
       ]),
     },
@@ -97,10 +101,10 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'footer',
     data: {
-      tagline: `Tailoring and custom embroidery in ${COMPANY.location.city}, ${COMPANY.location.province}. By appointment only, 9 AM – 8 PM daily.`,
+      tagline: `Tailoring and custom embroidery in ${COMPANY.location.city}, ${COMPANY.location.province}. By appointment only, 9 AM to 8 PM daily.`,
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
-        { label: 'Explore', items: present(['about', 'our-work', 'process', 'where-we-work', 'testimonials', 'newsletters', 'faq'].map((slug) => pageItem(slug))) },
+        { label: 'Explore', items: present(['about', 'our-work', 'process', 'where-we-work', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },
       ],
     },

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterProjects, filterNewsletters } from './filters';
+import { filterProjects, filterThreads } from './filters';
 
 const projects = [
   { id: 1, slug: 'one', title: 'One', type: 'Tailoring', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },
@@ -16,10 +16,10 @@ const newsletter = [
 test('filters CMS documents by type and category', () => {
   assert.equal(filterProjects(projects, 'All').length, 3);
   assert.equal(filterProjects(projects, 'Tailoring').length, 1);
-  assert.equal(filterNewsletters(newsletter, 'All', '').length, 2);
-  assert.equal(filterNewsletters(newsletter, 'Guide', 'Charlottetown').length, 1);
-  assert.equal(filterNewsletters(newsletter, 'All', 'not-found').length, 0);
-  assert.equal(filterNewsletters(newsletter, 'All', 'Search engine optimization').length, 1);
-  assert.equal(filterNewsletters(newsletter, 'All', 'SEO-only newsletter title').length, 1);
-  assert.equal(filterNewsletters(newsletter, 'All', 'SEO-only newsletter description').length, 1);
+  assert.equal(filterThreads(newsletter, 'All', '').length, 2);
+  assert.equal(filterThreads(newsletter, 'Guide', 'Charlottetown').length, 1);
+  assert.equal(filterThreads(newsletter, 'All', 'not-found').length, 0);
+  assert.equal(filterThreads(newsletter, 'All', 'Search engine optimization').length, 1);
+  assert.equal(filterThreads(newsletter, 'All', 'SEO-only newsletter title').length, 1);
+  assert.equal(filterThreads(newsletter, 'All', 'SEO-only newsletter description').length, 1);
 });

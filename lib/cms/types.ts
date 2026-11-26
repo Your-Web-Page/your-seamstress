@@ -1,8 +1,8 @@
 export type ProjectType = 'Tailoring' | 'Embroidery';
 /** A category title from the newsletter-categories collection. */
-export type NewsletterCategory = string;
+export type ThreadCategory = string;
 
-export interface NewsletterCategoryEntry {
+export interface ThreadCategoryEntry {
   id: string;
   title: string;
   slug: string;
@@ -53,25 +53,25 @@ export interface Project {
   updatedAt?: string;
 }
 
-export interface NewsletterSection {
+export interface ThreadSection {
   heading?: string;
   paragraphs?: string[];
   bullets?: string[];
 }
 
-export interface NewsletterAuthor {
+export interface ThreadAuthor {
   name: string;
 }
 
-export interface NewsletterEntry {
+export interface ThreadEntry {
   slug: string;
   title: string;
-  author?: NewsletterAuthor;
+  author?: ThreadAuthor;
   image: MediaAsset | null;
   excerpt: string;
-  category: NewsletterCategory;
+  category: ThreadCategory;
   tags: string[];
-  sections?: NewsletterSection[];
+  sections?: ThreadSection[];
   publishDate: string;
   isoDate: string;
   readTime: number;

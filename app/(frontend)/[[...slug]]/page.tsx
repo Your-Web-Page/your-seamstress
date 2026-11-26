@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getCmsPage, getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsNewsletterBySlug, getCmsNewsletters, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
+import { getCmsPage, getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsThreadBySlug, getCmsThreads, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
 import { buildPageMetadata } from '@/lib/seo';
 import { CmsPageLayout } from './CmsPageLayout';
 import { DetailPage } from './DetailPage';
@@ -15,11 +15,11 @@ export const revalidate = 300;
  */
 export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   try {
-    const [pages, services, projects, newsletter] = await Promise.all([
+    const [pages, services, projects, threads] = await Promise.all([
       getCmsPages(),
       getCmsServices(),
       getCmsProjects(),
-      getCmsNewsletters(),
+      getCmsThreads(),
     ]);
 
     const params: { slug: string[] }[] = [
@@ -28,7 +28,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 
     for (const page of pages) {
       const s = String((page as { slug?: unknown }).slug ?? '');
-      if (s && s !== 'home' && s !== 'newsletters') params.push({ slug: s.split('/') });
+      if (s && s !== 'home' && s !== 'threads' && s !== 'newsletters') params.push({ slug: s.split('/') });
     }
 
     for (const service of services) {
@@ -39,8 +39,8 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
       params.push({ slug: ['our-work', project.slug] });
     }
 
-    for (const entry of newsletter) {
-      params.push({ slug: ['newsletters', entry.slug] });
+    for (const entry of threads) {
+      params.push({ slug: ['threads', entry.slug] });
     }
 
     return params;
@@ -79,13 +79,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
         keywords: [project.title, project.type, ...project.tags, 'Prince Edward Island'],
       });
     }
-    if (slug[0] === 'newsletters') {
-      const entry = await getCmsNewsletterBySlug(slug[1]);
+    if (slug[0] === 'threads') {
+      const entry = await getCmsThreadBySlug(slug[1]);
       if (entry) return buildPageMetadata({
         title: entry.meta?.title || entry.title,
         brand: settings?.brand,
         description: entry.meta?.description || entry.excerpt,
-        path: `/newsletters/${entry.slug}`,
+        path: `/threads/${entry.slug}`,
         image: entry.image as { url?: string | null; sizes?: { og?: { url?: string | null } } } | null,
         fallbackImage,
         type: 'article',

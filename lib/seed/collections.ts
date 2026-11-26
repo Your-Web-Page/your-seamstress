@@ -1,7 +1,7 @@
 import type { Payload } from 'payload';
 import type { Service as ServiceDoc } from '@/payload-types';
 import { FAQ_GROUPS } from '@/data/faqs';
-import { NEWSLETTER_CATEGORIES, NEWSLETTERS } from '@/data/newsletters';
+import { THREAD_CATEGORIES, THREADS } from '@/data/threads';
 import { toSlug } from '@/payload/fields/slug';
 import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
@@ -61,14 +61,14 @@ export async function seedProjects(payload: Payload): Promise<number> {
 }
 
 /** Categories live in their own collection, so seed them before the issues. */
-export async function seedNewsletterCategories(
+export async function seedThreadCategories(
   payload: Payload,
 ): Promise<{ count: number; ids: Map<string, string> }> {
   // Every category the seed uses, including any not in the standard list.
   const titles = Array.from(
     new Set([
-      ...NEWSLETTER_CATEGORIES.filter((title) => title !== 'All'),
-      ...NEWSLETTERS.map((newsletter) => newsletter.category),
+      ...THREAD_CATEGORIES.filter((title) => title !== 'All'),
+      ...THREADS.map((thread) => thread.category),
     ]),
   );
   const ids = new Map<string, string>();
@@ -96,34 +96,34 @@ export async function seedNewsletterCategories(
   return { count: titles.length, ids };
 }
 
-export async function seedNewsletters(
+export async function seedThreads(
   payload: Payload,
   authorId: string,
   categoryIds: Map<string, string>,
 ): Promise<number> {
-  for (const newsletter of NEWSLETTERS) {
-    const category = categoryIds.get(newsletter.category);
-    if (!category) throw new Error(`Missing newsletter category: ${newsletter.category}`);
+  for (const thread of THREADS) {
+    const category = categoryIds.get(thread.category);
+    if (!category) throw new Error(`Missing thread category: ${thread.category}`);
     await payload.create({
       collection: 'newsletter',
       data: {
-        slug: newsletter.slug,
+        slug: thread.slug,
         author: authorId,
-        title: newsletter.title,
-        excerpt: newsletter.excerpt,
+        title: thread.title,
+        excerpt: thread.excerpt,
         category,
-        tags: newsletter.tags.map((tag) => ({ tag })),
-        publishDate: newsletter.publishDate,
-        isoDate: newsletter.isoDate,
-        readTime: newsletter.readTime,
-        content: sectionsToLexical(newsletter.sections),
+        tags: thread.tags.map((tag) => ({ tag })),
+        publishDate: thread.publishDate,
+        isoDate: thread.isoDate,
+        readTime: thread.readTime,
+        content: sectionsToLexical(thread.sections),
         _status: 'published' as const,
       },
       overrideAccess: true,
     });
   }
 
-  return NEWSLETTERS.length;
+  return THREADS.length;
 }
 
 export async function seedFaqs(payload: Payload): Promise<number> {

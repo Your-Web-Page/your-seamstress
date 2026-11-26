@@ -79,7 +79,7 @@ export const Pages: CollectionConfig = {
           fields: [
             { name: 'eyebrow', type: 'text' },
             { name: 'heading', type: 'text' },
-            { name: 'source', type: 'select', required: true, options: ['services', 'projects', { label: 'Newsletters', value: 'newsletter' }, 'faqs', 'testimonials', 'process', 'custom'] },
+            { name: 'source', type: 'select', required: true, options: ['services', 'projects', { label: 'Threads', value: 'newsletter' }, 'faqs', 'testimonials', 'process', 'custom'] },
             { name: 'limit', type: 'number', defaultValue: 6 },
             { name: 'notice', type: 'text' },
             {

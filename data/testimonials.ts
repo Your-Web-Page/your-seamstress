@@ -56,7 +56,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: '6',
     quote:
-      'Had a dress made here and it was done professionally. Exceptional work - highly recommend.',
+      'Had a dress made here and it was done professionally. Exceptional work, highly recommend.',
     authorName: 'Khadija Mohamed',
     roleAndCompany: 'Google review',
     location: 'Charlottetown, PE',

@@ -4,10 +4,11 @@ import type { ReactNode } from 'react';
 import { RichText } from '@payloadcms/richtext-lexical/react';
 import { ContactMap } from '@/components/ContactMap';
 import { CtaBand } from '@/components/CtaBand';
+import { FactStrip } from '@/components/FactStrip';
 import { Grid } from '@/components/Grid';
 import { PageHeader } from '@/components/PageHeader';
 import { ProjectCard } from '@/components/ProjectCard';
-import { NewsletterCard } from '@/components/NewsletterCard';
+import { ThreadCard } from '@/components/ThreadCard';
 import { ServiceCard } from '@/components/ServiceCard';
 import { WorkBrowser } from '@/components/WorkBrowser';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
@@ -20,8 +21,8 @@ import { TypingTitle } from '@/components/TypingTitle';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { siteCardClass, siteCardHoverClass, siteCardLiftClass } from '@/components/siteStyles';
-import { getCmsFaqGroups, getCmsProjects, getCmsNewsletters, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
-import { legacyCmsLink, legacyLink, resolveLink } from '@/lib/links';
+import { getCmsFaqGroups, getCmsProjects, getCmsThreads, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
+import { legacyCmsLink, legacyLink, normalizeThreadCopy, resolveLink } from '@/lib/links';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@/lib/schema';
 
@@ -29,7 +30,12 @@ const pageLabel = 'font-mono text-xs font-medium uppercase leading-5 tracking-[0
 const pageWrap = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';
 const pageTightSection = 'relative overflow-x-clip border-b border-border py-10 md:py-14 lg:py-20';
 const sectionBands = ['theme-band-wine', 'theme-band-deep', 'theme-band-rose', 'theme-band-thread'] as const;
-const bandFor = (index: number) => sectionBands[index % sectionBands.length];
+const innerPageBands = ['theme-band-wine', 'theme-band-deep', 'theme-band-rose'] as const;
+/** The stitched grid is a home-page flourish; inner pages keep the calmer bands. */
+const bandFor = (index: number, isHome: boolean) => {
+  const bands = isHome ? sectionBands : innerPageBands;
+  return bands[index % bands.length];
+};
 
 function SectionViewMore({ href, label }: { href: string; label: string }) {
   return (
@@ -104,7 +110,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
             ? 'testimonials'
             : null;
   const hero = layout.find((block: any) => block.blockType === 'hero');
-  const description = page?.meta?.description || hero?.lead || '';
+  const description = normalizeThreadCopy(page?.meta?.description || hero?.lead || '');
   const hasFaqs = layout.some((block: any) => block.blockType === 'cardGrid' && block.source === 'faqs');
   const isFaqPage = pagePath === '/faq';
   const faqItems = hasFaqs ? (await getCmsFaqGroups(draft)).flatMap((group) => group.items) : [];
@@ -117,7 +123,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
   const schemaNodes = [
     webPageNode({
       path: pagePath,
-      title: page.title,
+      title: normalizeThreadCopy(page.title),
       description,
       type: pageSchemaType(pagePath),
       breadcrumb: !isHome,
@@ -126,9 +132,9 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
     }),
     ...(isHome
       ? []
-      : [breadcrumbNode([{ label: 'Home', href: '/' }, { label: page.title }], pagePath)]),
+      : [breadcrumbNode([{ label: 'Home', href: '/' }, { label: normalizeThreadCopy(page.title) }], pagePath)]),
     ...(collectionItems.length
-      ? [itemListNode({ name: page.title, items: collectionItems, path: pagePath })]
+      ? [itemListNode({ name: normalizeThreadCopy(page.title), items: collectionItems, path: pagePath })]
       : []),
     ...(!isFaqPage && faqItems.length ? [faqNode(faqItems, pagePath)] : []),
   ];
@@ -155,54 +161,48 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                     <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-border/70 px-5 py-10 text-center sm:rounded-[2.75rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
                       <div className="pointer-events-none absolute inset-2 rounded-[1.5rem] border border-dashed border-primary/25 sm:rounded-[2.25rem]" aria-hidden="true" />
                       <div className="relative">
-                        {block.eyebrow ? <p className="font-mono text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{block.eyebrow}</p> : null}
-                        <h1 aria-label={String(block.title ?? '')} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={String(block.title ?? '')} /></h1>
-                        {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{block.highlight}”</p> : null}
+                        {block.eyebrow ? <p className="font-mono text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(block.eyebrow)}</p> : null}
+                        <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>
+                        {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(block.highlight)}”</p> : null}
                         <ThreadRule className="mx-auto my-6 h-3 w-60 text-primary/70" />
-                        {block.lead ? <p className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90">{block.lead}</p> : null}
+                        {block.lead ? <p className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90">{normalizeThreadCopy(block.lead)}</p> : null}
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
                           {primary ? <Button asChild size="lg"><Link href={primary.href} target={primary.newTab ? '_blank' : undefined} rel={primary.newTab ? 'noopener noreferrer' : undefined}>{primary.label}<ArrowRight size={15} aria-hidden="true" /></Link></Button> : null}
                           {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
                         </div>
-                        <p className="mt-7 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.14em] text-muted-foreground">Open 9 AM – 8 PM daily · Appointments only</p>
+                        <p className="mt-7 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.14em] text-muted-foreground">Open 9 AM to 8 PM daily · Appointments only</p>
                       </div>
                     </div>
-                    {Array.isArray(block.facts) && block.facts.length > 0 ? <div className="mt-8 grid overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/15 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.09em] sm:grid-cols-2 lg:grid-cols-4">{block.facts.map((fact: { id?: string; text: string }, factIndex: number) => <Reveal className={`m-0 break-words px-4 py-3 text-foreground sm:px-6 ${factIndex ? 'border-t border-border/60 sm:border-t-0' : ''} ${factIndex % 2 ? 'sm:border-l' : ''} ${factIndex >= 2 ? 'lg:border-l lg:border-t-0' : ''}`} key={fact.id || fact.text}>{fact.text}</Reveal>)}</div> : null}
+                    <FactStrip facts={block.facts} className="mt-8" />
                   </div>
                 </section>
               );
             }
 
             return (
-              <section className="theme-page-header relative isolate overflow-x-clip border-b border-border" key={block.id || index}>
-                <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(var(--border)_0.7px,transparent_0.7px)] [background-size:24px_24px]" aria-hidden="true" />
-                <svg aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 h-[120%] w-[52%] -translate-y-1/2 text-primary/10" fill="none" preserveAspectRatio="none" viewBox="0 0 620 420">
-                  <path d="M-40 330C80 210 140 90 270 160S430 380 660 190" stroke="currentColor" strokeDasharray="9 9" strokeWidth="1.5" />
-                  <path d="M0 80C130 10 260 190 380 100S540 20 680 100" opacity="0.65" stroke="currentColor" strokeDasharray="2 12" strokeWidth="1" />
-                </svg>
-                <div className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11">
-                  <div className="grid grid-cols-1 items-center gap-8 py-8 md:py-10 lg:py-14">
-                    <Reveal className="relative z-10 flex flex-col items-start gap-7">
-                      {block.eyebrow ? <p className="font-mono text-xs font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong">{block.eyebrow}</p> : null}
-                      <h1 className="max-w-[13ch] break-words font-heading text-[clamp(3rem,7.5vw,7.3rem)] font-medium leading-[0.88] tracking-[-0.06em] [overflow-wrap:anywhere]">{block.title}{block.highlight ? <> <mark className="bg-transparent italic text-primary-strong">{block.highlight}</mark></> : null}</h1>
-                      <ThreadRule className="h-3 w-52 text-primary/65" />
-                      {block.lead ? <p className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">{block.lead}</p> : null}
-                      <div className="flex flex-wrap gap-3">
-                        {primary ? <Button asChild size="lg"><Link href={primary.href} target={primary.newTab ? '_blank' : undefined} rel={primary.newTab ? 'noopener noreferrer' : undefined}>{primary.label}<ArrowRight size={15} aria-hidden="true" /></Link></Button> : null}
-                        {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
-                      </div>
-                    </Reveal>
-                  </div>
-                  {Array.isArray(block.facts) && block.facts.length > 0 ? <div className="grid border-t border-border py-3 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.06em] md:grid-cols-3">{block.facts.map((fact: { id?: string; text: string }, factIndex: number) => <Reveal className={`m-0 break-words px-4 py-3 text-foreground sm:px-6 lg:px-8 ${factIndex ? 'border-t border-border md:border-l md:border-t-0' : ''}`} key={fact.id || fact.text}>{fact.text}</Reveal>)}</div> : null}
-                </div>
-              </section>
+              <PageHeader
+                key={block.id || index}
+                label={block.eyebrow}
+                title={block.title}
+                highlight={block.highlight}
+                lead={block.lead}
+                facts={block.facts}
+                actions={
+                  primary || secondary ? (
+                    <>
+                      {primary ? <Button asChild size="lg"><Link href={primary.href} target={primary.newTab ? '_blank' : undefined} rel={primary.newTab ? 'noopener noreferrer' : undefined}>{primary.label}<ArrowRight size={15} aria-hidden="true" /></Link></Button> : null}
+                      {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
+                    </>
+                  ) : undefined
+                }
+              />
             );
           }
           case 'content':
             return (
-              <section className={`${pageTightSection} ${bandFor(index)}`} key={block.id || index}>
+              <section className={`${pageTightSection} ${bandFor(index, isHome)}`} key={block.id || index}>
                 <div className={pageWrap}>
-                  {block.eyebrow || block.heading ? <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{block.eyebrow ? <span className={pageLabel}>{block.eyebrow}</span> : null}{block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{block.heading}</h2> : null}</div></Reveal> : null}
+                  {block.eyebrow || block.heading ? <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{block.eyebrow ? <span className={pageLabel}>{normalizeThreadCopy(block.eyebrow)}</span> : null}{block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{normalizeThreadCopy(block.heading)}</h2> : null}</div></Reveal> : null}
                   <Reveal><div className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:font-heading [&_h2]:text-[clamp(1.6rem,2.6vw,2.3rem)] [&_h2]:font-medium [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5 [&_a]:font-medium [&_a]:text-primary-strong [&_a]:underline [&_a]:underline-offset-2"><RichText data={block.content} /></div></Reveal>
                 </div>
               </section>
@@ -220,12 +220,12 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
           case 'testimonials':
             return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} limit={Number(block.limit || 12)} paginate={ownCollection === 'testimonials'} />;
           case 'cardGrid':
-            return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index)} isHome={isHome} />;
+            return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index, isHome)} isHome={isHome} />;
           case 'form':
-            return <FormBlock key={block.id || index} block={block} tone={bandFor(index)} />;
+            return <FormBlock key={block.id || index} block={block} tone={bandFor(index, isHome)} />;
           case 'legal':
             return (
-              <section className={`${pageTightSection} ${bandFor(index)}`} key={block.id || index}>
+              <section className={`${pageTightSection} ${bandFor(index, isHome)}`} key={block.id || index}>
                 <div className={pageWrap}><Reveal className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:font-heading [&_h2]:text-[clamp(1.6rem,2.6vw,2.3rem)] [&_h2]:font-medium [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5">{(block.sections || []).map((section: any) => (
                   <div key={section.id || section.heading}><h2>{section.heading}</h2>{(section.paragraphs || []).map((row: any) => <p key={row.id}>{row.text}</p>)}{(section.bullets || []).length ? <ul>{section.bullets.map((row: any) => <li key={row.id}>{row.text}</li>)}</ul> : null}</div>
                 ))}</Reveal></div>
@@ -258,8 +258,8 @@ async function CardGrid({
     block.eyebrow || block.heading ? (
       <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          {block.eyebrow ? <span className={pageLabel}>{block.eyebrow}</span> : null}
-          {block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]">{block.heading}</h2> : null}
+          {block.eyebrow ? <span className={pageLabel}>{normalizeThreadCopy(block.eyebrow)}</span> : null}
+          {block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]">{normalizeThreadCopy(block.heading)}</h2> : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </Reveal>
@@ -286,11 +286,11 @@ async function CardGrid({
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<Grid columns={3}>{items.map((item) => <ProjectCard key={item.slug} project={item} />)}</Grid></div></section>;
   }
   if (block.source === 'newsletter') {
-    const newsletters = await getCmsNewsletters(draft);
-    const items = newsletters.slice(0, limit);
+    const threads = await getCmsThreads(draft);
+    const items = threads.slice(0, limit);
     if (!items.length) return null;
-    const action = isHome ? <SectionViewMore href="/newsletters" label="View all notes" /> : undefined;
-    return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<Grid columns={3}>{items.map((item) => <NewsletterCard key={item.slug} newsletter={item} />)}</Grid></div></section>;
+    const action = isHome ? <SectionViewMore href="/threads" label="View all notes" /> : undefined;
+    return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<Grid columns={3}>{items.map((item) => <ThreadCard key={item.slug} thread={item} />)}</Grid></div></section>;
   }
   if (block.source === 'faqs') {
     const groups = await getCmsFaqGroups(draft);

@@ -3,12 +3,12 @@ import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { makeSlugHook, slugField } from '../fields/slug';
 import { newsletterEditor } from './newsletter/editor';
-import { stampNewsletterAuthor, stampPublishDate } from './newsletter/hooks';
+import { stampThreadAuthor, stampPublishDate } from './newsletter/hooks';
 
 export const Newsletter: CollectionConfig = {
   slug: 'newsletter',
   dbName: 'newsletter',
-  labels: { singular: 'Issue', plural: 'The Thread' },
+  labels: { singular: 'Issue', plural: 'Threads' },
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishDate', 'readTime'],
@@ -26,7 +26,7 @@ export const Newsletter: CollectionConfig = {
   hooks: {
     ...cmsCollectionCacheHooks('newsletter'),
     beforeValidate: [makeSlugHook('title')],
-    beforeChange: [stampPublishDate, stampNewsletterAuthor],
+    beforeChange: [stampPublishDate, stampThreadAuthor],
   },
   fields: [
     {
@@ -73,7 +73,7 @@ export const Newsletter: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       admin: {
-        description: 'Optional image shown on The Thread cards and its detail page.',
+        description: 'Optional image shown on Threads cards and its detail page.',
       },
     },
     {

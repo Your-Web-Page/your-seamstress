@@ -15,6 +15,32 @@ const nextConfig: NextConfig = {
         destination: '/services/custom-sewing',
         permanent: true,
       },
+      {
+        source: '/newsletters',
+        destination: '/threads',
+        permanent: true,
+      },
+      {
+        source: '/newsletters/:slug',
+        destination: '/threads/:slug',
+        permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/api/newsletter/send',
+        destination: '/api/threads/send',
+      },
+      {
+        source: '/api/newsletter/subscribe',
+        destination: '/api/threads/subscribe',
+      },
+      {
+        source: '/api/newsletter/unsubscribe',
+        destination: '/api/threads/unsubscribe',
+      },
     ];
   },
   async headers() {

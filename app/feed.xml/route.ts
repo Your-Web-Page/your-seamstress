@@ -1,4 +1,4 @@
-import { getCmsNewsletters, getCmsSettings } from '@/lib/cms';
+import { getCmsThreads, getCmsSettings } from '@/lib/cms';
 import { buildRssFeed } from '@/lib/news-feed';
 import { getBaseUrl } from '@/lib/seo';
 
@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 export async function GET() {
   const base = getBaseUrl();
-  const [newsletters, settings] = await Promise.all([getCmsNewsletters(), getCmsSettings()]);
+  const [newsletters, settings] = await Promise.all([getCmsThreads(), getCmsSettings()]);
   const brand = settings?.brand || 'Your Seamstress';
   const description =
     settings?.meta?.description || 'Practical reading on websites, online stores and custom software.';

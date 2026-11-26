@@ -1,8 +1,8 @@
 import type { Payload } from 'payload';
 import {
   seedFaqs,
-  seedNewsletterCategories,
-  seedNewsletters,
+  seedThreadCategories,
+  seedThreads,
   seedProjects,
   seedServices,
   seedTestimonials,
@@ -42,9 +42,9 @@ export class PayloadSeeder {
     this.report.pages = await seedPages(this.payload, forms.contactFormId);
     this.report.services = await seedServices(this.payload);
     this.report.projects = await seedProjects(this.payload);
-    const categories = await seedNewsletterCategories(this.payload);
+    const categories = await seedThreadCategories(this.payload);
     this.report.newsletterCategories = categories.count;
-    this.report.newsletter = await seedNewsletters(this.payload, this.authorId, categories.ids);
+    this.report.newsletter = await seedThreads(this.payload, this.authorId, categories.ids);
     this.report.faqs = await seedFaqs(this.payload);
     this.report.testimonials = await seedTestimonials(this.payload);
 

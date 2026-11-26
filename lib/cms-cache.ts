@@ -29,8 +29,8 @@ function safelyRevalidate(run: () => void): void {
 const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
   services: ['/services'],
   projects: ['/our-work'],
-  newsletter: ['/newsletters'],
-  'newsletter-categories': ['/newsletters'],
+  newsletter: ['/threads'],
+  'newsletter-categories': ['/threads'],
   faqs: ['/faq'],
   testimonials: ['/testimonials'],
 };
@@ -53,13 +53,15 @@ function documentPath(slug: string, doc: unknown): string | null {
   if (typeof value !== 'string' || !value) return null;
   switch (slug) {
     case 'pages':
-      return value === 'home' ? '/' : `/${value}`;
+      if (value === 'home') return '/';
+      if (value === 'newsletters' || value === 'threads') return '/threads';
+      return `/${value}`;
     case 'services':
       return `/services/${value}`;
     case 'projects':
       return `/our-work/${value}`;
     case 'newsletter':
-      return `/newsletters/${value}`;
+      return `/threads/${value}`;
     default:
       return null;
   }
@@ -100,7 +102,11 @@ async function pagesUsingCollection(
     return result.docs
       .map((doc) => String((doc as { slug?: unknown }).slug ?? '').trim())
       .filter(Boolean)
-      .map((pageSlug) => (pageSlug === 'home' ? '/' : `/${pageSlug}`));
+      .map((pageSlug) => {
+        if (pageSlug === 'home') return '/';
+        if (pageSlug === 'newsletters' || pageSlug === 'threads') return '/threads';
+        return `/${pageSlug}`;
+      });
   } catch (error) {
     console.error(`[cms-cache] could not list pages using ${slug}:`, error);
     return [];

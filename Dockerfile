@@ -9,8 +9,9 @@ RUN corepack enable && corepack prepare pnpm@11.21.0 --activate
 FROM base AS dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm install --frozen-lockfile
+# Layer caching handles repeat installs; Cache mounts are intentionally not
+# used because CI had to export and restore them on every build.
+RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
 WORKDIR /app
@@ -20,7 +21,6 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN --mount=type=secret,id=BUILD_ENV,required=true \
-    --mount=type=cache,id=next-cache,target=/app/.next/cache \
     node <<'NODE'
 const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');

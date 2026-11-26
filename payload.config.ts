@@ -52,12 +52,12 @@ export default buildConfig({
     timezones: {
       defaultTimezone: 'America/Halifax',
       supportedTimezones: [
-        { label: 'Atlantic - Halifax', value: 'America/Halifax' },
-        { label: 'Newfoundland - St. John’s', value: 'America/St_Johns' },
-        { label: 'Eastern - Toronto', value: 'America/Toronto' },
-        { label: 'Central - Winnipeg', value: 'America/Winnipeg' },
-        { label: 'Mountain - Edmonton', value: 'America/Edmonton' },
-        { label: 'Pacific - Vancouver', value: 'America/Vancouver' },
+        { label: 'Atlantic (Halifax)', value: 'America/Halifax' },
+        { label: 'Newfoundland (St. John’s)', value: 'America/St_Johns' },
+        { label: 'Eastern (Toronto)', value: 'America/Toronto' },
+        { label: 'Central (Winnipeg)', value: 'America/Winnipeg' },
+        { label: 'Mountain (Edmonton)', value: 'America/Edmonton' },
+        { label: 'Pacific (Vancouver)', value: 'America/Vancouver' },
         { label: 'UTC', value: 'UTC' },
       ],
     },

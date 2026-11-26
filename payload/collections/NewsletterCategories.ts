@@ -9,7 +9,7 @@ export const NewsletterCategories: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'sortOrder'],
     description:
-      'Topics issues of The Thread can be filed under. Add a row here and it appears in the category filter on /newsletters.',
+      'Topics issues of Threads can be filed under. Add a row here and it appears in the category filter on /threads.',
   },
   access: {
     read: () => true,

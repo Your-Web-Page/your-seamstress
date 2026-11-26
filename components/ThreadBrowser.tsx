@@ -6,13 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { NewsletterEntry } from '@/lib/cms';
-import { filterNewsletters, type NewsletterFilter } from '@/lib/filters';
+import type { ThreadEntry } from '@/lib/cms';
+import { filterThreads, type ThreadFilter } from '@/lib/filters';
 import { ContentFilters } from './ContentFilters';
 import { Grid } from './Grid';
-import { NewsletterCard } from './NewsletterCard';
+import { ThreadCard } from './ThreadCard';
 
-const NEWSLETTERS_PER_PAGE = 6;
+const THREADS_PER_PAGE = 6;
 
 type PageEntry = number | 'ellipsis';
 
@@ -37,12 +37,12 @@ function getPageEntries(currentPage: number, pageCount: number): PageEntry[] {
   return entries;
 }
 
-export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter: NewsletterEntry[]; categoryOptions: string[] }) {
+export function ThreadBrowser({ threads, categoryOptions }: { threads: ThreadEntry[]; categoryOptions: string[] }) {
   const resultsRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(1);
-  const [activeCategory, setActiveCategory] = useState<NewsletterFilter>('All');
+  const [activeCategory, setActiveCategory] = useState<ThreadFilter>('All');
   const [query, setQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<NewsletterEntry[] | null>(null);
+  const [searchResults, setSearchResults] = useState<ThreadEntry[] | null>(null);
   const [isSearching, setIsSearching] = useState(false);
 
   useEffect(() => {
@@ -86,22 +86,22 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
     };
   }, [query, activeCategory]);
 
-  const categories: NewsletterFilter[] = [
+  const categories: ThreadFilter[] = [
     'All',
-    ...Array.from(new Set([...categoryOptions, ...newsletter.map((entry) => entry.category)].filter(Boolean))),
+    ...Array.from(new Set([...categoryOptions, ...threads.map((entry) => entry.category)].filter(Boolean))),
   ];
 
   const isDefaultView = !query.trim() && activeCategory === 'All';
   const displayed = isDefaultView
-    ? newsletter
+    ? threads
     : searchResults !== null
       ? searchResults
-      : filterNewsletters(newsletter, activeCategory, query);
+      : filterThreads(threads, activeCategory, query);
 
-  const pageCount = Math.max(1, Math.ceil(displayed.length / NEWSLETTERS_PER_PAGE));
+  const pageCount = Math.max(1, Math.ceil(displayed.length / THREADS_PER_PAGE));
   const currentPage = Math.min(page, pageCount);
-  const pageStart = (currentPage - 1) * NEWSLETTERS_PER_PAGE;
-  const pageItems = displayed.slice(pageStart, pageStart + NEWSLETTERS_PER_PAGE);
+  const pageStart = (currentPage - 1) * THREADS_PER_PAGE;
+  const pageItems = displayed.slice(pageStart, pageStart + THREADS_PER_PAGE);
   const pageEntries = getPageEntries(currentPage, pageCount);
 
   const goToPage = (nextPage: number) => {
@@ -118,7 +118,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
         <ContentFilters
           options={categories}
           value={activeCategory}
-          label="Filter The Thread by topic"
+          label="Filter Threads by topic"
           onChange={(cat) => {
             setActiveCategory(cat);
             setPage(1);
@@ -127,7 +127,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
         />
         <div className="flex min-w-[min(100%,280px)] flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <Label className="font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em]" htmlFor="newsletter-search">Search The Thread</Label>
+            <Label className="font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em]" htmlFor="thread-search">Search Threads</Label>
             {isSearching && (
               <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
                 <Loader2 className="size-3 animate-spin" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
             )}
           </div>
           <Input
-            id="newsletter-search"
+            id="thread-search"
             type="search"
             placeholder="Search by keyword"
             value={query}
@@ -151,14 +151,14 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
       </div>
       {displayed.length > 0 ? (
         <>
-          <Grid columns={3}>{pageItems.map((entry) => <NewsletterCard key={entry.slug} newsletter={entry} />)}</Grid>
+          <Grid columns={3}>{pageItems.map((entry) => <ThreadCard key={entry.slug} thread={entry} />)}</Grid>
           {pageCount > 1 ? (
             <nav
-              aria-label="The Thread pagination"
+              aria-label="Threads pagination"
               className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5"
             >
               <p className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
-                Showing {pageStart + 1}–{Math.min(pageStart + NEWSLETTERS_PER_PAGE, displayed.length)} of {displayed.length}
+                Showing {pageStart + 1} to {Math.min(pageStart + THREADS_PER_PAGE, displayed.length)} of {displayed.length}
               </p>
               <div className="flex items-center gap-1">
                 <Button

@@ -63,7 +63,7 @@ export function newsletterEditor() {
         blocks: [
           {
             slug: 'mediaBlock',
-            interfaceName: 'NewsletterMediaBlock',
+            interfaceName: 'ThreadMediaBlock',
             labels: { singular: 'Media Block', plural: 'Media Blocks' },
             fields: [
               { name: 'image', type: 'upload', relationTo: 'media', required: true },
@@ -82,7 +82,7 @@ export function newsletterEditor() {
           },
           {
             slug: 'linkBlock',
-            interfaceName: 'NewsletterLinkBlock',
+            interfaceName: 'ThreadLinkBlock',
             labels: { singular: 'Link / Button Block', plural: 'Link / Button Blocks' },
             fields: [
               linkField({ name: 'link', label: 'Link' }),

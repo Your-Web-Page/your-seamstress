@@ -375,26 +375,13 @@ jobs:
           IMAGE="$(printf '%s' "$REGISTRY/$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')"
           echo "name=$IMAGE" >> "$GITHUB_OUTPUT"
 
+      # Keep the BuildKit GHA layer cache. Restoring and exporting the Next/pnpm
+      # cache mounts added roughly four minutes to every run.
       - name: Set up Docker Buildx
         id: buildx
         uses: docker/setup-buildx-action@v4
         with:
           version: latest
-
-      - name: Cache BuildKit mount data
-        uses: actions/cache@v5
-        with:
-          path: .buildkit-cache-mounts
-          key: ${{ runner.os }}-buildkit-mounts-${{ github.sha }}
-          restore-keys: |
-            ${{ runner.os }}-buildkit-mounts-
-
-      - name: Restore BuildKit cache mounts
-        uses: reproducible-containers/buildkit-cache-dance@v3
-        with:
-          builder: ${{ steps.buildx.outputs.name }}
-          cache-dir: .buildkit-cache-mounts
-          dockerfile: Dockerfile
 
       - name: Get Docker host gateway
         id: docker-host

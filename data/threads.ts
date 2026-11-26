@@ -1,28 +1,28 @@
-export type NewsletterCategory =
+export type ThreadCategory =
   | 'Alterations'
   | 'Embroidery'
   | 'Care'
   | 'News';
 
-export interface NewsletterSection {
+export interface ThreadSection {
   heading?: string;
   paragraphs?: string[];
   bullets?: string[];
 }
 
-export interface NewsletterEntry {
+export interface ThreadEntry {
   slug: string;
   title: string;
   excerpt: string;
-  category: NewsletterCategory;
+  category: ThreadCategory;
   tags: string[];
   publishDate: string;
   isoDate: string;
   readTime: number;
-  sections: NewsletterSection[];
+  sections: ThreadSection[];
 }
 
-export const NEWSLETTER_CATEGORIES: readonly ('All' | NewsletterCategory)[] = [
+export const THREAD_CATEGORIES: readonly ('All' | ThreadCategory)[] = [
   'All',
   'Alterations',
   'Embroidery',
@@ -30,7 +30,7 @@ export const NEWSLETTER_CATEGORIES: readonly ('All' | NewsletterCategory)[] = [
   'News',
 ] as const;
 
-export const NEWSLETTERS: NewsletterEntry[] = [
+export const THREADS: ThreadEntry[] = [
   {
     slug: 'how-to-prepare-for-a-fitting',
     title: 'How to prepare for a fitting',
@@ -44,7 +44,7 @@ export const NEWSLETTERS: NewsletterEntry[] = [
     sections: [
       {
         paragraphs: [
-          'A good fitting is mostly preparation. The more accurately you can show us how you will wear the piece, the better the finished fit will be - and the fewer appointments it takes to get there.',
+          'A good fitting is mostly preparation. The more accurately you can show us how you will wear the piece, the better the finished fit will be, and the fewer appointments it takes to get there.',
           'Here is what to bring and what to expect, whether the piece is a pair of work trousers or a wedding gown.',
         ],
       },
@@ -84,7 +84,7 @@ export const NEWSLETTERS: NewsletterEntry[] = [
     slug: 'choosing-embroidery-thread-colours',
     title: 'Choosing embroidery thread colours',
     excerpt:
-      'How fabric, lighting and thread finish change the colour you thought you picked 1- and how to choose with confidence.',
+      'How fabric, lighting and thread finish change the colour you thought you picked, and how to choose with confidence.',
     category: 'Embroidery',
     tags: ['Embroidery', 'Colour', 'Design'],
     publishDate: 'November 10, 2026',
@@ -262,23 +262,23 @@ export const NEWSLETTERS: NewsletterEntry[] = [
       {
         heading: 'Thank you',
         paragraphs: [
-          'Thank you to everyone who has sent kind messages. We are looking forward to getting back to the full workroom 1- and to fitting all the pieces that are waiting.',
+          'Thank you to everyone who has sent kind messages. We are looking forward to getting back to the full workroom, and to fitting all the pieces that are waiting.',
         ],
       },
     ],
   },
 ];
 
-export function getNewsletterBySlug(slug: string): NewsletterEntry | undefined {
-  return NEWSLETTERS.find((r) => r.slug === slug);
+export function getThreadBySlug(slug: string): ThreadEntry | undefined {
+  return THREADS.find((r) => r.slug === slug);
 }
 
-export function getRelatedNewsletters(currentSlug: string, count = 3): NewsletterEntry[] {
-  const index = NEWSLETTERS.findIndex((r) => r.slug === currentSlug);
-  if (index === -1) return NEWSLETTERS.slice(0, count);
-  const next: NewsletterEntry[] = [];
+export function getRelatedThreads(currentSlug: string, count = 3): ThreadEntry[] {
+  const index = THREADS.findIndex((r) => r.slug === currentSlug);
+  if (index === -1) return THREADS.slice(0, count);
+  const next: ThreadEntry[] = [];
   for (let i = 1; i <= count; i++) {
-    next.push(NEWSLETTERS[(index + i) % NEWSLETTERS.length]);
+    next.push(THREADS[(index + i) % THREADS.length]);
   }
   return next;
 }

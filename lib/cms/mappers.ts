@@ -1,4 +1,4 @@
-import { type MediaAsset, type NewsletterEntry, type Project, type ProjectType, type Service } from './types';
+import { type MediaAsset, type ThreadEntry, type Project, type ProjectType, type Service } from './types';
 
 function textRows(rows: unknown): string[] {
   if (!Array.isArray(rows)) return [];
@@ -115,7 +115,7 @@ export function categoryTitle(value: unknown): string {
   return '';
 }
 
-export function toNewsletter(value: unknown): NewsletterEntry {
+export function toThread(value: unknown): ThreadEntry {
   const doc = value as Record<string, unknown>;
   const author =
     typeof doc.author === 'object' && doc.author !== null && !Array.isArray(doc.author)

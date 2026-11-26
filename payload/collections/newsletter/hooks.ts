@@ -44,7 +44,7 @@ export const stampPublishDate: CollectionBeforeChangeHook = ({
   return data;
 };
 
-export const stampNewsletterAuthor: CollectionBeforeChangeHook = ({
+export const stampThreadAuthor: CollectionBeforeChangeHook = ({
   data,
   operation,
   req,

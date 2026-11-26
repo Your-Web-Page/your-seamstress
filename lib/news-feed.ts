@@ -1,39 +1,39 @@
 import { Readable } from 'node:stream';
 import { Feed } from 'feed';
 import { ErrorLevel, SitemapStream, streamToPromise } from 'sitemap';
-import type { NewsletterEntry } from './cms/types';
+import type { ThreadEntry } from './cms/types';
 
 const DC_NAMESPACE = 'http://purl.org/dc/elements/1.1/';
 const DCTERMS_NAMESPACE = 'http://purl.org/dc/terms/';
 const MEDIA_NAMESPACE = 'http://search.yahoo.com/mrss/';
 
-export function getNewsletterPublishedDate(isoDate: string): Date | undefined {
+export function getThreadPublishedDate(isoDate: string): Date | undefined {
   const date = new Date(`${isoDate}T09:00:00-04:00`);
   return Number.isFinite(date.getTime()) ? date : undefined;
 }
 
-function getImageUrl(entry: NewsletterEntry, base: string): string | undefined {
+function getImageUrl(entry: ThreadEntry, base: string): string | undefined {
   return entry.image?.url ? new URL(entry.image.url, base).toString() : undefined;
 }
 
 export function buildRssFeed(
-  entries: NewsletterEntry[],
+  entries: ThreadEntry[],
   base: string,
   brand: string,
   description: string,
 ): string {
   const updatedDates = entries.flatMap((entry) => {
     const updatedAt = entry.updatedAt ? new Date(entry.updatedAt) : undefined;
-    const published = getNewsletterPublishedDate(entry.isoDate);
+    const published = getThreadPublishedDate(entry.isoDate);
     const updated = updatedAt && Number.isFinite(updatedAt.getTime()) ? updatedAt : published;
     return updated ? [updated] : [];
   });
   const updated = updatedDates.sort((a, b) => b.getTime() - a.getTime())[0] ?? new Date();
   const feedUrl = `${base}/feed.xml`;
   const feed = new Feed({
-    title: `${brand} - The Thread`,
-    id: `${base}/newsletters`,
-    link: `${base}/newsletters`,
+    title: `${brand} | Threads`,
+    id: `${base}/threads`,
+    link: `${base}/threads`,
     feed: feedUrl,
     description,
     language: 'en-ca',
@@ -42,10 +42,10 @@ export function buildRssFeed(
   });
 
   for (const entry of entries) {
-    const published = getNewsletterPublishedDate(entry.isoDate);
+    const published = getThreadPublishedDate(entry.isoDate);
     if (!published) continue;
 
-    const articleUrl = `${base}/newsletters/${entry.slug}`;
+    const articleUrl = `${base}/threads/${entry.slug}`;
     const updatedAt = entry.updatedAt ? new Date(entry.updatedAt) : undefined;
     const modified = updatedAt && Number.isFinite(updatedAt.getTime()) ? updatedAt : published;
     const imageUrl = getImageUrl(entry, base);
@@ -88,20 +88,20 @@ export function buildRssFeed(
 }
 
 export async function buildNewsSitemap(
-  entries: NewsletterEntry[],
+  entries: ThreadEntry[],
   base: string,
   publicationName: string,
   now = Date.now(),
 ): Promise<string> {
   const cutoff = now - 48 * 60 * 60 * 1000;
   const items = entries.flatMap((entry) => {
-    const published = getNewsletterPublishedDate(entry.isoDate);
+    const published = getThreadPublishedDate(entry.isoDate);
     if (!published || published.getTime() < cutoff) return [];
 
     return [{
       published,
       sitemapItem: {
-        url: `/newsletters/${entry.slug}`,
+        url: `/threads/${entry.slug}`,
         news: {
           publication: { name: publicationName, language: 'en' },
           publication_date: published.toISOString(),

@@ -133,22 +133,22 @@ export type LexicalNodes_2233B3E7 =
   | SerializedHeadingNode<LexicalNodes_2233B3E7>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_CF7EE84F".
+ * via the `definition` "LexicalNodes_1DBA53E0".
  */
-export type LexicalNodes_CF7EE84F =
+export type LexicalNodes_1DBA53E0 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_CF7EE84F>
-  | SerializedBlockNode<NewsletterMediaBlock | NewsletterLinkBlock>
+  | SerializedParagraphNode<LexicalNodes_1DBA53E0>
+  | SerializedBlockNode<ThreadMediaBlock | ThreadLinkBlock>
   | SerializedUploadNode<'media', LexicalUploadFields_EDEBC1E9>
-  | SerializedAutoLinkNode<LexicalNodes_CF7EE84F, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_CF7EE84F, LexicalLinkFields>
+  | SerializedAutoLinkNode<LexicalNodes_1DBA53E0, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_1DBA53E0, LexicalLinkFields>
   | SerializedHorizontalRuleNode
-  | SerializedQuoteNode<LexicalNodes_CF7EE84F>
-  | SerializedListNode<LexicalNodes_CF7EE84F>
-  | SerializedListItemNode<LexicalNodes_CF7EE84F>
-  | SerializedHeadingNode<LexicalNodes_CF7EE84F, 'h2' | 'h3' | 'h4'>;
+  | SerializedQuoteNode<LexicalNodes_1DBA53E0>
+  | SerializedListNode<LexicalNodes_1DBA53E0>
+  | SerializedListItemNode<LexicalNodes_1DBA53E0>
+  | SerializedHeadingNode<LexicalNodes_1DBA53E0, 'h2' | 'h3' | 'h4'>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -664,7 +664,7 @@ export interface Newsletter {
   lastSentAt?: string | null;
   title: string;
   /**
-   * Optional image shown on The Thread cards and its detail page.
+   * Optional image shown on Threads cards and its detail page.
    */
   image?: (string | null) | Media;
   excerpt: string;
@@ -679,7 +679,7 @@ export interface Newsletter {
   publishDate: string;
   isoDate: string;
   readTime: number;
-  content: LexicalRichText<LexicalNodes_CF7EE84F>;
+  content: LexicalRichText<LexicalNodes_1DBA53E0>;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -701,7 +701,7 @@ export interface Newsletter {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Topics issues of The Thread can be filed under. Add a row here and it appears in the category filter on /newsletters.
+ * Topics issues of Threads can be filed under. Add a row here and it appears in the category filter on /threads.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "newsletter-categories".
@@ -2861,9 +2861,9 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NewsletterMediaBlock".
+ * via the `definition` "ThreadMediaBlock".
  */
-export interface NewsletterMediaBlock {
+export interface ThreadMediaBlock {
   id: string;
   blockType: 'mediaBlock';
   image: string | Media;
@@ -2873,9 +2873,9 @@ export interface NewsletterMediaBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "NewsletterLinkBlock".
+ * via the `definition` "ThreadLinkBlock".
  */
-export interface NewsletterLinkBlock {
+export interface ThreadLinkBlock {
   id: string;
   blockType: 'linkBlock';
   link: {

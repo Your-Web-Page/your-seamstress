@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
-interface NewsletterLinkBlockProps {
+interface ThreadLinkBlockProps {
   label: string;
   href: string;
   style?: 'button' | 'link' | string | null;
   newTab?: boolean | null;
 }
 
-export function NewsletterLinkBlock({ label, href, style, newTab }: NewsletterLinkBlockProps) {
+export function ThreadLinkBlock({ label, href, style, newTab }: ThreadLinkBlockProps) {
   const target = newTab ? '_blank' : undefined;
   const rel = newTab ? 'noopener noreferrer' : undefined;
 

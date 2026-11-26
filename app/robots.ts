@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
           '/api/',
           '/api/graphql',
           '/api/form-submissions',
-          '/api/newsletter/',
+          '/api/threads/',
           '/api/seed',
           '/api/draft/',
           '/unsubscribe',

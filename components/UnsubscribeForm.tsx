@@ -11,7 +11,7 @@ export function UnsubscribeForm({ token }: { token: string }) {
   async function unsubscribe() {
     setLoading(true);
     try {
-      const response = await fetch('/api/newsletter/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+      const response = await fetch('/api/threads/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
       const result = await response.json();
       setMessage(result.message || 'Unable to unsubscribe. Please try again.');
       setDone(response.ok);

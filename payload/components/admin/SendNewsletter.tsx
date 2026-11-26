@@ -40,7 +40,7 @@ export function SendNewsletter() {
     setLoading(true);
     setMessage('');
     try {
-      const response = await fetch('/api/newsletter/send', {
+      const response = await fetch('/api/threads/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),

@@ -163,7 +163,7 @@ export const STATIC_ROUTES = [
   '/',
   '/services',
   '/our-work',
-  '/newsletters',
+  '/threads',
   '/process',
   '/about',
   '/where-we-work',

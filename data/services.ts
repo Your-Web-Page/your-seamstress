@@ -44,7 +44,7 @@ export const SERVICES: Service[] = [
           'Special occasions: bridal gowns, prom dresses, formal wear and funeral attire',
           'Custom clothing: dresses, gowns, trousers, skirts and tops',
           'Upholstery: window treatments, linens, chair covers and cushions',
-          'Standard turnaround is 3–7 days; rush work is available when the schedule allows',
+          'Standard turnaround is 3 to 7 days; rush work is available when the schedule allows',
           'Every quote and pickup date is confirmed before cutting begins',
         ],
       },

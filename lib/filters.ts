@@ -1,14 +1,14 @@
-import type { Project, ProjectType, NewsletterCategory, NewsletterEntry } from './cms';
+import type { Project, ProjectType, ThreadCategory, ThreadEntry } from './cms';
 
 export type ProjectFilter = 'All' | ProjectType;
-export type NewsletterFilter = 'All' | NewsletterCategory;
+export type ThreadFilter = 'All' | ThreadCategory;
 
 export function filterProjects(projects: Project[], type: ProjectFilter): Project[] {
   if (type === 'All') return projects;
   return projects.filter((project) => project.type === type);
 }
 
-export function filterNewsletters(newsletter: NewsletterEntry[], category: NewsletterFilter, query: string): NewsletterEntry[] {
+export function filterThreads(newsletter: ThreadEntry[], category: ThreadFilter, query: string): ThreadEntry[] {
   const normalizedQuery = query.trim().toLowerCase();
   return newsletter.filter((entry) => {
     if (category !== 'All' && entry.category !== category) return false;

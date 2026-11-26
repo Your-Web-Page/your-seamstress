@@ -5,6 +5,7 @@ import {
 import type { Payload } from 'payload';
 import type { Newsletter } from '@/payload-types';
 import { legacyLink, resolveLink, type CmsLink } from '@/lib/links';
+import { EMAIL_THEME } from '@/lib/email/layout';
 import { escapeHtml, safeUrl } from './html';
 
 type RenderContentArgs = {
@@ -59,7 +60,7 @@ export async function renderNewsletterContent({
 
           const prefixes: Record<string, string> = {
             pages: '',
-            newsletter: 'newsletters/',
+            newsletter: 'threads/',
             services: 'services/',
             projects: 'our-work/',
           };
@@ -73,7 +74,7 @@ export async function renderNewsletterContent({
         providedDirAttribute,
       }) => {
         const children = (await nodesToHTML({ nodes: node.children })).join('');
-        return `<p${providedDirAttribute} style="margin:0 0 20px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.75;color:#262626;${providedCSSString}">${children || '<br />'}</p>`;
+        return `<p${providedDirAttribute} style="margin:0 0 20px;font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;color:${EMAIL_THEME.body};${providedCSSString}">${children || '<br />'}</p>`;
       },
       heading: async ({
         node,
@@ -83,12 +84,12 @@ export async function renderNewsletterContent({
       }) => {
         const tag = node.tag === 'h3' || node.tag === 'h4' ? node.tag : 'h2';
         const children = (await nodesToHTML({ nodes: node.children })).join('');
-        return `<${tag}${providedDirAttribute} style="margin:32px 0 14px;font-family:Georgia,serif;font-size:${tag === 'h2' ? '25px' : '20px'};line-height:1.25;color:#000000;${providedCSSString}">${children}</${tag}>`;
+        return `<${tag}${providedDirAttribute} style="margin:32px 0 14px;font-family:${EMAIL_THEME.serif};font-size:${tag === 'h2' ? '27px' : '21px'};font-weight:400;line-height:1.25;color:${EMAIL_THEME.primaryStrong};${providedCSSString}">${children}</${tag}>`;
       },
       list: async ({ node, nodesToHTML, providedCSSString, providedDirAttribute }) => {
         const tag = node.tag === 'ol' ? 'ol' : 'ul';
         const children = (await nodesToHTML({ nodes: node.children })).join('');
-        return `<${tag}${providedDirAttribute} style="margin:0 0 20px;padding-left:24px;color:#262626;line-height:1.7;${providedCSSString}">${children}</${tag}>`;
+        return `<${tag}${providedDirAttribute} style="margin:0 0 20px;padding-left:22px;color:${EMAIL_THEME.body};line-height:1.7;${providedCSSString}">${children}</${tag}>`;
       },
       listitem: async ({
         node,
@@ -108,7 +109,7 @@ export async function renderNewsletterContent({
       },
       quote: async ({ node, nodesToHTML, providedCSSString, providedDirAttribute }) => {
         const children = (await nodesToHTML({ nodes: node.children })).join('');
-        return `<blockquote${providedDirAttribute} style="margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid #b11852;color:#262626;${providedCSSString}">${children}</blockquote>`;
+        return `<blockquote${providedDirAttribute} style="margin:28px 0;padding:4px 0 4px 18px;border-left:3px solid ${EMAIL_THEME.primary};color:${EMAIL_THEME.body};${providedCSSString}">${children}</blockquote>`;
       },
       upload: async ({ node, populate }) => {
         const image = (
@@ -119,9 +120,9 @@ export async function renderNewsletterContent({
         if (!image || typeof image.url !== 'string') return '';
 
         const caption = node.fields?.caption
-          ? `<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#525252;">${escapeHtml(node.fields.caption)}</p>`
+          ? `<p style="margin:8px 0 0;font-family:${EMAIL_THEME.sans};font-size:13px;line-height:1.5;color:${EMAIL_THEME.muted};">${escapeHtml(node.fields.caption)}</p>`
           : '';
-        return `<div style="margin:24px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:18px;" />${caption}</div>`;
+        return `<div style="margin:26px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:604px;height:auto;border:0;border-radius:24px;" />${caption}</div>`;
       },
       blocks: {
         linkBlock: async ({ node, populate }) => {
@@ -150,8 +151,8 @@ export async function renderNewsletterContent({
 
           const style =
             fields.style === 'link'
-              ? 'color:#000000;text-decoration:underline;font-weight:bold;'
-              : 'display:inline-block;background:#b11852;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:999px;';
+              ? `color:${EMAIL_THEME.primaryStrong};text-decoration:underline;font-weight:bold;`
+              : `display:inline-block;background:${EMAIL_THEME.primary};color:${EMAIL_THEME.page};text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:999px;`;
           const target = resolved.newTab
             ? ' target="_blank" rel="noopener noreferrer"'
             : '';
@@ -170,9 +171,9 @@ export async function renderNewsletterContent({
           if (!image || typeof image !== 'object' || !image.url) return '';
 
           const caption = fields.caption
-            ? `<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#525252;">${escapeHtml(fields.caption)}</p>`
+          ? `<p style="margin:8px 0 0;font-family:${EMAIL_THEME.sans};font-size:13px;line-height:1.5;color:${EMAIL_THEME.muted};">${escapeHtml(fields.caption)}</p>`
             : '';
-          return `<div style="margin:24px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:18px;" />${caption}</div>`;
+          return `<div style="margin:26px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:604px;height:auto;border:0;border-radius:24px;" />${caption}</div>`;
         },
       },
     }),

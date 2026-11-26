@@ -113,7 +113,7 @@ export const SeedBanner: React.FC = () => {
 
       const r = data.report;
       setFeedback(
-        `Seed complete: ${r.services} services, ${r.projects} projects, ${r.newsletterCategories} newsletter categories, ${r.newsletter} newsletters, ${r.faqs} FAQs, ${r.testimonials} testimonials, ${r.pages} pages and ${r.forms} forms created.`
+        `Seed complete: ${r.services} services, ${r.projects} projects, ${r.newsletterCategories} thread topics, ${r.newsletter} threads, ${r.faqs} FAQs, ${r.testimonials} testimonials, ${r.pages} pages and ${r.forms} forms created.`
       );
       router.refresh();
     } catch {
@@ -164,13 +164,13 @@ export const SeedBanner: React.FC = () => {
               color: 'var(--theme-elevation-700)',
             }}
           >
-            Your Seamstress - Content Seeding
+            Your Seamstress Content Seeding
           </div>
           <h2 style={{ margin: '0 0 8px', fontSize: '20px', lineHeight: 1.2 }}>
             {allSeeded ? 'Site content is seeded' : 'Seed site content into Payload CMS'}
           </h2>
           <p style={{ margin: 0, fontSize: '14px', color: 'var(--theme-elevation-700)' }}>
-            Replaces pages, services, projects, newsletters, newsletter categories, FAQs, testimonials and forms with the seed source. Media and subscribers are kept.
+            Replaces pages, services, projects, threads, thread topics, FAQs, testimonials and forms with the seed source. Media and subscribers are kept.
           </p>
         </div>
 
@@ -209,7 +209,7 @@ export const SeedBanner: React.FC = () => {
             <strong>Projects:</strong> {status.counts.projects} / {status.totals.projects}
           </span>
           <span>
-            <strong>The Thread:</strong> {status.counts.newsletter} / {status.totals.newsletter}
+            <strong>Threads:</strong> {status.counts.newsletter} / {status.totals.newsletter}
           </span>
           <span>
             <strong>Thread topics:</strong> {status.counts.newsletterCategories} / {status.totals.newsletterCategories}

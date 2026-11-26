@@ -28,7 +28,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     } else if (segments[0] === 'our-work') {
       targetCollection = 'projects';
       targetSlug = segments[1];
-    } else if (segments[0] === 'newsletters') {
+    } else if (segments[0] === 'threads') {
       targetCollection = 'newsletter';
       targetSlug = segments[1];
     } else {

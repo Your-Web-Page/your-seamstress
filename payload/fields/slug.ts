@@ -28,7 +28,7 @@ export function validatePageSlug(slug: string): true | string {
   if (['preview', 'unsubscribe', 'admin', 'api', 'robotstxt', 'sitemapxml', '_next'].includes(segments[0])) {
     return `/${slug} is reserved for an existing site route. Choose another page slug.`;
   }
-  if (segments.length === 2 && ['services', 'our-work', 'newsletters'].includes(segments[0])) {
+  if (segments.length === 2 && ['services', 'our-work', 'threads', 'newsletters'].includes(segments[0])) {
     return `/${slug} is reserved for existing site content. Choose another page slug.`;
   }
   return true;

@@ -5,7 +5,7 @@ embroidery workroom in Charlottetown, Prince Edward Island. It is one Next.js 16
 application: the public marketing site and the Payload 4 CMS that powers it are
 served from the same origin.
 
-Visitors can browse services and past projects, read the newsletter, see
+Visitors can browse services and past projects, read Threads, see
 testimonials, and get answers from the FAQ before sending the contact form. The
 studio edits every one of those pages from a branded admin panel at `/admin` -
 no code changes and no separate CMS deployment.
@@ -16,7 +16,7 @@ no code changes and no separate CMS deployment.
   page an editor adds.
 - Services and projects, each with a detail page, media-library images, and SEO
   metadata.
-- A newsletter archive with article pages, an RSS feed, a news sitemap, and
+- A Threads archive with article pages, an RSS feed, a news sitemap, and
   subscriber signup and unsubscribe handled through Payload.
 - Testimonials, grouped FAQs, and a form-builder contact form.
 - Live preview and draft mode, so editors can review changes before publishing.
@@ -46,7 +46,7 @@ invalidate the related cache tags and routes.
 Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an authenticated Payload
 session on the same origin. Preview links enable Next.js Draft Mode through
 `/api/draft/enable`; use `/api/draft/disable` to leave preview. Pages, services,
-projects, newsletter, FAQs, and testimonials support draft versions, so apply the
+projects, Threads, FAQs, and testimonials support draft versions, so apply the
 corresponding Payload database schema changes before deploying.
 Authenticated editors see a site toolbar with links to Payload Admin and controls
 to enable or exit preview mode.
@@ -76,7 +76,7 @@ development uses Silo at `http://localhost:9002`; its console is available at
 `http://localhost:9003`.
 
 The Payload admin includes a shared Media collection. Upload an image there,
-then select it in the Image field on a service, project, or newsletter. Those
+then select it in the Image field on a service, project, or thread. Those
 images are used on listing cards and detail pages; no generated card patterns
 are used as substitutes.
 

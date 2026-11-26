@@ -106,7 +106,7 @@ default image. Fill title (~50-60 characters) and description (~140-160).
 - pages: /{slug}, nested slugs allowed
 - services: /services/{slug}
 - projects: /our-work/{slug}
-- newsletter: /newsletters/{slug}
+- newsletter: /threads/{slug}
 - testimonials: /testimonials/{slug}
 Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
 
@@ -170,7 +170,7 @@ export function createMcpPlugin() {
       },
       'newsletter-categories': {
         description:
-          'Newsletter categories: title, slug and sortOrder. Newsletter issues reference a category; add rows here to extend the category filter on /newsletters.',
+          'Newsletter categories: title, slug and sortOrder. Newsletter issues reference a category; add rows here to extend the category filter on /threads.',
       },
       subscribers: {
         description:

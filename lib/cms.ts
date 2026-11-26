@@ -2,10 +2,10 @@ export type {
   FaqGroup,
   FaqItem,
   MediaAsset,
-  NewsletterCategory,
-  NewsletterCategoryEntry,
-  NewsletterEntry,
-  NewsletterSection,
+  ThreadCategory,
+  ThreadCategoryEntry,
+  ThreadEntry,
+  ThreadSection,
   Project,
   ProjectType,
   Service,
@@ -14,8 +14,8 @@ export type {
 
 export { getCmsFaqGroups, getCmsFeaturedFaqs } from './cms/faqs';
 export { getCmsFooter, getCmsNavigation, getCmsSettings } from './cms/globals';
-export { getCmsNewsletterCategories } from './cms/newsletterCategories';
-export { getCmsNewsletterBySlug, getCmsNewsletters } from './cms/newsletters';
+export { getCmsThreadCategories } from './cms/threadCategories';
+export { getCmsThreadBySlug, getCmsThreads } from './cms/threads';
 export { getCmsPage, getCmsPages } from './cms/pages';
 export { getCmsProjectBySlug, getCmsProjects } from './cms/projects';
 export { getCmsServiceBySlug, getCmsServices } from './cms/services';

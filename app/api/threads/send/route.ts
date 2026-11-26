@@ -20,7 +20,7 @@ export async function POST(request: Request) {
 
   if (!process.env.RESEND_API_KEY && !process.env.SMTP_HOST) {
     return Response.json(
-      { message: 'Configure RESEND_API_KEY or SMTP_HOST before sending newsletters.' },
+      { message: 'Configure RESEND_API_KEY or SMTP_HOST before sending threads.' },
       { status: 503 },
     );
   }
@@ -29,11 +29,11 @@ export async function POST(request: Request) {
   try {
     id = (await request.json()).id;
   } catch {
-    return Response.json({ message: 'Invalid newsletter.' }, { status: 400 });
+    return Response.json({ message: 'Invalid thread.' }, { status: 400 });
   }
 
   if (typeof id !== 'string' && typeof id !== 'number') {
-    return Response.json({ message: 'Invalid newsletter.' }, { status: 400 });
+    return Response.json({ message: 'Invalid thread.' }, { status: 400 });
   }
 
   try {
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
 
     if (!newsletter || newsletter._status !== 'published') {
       return Response.json(
-        { message: 'Publish the newsletter before sending.' },
+        { message: 'Publish the thread before sending.' },
         { status: 400 },
       );
     }
@@ -74,11 +74,11 @@ export async function POST(request: Request) {
       { status: result.failed ? 207 : 200 },
     );
   } catch (error) {
-    payload.logger.error({ err: error, msg: 'Newsletter send failed.' });
+    payload.logger.error({ err: error, msg: 'Thread send failed.' });
     return Response.json(
       {
         message:
-          'Unable to send the newsletter. Check delivery before retrying to avoid duplicates.',
+          'Unable to send the thread. Check delivery before retrying to avoid duplicates.',
       },
       { status: 500 },
     );

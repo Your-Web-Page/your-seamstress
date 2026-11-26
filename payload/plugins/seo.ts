@@ -7,7 +7,7 @@ const collectionPrefixes: Record<string, string> = {
   pages: '',
   services: '/services/',
   projects: '/our-work/',
-  newsletter: '/newsletters/',
+  newsletter: '/threads/',
   testimonials: '/testimonials/',
 };
 

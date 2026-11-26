@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     }
     return Response.json({ message: 'Thanks for subscribing!' });
   } catch (error) {
-    console.error('Newsletter subscription failed:', error);
+    console.error('Thread subscription failed:', error);
     return Response.json({ message: 'Unable to subscribe right now. Please try again.' }, { status: 500 });
   }
 }

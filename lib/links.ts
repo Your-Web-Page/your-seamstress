@@ -18,11 +18,16 @@ export interface ResolvedLink {
   newTab: boolean;
 }
 
+/** Keeps older CMS copy and link labels in sync with the Threads rename. */
+export function normalizeThreadCopy(value?: string | null): string {
+  return value ? value.replace(/\bThe Thread\b/g, 'Threads') : '';
+}
+
 const ROUTE_PREFIXES: Record<string, string> = {
   pages: '',
   services: '/services/',
   projects: '/our-work/',
-  newsletter: '/newsletters/',
+  newsletter: '/threads/',
 };
 
 /** Accept site-relative paths, anchors, http(s), mailto and tel links only. */
@@ -40,7 +45,7 @@ export function legacyLink(
 ): ResolvedLink | null {
   const safe = safeHref(href);
   if (!safe) return null;
-  return { href: safe, label: (label || '').trim() || safe, newTab: Boolean(newTab) };
+  return { href: safe, label: normalizeThreadCopy((label || '').trim()) || safe, newTab: Boolean(newTab) };
 }
 
 export function legacyCmsLink(href?: string | null, label?: string | null): CmsLink | undefined {
@@ -56,7 +61,7 @@ export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): Resolved
   if (link.type === 'external') {
     const href = safeHref(link.url);
     if (!href) return null;
-    return { href, label: (link.label || '').trim() || fallbackLabel || href, newTab: Boolean(link.newTab) };
+    return { href, label: normalizeThreadCopy((link.label || '').trim() || fallbackLabel) || href, newTab: Boolean(link.newTab) };
   }
 
   if (link.type !== 'internal') return null;
@@ -71,12 +76,14 @@ export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): Resolved
   const slug = typeof value.slug === 'string' ? value.slug.trim() : '';
   if (!slug) return null;
 
-  const href = relationTo === 'pages' ? (slug === 'home' ? '/' : `/${slug}`) : `${prefix}${slug}`;
-  const label =
+  const pagePath = slug === 'newsletters' ? 'threads' : slug;
+  const href = relationTo === 'pages' ? (pagePath === 'home' ? '/' : `/${pagePath}`) : `${prefix}${slug}`;
+  const rawLabel =
     (link.label || '').trim() ||
     (typeof value.title === 'string' ? value.title.trim() : '') ||
     fallbackLabel ||
     href;
+  const label = normalizeThreadCopy(rawLabel);
 
   return { href, label, newTab: Boolean(link.newTab) };
 }
