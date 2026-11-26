@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
 
 /* Only the UI primitives imported by the app need generated utilities.
    The remaining shadcn examples stay in the repo but are not shipped. */
@@ -89,9 +90,6 @@
   --band-rose: #f8c5d9;
   --band-thread: #efdced;
   --band-line: rgba(177, 24, 82, 0.11);
-  --card-tone-1: #fff3f8;
-  --card-tone-2: #f9dbe8;
-  --card-tone-3: #fde9f2;
   --hero-panel-1: rgba(255, 246, 251, 0.88);
   --hero-panel-2: rgba(249, 207, 223, 0.9);
   --hero-glow: rgba(177, 24, 82, 0.18);
@@ -189,9 +187,6 @@
   --band-rose: #4d182f;
   --band-thread: #3a1626;
   --band-line: rgba(252, 230, 239, 0.13);
-  --card-tone-1: #4f172f;
-  --card-tone-2: #3c1024;
-  --card-tone-3: #5c1e39;
   --hero-panel-1: rgba(82, 24, 46, 0.92);
   --hero-panel-2: rgba(38, 8, 20, 0.94);
   --hero-glow: rgba(235, 140, 178, 0.25);
@@ -334,22 +329,70 @@ main > section:last-of-type {
     repeating-linear-gradient(90deg, transparent 0 47px, var(--band-line) 47px 48px);
 }
 
-/* Cards in a grid still belong together, but each one picks up a slightly
-   different fabric tone and top-stitch so large grids do not read as a slab. */
-.card-tone-grid > :nth-child(3n + 1) [data-slot="card"] {
-  background-color: var(--card-tone-1);
-  border-top-width: 2px;
-  border-top-color: var(--primary-strong);
+/* ── Contact map ────────────────────────────────────────────────────────
+   MapLibre is themed through the surrounding CSS variables so its controls
+   stay legible in both light and dark modes. The provider attribution is
+   required by OpenStreetMap/OpenMapTiles and stays visible. */
+.contact-map-canvas .maplibregl-canvas {
+  outline: none;
 }
 
-.card-tone-grid > :nth-child(3n + 2) [data-slot="card"] {
-  background-color: var(--card-tone-2);
-  border-top-width: 2px;
-  border-top-color: var(--accent);
+.contact-map-marker {
+  width: 26px;
+  height: 26px;
+  border: 4px solid var(--primary-foreground);
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent),
+    0 8px 20px -8px rgba(0, 0, 0, 0.7);
 }
 
-.card-tone-grid > :nth-child(3n) [data-slot="card"] {
-  background-color: var(--card-tone-3);
-  border-top-width: 2px;
-  border-top-color: var(--border);
+.contact-map-canvas .maplibregl-ctrl-group {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.8);
+}
+
+.contact-map-canvas .maplibregl-ctrl-group button {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+}
+
+.contact-map-canvas .maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border);
+}
+
+.contact-map-canvas .maplibregl-ctrl-group button:hover {
+  background: var(--accent);
+}
+
+.dark .contact-map-canvas .maplibregl-ctrl-icon,
+.dark .contact-map-canvas .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+.contact-map-canvas .maplibregl-ctrl-attrib.maplibregl-compact {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+}
+
+.contact-map-canvas .maplibregl-ctrl-attrib {
+  color: var(--muted-foreground);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.contact-map-canvas .maplibregl-ctrl-attrib a {
+  color: var(--foreground);
+}
+
+.contact-map-canvas .maplibregl-cooperative-gesture-screen {
+  background: color-mix(in srgb, var(--background) 78%, transparent);
+  color: var(--foreground);
+  font-family: var(--sans);
 }

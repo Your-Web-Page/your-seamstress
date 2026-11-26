@@ -40,8 +40,8 @@ export const COMPANY = {
   priceRange: '',
   credit: {
     label: 'Made by',
-    name: 'Your Seamstress',
-    url: 'https://yourseamstress.ca',
+    name: 'Your Web Page',
+    url: 'https://yourwebpage.ca',
   },
   hours: '9 AM – 8 PM daily, by appointment',
   mapAddress: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5',

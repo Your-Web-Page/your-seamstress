@@ -35,8 +35,8 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const cityLine = [settings.location?.city, regionLine].filter(Boolean).join(', ');
   const credit = settings.credit;
   const creditLabel = credit?.label?.trim() || 'Made by';
-  const creditName = credit?.name?.trim() || 'Your Seamstress';
-  const creditUrl = credit?.url?.trim() || 'https://yourseamstress.ca';
+  const creditName = credit?.name?.trim() || 'Your Web Page';
+  const creditUrl = credit?.url?.trim() || 'https://yourwebpage.ca';
 
   return (
     <footer className="theme-site-footer relative z-10 rounded-t-[2rem] backdrop-blur-md text-foreground sm:rounded-t-[2.5rem]">

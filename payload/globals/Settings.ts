@@ -37,14 +37,14 @@ export const Settings: GlobalConfig = {
       name: 'map',
       type: 'group',
       label: 'Map',
-      admin: { description: 'Address used for the Google Map on the contact page.' },
+      admin: { description: 'Address shown beside the OpenStreetMap map on the contact page.' },
       fields: [
         {
           name: 'address',
           type: 'text',
           admin: {
             description:
-              'Paste a street address or place name, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5. Google Maps builds the embed from this text.',
+              'Paste the workroom address shown beside the OpenStreetMap map, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
           },
         },
       ],
@@ -65,8 +65,8 @@ export const Settings: GlobalConfig = {
       admin: { description: 'Small footer backlink for the website designer.' },
       fields: [
         { name: 'label', type: 'text', defaultValue: 'Made by' },
-        { name: 'name', type: 'text', defaultValue: 'Your Seamstress' },
-        { name: 'url', type: 'text', defaultValue: 'https://yourseamstress.ca' },
+        { name: 'name', type: 'text', defaultValue: 'Your Web Page' },
+        { name: 'url', type: 'text', defaultValue: 'https://yourwebpage.ca' },
       ],
     },
     { name: 'areaServed', type: 'array', fields: [{ name: 'label', type: 'text', required: true }] },

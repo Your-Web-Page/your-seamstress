@@ -2368,11 +2368,11 @@ export interface Setting {
     summary: string;
   };
   /**
-   * Address used for the Google Map on the contact page.
+   * Address shown beside the OpenStreetMap map on the contact page.
    */
   map?: {
     /**
-     * Paste a street address or place name, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5. Google Maps builds the embed from this text.
+     * Paste the workroom address shown beside the OpenStreetMap map, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.
      */
     address?: string | null;
   };
