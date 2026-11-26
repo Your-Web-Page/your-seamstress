@@ -15,7 +15,7 @@ export function HeroScene({ className = '' }: { className?: string }) {
     >
       <div className="relative isolate [transform-style:preserve-3d]">
         <div
-          className="pointer-events-none absolute -z-10 inset-x-3 inset-y-4 rounded-sm border border-primary/15 bg-accent/40 sm:[transform:translateZ(-42px)_rotateY(7deg)_rotateX(-3deg)]"
+          className="pointer-events-none absolute -z-10 inset-x-3 inset-y-4 rounded-[1.75rem] border border-primary/15 bg-accent/40 sm:[transform:translateZ(-42px)_rotateY(7deg)_rotateX(-3deg)]"
           aria-hidden="true"
         />
         <div

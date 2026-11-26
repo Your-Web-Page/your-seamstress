@@ -1,24 +1,24 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function TypingTitle({ text }: { text: string }) {
-  const [displayed, setDisplayed] = useState('');
+  const typedRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const typed = typedRef.current;
+    if (!typed) return;
 
-    if (reduceMotion) {
-      setDisplayed(text);
-      return;
-    }
+    typed.textContent = '';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
 
     let index = 0;
     let timeout: ReturnType<typeof setTimeout>;
 
     const typeNext = () => {
       index += 1;
-      setDisplayed(text.slice(0, index));
+      typed.textContent = text.slice(0, index);
 
       if (index >= text.length) return;
 
@@ -28,7 +28,10 @@ export function TypingTitle({ text }: { text: string }) {
 
     timeout = setTimeout(typeNext, 260);
 
-    return () => clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+      typed.textContent = text;
+    };
   }, [text]);
 
   return (
@@ -38,13 +41,16 @@ export function TypingTitle({ text }: { text: string }) {
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-0 whitespace-nowrap text-left"
+        className="absolute inset-0 whitespace-nowrap text-left motion-reduce:hidden"
       >
-        {displayed}
+        <span ref={typedRef} />
         <span
           aria-hidden="true"
           className="ml-[0.06em] inline-block h-[0.68em] w-[0.045em] translate-y-[0.02em] bg-current motion-reduce:hidden"
         />
+      </span>
+      <span aria-hidden="true" className="hidden motion-reduce:inline">
+        {text}
       </span>
     </span>
   );

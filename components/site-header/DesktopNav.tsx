@@ -18,7 +18,7 @@ type DesktopNavProps = {
 
 export function DesktopNav({ items, pathname }: DesktopNavProps) {
   const navLinkClass =
-    'flex h-10 min-w-0 max-w-48 items-center whitespace-normal rounded-sm border border-transparent px-3 text-left font-mono text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30';
+    'flex h-10 min-w-0 max-w-48 items-center whitespace-normal rounded-full border border-transparent px-4 text-left font-mono text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30';
   const activeNavLinkClass =
     'border-border/70 bg-card text-foreground hover:bg-card hover:text-foreground';
 
@@ -49,14 +49,14 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                       >
                         {link.label}
                       </NavigationMenuTrigger>
-                      <NavigationMenuContent className="left-0 top-full mt-3 max-h-[75vh] w-[min(72vw,54rem)] min-w-[40rem] overflow-auto rounded-sm border border-border bg-popover p-0 text-popover-foreground shadow-none ring-1 ring-border group-data-[viewport=false]/navigation-menu:mt-3 group-data-[viewport=false]/navigation-menu:overflow-auto group-data-[viewport=false]/navigation-menu:rounded-sm group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-none group-data-[viewport=false]/navigation-menu:ring-border">
+                      <NavigationMenuContent className="left-0 top-full mt-3 max-h-[75vh] w-[min(72vw,54rem)] min-w-[40rem] overflow-auto rounded-[1.75rem] border border-border bg-popover p-0 text-popover-foreground shadow-none ring-1 ring-border group-data-[viewport=false]/navigation-menu:mt-3 group-data-[viewport=false]/navigation-menu:overflow-auto group-data-[viewport=false]/navigation-menu:rounded-[1.75rem] group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-none group-data-[viewport=false]/navigation-menu:ring-border">
                         <div className="grid sm:grid-cols-[minmax(12rem,0.72fr)_minmax(0,1.28fr)]">
                           <div className="border-b border-border bg-muted/40 p-5 sm:border-b-0 sm:border-r sm:p-6">
                             <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-primary-strong">{eyebrow}</p>
                             {heading ? (
                               <p className="mt-3 max-w-[25ch] font-heading text-2xl leading-tight tracking-tight text-foreground">{heading}</p>
                             ) : null}
-                            <NavigationMenuLink asChild className="mt-5 block rounded-sm p-0">
+                            <NavigationMenuLink asChild className="mt-5 block rounded-full p-0">
                               <Link
                                 className={cn(
                                   'group flex min-h-11 items-center justify-between gap-3 border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground no-underline transition-colors hover:border-primary/50 hover:bg-card',
@@ -72,7 +72,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                               </Link>
                             </NavigationMenuLink>
                           </div>
-                          <ul className="m-0 grid list-none gap-px bg-border p-0 sm:grid-cols-2">
+                          <ul className="m-0 grid list-none gap-2 bg-popover p-3 sm:grid-cols-2">
                             {children.map(({ id: childId, link: child }, index) => {
                               const childIsActive = pathname === child.href;
                               return (
@@ -83,11 +83,11 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                                   )}
                                   key={childId || child.href}
                                 >
-                                  <NavigationMenuLink asChild className="block h-full rounded-sm p-0">
+                                  <NavigationMenuLink asChild className="block h-full rounded-2xl p-0">
                                     <Link
                                       className={cn(
-                                        'group flex h-full min-h-16 min-w-0 items-center justify-between gap-3 bg-popover px-4 py-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground',
-                                        childIsActive && 'bg-primary/10 text-primary-strong',
+                                        'group flex h-full min-h-16 min-w-0 items-center justify-between gap-3 rounded-2xl border border-transparent bg-popover px-4 py-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:border-border/60 hover:bg-accent hover:text-accent-foreground',
+                                        childIsActive && 'border-primary/30 bg-primary/10 text-primary-strong',
                                       )}
                                       href={child.href}
                                       target={child.newTab ? '_blank' : undefined}

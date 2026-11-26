@@ -25,7 +25,7 @@ export function ContactMap({ address }: ContactMapProps) {
           </div>
           <p className="max-w-[38ch] text-sm leading-relaxed text-muted-foreground">{query}</p>
         </div>
-        <div className="relative aspect-[16/10] w-full overflow-hidden border border-border bg-muted sm:aspect-[21/9]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.75rem] border border-border bg-muted sm:aspect-[21/9]">
           <iframe
             src={src}
             title={`Map of ${query}`}

@@ -211,7 +211,7 @@ export function NewsletterBrowser({ newsletter, categoryOptions }: { newsletter:
           ) : null}
         </>
       ) : (
-        <Empty className="min-h-56 rounded-sm border border-dashed border-border bg-card p-8">
+        <Empty className="min-h-56 rounded-[1.75rem] border border-dashed border-border bg-card p-8">
           <EmptyHeader>
             <EmptyTitle>No issues found</EmptyTitle>
             <EmptyDescription>Nothing matches that search. Try a different keyword or category.</EmptyDescription>

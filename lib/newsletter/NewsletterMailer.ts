@@ -19,7 +19,7 @@ export class NewsletterMailer {
       depth: 0,
       overrideAccess: false,
     });
-    // Replies go to the site's contact address, not the no-reply sending mailbox.
+    // Replies go to the site's contact address.
     const replyTo = String(settings.email || process.env.EMAIL_TO || '').trim();
     const email = await NewsletterEmail.create({
       base: this.base,

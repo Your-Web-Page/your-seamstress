@@ -64,7 +64,7 @@ export function MediaFigure({
     if (!src) return null;
     return (
       <figure
-        className={`relative m-0 w-full overflow-hidden rounded-sm bg-muted ${ASPECT_CLASS[aspect]} ${className}`.trim()}
+        className={`relative m-0 w-full overflow-hidden rounded-[1.25rem] bg-muted ${ASPECT_CLASS[aspect]} ${className}`.trim()}
       >
         <Image
           src={src}
@@ -84,7 +84,7 @@ export function MediaFigure({
 
   return (
     <figure
-      className={`relative m-0 w-full overflow-hidden rounded-sm bg-muted ${ASPECT_CLASS[aspect]} ${className}`.trim()}
+      className={`relative m-0 w-full overflow-hidden rounded-[1.25rem] bg-muted ${ASPECT_CLASS[aspect]} ${className}`.trim()}
     >
       <Image
         src={src}

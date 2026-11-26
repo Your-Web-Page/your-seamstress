@@ -99,7 +99,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
                   <Select name={field.name} required={field.required} defaultValue={field.defaultValue || ''}>
                     <SelectTrigger
                       id={id}
-                      className="h-11 w-full rounded-sm border border-input bg-background px-4 text-base text-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-[state=open]:border-primary"
+                      className="h-11 w-full rounded-full border border-input bg-background px-4 text-base text-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-[state=open]:border-primary"
                     >
                       <SelectValue placeholder={field.placeholder || 'Choose an option'} />
                     </SelectTrigger>
@@ -107,10 +107,10 @@ export function PayloadForm({ form }: PayloadFormProps) {
                       position="popper"
                       align="start"
                       sideOffset={8}
-                      className="max-h-72 min-w-[var(--radix-select-trigger-width)] rounded-sm border border-border bg-popover p-2 text-popover-foreground"
+                      className="max-h-72 min-w-[var(--radix-select-trigger-width)] rounded-[1.25rem] border border-border bg-popover p-2 text-popover-foreground"
                     >
                       {(field.options || []).map((option: any) => (
-                        <SelectItem className="min-h-10 rounded-sm px-3 py-2" key={option.value} value={option.value}>
+                        <SelectItem className="min-h-10 rounded-xl px-3 py-2" key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
                       ))}
@@ -123,7 +123,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
             if (field.blockType === 'checkbox') {
               return (
                 <Field
-                  className={`min-w-0 flex-row items-center gap-3 rounded-sm border border-border p-4 ${fieldClass}`}
+                  className={`min-w-0 flex-row items-center gap-3 rounded-[1.25rem] border border-border p-4 ${fieldClass}`}
                   key={field.id || field.name}
                   orientation="horizontal"
                 >
@@ -132,7 +132,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
                     name={field.name}
                     required={field.required}
                     defaultChecked={field.defaultValue}
-                    className="size-5 rounded-sm border-input data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground"
+                    className="size-5 rounded-md border-input data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground"
                   />
                   <FieldContent>
                     <FieldLabel className={`${labelClass} cursor-pointer leading-relaxed`} htmlFor={id}>
@@ -182,7 +182,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
           })}
           </FieldGroup>
           {error ? (
-            <Alert className="col-span-full rounded-sm border border-destructive/30 bg-destructive/5 text-destructive" variant="destructive">
+            <Alert className="col-span-full rounded-xl border border-destructive/30 bg-destructive/5 text-destructive" variant="destructive">
               <AlertDescription className="text-sm text-destructive">{error}</AlertDescription>
             </Alert>
           ) : null}

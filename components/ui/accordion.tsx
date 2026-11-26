@@ -50,7 +50,7 @@ function AccordionTrigger({
         data-slot="accordion-trigger"
         data-variant={variant}
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-center justify-between gap-3 rounded-sm border border-transparent text-left text-base text-foreground transition-colors outline-none hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger relative flex flex-1 items-center justify-between gap-3 rounded-xl border border-transparent text-left text-base text-foreground transition-colors outline-none hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
           accordionTriggerVariants[variant],
           className
         )}

@@ -29,7 +29,7 @@ export function WorkBrowser({ projects }: { projects: Project[] }) {
       {filtered.length ? (
         <Grid columns={3}>{filtered.map((project) => <ProjectCard key={project.slug} project={project} />)}</Grid>
       ) : (
-        <Empty className="min-h-56 rounded-sm border border-dashed border-border bg-card p-8">
+        <Empty className="min-h-56 rounded-[1.75rem] border border-dashed border-border bg-card p-8">
           <EmptyHeader>
             <EmptyTitle>No projects found</EmptyTitle>
             <EmptyDescription>There are no projects in this category yet.</EmptyDescription>

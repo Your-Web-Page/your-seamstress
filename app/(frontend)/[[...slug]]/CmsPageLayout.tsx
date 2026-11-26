@@ -152,8 +152,8 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                     <circle cx="1178" cy="226" r="166" opacity="0.35" stroke="currentColor" strokeDasharray="8 8" strokeWidth="1" />
                   </svg>
                   <div className="relative mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-11 lg:py-16">
-                    <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden border border-border/70 px-5 py-10 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-                      <div className="pointer-events-none absolute inset-2 border border-dashed border-primary/25" aria-hidden="true" />
+                    <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-border/70 px-5 py-10 text-center sm:rounded-[2.75rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+                      <div className="pointer-events-none absolute inset-2 rounded-[1.5rem] border border-dashed border-primary/25 sm:rounded-[2.25rem]" aria-hidden="true" />
                       <div className="relative">
                         {block.eyebrow ? <p className="font-mono text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{block.eyebrow}</p> : null}
                         <h1 aria-label={String(block.title ?? '')} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={String(block.title ?? '')} /></h1>
@@ -167,7 +167,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                         <p className="mt-7 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.14em] text-muted-foreground">Open 9 AM – 8 PM daily · Appointments only</p>
                       </div>
                     </div>
-                    {Array.isArray(block.facts) && block.facts.length > 0 ? <div className="mt-8 grid border-y border-border/70 bg-background/15 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.09em] sm:grid-cols-2 lg:grid-cols-4">{block.facts.map((fact: { id?: string; text: string }, factIndex: number) => <Reveal className={`m-0 break-words px-4 py-3 text-foreground sm:px-6 ${factIndex ? 'border-t border-border/60 sm:border-t-0' : ''} ${factIndex % 2 ? 'sm:border-l' : ''} ${factIndex >= 2 ? 'lg:border-l lg:border-t-0' : ''}`} key={fact.id || fact.text}>{fact.text}</Reveal>)}</div> : null}
+                    {Array.isArray(block.facts) && block.facts.length > 0 ? <div className="mt-8 grid overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/15 font-mono text-[10px] font-semibold uppercase leading-5 tracking-[0.09em] sm:grid-cols-2 lg:grid-cols-4">{block.facts.map((fact: { id?: string; text: string }, factIndex: number) => <Reveal className={`m-0 break-words px-4 py-3 text-foreground sm:px-6 ${factIndex ? 'border-t border-border/60 sm:border-t-0' : ''} ${factIndex % 2 ? 'sm:border-l' : ''} ${factIndex >= 2 ? 'lg:border-l lg:border-t-0' : ''}`} key={fact.id || fact.text}>{fact.text}</Reveal>)}</div> : null}
                   </div>
                 </section>
               );
@@ -312,7 +312,7 @@ async function CardGrid({
       return (
       <Reveal className="h-full" key={card.id || card.title}>
         {link ? (
-          <Link className="group block h-full min-w-0 rounded-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={link.href} target={link.newTab ? '_blank' : undefined} rel={link.newTab ? 'noopener noreferrer' : undefined}>
+          <Link className="group block h-full min-w-0 rounded-[1.75rem] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={link.href} target={link.newTab ? '_blank' : undefined} rel={link.newTab ? 'noopener noreferrer' : undefined}>
             <Card className={`${siteCardClass} ${siteCardLiftClass} flex h-full flex-col gap-4 p-6`}>
               <span className="font-mono text-xs font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
               <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{card.title}</h3>

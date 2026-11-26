@@ -83,7 +83,7 @@
   --chart-3: #d16a95;
   --chart-4: #f9c9dd;
   --chart-5: #4a0a22;
-  --radius: 0;
+  --radius: 1rem;
   --band-deep: #f4cfe1;
   --band-wine: #fce6ef;
   --band-rose: #f8c5d9;
@@ -318,6 +318,13 @@ video {
 
 .theme-site-header {
   background-image: linear-gradient(90deg, var(--band-deep) 0%, var(--background) 24%, var(--background) 76%, var(--band-deep) 100%);
+}
+
+/* The footer's rounded top edge is the only seam between the last section
+   and the footer. Keeping the prior section's bottom border would draw a
+   straight line across that curve. */
+main > section:last-of-type {
+  border-bottom-width: 0 !important;
 }
 
 .theme-site-footer {

@@ -29,7 +29,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={subscribe} className="mb-12 max-w-xl border border-border bg-card p-6 sm:p-8">
+    <form onSubmit={subscribe} className="mb-12 max-w-xl rounded-[1.75rem] border border-border bg-card/85 p-6 shadow-xs backdrop-blur-md sm:p-8">
       <h2 className="font-heading text-2xl font-medium">Subscribe to The Thread</h2>
       <p className="mt-2 text-sm text-muted-foreground">Get each new issue in your inbox. Unsubscribe at any time.</p>
       <Label htmlFor="newsletter-email" className="mt-5 block">Email address</Label>

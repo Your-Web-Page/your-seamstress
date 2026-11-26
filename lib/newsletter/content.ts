@@ -121,7 +121,7 @@ export async function renderNewsletterContent({
         const caption = node.fields?.caption
           ? `<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#525252;">${escapeHtml(node.fields.caption)}</p>`
           : '';
-        return `<div style="margin:24px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;" />${caption}</div>`;
+        return `<div style="margin:24px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:18px;" />${caption}</div>`;
       },
       blocks: {
         linkBlock: async ({ node, populate }) => {
@@ -151,7 +151,7 @@ export async function renderNewsletterContent({
           const style =
             fields.style === 'link'
               ? 'color:#000000;text-decoration:underline;font-weight:bold;'
-              : 'display:inline-block;background:#b11852;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 20px;';
+              : 'display:inline-block;background:#b11852;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:999px;';
           const target = resolved.newTab
             ? ' target="_blank" rel="noopener noreferrer"'
             : '';
@@ -172,7 +172,7 @@ export async function renderNewsletterContent({
           const caption = fields.caption
             ? `<p style="margin:8px 0 0;font-size:13px;line-height:1.5;color:#525252;">${escapeHtml(fields.caption)}</p>`
             : '';
-          return `<div style="margin:24px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;" />${caption}</div>`;
+          return `<div style="margin:24px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:18px;" />${caption}</div>`;
         },
       },
     }),

@@ -52,7 +52,7 @@ export class NewsletterEmail {
       : '';
     const hero =
       typeof newsletter.image === 'object' && newsletter.image?.url
-        ? `<img src="${escapeHtml(safeUrl(newsletter.image.url, base))}" alt="${escapeHtml(newsletter.image.alt || newsletter.title)}" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;" />`
+        ? `<img src="${escapeHtml(safeUrl(newsletter.image.url, base))}" alt="${escapeHtml(newsletter.image.alt || newsletter.title)}" width="560" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:18px;" />`
         : '';
 
     return new NewsletterEmail({
@@ -88,8 +88,8 @@ export class NewsletterEmail {
 <body style="margin:0;padding:0;background:#f4f4f4;color:#000000;font-family:Arial,Helvetica,sans-serif;">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${excerpt}</div>
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f4f4;"><tr><td align="center" style="padding:24px 12px;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #000000;">
-      <tr><td align="center" style="padding:22px 30px;border-bottom:1px solid #000000;background:#fce6ef;">${emailWordmarkHtml({ brand, href: escapeHtml(base) })}</td></tr>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:640px;background:#ffffff;border:1px solid #000000;border-radius:24px;border-collapse:separate;border-spacing:0;overflow:hidden;">
+      <tr><td align="center" style="padding:22px 30px;border-bottom:1px solid #000000;border-radius:24px 24px 0 0;background:#fce6ef;">${emailWordmarkHtml({ brand, href: escapeHtml(base) })}</td></tr>
       <tr><td style="padding:36px 30px 24px;background:#fce6ef;border-bottom:1px solid #000000;">
         <p style="margin:0 0 14px;color:#b11852;font-family:Courier New,monospace;font-size:12px;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;">The Thread${publishDate ? ` &nbsp; / &nbsp; ${publishDate}` : ''}</p>
         <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:36px;line-height:1.12;font-weight:normal;letter-spacing:-0.03em;color:#000000;">${title}</h1>
@@ -97,9 +97,9 @@ export class NewsletterEmail {
       </td></tr>
       ${hero ? `<tr><td style="padding:30px 30px 0;">${hero}</td></tr>` : ''}
       <tr><td style="padding:32px 30px;color:#262626;font-size:16px;line-height:1.75;">${contentHtml}
-        <p style="margin:32px 0 0;"><a href="${escapeHtml(articleUrl)}" style="display:inline-block;background:#b11852;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:14px 20px;">Read online &rarr;</a></p>
+        <p style="margin:32px 0 0;"><a href="${escapeHtml(articleUrl)}" style="display:inline-block;background:#b11852;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:14px 24px;border-radius:999px;">Read online &rarr;</a></p>
       </td></tr>
-      <tr><td style="padding:24px 30px;border-top:1px solid #000000;background:#f4f4f4;color:#525252;font-size:13px;line-height:1.6;">
+      <tr><td style="padding:24px 30px;border-top:1px solid #000000;border-radius:0 0 24px 24px;background:#f4f4f4;color:#525252;font-size:13px;line-height:1.6;">
         <p style="margin:0 0 8px;color:#000000;font-weight:bold;">${brand}</p>
         <p style="margin:0 0 8px;">${location}</p>
         ${socialHtml}

@@ -9,7 +9,7 @@ import { MediaFigure } from './MediaFigure';
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Reveal className="h-full">
-      <Link className="group block h-full min-w-0 rounded-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`/our-work/${project.slug}`}>
+      <Link className="group block h-full min-w-0 rounded-[1.75rem] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`/our-work/${project.slug}`}>
         <Card className={`${siteCardClass} ${siteCardLiftClass} flex h-full flex-col gap-4 p-4 md:p-5`}>
           <MediaFigure image={project.image} alt={project.title} />
           <p className="font-mono text-xs font-semibold uppercase leading-5 tracking-[0.08em] text-primary-strong">{project.type}</p>
