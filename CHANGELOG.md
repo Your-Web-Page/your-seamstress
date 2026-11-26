@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.26.2] - 2026-11-26
+
 ### Added
 
 - Added optional reference-photo and PDF uploads to the Contact form, with a configurable per-field file limit, ClamAV scanning before storage, and attachments on the shop notification email.
@@ -57,6 +61,7 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.26.1...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.26.2...HEAD
+[2026.11.26.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.2
 [2026.11.26.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.1
 [2026.11.26.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.0
