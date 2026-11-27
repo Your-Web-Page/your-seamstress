@@ -5,6 +5,7 @@ import {
   getCmsServices,
   getCmsSettings,
 } from '@/lib/cms';
+import { normalizeEmailAddress } from '@/lib/email-address';
 import { getBaseUrl } from '@/lib/seo';
 
 const clean = (value: unknown): string =>
@@ -42,7 +43,7 @@ export async function buildLlmsTxt(): Promise<string> {
   const province = clean(settings?.location?.province);
   const country = clean(settings?.location?.country);
   const locationSummary = oneLine(settings?.location?.summary, 320);
-  const email = clean(settings?.email);
+  const email = normalizeEmailAddress(settings?.email);
   const phone = clean(settings?.phone);
 
   const place = [city, province, country].filter(Boolean).join(', ');

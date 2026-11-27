@@ -5,11 +5,13 @@ import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
 import { YelpIcon } from '@/components/YelpIcon';
 import { Button } from '@/components/ui/button';
 import { resolveSocialLinks } from '@/data/company';
+import { normalizeEmailAddress } from '@/lib/email-address';
 import { resolveLink } from '@/lib/links';
 
 interface SiteFooterProps {
   settings: any;
   footer: any;
+  analyticsEnabled: boolean;
 }
 
 const footerLink = 'w-fit text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -22,10 +24,11 @@ const socialIcons = {
   x: X,
 };
 
-export function SiteFooter({ settings, footer }: SiteFooterProps) {
+export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = resolveSocialLinks(settings.social);
   const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
+  const email = normalizeEmailAddress(settings.email);
   const credit = settings.credit;
   const creditLabel = credit?.label?.trim() || 'Made by';
   const creditName = credit?.name?.trim() || 'Your Web Page';
@@ -42,8 +45,8 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
               </span>
             </Link>
             <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
-            <address className="grid gap-1 not-italic font-mono text-label font-medium uppercase leading-5 tracking-[0.1em]">
-              <a className={footerLink} href={`mailto:${settings.email}`}>{settings.email}</a>
+            <address className="grid gap-1 not-italic font-mono text-label font-medium leading-5 tracking-[0.1em]">
+              <a className={footerLink} href={`mailto:${email}`}>{email}</a>
               <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>
             </address>
             {socialLinks.length > 0 ? (
@@ -101,7 +104,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
           <nav aria-label="Site information" className="mb-3 flex flex-wrap gap-x-6 gap-y-2">
             <Link className={`${footerLink} text-copy`} href="/accessibility">Accessibility</Link>
             <Link className={`${footerLink} text-copy`} href="/sitemap">Sitemap</Link>
-            <ConsentSettingsButton className={`${footerLink} text-copy cursor-pointer text-left`} />
+            <ConsentSettingsButton enabled={analyticsEnabled} className={`${footerLink} text-copy cursor-pointer text-left`} />
           </nav>
           <div className="flex flex-wrap justify-between gap-x-7 gap-y-2">
             <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>

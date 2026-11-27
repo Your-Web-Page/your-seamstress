@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getCmsSettings } from '@/lib/cms';
+import { normalizeEmailAddress } from '@/lib/email-address';
 import { AutoLinkText } from './AutoLinkText';
 import { resolveLink, type CmsLink } from '@/lib/links';
 import { Reveal } from './Reveal';
@@ -21,6 +22,7 @@ export async function CtaBand({
   secondaryLink,
 }: CtaBandProps) {
   const settings = await getCmsSettings();
+  const email = normalizeEmailAddress(settings.email);
   const primary = resolveLink(primaryLink) ?? { href: '/contact', label: 'Book an appointment', newTab: false };
   const secondary = resolveLink(secondaryLink);
 
@@ -60,8 +62,8 @@ export async function CtaBand({
                   </Button>
                 ) : null}
               </div>
-              <p className="break-words font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground [overflow-wrap:anywhere]">
-                <AutoLinkText text={`${settings.email} · ${settings.phone}`} linkClassName="underline underline-offset-2" />
+              <p className="break-words font-mono text-label font-medium leading-5 tracking-[0.08em] text-muted-foreground [overflow-wrap:anywhere]">
+                <AutoLinkText text={`${email} · ${settings.phone}`} linkClassName="underline underline-offset-2" />
               </p>
             </Reveal>
           </Card>

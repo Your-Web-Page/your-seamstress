@@ -2,6 +2,7 @@ import type { Service } from '@/lib/cms';
 import type { JsonLdNode } from './types';
 import { resolveSocialLinks } from '@/data/company';
 import { organizationId, websiteId } from './ids';
+import { normalizeEmailAddress } from '../email-address';
 import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo';
 
 function postalAddress(settings: any): JsonLdNode | undefined {
@@ -31,6 +32,7 @@ export function organizationNode(
   const logo = resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) || `${base}/icon.png`;
   const sameAs = resolveSocialLinks(settings?.social).map(({ href }) => href);
   const address = postalAddress(settings);
+  const email = normalizeEmailAddress(settings?.email);
   const areaServed = (settings?.areaServed || [])
     .map((item: { label?: string }) => item?.label)
     .filter(Boolean);
@@ -58,14 +60,14 @@ export function organizationNode(
     ...(settings?.legal?.entity ? { legalName: settings.legal.entity } : {}),
     url: base,
     ...(settings?.meta?.description ? { description: settings.meta.description } : {}),
-    ...(settings?.email ? { email: settings.email } : {}),
+    ...(email ? { email } : {}),
     ...(settings?.schemaTelephone
       ? {
           telephone: settings.schemaTelephone,
           contactPoint: {
             '@type': 'ContactPoint',
             telephone: settings.schemaTelephone,
-            ...(settings?.email ? { email: settings.email } : {}),
+            ...(email ? { email } : {}),
             contactType: 'customer service',
             ...(areaServed.length ? { areaServed } : {}),
             availableLanguage: ['English'],

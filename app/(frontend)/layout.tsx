@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SiteBackground } from '@/components/SiteBackground';
+import { normalizeGaMeasurementId } from '@/lib/analytics';
 import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@/lib/cms';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@/lib/seo';
 import { organizationNode, websiteNode } from '@/lib/schema';
@@ -109,6 +110,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     getCmsServices(),
   ]);
 
+  const googleAnalyticsId = normalizeGaMeasurementId(settings?.analytics?.googleAnalyticsId);
+  const analyticsEnabled = Boolean(googleAnalyticsId);
   const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
 
   return (
@@ -122,9 +125,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}
           </main>
-          <SiteFooter settings={settings} footer={footer} />
-          <ConsentBanner />
-          <GoogleAnalytics />
+          <SiteFooter settings={settings} footer={footer} analyticsEnabled={analyticsEnabled} />
+          <ConsentBanner enabled={analyticsEnabled} />
+          <GoogleAnalytics measurementId={googleAnalyticsId} />
         </ThemeProvider>
       </body>
     </html>

@@ -4,13 +4,12 @@ import { Cookie } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
-import { isAnalyticsConfigured } from '@/lib/analytics';
 import { OPEN_CONSENT_EVENT, readConsent, subscribeConsent, writeConsent } from '@/lib/consent';
 
 const getConsentKey = () => readConsent() ?? 'none';
 const getServerConsentKey = () => '';
 
-export function ConsentBanner() {
+export function ConsentBanner({ enabled }: { enabled: boolean }) {
   const consentKey = useSyncExternalStore(subscribeConsent, getConsentKey, getServerConsentKey);
   // The empty key is only used for the server render. Reading consent and the
   // hydration state together avoids flashing the banner for returning visitors.
@@ -24,7 +23,7 @@ export function ConsentBanner() {
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, openBanner);
   }, []);
 
-  const visible = isAnalyticsConfigured && hydrated && (open || consent === null);
+  const visible = enabled && hydrated && (open || consent === null);
   if (!visible) return null;
 
   const choose = (choice: 'granted' | 'denied') => {

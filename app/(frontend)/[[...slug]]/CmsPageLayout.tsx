@@ -85,6 +85,10 @@ function pageSchemaType(path: string): 'WebPage' | 'CollectionPage' | 'AboutPage
 export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome: boolean; draft: boolean }) {
   const layout = Array.isArray(page.layout) ? page.layout : [];
   const pagePath = isHome ? '/' : `/${page.slug}`;
+  const pageTitle = normalizeThreadCopy(page.title);
+  const pageCrumbs: { label: string; href?: string }[] = isHome
+    ? []
+    : [{ label: 'Home', href: '/' }, { label: pageTitle }];
   /** Home shows a review ask right after the testimonials preview, or at the end when
    * the page has no testimonials section. Kept out of the CMS layout so the band
    * follows the reviews it belongs to, and original indexes keep the band colours stable. */
@@ -128,16 +132,14 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
   const schemaNodes = [
     webPageNode({
       path: pagePath,
-      title: normalizeThreadCopy(page.title),
+      title: pageTitle,
       description,
       type: pageSchemaType(pagePath),
       breadcrumb: !isHome,
       mainEntity: isFaqPage && faqItems.length ? faqQuestions(faqItems) : undefined,
       dateModified: typeof page.updatedAt === 'string' ? page.updatedAt : undefined,
     }),
-    ...(isHome
-      ? []
-      : [breadcrumbNode([{ label: 'Home', href: '/' }, { label: normalizeThreadCopy(page.title) }], pagePath)]),
+    ...(isHome ? [] : [breadcrumbNode(pageCrumbs, pagePath)]),
     ...(collectionItems.length
       ? [itemListNode({ name: normalizeThreadCopy(page.title), items: collectionItems, path: pagePath })]
       : []),
@@ -191,6 +193,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                 title={block.title}
                 highlight={block.highlight}
                 lead={block.lead}
+                breadcrumbs={isHome ? undefined : pageCrumbs}
                 facts={block.facts}
                 actions={
                   primary || secondary ? (

@@ -281,7 +281,16 @@ export interface Page {
   id: string;
   title: string;
   slug: string;
-  layout: (HeroBlock | ContentBlock | CtaBlock | CardGridBlock | TestimonialsBlock | FormBlock | LegalBlock)[];
+  layout: (
+    | HeroBlock
+    | ContentBlock
+    | CtaBlock
+    | CardGridBlock
+    | TestimonialsBlock
+    | FormBlock
+    | AccessibilityBlock
+    | LegalBlock
+  )[];
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -1082,6 +1091,40 @@ export interface Date {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccessibilityBlock".
+ */
+export interface AccessibilityBlock {
+  commitmentLabel?: string | null;
+  commitmentHeading?: string | null;
+  commitment?: LexicalRichText<LexicalNodes_524512AC> | null;
+  featuresLabel?: string | null;
+  featuresHeading?: string | null;
+  features?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  limitationsLabel?: string | null;
+  limitationsHeading?: string | null;
+  limitations?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  feedbackLabel?: string | null;
+  feedbackHeading?: string | null;
+  feedback?: string | null;
+  reviewedLabel?: string | null;
+  reviewedDate?: string | null;
+  reviewedNote?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'accessibility';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LegalBlock".
  */
 export interface LegalBlock {
@@ -1652,6 +1695,7 @@ export interface PagesSelect<T extends boolean = true> {
         cardGrid?: T | CardGridBlockSelect<T>;
         testimonials?: T | TestimonialsBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
+        accessibility?: T | AccessibilityBlockSelect<T>;
         legal?: T | LegalBlockSelect<T>;
       };
   meta?:
@@ -1794,6 +1838,39 @@ export interface FormBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   description?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AccessibilityBlock_select".
+ */
+export interface AccessibilityBlockSelect<T extends boolean = true> {
+  commitmentLabel?: T;
+  commitmentHeading?: T;
+  commitment?: T;
+  featuresLabel?: T;
+  featuresHeading?: T;
+  features?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  limitationsLabel?: T;
+  limitationsHeading?: T;
+  limitations?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  feedbackLabel?: T;
+  feedbackHeading?: T;
+  feedback?: T;
+  reviewedLabel?: T;
+  reviewedDate?: T;
+  reviewedNote?: T;
   id?: T;
   blockName?: T;
 }
@@ -2605,10 +2682,22 @@ export interface Setting {
   social?: {
     facebook?: string | null;
     instagram?: string | null;
+    /**
+     * Shown as the Yelp icon in the footer and the review band on the home page.
+     */
     yelp?: string | null;
     linkedin?: string | null;
     github?: string | null;
     x?: string | null;
+  };
+  /**
+   * Optional analytics settings. Leave the measurement ID blank to disable Google Analytics and the consent banner.
+   */
+  analytics?: {
+    /**
+     * GA4 measurement ID, for example G-XXXXXXXXXX. Analytics only loads after a visitor accepts the consent banner.
+     */
+    googleAnalyticsId?: string | null;
   };
   meta?: {
     title?: string | null;
@@ -2853,6 +2942,11 @@ export interface SettingsSelect<T extends boolean = true> {
         linkedin?: T;
         github?: T;
         x?: T;
+      };
+  analytics?:
+    | T
+    | {
+        googleAnalyticsId?: T;
       };
   meta?:
     | T

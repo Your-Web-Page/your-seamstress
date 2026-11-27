@@ -9,6 +9,8 @@ import { buildPageMetadata } from '@/lib/seo';
 
 export const revalidate = false;
 
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Threads' }];
+
 async function getThreadListingPage() {
   return (await getCmsPage('threads')) ?? (await getCmsPage('newsletters'));
 }
@@ -61,7 +63,7 @@ export default async function ThreadsPage() {
       <JsonLd
         nodes={[
           webPageNode({ path: '/threads', title, description, type: 'CollectionPage', breadcrumb: true }),
-          breadcrumbNode([{ label: 'Home', href: '/' }, { label: 'Threads' }], '/threads'),
+          breadcrumbNode(crumbs, '/threads'),
           itemListNode({
             name: `${settings?.brand || 'Your Seamstress'} | Threads`,
             items: threads.map((entry) => ({ title: entry.title, slug: entry.slug, date: entry.isoDate })),
@@ -69,7 +71,12 @@ export default async function ThreadsPage() {
           }),
         ]}
       />
-      <PageHeader label={normalizeThreadCopy(hero?.eyebrow) || 'Threads'} title={title} lead={normalizeThreadCopy(hero?.lead) || 'Read the latest from Threads and get each issue by email.'} />
+      <PageHeader
+        breadcrumbs={crumbs}
+        label={normalizeThreadCopy(hero?.eyebrow) || 'Threads'}
+        title={title}
+        lead={normalizeThreadCopy(hero?.lead) || 'Read the latest from Threads and get each issue by email.'}
+      />
       <section className="theme-band-deep border-b border-border py-8 md:py-16">
         <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11">
           <ThreadForm />

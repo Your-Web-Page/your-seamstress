@@ -2,7 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect, useSyncExternalStore } from 'react';
-import { GA_MEASUREMENT_ID } from '@/lib/analytics';
+import { normalizeGaMeasurementId } from '@/lib/analytics';
 import { readConsent, subscribeConsent } from '@/lib/consent';
 
 type GAWindow = Window & {
@@ -12,31 +12,32 @@ type GAWindow = Window & {
 
 const getServerConsent = () => null;
 
-export function GoogleAnalytics() {
+export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
   const consent = useSyncExternalStore(subscribeConsent, readConsent, getServerConsent);
+  const gaId = normalizeGaMeasurementId(measurementId);
 
   useEffect(() => {
-    if (!GA_MEASUREMENT_ID) return;
+    if (!gaId) return;
 
     const granted = consent === 'granted';
     const gaWindow = window as unknown as GAWindow;
-    gaWindow[`ga-disable-${GA_MEASUREMENT_ID}`] = !granted;
+    gaWindow[`ga-disable-${gaId}`] = !granted;
     gaWindow.gtag?.('consent', 'update', {
       analytics_storage: granted ? 'granted' : 'denied',
     });
-  }, [consent]);
+  }, [consent, gaId]);
 
-  if (!GA_MEASUREMENT_ID || consent !== 'granted') return null;
+  if (!gaId || consent !== 'granted') return null;
 
   return (
     <>
       <Script
         id="google-analytics-src"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
         strategy="afterInteractive"
       />
       <Script id="google-analytics-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});gtag('consent','update',{analytics_storage:'granted'});gtag('js',new Date());gtag('config',${JSON.stringify(GA_MEASUREMENT_ID)},{anonymize_ip:true});`}
+        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});gtag('consent','update',{analytics_storage:'granted'});gtag('js',new Date());gtag('config',${JSON.stringify(gaId)},{anonymize_ip:true});`}
       </Script>
     </>
   );

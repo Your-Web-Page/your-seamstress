@@ -1,8 +1,7 @@
-const rawMeasurementId = (process.env.NEXT_PUBLIC_GA_ID ?? '').trim();
+/** Accepts only a GA4 measurement ID; returns an empty string when unset or invalid. */
+export function normalizeGaMeasurementId(value: unknown): string {
+  if (typeof value !== 'string') return '';
 
-/** Only a GA4 measurement ID is accepted; anything else is treated as unset. */
-export const GA_MEASUREMENT_ID = /^G-[A-Z0-9]{4,}$/i.test(rawMeasurementId)
-  ? rawMeasurementId.toUpperCase()
-  : '';
-
-export const isAnalyticsConfigured = GA_MEASUREMENT_ID.length > 0;
+  const raw = value.trim();
+  return /^G-[A-Z0-9]{4,}$/i.test(raw) ? raw.toUpperCase() : '';
+}

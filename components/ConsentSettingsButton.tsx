@@ -1,10 +1,9 @@
 'use client';
 
-import { isAnalyticsConfigured } from '@/lib/analytics';
 import { OPEN_CONSENT_EVENT } from '@/lib/consent';
 
-export function ConsentSettingsButton({ className }: { className?: string }) {
-  if (!isAnalyticsConfigured) return null;
+export function ConsentSettingsButton({ className, enabled }: { className?: string; enabled: boolean }) {
+  if (!enabled) return null;
 
   return (
     <button

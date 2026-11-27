@@ -1,6 +1,7 @@
 import type { Payload } from 'payload';
 import type { Newsletter } from '@/payload-types';
 import { NewsletterEmail } from './NewsletterEmail';
+import { normalizeEmailAddress } from '@/lib/email-address';
 
 export interface NewsletterDelivery {
   failed: number;
@@ -20,7 +21,7 @@ export class NewsletterMailer {
       overrideAccess: false,
     });
     // Replies go to the site's contact address.
-    const replyTo = String(settings.email || process.env.EMAIL_TO || '').trim();
+    const replyTo = normalizeEmailAddress(settings.email || process.env.EMAIL_TO || '');
     const email = await NewsletterEmail.create({
       base: this.base,
       newsletter,

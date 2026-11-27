@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload';
 import { COMPANY } from '../../data/company';
+import { normalizeGaMeasurementId } from '../../lib/analytics';
 import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 
@@ -86,6 +87,29 @@ export const Settings: GlobalConfig = {
         { name: 'linkedin', type: 'text' },
         { name: 'github', type: 'text' },
         { name: 'x', type: 'text' },
+      ],
+    },
+    {
+      name: 'analytics',
+      type: 'group',
+      label: 'Analytics',
+      admin: {
+        description: 'Optional analytics settings. Leave the measurement ID blank to disable Google Analytics and the consent banner.',
+      },
+      fields: [
+        {
+          name: 'googleAnalyticsId',
+          type: 'text',
+          label: 'Google Analytics measurement ID',
+          admin: {
+            description:
+              'GA4 measurement ID, for example G-XXXXXXXXXX. Analytics only loads after a visitor accepts the consent banner.',
+          },
+          validate: (value: unknown) =>
+            !value || normalizeGaMeasurementId(value)
+              ? true
+              : 'Enter a GA4 measurement ID like G-XXXXXXXXXX.',
+        },
       ],
     },
     {

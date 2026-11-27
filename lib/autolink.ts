@@ -39,7 +39,8 @@ export function autoLinkSegments(text: string): AutoLinkSegment[] {
     }
 
     if (match[1]) {
-      segments.push({ type: 'email', value, href: `mailto:${value}` });
+      const email = value.toLowerCase();
+      segments.push({ type: 'email', value: email, href: `mailto:${email}` });
     } else {
       segments.push({ type: 'phone', value, href: telHref(value) });
     }
