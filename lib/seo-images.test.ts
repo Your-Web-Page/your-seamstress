@@ -117,6 +117,7 @@ test('article author and publisher use valid social profiles from Settings', () 
     const author = article.author as Record<string, unknown>;
     const publisher = article.publisher as Record<string, unknown>;
     const expectedSocialUrls = [
+      'https://www.yelp.ca/biz/your-seamstress-charlottetown?osq=Your+Seamstress',
       'https://www.linkedin.com/company/example',
       'https://github.com/example',
     ];

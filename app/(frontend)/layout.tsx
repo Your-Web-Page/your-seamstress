@@ -10,6 +10,8 @@ import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl
 import { organizationNode, websiteNode } from '@/lib/schema';
 import { JsonLd } from '@/components/JsonLd';
 import { AdminBarGate } from '@/components/AdminBarGate';
+import { ConsentBanner } from '@/components/ConsentBanner';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import './globals.css';
 
 const archivo = Archivo({
@@ -121,6 +123,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <ScrollReset />{children}
           </main>
           <SiteFooter settings={settings} footer={footer} />
+          <ConsentBanner />
+          <GoogleAnalytics />
         </ThemeProvider>
       </body>
     </html>

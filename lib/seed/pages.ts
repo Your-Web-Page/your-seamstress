@@ -1,4 +1,5 @@
 import type { Payload } from 'payload';
+import { ACCESSIBILITY_PAGE } from '@/data/accessibility';
 import { COMPANY } from '@/data/company';
 import {
   HOME_PROCESS_STEPS,
@@ -122,6 +123,26 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
     ] },
   { slug: 'privacy', title: 'Privacy Policy', meta: { title: 'Privacy Policy | Your Seamstress in Charlottetown, PEI', description: 'Learn how Your Seamstress collects, uses and protects personal information when you visit the website, book a fitting or place an order.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled at Your Seamstress.' }, { blockType: 'legal', sections: PRIVACY_SECTIONS.map((section) => ({ heading: section.heading, paragraphs: (section.paragraphs || []).map((text) => ({ text })), bullets: (section.bullets || []).map((text) => ({ text })) })) }] },
   { slug: 'terms', title: 'Terms of Service', meta: { title: 'Terms of Service | Your Seamstress Tailoring in PEI', description: 'Read the terms for using the Your Seamstress website and shop services, including quotes, appointments, payment and cancellations.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and our services.' }, { blockType: 'legal', sections: TERMS_SECTIONS.map((section) => ({ heading: section.heading, paragraphs: (section.paragraphs || []).map((text) => ({ text })), bullets: (section.bullets || []).map((text) => ({ text })) })) }] },
+  { slug: 'accessibility', title: 'Accessibility', meta: { title: ACCESSIBILITY_PAGE.metaTitle, description: ACCESSIBILITY_PAGE.metaDescription }, layout: [
+      { blockType: 'hero', eyebrow: 'Accessibility', title: 'A website everyone can use.', lead: ACCESSIBILITY_PAGE.lead },
+      { blockType: 'accessibility',
+        commitmentLabel: ACCESSIBILITY_PAGE.commitment.label,
+        commitmentHeading: ACCESSIBILITY_PAGE.commitment.heading,
+        commitment: sectionsToLexical([{ paragraphs: [...ACCESSIBILITY_PAGE.commitment.paragraphs] }]),
+        featuresLabel: ACCESSIBILITY_PAGE.features.label,
+        featuresHeading: ACCESSIBILITY_PAGE.features.heading,
+        features: ACCESSIBILITY_PAGE.features.items.map((text) => ({ text })),
+        limitationsLabel: ACCESSIBILITY_PAGE.limitations.label,
+        limitationsHeading: ACCESSIBILITY_PAGE.limitations.heading,
+        limitations: ACCESSIBILITY_PAGE.limitations.items.map((text) => ({ text })),
+        feedbackLabel: ACCESSIBILITY_PAGE.feedback.label,
+        feedbackHeading: ACCESSIBILITY_PAGE.feedback.heading,
+        feedback: ACCESSIBILITY_PAGE.feedback.body,
+        reviewedLabel: ACCESSIBILITY_PAGE.reviewed.label,
+        reviewedDate: ACCESSIBILITY_PAGE.reviewed.date,
+        reviewedNote: ACCESSIBILITY_PAGE.reviewed.note,
+      },
+    ] },
   ];
 
 export const PAGE_COUNT = PAGE_BLUEPRINTS.length;

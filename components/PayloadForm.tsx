@@ -90,7 +90,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
             <CardTitle className="break-words [overflow-wrap:anywhere]">
               Thank you
             </CardTitle>
-            <CardDescription>
+            <CardDescription className="text-base leading-relaxed">
               We aim to reply within one business day.
             </CardDescription>
           </CardHeader>

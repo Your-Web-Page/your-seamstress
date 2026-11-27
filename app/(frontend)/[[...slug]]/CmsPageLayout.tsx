@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { AccessibilityStatement } from '@/components/AccessibilityStatement';
 import { AutoLinkText } from '@/components/AutoLinkText';
 import { LexicalContent } from '@/components/LexicalContent';
 import { ContactMap } from '@/components/ContactMap';
@@ -211,6 +212,8 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                 </div>
               </section>
             );
+          case 'accessibility':
+            return <AccessibilityStatement key={block.id || index} block={block} />;
           case 'cta':
             return (
               <CtaBand

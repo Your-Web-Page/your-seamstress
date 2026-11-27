@@ -175,6 +175,8 @@ export const STATIC_ROUTES = [
   '/contact',
   '/privacy',
   '/terms',
+  '/accessibility',
+  '/sitemap',
 ] as const;
 
 export interface SitemapItem {

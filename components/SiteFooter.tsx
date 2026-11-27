@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
 import { YelpIcon } from '@/components/YelpIcon';
 import { Button } from '@/components/ui/button';
 import { resolveSocialLinks } from '@/data/company';
@@ -96,21 +97,28 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap justify-between gap-x-7 gap-y-2 border-t border-border/60 pt-6 font-mono text-label font-medium leading-relaxed tracking-[0.04em] text-muted-foreground">
-          <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
-          <p>{settings.legal?.tradeNameStatement}</p>
-          <p>{settings.location?.summary}</p>
-          <p>
-            {creditLabel}{' '}
-            <a
-              className="underline decoration-border underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current"
-              href={creditUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {creditName}
-            </a>
-          </p>
+        <div className="mt-6 border-t border-border/60 pt-6 font-mono text-label font-medium leading-relaxed tracking-[0.04em] text-muted-foreground">
+          <nav aria-label="Site information" className="mb-3 flex flex-wrap gap-x-6 gap-y-2">
+            <Link className={`${footerLink} text-copy`} href="/accessibility">Accessibility</Link>
+            <Link className={`${footerLink} text-copy`} href="/sitemap">Sitemap</Link>
+            <ConsentSettingsButton className={`${footerLink} text-copy cursor-pointer text-left`} />
+          </nav>
+          <div className="flex flex-wrap justify-between gap-x-7 gap-y-2">
+            <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
+            <p>{settings.legal?.tradeNameStatement}</p>
+            <p>{settings.location?.summary}</p>
+            <p>
+              {creditLabel}{' '}
+              <a
+                className="underline decoration-border underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current"
+                href={creditUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {creditName}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

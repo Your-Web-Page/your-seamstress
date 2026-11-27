@@ -19,7 +19,6 @@
 @source not "../../components/ui/context-menu.tsx";
 @source not "../../components/ui/direction.tsx";
 @source not "../../components/ui/drawer.tsx";
-@source not "../../components/ui/dropdown-menu.tsx";
 @source not "../../components/ui/hover-card.tsx";
 @source not "../../components/ui/input-otp.tsx";
 @source not "../../components/ui/item.tsx";
@@ -146,10 +145,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  /* One small-text floor across the site: 13px labels, 15px supporting copy. */
-  --text-label: 0.8125rem;
+  /* One readable small-text floor across the site: 14px labels, 16px copy. */
+  --text-label: 0.875rem;
   --text-label--line-height: 1.45;
-  --text-copy: 0.9375rem;
+  --text-copy: 1rem;
   --text-copy--line-height: 1.65;
 }
 
@@ -644,7 +643,7 @@ a.group:hover > [data-slot="card"] {
 [data-slot="badge"] {
   height: 1.5rem;
   padding-inline: 0.625rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 [data-slot="tabs-list"][data-variant="line"] {
@@ -664,7 +663,7 @@ a.group:hover > [data-slot="card"] {
 [data-slot="field-label"],
 [data-slot="label"] {
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;

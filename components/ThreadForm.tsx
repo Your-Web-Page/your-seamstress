@@ -34,7 +34,7 @@ export function ThreadForm() {
       <form onSubmit={subscribe}>
         <CardContent className="p-6 sm:p-8">
           <CardTitle>Subscribe to Threads</CardTitle>
-          <CardDescription className="mt-2">
+          <CardDescription className="mt-2 text-base leading-relaxed">
             Get each new issue in your inbox. Unsubscribe at any time.
           </CardDescription>
           <FieldGroup className="mt-5">

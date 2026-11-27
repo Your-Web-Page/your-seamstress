@@ -82,5 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
+  add('/sitemap', undefined, 'monthly', 0.3);
+
   return entries;
 }

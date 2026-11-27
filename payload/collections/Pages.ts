@@ -116,6 +116,27 @@ export const Pages: CollectionConfig = {
           ],
         },
         {
+          slug: 'accessibility',
+          interfaceName: 'AccessibilityBlock',
+          fields: [
+            { name: 'commitmentLabel', type: 'text', defaultValue: 'Our commitment' },
+            { name: 'commitmentHeading', type: 'text' },
+            { name: 'commitment', type: 'richText', editor: lexicalEditor() },
+            { name: 'featuresLabel', type: 'text', defaultValue: 'What is in place' },
+            { name: 'featuresHeading', type: 'text' },
+            { name: 'features', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
+            { name: 'limitationsLabel', type: 'text', defaultValue: 'Known limitations' },
+            { name: 'limitationsHeading', type: 'text' },
+            { name: 'limitations', type: 'array', fields: [{ name: 'text', type: 'textarea', required: true }] },
+            { name: 'feedbackLabel', type: 'text', defaultValue: 'Feedback' },
+            { name: 'feedbackHeading', type: 'text' },
+            { name: 'feedback', type: 'textarea' },
+            { name: 'reviewedLabel', type: 'text', defaultValue: 'Last reviewed' },
+            { name: 'reviewedDate', type: 'text' },
+            { name: 'reviewedNote', type: 'textarea' },
+          ],
+        },
+        {
           slug: 'legal',
           interfaceName: 'LegalBlock',
           fields: [

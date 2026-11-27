@@ -47,6 +47,9 @@ export const COMPANY = {
   },
   hours: '9 AM to 8 PM daily, by appointment only',
   mapAddress: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5',
+  reviews: {
+    google: 'https://search.google.com/local/writereview?placeid=ChIJr-8giIq3X0sRb1vM3GBkm0k',
+  },
   location: {
     streetNumber: '44',
     streetAddress: 'Beach Grove Rd #3',
@@ -75,7 +78,7 @@ export const COMPANY = {
   social: {
     facebook: 'https://www.facebook.com/people/Your-Seamstress/61575495053065',
     instagram: 'https://www.instagram.com/your.seamstress/',
-    yelp: 'https://www.yelp.ca/search?find_desc=Your+Seamstress&find_loc=Charlottetown%2C+PE',
+    yelp: 'https://www.yelp.ca/biz/your-seamstress-charlottetown?osq=Your+Seamstress',
     linkedin: '',
     github: '',
     x: '',
