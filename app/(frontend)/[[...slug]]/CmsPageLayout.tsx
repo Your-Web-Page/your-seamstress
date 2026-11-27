@@ -158,8 +158,8 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                     <circle cx="1178" cy="226" r="166" opacity="0.35" stroke="currentColor" strokeDasharray="8 8" strokeWidth="1" />
                   </svg>
                   <div className="relative mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-11 lg:py-16">
-                    <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-border/70 px-5 py-10 text-center sm:rounded-[2.75rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-                      <div className="pointer-events-none absolute inset-2 rounded-[1.5rem] border border-dashed border-primary/25 sm:rounded-[2.25rem]" aria-hidden="true" />
+                    <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden border border-border/70 px-5 py-10 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+                      <div className="home-hero-panel-inset pointer-events-none absolute inset-2 border border-dashed border-primary/25" aria-hidden="true" />
                       <div className="relative">
                         {block.eyebrow ? <p className="font-mono text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(block.eyebrow)}</p> : null}
                         <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>

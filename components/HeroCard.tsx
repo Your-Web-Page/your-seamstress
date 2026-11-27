@@ -7,7 +7,7 @@
 export function HeroCard({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`@container w-full min-w-0 overflow-hidden rounded-[2rem] border border-border bg-background/95 backdrop-blur-md ${className}`.trim()}
+      className={`@container w-full min-w-0 overflow-hidden rounded-3xl border border-border bg-background/95 backdrop-blur-md ${className}`.trim()}
     >
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-[clamp(0.35rem,1.4cqw,0.75rem)] bg-foreground px-[clamp(0.6rem,2.4cqw,1rem)] py-[clamp(0.45rem,1.6cqw,0.75rem)] text-background">
         <div className="flex items-center gap-[clamp(0.2rem,0.8cqw,0.375rem)]" aria-hidden="true">
@@ -40,7 +40,7 @@ export function HeroCard({ className = '' }: { className?: string }) {
           </div>
         </div>
 
-        <div className="relative aspect-[16/10] min-h-0 overflow-hidden rounded-[1.5rem] border border-border bg-gradient-to-br from-accent via-secondary to-primary/20 @min-[26rem]:aspect-auto @min-[26rem]:min-h-[clamp(8.5rem,38cqw,15rem)]">
+        <div className="relative aspect-[16/10] min-h-0 overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-accent via-secondary to-primary/20 @min-[26rem]:aspect-auto @min-[26rem]:min-h-[clamp(8.5rem,38cqw,15rem)]">
           <div
             className="absolute right-0 top-0 h-full w-[55%] border-l border-primary/20 bg-primary/5 [background-image:linear-gradient(90deg,transparent_49%,var(--border)_50%,transparent_51%),linear-gradient(transparent_49%,var(--border)_50%,transparent_51%)] [background-size:22px_22px]"
             aria-hidden="true"

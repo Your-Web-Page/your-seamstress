@@ -38,7 +38,7 @@ export function SiteHeader({ settings, navigation }: SiteHeaderProps) {
         Skip to content
       </a>
       <header className="sticky top-0 z-50 w-full px-2 py-2 sm:px-4 sm:py-3" id="top">
-        <div className="theme-site-header relative mx-auto w-full max-w-[1360px] rounded-[1.75rem] border border-border/80 bg-background/90 text-foreground shadow-[0_18px_55px_-32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors sm:rounded-[2rem]">
+        <div className="theme-site-header relative mx-auto w-full max-w-[1360px] rounded-2xl border border-border/80 bg-background/90 text-foreground shadow-[0_18px_55px_-32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors sm:rounded-3xl">
         <div className="mx-auto flex min-h-16 w-full max-w-[1360px] items-center justify-between gap-2 px-4 sm:min-h-[82px] sm:px-6 lg:gap-4 lg:px-8">
           <Link
             className="group flex min-w-0 shrink-0 items-center no-underline"
