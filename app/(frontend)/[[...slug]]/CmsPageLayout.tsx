@@ -341,6 +341,6 @@ async function FormBlock({ block, tone }: { block: any; tone: string }) {
   const form = typeof block.form === 'object' ? block.form : null;
   if (!form) return null;
   return (
-    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}><div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]"><Card className="h-full gap-0 overflow-hidden py-0"><PageHeader label={block.eyebrow || 'Form'} title={block.heading || form.title} lead={richTextToText(block.description)} className="h-full border-0 bg-transparent !py-6 md:!py-8" /></Card><PayloadForm form={form} /></div></div></section>
+    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}><div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]"><Card className="h-full gap-0 overflow-hidden py-0"><PageHeader label={block.eyebrow || 'Form'} title={block.heading || form.title} lead={richTextToText(block.description)} className="h-full bg-transparent !py-6 md:!py-8" /></Card><PayloadForm form={form} /></div></div></section>
   );
 }

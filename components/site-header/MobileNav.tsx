@@ -148,7 +148,7 @@ export function MobileNav({
                 <div className="mt-auto grid gap-2 border-t border-border/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                   <Button asChild>
                     <Link href="/contact" onClick={() => onNavigate()}>
-                      Contact
+                      Book now
                     </Link>
                   </Button>
                 </div>

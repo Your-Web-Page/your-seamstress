@@ -380,7 +380,7 @@ main > section:last-of-type {
 .contact-map-canvas .maplibregl-ctrl-group {
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--card);
   box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.8);
 }
@@ -406,7 +406,7 @@ main > section:last-of-type {
 
 .contact-map-canvas .maplibregl-ctrl-attrib.maplibregl-compact {
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: color-mix(in srgb, var(--background) 88%, transparent);
 }
 
@@ -435,7 +435,7 @@ main > section:last-of-type {
 
 [data-slot="button"] {
   gap: 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-weight: 600;
   transition:
     color 180ms ease,
@@ -534,14 +534,14 @@ main > section:last-of-type {
   height: auto;
   justify-content: flex-start;
   padding: 0.75rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   text-align: left;
   white-space: normal;
 }
 
 [data-slot="input"] {
   height: 2.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--card);
   padding-inline: 1rem;
   color: var(--foreground);
@@ -566,7 +566,7 @@ main > section:last-of-type {
 [data-slot="select-trigger"] {
   width: 100%;
   height: 2.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--card);
   padding: 0.5rem 1rem;
   font-size: 1rem;
@@ -601,6 +601,10 @@ main > section:last-of-type {
 [data-slot="card"] {
   border-radius: calc(var(--radius) * 1.75);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 22%, transparent);
+}
+
+[data-slot="card"] .theme-page-header {
+  border-bottom-width: 0;
 }
 
 a.group:hover > [data-slot="card"] {
@@ -693,7 +697,7 @@ a.group:hover > [data-slot="card"] {
 
 [data-slot="navigation-menu-trigger"],
 [data-slot="navigation-menu-link"] {
-  border-radius: 999px;
+  border-radius: var(--radius);
 }
 
 [data-slot="navigation-menu-content"] {
@@ -709,7 +713,7 @@ a.group:hover > [data-slot="card"] {
   align-items: center;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius);
   padding-inline: 0.625rem;
   color: var(--muted-foreground);
   font-family: var(--mono);
@@ -772,7 +776,7 @@ a.group:hover > [data-slot="card"] {
   display: flex;
   min-height: 2.75rem;
   margin-top: 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
