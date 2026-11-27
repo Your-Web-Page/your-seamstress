@@ -170,7 +170,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                           {primary ? <Button asChild size="lg"><Link href={primary.href} target={primary.newTab ? '_blank' : undefined} rel={primary.newTab ? 'noopener noreferrer' : undefined}>{primary.label}<ArrowRight size={15} aria-hidden="true" /></Link></Button> : null}
                           {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
                         </div>
-                        <p className="mt-7 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-semibold leading-tight text-foreground">{COMPANY.hours}</p>
+                        <p className="mt-7 font-heading text-[clamp(0.95rem,1.5vw,1.2rem)] font-semibold leading-tight text-foreground">{COMPANY.hours}</p>
                       </div>
                     </div>
                     <FactStrip facts={block.facts} className="mt-8" />
