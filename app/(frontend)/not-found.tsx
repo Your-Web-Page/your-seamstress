@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui/button';
-import { Card, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardDescription } from '@/components/ui/card';
 import { Reveal } from '@/components/Reveal';
 
 export const metadata: Metadata = {
@@ -14,18 +14,20 @@ export default function NotFound() {
     <section className="border-b border-border/50 bg-muted/10">
       <div className="mx-auto w-full max-w-[1360px] px-4 py-[clamp(40px,7vw,96px)] sm:px-6 lg:px-11">
         <Reveal>
-          <Card className="mx-auto flex w-full max-w-3xl flex-col items-start gap-5 rounded-[1.75rem] border border-border bg-card p-6 text-card-foreground sm:p-10">
-            <p className="m-0 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em] text-primary-strong">Error 404</p>
-            <h1 className="m-0 font-heading text-[clamp(5rem,22vw,10rem)] font-medium leading-[0.9] tracking-tight">404</h1>
-            <CardDescription className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">We could not find that page. It may have moved, or the address may be mistyped.</CardDescription>
-            <div className="mt-2 flex flex-wrap gap-3">
-              <Button asChild>
-                <Link href="/">Back to home</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="/contact">Contact us</Link>
-              </Button>
-            </div>
+          <Card className="mx-auto w-full max-w-3xl">
+            <CardContent className="flex flex-col items-start gap-5 sm:p-10">
+              <p className="m-0 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em] text-primary-strong">Error 404</p>
+              <h1 className="m-0 font-heading text-[clamp(5rem,22vw,10rem)] font-medium leading-[0.9] tracking-tight">404</h1>
+              <CardDescription className="max-w-[62ch]">We could not find that page. It may have moved, or the address may be mistyped.</CardDescription>
+              <div className="mt-2 flex flex-wrap gap-3">
+                <Button asChild>
+                  <Link href="/">Back to home</Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href="/contact">Contact us</Link>
+                </Button>
+              </div>
+            </CardContent>
           </Card>
         </Reveal>
       </div>

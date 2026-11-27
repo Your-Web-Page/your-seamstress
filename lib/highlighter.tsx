@@ -95,7 +95,7 @@ export async function loadHighlighter(language: string) {
       // gets the same colors whether it arrives in one piece or streams.
       const tokens =
         lang === "ansi"
-          ? code.split("").flatMap((line) => tokenize(line))
+          ? code.split("\n").flatMap((line) => tokenize(line))
           : tokenize(code)
 
       return {

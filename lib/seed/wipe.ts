@@ -9,7 +9,8 @@ type SeedableCollection =
   | 'newsletter'
   | 'newsletter-categories'
   | 'faqs'
-  | 'testimonials';
+  | 'testimonials'
+  | 'testimonial-sources';
 
 const SEEDED_COLLECTIONS: SeedableCollection[] = [
   'form-submissions',
@@ -20,6 +21,7 @@ const SEEDED_COLLECTIONS: SeedableCollection[] = [
   'newsletter-categories',
   'faqs',
   'testimonials',
+  'testimonial-sources',
   'forms',
 ];
 

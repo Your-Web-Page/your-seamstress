@@ -1,5 +1,5 @@
+import { Card } from '@/components/ui/card';
 import { HeroCard } from './HeroCard';
-import { siteCardClass } from './siteStyles';
 
 /**
  * Static composition; this stays a server component and never repaints after
@@ -18,12 +18,12 @@ export function HeroScene({ className = '' }: { className?: string }) {
           className="pointer-events-none absolute -z-10 inset-x-3 inset-y-4 rounded-[1.75rem] border border-primary/15 bg-accent/40 sm:[transform:translateZ(-42px)_rotateY(7deg)_rotateX(-3deg)]"
           aria-hidden="true"
         />
-        <div
-          className={`relative z-10 ${siteCardClass} p-2 sm:p-3`}
+        <Card
+          className="relative z-10 gap-0 p-2 sm:p-3"
           style={{ transformStyle: 'preserve-3d' }}
         >
           <HeroCard />
-        </div>
+        </Card>
       </div>
     </div>
   );

@@ -2,6 +2,12 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  Pagination as PaginationRoot,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+} from '@/components/ui/pagination';
 
 type PageEntry = number | 'ellipsis';
 
@@ -53,60 +59,61 @@ export function Pagination({
   const itemsLabel = totalItems === 1 ? itemLabel : `${itemLabel}s`;
 
   return (
-    <nav
+    <PaginationRoot
       aria-label={label}
-      className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5"
+      className="mt-10 flex-wrap items-center justify-between gap-4 border-t border-border pt-5"
     >
       <p className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
         Showing {pageStart + 1} to {pageEnd} of {totalItems} {itemsLabel}
       </p>
-      <div className="flex items-center gap-1">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => onPageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-          aria-label="Previous page"
-        >
-          <ChevronLeft className="size-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Previous</span>
-        </Button>
+      <PaginationContent className="flex flex-wrap items-center gap-1">
+        <PaginationItem>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => onPageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            aria-label="Previous page"
+          >
+            <ChevronLeft className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Previous</span>
+          </Button>
+        </PaginationItem>
         {pageEntries.map((entry, index) =>
           entry === 'ellipsis' ? (
-            <span
-              key={`ellipsis-${index}`}
-              className="px-2 font-mono text-xs text-muted-foreground"
-              aria-hidden="true"
-            >
-              …
-            </span>
+            <PaginationItem key={`ellipsis-${index}`}>
+              <PaginationEllipsis />
+            </PaginationItem>
           ) : (
-            <Button
-              key={entry}
-              type="button"
-              variant={entry === currentPage ? 'default' : 'ghost'}
-              size="sm"
-              aria-current={entry === currentPage ? 'page' : undefined}
-              aria-label={`Go to page ${entry}`}
-              onClick={() => onPageChange(entry)}
-            >
-              {entry}
-            </Button>
+            <PaginationItem key={entry}>
+              <Button
+                type="button"
+                variant={entry === currentPage ? 'default' : 'ghost'}
+                size="sm"
+                aria-current={entry === currentPage ? 'page' : undefined}
+                aria-label={`Go to page ${entry}`}
+                onClick={() => onPageChange(entry)}
+              >
+                {entry}
+              </Button>
+            </PaginationItem>
           ),
         )}
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={currentPage === pageCount}
-          aria-label="Next page"
-        >
-          <span className="hidden sm:inline">Next</span>
-          <ChevronRight className="size-4" aria-hidden="true" />
-        </Button>
-      </div>
-    </nav>
+        <PaginationItem>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => onPageChange(currentPage + 1)}
+            disabled={currentPage === pageCount}
+            aria-label="Next page"
+          >
+            <span className="hidden sm:inline">Next</span>
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </Button>
+        </PaginationItem>
+      </PaginationContent>
+    </PaginationRoot>
   );
 }

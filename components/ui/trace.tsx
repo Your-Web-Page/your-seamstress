@@ -13,7 +13,7 @@ function Trace({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="trace"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-oklch(0.708 0 0)/50 dark:*:has-[>[data-slot=trace-line]]:focus-visible:ring-oklch(0.556 0 0)/50",
+        "flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -33,7 +33,7 @@ function TraceLine({
       data-slot="trace-line"
       data-status={status}
       className={cn(
-        "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-oklch(0.556 0 0) transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-oklch(0.145 0 0) data-[status=error]:text-oklch(0.577 0.245 27.325) data-[status=error]:in-[a:hover,button:hover]:text-oklch(0.577 0.245 27.325) data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer dark:text-oklch(0.708 0 0) dark:in-[a:hover,button:hover]:text-oklch(0.985 0 0) dark:data-[status=error]:text-oklch(0.704 0.191 22.216) dark:data-[status=error]:in-[a:hover,button:hover]:text-oklch(0.704 0.191 22.216)",
+        "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-muted-foreground transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ function TraceDescription({
     <span
       data-slot="trace-description"
       className={cn(
-        "shrink-0 text-oklch(0.556 0 0)/70 tabular-nums dark:text-oklch(0.708 0 0)/70",
+        "shrink-0 text-muted-foreground/70 tabular-nums",
         className
       )}
       {...props}
@@ -112,7 +112,7 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-oklch(0.556 0 0) transition-colors outline-none hover:text-oklch(0.145 0 0) focus-visible:ring-3 focus-visible:ring-oklch(0.708 0 0)/50 has-[[data-status=error]]:text-oklch(0.577 0.245 27.325) dark:text-oklch(0.708 0 0) dark:hover:text-oklch(0.985 0 0) dark:focus-visible:ring-oklch(0.556 0 0)/50 dark:has-[[data-status=error]]:text-oklch(0.704 0.191 22.216)",
+        "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 has-[[data-status=error]]:text-destructive",
         className
       )}
       {...props}
@@ -140,7 +140,7 @@ function TraceCollapsibleContent({
       <div
         data-slot="trace-collapsible-content-inner"
         className={cn(
-          "mt-2 mb-1 ml-[calc(--spacing(2)-1px)] min-w-0 border-l pr-1 pl-4 leading-relaxed wrap-break-word text-oklch(0.556 0 0) dark:text-oklch(0.708 0 0)",
+          "mt-2 mb-1 ml-[calc(--spacing(2)-1px)] min-w-0 border-l pr-1 pl-4 leading-relaxed wrap-break-word text-muted-foreground",
           className
         )}
       >

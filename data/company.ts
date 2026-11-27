@@ -30,7 +30,7 @@ export function getSocialLinks(social?: Partial<{ [K in keyof SocialLinks]: stri
 export const COMPANY = {
   brand: 'Your Seamstress',
   shortMark: 'YOUR SEAMSTRESS',
-  tagline: 'Your Vision, Our Artistry',
+  tagline: 'Tailoring and embroidery in Charlottetown.',
   domain: 'yourseamstress.ca',
   url: 'https://yourseamstress.ca',
   email: 'info@yourseamstress.ca',

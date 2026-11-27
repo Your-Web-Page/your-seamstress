@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import { cn } from 'cn';
 import { FileText, UploadCloud, X } from 'lucide-react';
 import {
   Attachment,
@@ -129,12 +128,8 @@ export function FileUpload({
     <div className="flex min-w-0 flex-col gap-3">
       <label
         aria-disabled={disabled}
-        className={cn(
-          'group/upload relative flex cursor-pointer flex-col items-center justify-center gap-3 rounded-[1.5rem] border border-dashed border-border bg-background/60 px-5 py-7 text-center transition-colors outline-none',
-          'hover:border-primary/60 hover:bg-primary/5 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20',
-          dragging && 'border-primary bg-primary/5',
-          disabled && 'pointer-events-none opacity-60',
-        )}
+        className="upload-dropzone"
+        data-dragging={dragging}
         htmlFor={inputId}
         onDragEnter={(event) => {
           event.preventDefault();
@@ -151,14 +146,12 @@ export function FileUpload({
         }}
         tabIndex={disabled ? -1 : 0}
       >
-        <span className="flex size-11 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary-strong transition-colors group-hover/upload:border-primary/50">
-          <UploadCloud aria-hidden="true" className="size-5" />
+        <span className="upload-dropzone-icon">
+          <UploadCloud aria-hidden="true" />
         </span>
-        <span className="flex flex-col gap-1">
-          <span className="font-heading text-lg font-medium leading-tight text-foreground">
-            Add photos or a PDF
-          </span>
-          <span className="text-sm leading-relaxed text-muted-foreground">
+        <span className="upload-dropzone-copy">
+          <span className="upload-dropzone-title">Add photos or a PDF</span>
+          <span className="upload-dropzone-hint">
             Drag and drop, or click to browse. Up to {limit} {limit === 1 ? 'file' : 'files'}
             {maxFileSize ? `, ${formatBytes(maxFileSize)} each` : ''}.
           </span>
@@ -183,7 +176,7 @@ export function FileUpload({
         <AttachmentGroup className="w-full flex-wrap overflow-visible">
           {files.map((file, index) => (
             <Attachment
-              className="w-full min-w-0 border-border bg-card/80 text-foreground"
+              className="w-full min-w-0"
               key={`${file.name}-${file.lastModified}`}
               size="sm"
             >
@@ -191,10 +184,8 @@ export function FileUpload({
                 <FilePreview file={file} />
               </AttachmentMedia>
               <AttachmentContent>
-                <AttachmentTitle className="text-foreground">{file.name}</AttachmentTitle>
-                <AttachmentDescription className="text-muted-foreground">
-                  {formatBytes(file.size)}
-                </AttachmentDescription>
+                <AttachmentTitle>{file.name}</AttachmentTitle>
+                <AttachmentDescription>{formatBytes(file.size)}</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
                 <AttachmentAction

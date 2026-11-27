@@ -22,13 +22,10 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Reveal } from './Reveal';
-import { siteCardClass } from './siteStyles';
 
 interface PayloadFormProps {
   form: any;
 }
-
-const labelClass = 'break-words font-mono text-xs font-semibold uppercase tracking-[0.12em] text-foreground [overflow-wrap:anywhere]';
 
 export function PayloadForm({ form }: PayloadFormProps) {
   const [submitted, setSubmitted] = useState(false);
@@ -87,13 +84,13 @@ export function PayloadForm({ form }: PayloadFormProps) {
   if (submitted) {
     return (
       <Reveal className="h-full">
-        <Card className={`${siteCardClass} h-full p-0`} role="status">
+        <Card className="h-full gap-0 py-0" role="status">
           <CardHeader className="gap-4 p-6 md:p-8">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-strong">Message received</p>
-            <CardTitle className="break-words font-heading text-3xl font-medium tracking-tight [overflow-wrap:anywhere]">
+            <CardTitle className="break-words [overflow-wrap:anywhere]">
               Thank you
             </CardTitle>
-            <CardDescription className="max-w-[62ch] text-base leading-relaxed text-muted-foreground">
+            <CardDescription>
               We aim to reply within one business day.
             </CardDescription>
           </CardHeader>
@@ -104,7 +101,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
 
   return (
     <Reveal className="h-full">
-      <Card className={`${siteCardClass} h-full p-0`}>
+      <Card className="h-full gap-0 py-0">
         <form className="grid grid-cols-1 gap-6 p-5 md:grid-cols-2 md:p-8" onSubmit={handleSubmit}>
           <FieldGroup className="col-span-full grid grid-cols-1 gap-5 md:grid-cols-2">
           {inputFields.map((field: any) => {
@@ -119,7 +116,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
 
               return (
                 <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
-                  <FieldLabel className={labelClass} htmlFor={id}>{label}</FieldLabel>
+                  <FieldLabel htmlFor={id}>{label}</FieldLabel>
                   <FileUpload
                     accept={accept}
                     disabled={submitting}
@@ -142,22 +139,19 @@ export function PayloadForm({ form }: PayloadFormProps) {
             if (field.blockType === 'select') {
               return (
                 <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
-                  <FieldLabel className={labelClass} htmlFor={id}>{label}</FieldLabel>
+                  <FieldLabel htmlFor={id}>{label}</FieldLabel>
                   <Select name={field.name} required={field.required} defaultValue={field.defaultValue || ''}>
-                    <SelectTrigger
-                      id={id}
-                      className="h-11 w-full rounded-full border border-input bg-background px-4 text-base text-foreground transition-colors hover:border-primary/60 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20 data-[state=open]:border-primary"
-                    >
+                    <SelectTrigger id={id}>
                       <SelectValue placeholder={field.placeholder || 'Choose an option'} />
                     </SelectTrigger>
                     <SelectContent
                       position="popper"
                       align="start"
                       sideOffset={8}
-                      className="max-h-72 min-w-[var(--radix-select-trigger-width)] rounded-[1.25rem] border border-border bg-popover p-2 text-popover-foreground"
+                      className="max-h-72 min-w-[var(--radix-select-trigger-width)] p-2"
                     >
                       {(field.options || []).map((option: any) => (
-                        <SelectItem className="min-h-10 rounded-xl px-3 py-2" key={option.value} value={option.value}>
+                        <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
                       ))}
@@ -170,7 +164,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
             if (field.blockType === 'checkbox') {
               return (
                 <Field
-                  className={`min-w-0 flex-row items-center gap-3 rounded-[1.25rem] border border-border p-4 ${fieldClass}`}
+                  className={`min-w-0 ${fieldClass}`}
                   key={field.id || field.name}
                   orientation="horizontal"
                 >
@@ -179,10 +173,9 @@ export function PayloadForm({ form }: PayloadFormProps) {
                     name={field.name}
                     required={field.required}
                     defaultChecked={field.defaultValue}
-                    className="size-5 rounded-md border-input data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground"
                   />
                   <FieldContent>
-                    <FieldLabel className={`${labelClass} cursor-pointer leading-relaxed`} htmlFor={id}>
+                    <FieldLabel className="cursor-pointer" htmlFor={id}>
                       {label}
                     </FieldLabel>
                   </FieldContent>
@@ -193,7 +186,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
             if (field.blockType === 'textarea') {
               return (
                 <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
-                  <FieldLabel className={labelClass} htmlFor={id}>{label}</FieldLabel>
+                  <FieldLabel htmlFor={id}>{label}</FieldLabel>
                   <Textarea
                     id={id}
                     name={field.name}
@@ -216,7 +209,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
 
             return (
               <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
-                <FieldLabel className={labelClass} htmlFor={id}>{label}</FieldLabel>
+                <FieldLabel htmlFor={id}>{label}</FieldLabel>
                 <Input
                   id={id}
                   name={field.name}
@@ -229,8 +222,8 @@ export function PayloadForm({ form }: PayloadFormProps) {
           })}
           </FieldGroup>
           {error ? (
-            <Alert className="col-span-full rounded-xl border border-destructive/30 bg-destructive/5 text-destructive" variant="destructive">
-              <AlertDescription className="text-sm text-destructive">{error}</AlertDescription>
+            <Alert className="col-span-full" variant="destructive">
+              <AlertDescription>{error}</AlertDescription>
             </Alert>
           ) : null}
           <Button

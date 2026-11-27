@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 
 export function ThreadForm() {
   const [email, setEmail] = useState('');
@@ -29,15 +30,36 @@ export function ThreadForm() {
   }
 
   return (
-    <form onSubmit={subscribe} className="mb-12 max-w-xl rounded-[1.75rem] border border-border bg-card/85 p-6 shadow-xs backdrop-blur-md sm:p-8">
-      <h2 className="font-heading text-2xl font-medium">Subscribe to Threads</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Get each new issue in your inbox. Unsubscribe at any time.</p>
-      <Label htmlFor="thread-email" className="mt-5 block">Email address</Label>
-      <div className="mt-2 flex flex-wrap gap-3">
-        <Input id="thread-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="min-w-0 flex-1" />
-        <Button type="submit" variant="outline" disabled={loading}>{loading ? 'Subscribing…' : 'Subscribe'}</Button>
-      </div>
-      <p aria-live="polite" className="mt-3 text-sm">{message}</p>
-    </form>
+    <Card className="mb-12 max-w-xl gap-0 py-0">
+      <form onSubmit={subscribe}>
+        <CardContent className="p-6 sm:p-8">
+          <CardTitle>Subscribe to Threads</CardTitle>
+          <CardDescription className="mt-2">
+            Get each new issue in your inbox. Unsubscribe at any time.
+          </CardDescription>
+          <FieldGroup className="mt-5">
+            <Field>
+              <FieldLabel htmlFor="thread-email">Email address</FieldLabel>
+              <div className="flex flex-wrap gap-3">
+                <Input
+                  id="thread-email"
+                  type="email"
+                  required
+                  maxLength={254}
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  className="min-w-0 flex-1"
+                />
+                <Button type="submit" variant="outline" disabled={loading}>
+                  {loading ? 'Subscribing…' : 'Subscribe'}
+                </Button>
+              </div>
+            </Field>
+          </FieldGroup>
+          <p aria-live="polite" className="mt-3 text-sm">{message}</p>
+        </CardContent>
+      </form>
+    </Card>
   );
 }

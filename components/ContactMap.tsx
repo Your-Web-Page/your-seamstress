@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { appleMapsUrl, googleMapsUrl } from '@/lib/map';
 import { ContactMapCanvas } from './ContactMapCanvas';
 
@@ -43,9 +44,9 @@ export function ContactMap({ address }: ContactMapProps) {
             </div>
           </div>
         </div>
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.75rem] border border-border bg-muted sm:aspect-[21/9]">
+        <Card className="relative aspect-[16/10] w-full gap-0 overflow-hidden py-0 sm:aspect-[21/9]">
           <ContactMapCanvas address={query} />
-        </div>
+        </Card>
       </div>
     </section>
   );

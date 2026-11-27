@@ -101,6 +101,7 @@ const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
   'newsletter-categories': ['/threads'],
   faqs: ['/faq'],
   testimonials: ['/testimonials'],
+  'testimonial-sources': ['/testimonials'],
 };
 
 /** `cardGrid` sources (and the dedicated testimonials block) that pull a
@@ -200,6 +201,11 @@ export async function revalidateCmsCollection(
   // a category rename has to clear the newsletter cache as well.
   if (slug === 'newsletter-categories') {
     safelyRevalidate(() => revalidateTag('collection-newsletter', { expire: 0 }));
+  }
+  // Testimonial queries cache the populated source name, so renaming or
+  // deleting a source must refresh the testimonial cache too.
+  if (slug === 'testimonial-sources') {
+    safelyRevalidate(() => revalidateTag('collection-testimonials', { expire: 0 }));
   }
   safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
 

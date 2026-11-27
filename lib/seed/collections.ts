@@ -5,7 +5,7 @@ import { THREAD_CATEGORIES, THREADS } from '@/data/threads';
 import { toSlug } from '@/payload/fields/slug';
 import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
-import { TESTIMONIALS } from '@/data/testimonials';
+import { TESTIMONIALS, TESTIMONIAL_SOURCES } from '@/data/testimonials';
 import { sectionsToLexical } from './lexical';
 
 export async function seedServices(payload: Payload): Promise<number> {
@@ -153,15 +153,45 @@ export async function seedFaqs(payload: Payload): Promise<number> {
   return FAQ_GROUPS.reduce((total, group) => total + group.items.length, 0);
 }
 
-export async function seedTestimonials(payload: Payload): Promise<number> {
+/** Sources are a separate collection, so seed them before the quotes. */
+export async function seedTestimonialSources(payload: Payload): Promise<Map<string, string>> {
+  const ids = new Map<string, string>();
+
+  for (const source of TESTIMONIAL_SOURCES) {
+    const existing = await payload.find({
+      collection: 'testimonial-sources',
+      where: { name: { equals: source.name } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    });
+    const doc =
+      existing.docs[0] ??
+      (await payload.create({
+        collection: 'testimonial-sources',
+        data: { name: source.name, sortOrder: source.sortOrder },
+        overrideAccess: true,
+      }));
+    ids.set(source.name, String(doc.id));
+  }
+
+  return ids;
+}
+
+export async function seedTestimonials(
+  payload: Payload,
+  sourceIds: Map<string, string>,
+): Promise<number> {
   for (const testimonial of TESTIMONIALS) {
+    const source = sourceIds.get(testimonial.source);
+    if (!source) throw new Error(`Missing testimonial source: ${testimonial.source}`);
     await payload.create({
       collection: 'testimonials',
       data: {
         keyId: testimonial.id,
         quote: testimonial.quote,
         authorName: testimonial.authorName,
-        roleAndCompany: testimonial.roleAndCompany,
+        source,
         location: testimonial.location,
         approved: testimonial.approved,
         _status: 'published' as const,

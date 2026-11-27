@@ -8,7 +8,13 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig([
     {
-        ignores: ["payload-types.ts", "app/(payload)/admin/importMap.js"],
+        ignores: [
+            "payload-types.ts",
+            "app/(payload)/admin/importMap.js",
+            // Unused stock shadcn registry files, kept exactly as pulled by the CLI.
+            "components/ui/carousel.tsx",
+            "hooks/use-mobile.ts",
+        ],
     },
     {
         extends: [...next],

@@ -99,17 +99,17 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_5AA0DAFD".
+ * via the `definition` "LexicalNodes_524512AC".
  */
-export type LexicalNodes_5AA0DAFD =
+export type LexicalNodes_524512AC =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_5AA0DAFD>
+  | SerializedParagraphNode<LexicalNodes_524512AC>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_5AA0DAFD>
+  | SerializedQuoteNode<LexicalNodes_524512AC>
   | SerializedRelationshipNode<
       | 'pages'
       | 'services'
@@ -118,6 +118,7 @@ export type LexicalNodes_5AA0DAFD =
       | 'newsletter-categories'
       | 'subscribers'
       | 'faqs'
+      | 'testimonial-sources'
       | 'testimonials'
       | 'users'
       | 'redirects'
@@ -127,11 +128,11 @@ export type LexicalNodes_5AA0DAFD =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_5AA0DAFD, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_5AA0DAFD, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_5AA0DAFD>
-  | SerializedListItemNode<LexicalNodes_5AA0DAFD>
-  | SerializedHeadingNode<LexicalNodes_5AA0DAFD>;
+  | SerializedAutoLinkNode<LexicalNodes_524512AC, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_524512AC, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_524512AC>
+  | SerializedListItemNode<LexicalNodes_524512AC>
+  | SerializedHeadingNode<LexicalNodes_524512AC>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_2BB88722".
@@ -177,6 +178,7 @@ export interface Config {
     'newsletter-categories': NewsletterCategory;
     subscribers: Subscriber;
     faqs: Faq;
+    'testimonial-sources': TestimonialSource;
     testimonials: Testimonial;
     'form-uploads': FormUpload;
     media: Media;
@@ -201,6 +203,7 @@ export interface Config {
     'newsletter-categories': NewsletterCategoriesSelect<false> | NewsletterCategoriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
+    'testimonial-sources': TestimonialSourcesSelect<false> | TestimonialSourcesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -389,7 +392,7 @@ export interface Service {
   /**
    * Long-form detail for this service. Supports links, lists, headings and images from the media library.
    */
-  content?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
+  content?: LexicalRichText<LexicalNodes_524512AC> | null;
   overview: {
     text: string;
     id?: string | null;
@@ -733,7 +736,7 @@ export interface NewsletterCategory {
 export interface ContentBlock {
   eyebrow?: string | null;
   heading?: string | null;
-  content?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
+  content?: LexicalRichText<LexicalNodes_524512AC> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -868,7 +871,7 @@ export interface FormBlock {
   form: string | Form;
   eyebrow?: string | null;
   heading?: string | null;
-  description?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
+  description?: LexicalRichText<LexicalNodes_524512AC> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -883,7 +886,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_5AA0DAFD>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_524512AC>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -904,7 +907,7 @@ export interface Form {
         emailFrom?: string | null;
         subject: string;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
+        message?: LexicalRichText<LexicalNodes_524512AC> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -965,7 +968,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_5AA0DAFD> | null;
+  message?: LexicalRichText<LexicalNodes_524512AC> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1144,6 +1147,30 @@ export interface Faq {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Google, Facebook, Instagram, Yelp, and any other review source. A source only gets a tab when at least one approved testimonial uses it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-sources".
+ */
+export interface TestimonialSource {
+  id: string;
+  name: string;
+  /**
+   * Lower numbers appear first in the testimonial tabs.
+   */
+  sortOrder?: number | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Only client quotes with "approved" checked appear on the public website. Never add invented quotes.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1154,7 +1181,14 @@ export interface Testimonial {
   keyId: string;
   quote: string;
   authorName: string;
-  roleAndCompany: string;
+  /**
+   * Where the review was published. Add the source under Testimonial Sources first.
+   */
+  source?: (string | null) | TestimonialSource;
+  /**
+   * Legacy free-text source label. Use the Source relationship above for new and updated quotes.
+   */
+  roleAndCompany?: string | null;
   location: string;
   /**
    * Must be checked with written client permission before displaying publicly.
@@ -1495,6 +1529,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'faqs';
         value: string | Faq;
+      } | null)
+    | ({
+        relationTo: 'testimonial-sources';
+        value: string | TestimonialSource;
       } | null)
     | ({
         relationTo: 'testimonials';
@@ -1949,12 +1987,25 @@ export interface FaqsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-sources_select".
+ */
+export interface TestimonialSourcesSelect<T extends boolean = true> {
+  name?: T;
+  sortOrder?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials_select".
  */
 export interface TestimonialsSelect<T extends boolean = true> {
   keyId?: T;
   quote?: T;
   authorName?: T;
+  source?: T;
   roleAndCompany?: T;
   location?: T;
   approved?: T;
@@ -2930,6 +2981,7 @@ export interface CollectionQueryWidget {
       | 'newsletter-categories'
       | 'subscribers'
       | 'faqs'
+      | 'testimonial-sources'
       | 'testimonials'
       | 'form-uploads'
       | 'media'
@@ -2968,6 +3020,7 @@ export interface ActivityWidget {
           | 'newsletter-categories'
           | 'subscribers'
           | 'faqs'
+          | 'testimonial-sources'
           | 'testimonials'
           | 'form-uploads'
           | 'media'

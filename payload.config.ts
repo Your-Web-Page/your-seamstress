@@ -25,6 +25,7 @@ import { Pages } from './payload/collections/Pages';
 import { Projects } from './payload/collections/Projects';
 import { Services } from './payload/collections/Services';
 import { Subscribers } from './payload/collections/Subscribers';
+import { TestimonialSources } from './payload/collections/TestimonialSources';
 import { Testimonials } from './payload/collections/Testimonials';
 import { Users } from './payload/collections/Users';
 import { Footer } from './payload/globals/Footer';
@@ -92,6 +93,7 @@ export default buildConfig({
     NewsletterCategories,
     Subscribers,
     Faqs,
+    TestimonialSources,
     Testimonials,
     FormUploads,
     Media,

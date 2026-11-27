@@ -8,14 +8,14 @@ import { Button } from "@/components/ui/button"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 const codeBlockVariants = cva(
-  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-oklch(0.708 0 0)/50 data-[size=sm]:text-xs dark:has-[>[data-slot=code-block-content]:focus-visible]:ring-oklch(0.556 0 0)/50",
+  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
   {
     variants: {
       variant: {
         default:
-          "border border-oklch(0.922 0 0) text-oklch(0.145 0 0) has-[>[data-slot=code-block-content]:focus-visible]:border-oklch(0.708 0 0) dark:bg-oklch(0.922 0 0)/30 dark:border-oklch(1 0 0 / 15%) dark:text-oklch(0.985 0 0) dark:has-[>[data-slot=code-block-content]:focus-visible]:border-oklch(0.556 0 0) dark:dark:bg-oklch(1 0 0 / 15%)/30",
+          "border border-input text-foreground has-[>[data-slot=code-block-content]:focus-visible]:border-ring dark:bg-input/30",
         destructive:
-          "border border-oklch(0.577 0.245 27.325)/30 text-oklch(0.577 0.245 27.325) dark:border-oklch(0.577 0.245 27.325)/40 dark:border-oklch(0.704 0.191 22.216)/30 dark:text-oklch(0.704 0.191 22.216) dark:dark:border-oklch(0.704 0.191 22.216)/40",
+          "border border-destructive/30 text-destructive dark:border-destructive/40",
       },
     },
     defaultVariants: {
@@ -47,7 +47,7 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-header"
       className={cn(
-        "flex min-w-0 shrink-0 items-center gap-2 px-3 pt-3 text-oklch(0.556 0 0) group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pt-2.5 group-data-[variant=destructive]/code-block:text-oklch(0.577 0.245 27.325) *:has-[>[data-slot=code-block-title]]:min-w-0 dark:text-oklch(0.708 0 0) dark:group-data-[variant=destructive]/code-block:text-oklch(0.704 0.191 22.216)",
+        "flex min-w-0 shrink-0 items-center gap-2 px-3 pt-3 text-muted-foreground group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pt-2.5 group-data-[variant=destructive]/code-block:text-destructive *:has-[>[data-slot=code-block-title]]:min-w-0",
         className
       )}
       {...props}
@@ -60,7 +60,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-title"
       className={cn(
-        "min-w-0 truncate font-sans text-sm font-medium text-oklch(0.145 0 0) group-data-[size=sm]/code-block:text-xs group-data-[variant=destructive]/code-block:text-oklch(0.577 0.245 27.325) [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:me-1.5 dark:text-oklch(0.985 0 0) dark:group-data-[variant=destructive]/code-block:text-oklch(0.704 0.191 22.216)",
+        "min-w-0 truncate font-sans text-sm font-medium text-foreground group-data-[size=sm]/code-block:text-xs group-data-[variant=destructive]/code-block:text-destructive [&_svg]:pointer-events-none [&_svg]:inline-block [&_svg]:align-middle [&_svg:not([class*='size-'])]:size-3.5 *:[svg]:me-1.5",
         className
       )}
       {...props}
@@ -76,7 +76,7 @@ function CodeBlockActions({
     <div
       data-slot="code-block-actions"
       className={cn(
-        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-oklch(1 0 0) [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-oklch(0.145 0 0)/10 dark:[[data-slot=code-block]>&]:*:[button]:bg-oklch(0.145 0 0) dark:[[data-slot=code-block]>&]:*:[button]:ring-oklch(0.985 0 0)/10",
+        "-my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-1.5 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-1.5 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-foreground/10",
         className
       )}
       {...props}
@@ -170,7 +170,7 @@ function CodeBlockContent({
         {lineNumbers && typeof children === "string"
           ? children
               .replace(/\n$/, "")
-              .split("")
+              .split("\n")
               .map((line, index) => (
                 <CodeBlockLine key={index}>{line}</CodeBlockLine>
               ))
@@ -181,14 +181,14 @@ function CodeBlockContent({
 }
 
 const codeBlockLineVariants = cva(
-  "relative -mx-3 block min-h-lh px-3 group-data-[size=sm]/code-block:-mx-2.5 group-data-[size=sm]/code-block:px-2.5 before:min-w-6 before:text-end before:text-oklch(0.556 0 0) after:absolute after:start-1 after:top-0 after:text-oklch(0.556 0 0) after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_''] dark:before:text-oklch(0.708 0 0) dark:after:text-oklch(0.708 0 0)",
+  "relative -mx-3 block min-h-lh px-3 group-data-[size=sm]/code-block:-mx-2.5 group-data-[size=sm]/code-block:px-2.5 before:min-w-6 before:text-end before:text-muted-foreground after:absolute after:start-1 after:top-0 after:text-muted-foreground after:select-none in-data-numbered:col-span-2 in-data-numbered:grid in-data-numbered:grid-cols-subgrid in-data-numbered:gap-x-3 in-data-numbered:[counter-increment:line] in-data-numbered:before:content-[counter(line)] in-data-numbered:before:select-none in-data-numbered:supports-[content:counter(line)_/_'']:before:content-[counter(line)_/_'']",
   {
     variants: {
       variant: {
         default: "",
-        added: "bg-oklch(0.97 0 0) after:content-['+'] dark:bg-oklch(0.269 0 0)",
-        removed: "bg-oklch(0.577 0.245 27.325)/10 after:text-oklch(0.577 0.245 27.325) after:content-['−'] dark:bg-oklch(0.704 0.191 22.216)/10 dark:after:text-oklch(0.704 0.191 22.216)",
-        highlighted: "bg-oklch(0.97 0 0) dark:bg-oklch(0.269 0 0)",
+        added: "bg-muted after:content-['+']",
+        removed: "bg-destructive/10 after:text-destructive after:content-['−']",
+        highlighted: "bg-muted",
       },
     },
     defaultVariants: {
@@ -218,7 +218,7 @@ function CodeBlockLine({
       {...props}
     >
       <span data-slot="code-block-line-content" className="min-w-0">
-        {empty ? "" : children}
+        {empty ? "\n" : children}
       </span>
     </span>
   )
@@ -229,7 +229,7 @@ function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-footer"
       className={cn(
-        "flex min-w-0 shrink-0 items-center gap-2 px-3 pb-3 text-oklch(0.556 0 0) group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pb-2.5 dark:text-oklch(0.708 0 0)",
+        "flex min-w-0 shrink-0 items-center gap-2 px-3 pb-3 text-muted-foreground group-data-[size=sm]/code-block:px-2.5 group-data-[size=sm]/code-block:pb-2.5",
         className
       )}
       {...props}

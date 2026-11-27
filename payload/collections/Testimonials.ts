@@ -6,7 +6,7 @@ export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   admin: {
     useAsTitle: 'authorName',
-    defaultColumns: ['authorName', 'roleAndCompany', 'location', 'approved'],
+    defaultColumns: ['authorName', 'source', 'location', 'approved'],
     livePreview: {
       url: () => livePreviewUrl({ data: {}, collectionSlug: 'testimonials' }),
       breakpoints: livePreviewBreakpoints,
@@ -40,9 +40,24 @@ export const Testimonials: CollectionConfig = {
       required: true,
     },
     {
+      name: 'source',
+      type: 'relationship',
+      relationTo: 'testimonial-sources',
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Where the review was published. Add the source under Testimonial Sources first.',
+      },
+    },
+    {
       name: 'roleAndCompany',
       type: 'text',
-      required: true,
+      required: false,
+      admin: {
+        description:
+          'Legacy free-text source label. Use the Source relationship above for new and updated quotes.',
+      },
     },
     {
       name: 'location',

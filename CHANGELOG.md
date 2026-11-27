@@ -6,7 +6,14 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Added a separate testimonial-sources collection for Google, Facebook, Instagram and Yelp, and source tabs on the testimonials page that only appear when an approved quote uses that source.
+
+### Changed
+
+- Removed the optional production Compose file and environment template; the published image is deployed directly.
+- Refined the homepage and testimonials copy, restored the site's established visual system, and moved every card and form surface onto the shared shadcn primitives.
 
 ## [2026.11.26.2] - 2026-11-26
 

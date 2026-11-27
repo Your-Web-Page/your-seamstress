@@ -75,10 +75,15 @@ All of these are required except image and slug:
   outcomes[] are required. type must be Tailoring or Embroidery.
 - faqs: keyId (unique string), groupTitle, question, answer required. groupTitle
   must be one of: General, Tailoring, Embroidery.
-- testimonials: keyId (unique), quote, authorName, roleAndCompany, location
-  required, approved checkbox. Never write a testimonial that is not a real,
+- testimonials: keyId (unique), quote, authorName, source, location required,
+  approved checkbox. source is a required relationship to the
+  testimonial-sources collection: look the source id up with findDocuments on
+  testimonial-sources first. Never write a testimonial that is not a real,
   client-approved quote, and leave approved false unless you were told the client
   gave written permission.
+- testimonial-sources: name (unique) and sortOrder. Add Google, Facebook,
+  Instagram, Yelp, or another review source here. Only sources used by at least
+  one approved testimonial appear as public tabs.
 
 ## Link groups
 - type is required: "internal" or "external".
@@ -162,6 +167,10 @@ export function createMcpPlugin() {
         description:
           'Client quotes. Only entries with approved checked appear publicly; never invent quotes.',
 
+      },
+      'testimonial-sources': {
+        description:
+          'Review sources such as Google, Facebook, Instagram and Yelp, with a sortOrder that controls the public tab order.',
       },
       media: {
         description:

@@ -62,7 +62,7 @@ export function WorkBrowser({ projects }: { projects: Project[] }) {
           />
         </div>
       ) : (
-        <Empty className="min-h-56 rounded-[1.75rem] border border-dashed border-border bg-card p-8">
+        <Empty>
           <EmptyHeader>
             <EmptyTitle>No projects found</EmptyTitle>
             <EmptyDescription>There are no projects in this category yet.</EmptyDescription>

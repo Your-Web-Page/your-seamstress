@@ -120,14 +120,10 @@ daemon, so `CLAMAV_HOST` and `CLAMAV_PORT` are not required. If you prefer an
 external scanner, set `CLAMAV_EMBEDDED=false` and point those variables at it;
 form uploads fail closed if the scanner is unavailable.
 
-For a Compose deployment, copy `.env.production.example` to `.env.production`,
-fill in the values, and run:
-
-`docker compose -f docker-compose.prod.yml up -d`
-
-That file pulls `ghcr.io/abdulmalik813/your-seamstress:latest` and does not need
-a separate ClamAV service. Authenticate Docker to GHCR first if the package is
-private. Edit the Compose port mapping if port 3001 is already in use.
+Deploy the published image directly with the production environment variables
+set in Dokploy. The container listens on port 3001 and starts ClamAV itself, so
+there is no separate scanner service or Compose file. Authenticate Docker to
+GHCR first if the package is private.
 
 ## Build
 

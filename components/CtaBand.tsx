@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { siteCardClass, siteCardHoverClass } from '@/components/siteStyles';
+import { Card } from '@/components/ui/card';
 import { getCmsSettings } from '@/lib/cms';
 import { resolveLink, type CmsLink } from '@/lib/links';
 import { Reveal } from './Reveal';
@@ -27,7 +27,7 @@ export async function CtaBand({
     <section className="theme-band-cta relative overflow-hidden border-b border-border text-foreground">
       <div className="mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 md:py-10 lg:py-14 lg:px-11">
         <Reveal>
-          <div className={`relative isolate grid gap-8 overflow-hidden ${siteCardClass} ${siteCardHoverClass} p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-12`}>
+          <Card className="relative isolate grid gap-8 overflow-hidden p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-12">
             <Reveal className="relative min-w-0">
               <p className="mb-4 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong">Book a fitting</p>
               <h2 className="mb-5 max-w-[18ch] break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">{title}</h2>
@@ -61,7 +61,7 @@ export async function CtaBand({
                 {settings.email} · {settings.phone}
               </p>
             </Reveal>
-          </div>
+          </Card>
         </Reveal>
       </div>
     </section>

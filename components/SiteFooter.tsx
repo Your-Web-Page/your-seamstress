@@ -18,13 +18,6 @@ const socialIcons = {
   github: Github,
   x: X,
 };
-const socialIconHoverStyles = {
-  facebook: 'hover:border-[#0866ff] hover:bg-[#0866ff] hover:text-white hover:shadow-[0_0_16px_#0866ff]',
-  instagram: 'hover:border-[#e4405f] hover:bg-[#e4405f] hover:text-white hover:shadow-[0_0_16px_#e4405f]',
-  linkedin: 'hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white hover:shadow-[0_0_16px_#0a66c2]',
-  github: 'hover:border-foreground hover:bg-foreground hover:text-background',
-  x: 'hover:border-foreground hover:bg-foreground hover:text-background',
-};
 
 export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
@@ -60,7 +53,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
                       key={key}
                       variant="outline"
                       size="icon"
-                      className={socialIconHoverStyles[key]}
+                      data-social={key}
                     >
                       <a
                         aria-label={label}

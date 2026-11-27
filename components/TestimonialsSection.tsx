@@ -12,19 +12,26 @@ import { ThreadRule } from './ThreadRule';
 export async function TestimonialsSection({
   draft = false,
   showEmpty = false,
+  eyebrow,
+  heading,
   limit,
   paginate = false,
   showViewMore = false,
 }: {
   draft?: boolean;
   showEmpty?: boolean;
+  eyebrow?: string | null;
+  heading?: string | null;
   limit?: number;
   paginate?: boolean;
   showViewMore?: boolean;
 }) {
   const approvedAll = await getCmsApprovedTestimonials(draft);
-  if (!approvedAll.length && !showEmpty) return null;
-  const approved = typeof limit === 'number' ? approvedAll.slice(0, limit) : approvedAll;
+  // Pagination is the limit for the listing page; a block limit would silently
+  // hide testimonials that should appear on later pages.
+  const approved =
+    !paginate && typeof limit === 'number' ? approvedAll.slice(0, limit) : approvedAll;
+  if (!approved.length && !showEmpty) return null;
   const hasMore = showViewMore && approvedAll.length > approved.length;
 
   return (
@@ -33,8 +40,8 @@ export async function TestimonialsSection({
       <div className="relative mx-auto w-full max-w-[1360px] px-4 py-10 sm:px-6 md:py-14 lg:py-20 lg:px-11">
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span className="mb-3 block font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em] text-primary-strong">What clients say</span>
-            <h2 id="testimonials-heading" className="break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">In their words</h2>
+            <span className="mb-3 block font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em] text-primary-strong">{eyebrow || 'What clients say'}</span>
+            <h2 id="testimonials-heading" className="break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">{heading || 'In their words'}</h2>
             <ThreadRule className="mt-4 h-3 w-44 text-primary/65" />
           </div>
           {hasMore ? (
@@ -50,7 +57,7 @@ export async function TestimonialsSection({
           paginate ? (
             <TestimonialsBrowser testimonials={approved} />
           ) : (
-            <Grid columns={3}>
+            <Grid className="testimonials-grid" columns={3}>
               {approved.map((item) => (
                 <Reveal className="h-full" key={item.id}>
                   <TestimonialCard item={item} />
@@ -58,9 +65,9 @@ export async function TestimonialsSection({
               ))}
             </Grid>
           )
-        ) : (
+        ) : showEmpty ? (
           <EmptyState title="No testimonials yet" description="Approved client testimonials will appear here." />
-        )}
+        ) : null}
       </div>
     </section>
   );

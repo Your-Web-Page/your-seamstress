@@ -28,19 +28,20 @@ export function MobileNav({
 }: MobileNavProps) {
   return (
             <Sheet open={open} onOpenChange={onOpenChange}>
-              <SheetTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="lg:hidden"
-                  aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-                >
+              <Button
+                asChild
+                variant="outline"
+                size="icon"
+                className="lg:hidden"
+                aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+              >
+                <SheetTrigger>
                   <Menu aria-hidden="true" />
-                </Button>
-              </SheetTrigger>
+                </SheetTrigger>
+              </Button>
               <SheetContent
                 side="bottom"
-                className="max-h-[min(86vh,44rem)] gap-0 overflow-hidden rounded-[2rem] border border-border/80 bg-background/95 p-0 text-foreground shadow-[0_30px_90px_-25px_rgba(0,0,0,0.7)] backdrop-blur-xl data-open:duration-400 data-closed:duration-300 motion-reduce:animate-none motion-reduce:transition-none"
+                className="mobile-nav-sheet"
                 style={{
                   left: 'max(0.75rem, calc((100vw - 34rem) / 2))',
                   right: 'max(0.75rem, calc((100vw - 34rem) / 2))',
@@ -48,11 +49,11 @@ export function MobileNav({
                 }}
               >
                 <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
-                <SheetHeader className="border-b border-border/70 px-5 pb-5 pt-2 pr-14 text-left">
+                <SheetHeader className="mobile-nav-sheet-header">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-strong">
                     Menu
                   </p>
-                  <SheetTitle className="mt-1 break-words font-script text-3xl font-normal leading-none text-primary-strong [overflow-wrap:anywhere]">{brand}</SheetTitle>
+                  <SheetTitle className="mt-1 break-words [overflow-wrap:anywhere]">{brand}</SheetTitle>
                   <SheetDescription className="sr-only">Explore our work and services.</SheetDescription>
                   <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
                 </SheetHeader>
@@ -65,11 +66,11 @@ export function MobileNav({
                       if (children.length > 0) {
                         return (
                           <li key={id || link.href}>
-                            <Accordion type="single" collapsible className="w-full">
-                              <AccordionItem className="border-b-0" value={id || link.href}>
+                            <Accordion type="single" collapsible className="mobile-nav-accordion w-full">
+                              <AccordionItem value={id || link.href}>
                                 <AccordionTrigger
                                   aria-current={active ? 'page' : undefined}
-                                  className={cn(buttonVariants({ variant: 'outline', size: 'auto' }), 'justify-between')}
+                                  className={cn(buttonVariants({ variant: 'outline' }), 'mobile-nav-button justify-between')}
                                 >
                                   {link.label}
                                 </AccordionTrigger>
@@ -79,7 +80,7 @@ export function MobileNav({
                                       <Button
                                         asChild
                                         variant="outline"
-                                        size="auto"
+                                        className="mobile-nav-button"
                                         aria-current={pathname === link.href ? 'page' : undefined}
                                       >
                                         <Link
@@ -99,7 +100,7 @@ export function MobileNav({
                                           <Button
                                             asChild
                                             variant="outline"
-                                            size="auto"
+                                            className="mobile-nav-button"
                                             aria-current={childIsActive ? 'page' : undefined}
                                           >
                                             <Link
@@ -127,7 +128,7 @@ export function MobileNav({
                           <Button
                             asChild
                             variant="outline"
-                            size="auto"
+                            className="mobile-nav-button"
                             aria-current={active ? 'page' : undefined}
                           >
                             <Link

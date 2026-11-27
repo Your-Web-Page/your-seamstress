@@ -92,11 +92,17 @@ export interface FaqGroup {
   items: FaqItem[];
 }
 
+export interface TestimonialSource {
+  id: string;
+  name: string;
+  sortOrder: number;
+}
+
 export interface Testimonial {
   id: string;
   quote: string;
   authorName: string;
-  roleAndCompany: string;
+  source: TestimonialSource | null;
   location: string;
   approved: boolean;
 }

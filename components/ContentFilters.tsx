@@ -7,6 +7,7 @@ interface ContentFiltersProps<T extends string> {
   value: T;
   label: string;
   onChange: (value: T) => void;
+  getLabel?: (option: T) => string;
 }
 
 export function ContentFilters<T extends string>({
@@ -14,6 +15,7 @@ export function ContentFilters<T extends string>({
   value,
   label,
   onChange,
+  getLabel,
 }: ContentFiltersProps<T>) {
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label={label}>
@@ -23,12 +25,12 @@ export function ContentFilters<T extends string>({
           <Button
             key={option}
             type="button"
-            variant="outline"
+            variant={selected ? 'default' : 'outline'}
             size="sm"
             aria-pressed={selected}
             onClick={() => onChange(option)}
           >
-            {option}
+            {getLabel ? getLabel(option) : option}
           </Button>
         );
       })}

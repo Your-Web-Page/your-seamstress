@@ -4,7 +4,7 @@ import { loadHighlighter } from "@/lib/highlighter"
 
 export function useHighlightedCode(value: string, language: string) {
   // A trailing newline would render as an extra empty line.
-  const code = value.endsWith("") ? value.slice(0, -1) : value
+  const code = value.endsWith("\n") ? value.slice(0, -1) : value
   const [loaded, setLoaded] = React.useState<{
     language: string
     highlighter: Awaited<ReturnType<typeof loadHighlighter>>
@@ -42,7 +42,7 @@ export function useHighlightedCode(value: string, language: string) {
     next = { highlighter, text: "", lines: [] }
   }
 
-  const end = code.lastIndexOf("") + 1
+  const end = code.lastIndexOf("\n") + 1
 
   if (highlighter && end > next.text.length) {
     const result = highlighter.highlight(
@@ -67,7 +67,7 @@ export function useHighlightedCode(value: string, language: string) {
 
   return React.useMemo(() => {
     if (!highlighter) {
-      return code.split("")
+      return code.split("\n")
     }
 
     return [...next.lines, highlighter.highlight(tail, next.state).lines[0]]

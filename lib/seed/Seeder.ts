@@ -5,6 +5,7 @@ import {
   seedThreads,
   seedProjects,
   seedServices,
+  seedTestimonialSources,
   seedTestimonials,
 } from './collections';
 import { seedForms } from './forms';
@@ -46,7 +47,8 @@ export class PayloadSeeder {
     this.report.newsletterCategories = categories.count;
     this.report.newsletter = await seedThreads(this.payload, this.authorId, categories.ids);
     this.report.faqs = await seedFaqs(this.payload);
-    this.report.testimonials = await seedTestimonials(this.payload);
+    const testimonialSources = await seedTestimonialSources(this.payload);
+    this.report.testimonials = await seedTestimonials(this.payload, testimonialSources);
 
     await seedNavigationAndFooter(this.payload);
 

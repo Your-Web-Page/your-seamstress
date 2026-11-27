@@ -20,8 +20,7 @@ import { Reveal } from '@/components/Reveal';
 import { ThreadRule } from '@/components/ThreadRule';
 import { TypingTitle } from '@/components/TypingTitle';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { siteCardClass, siteCardHoverClass, siteCardLiftClass } from '@/components/siteStyles';
+import { Card, CardContent } from '@/components/ui/card';
 import { getCmsFaqGroups, getCmsProjects, getCmsThreads, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
 import { legacyCmsLink, legacyLink, normalizeThreadCopy, resolveLink } from '@/lib/links';
 import { JsonLd } from '@/components/JsonLd';
@@ -219,7 +218,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
               />
             );
           case 'testimonials':
-            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} limit={Number(block.limit || 12)} paginate={ownCollection === 'testimonials'} />;
+            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} eyebrow={block.eyebrow} heading={block.heading} limit={Number(block.limit || 12)} paginate={ownCollection === 'testimonials'} />;
           case 'cardGrid':
             return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index, isHome)} isHome={isHome} />;
           case 'form':
@@ -306,7 +305,7 @@ async function CardGrid({
     }
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<div className="grid gap-10">{groups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
   }
-  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
+  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} eyebrow={block.eyebrow} heading={block.heading} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
   const cardColumns = (block.cards || []).length === 4 ? 4 : 3;
   return (
     <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={cardColumns}>{(block.cards || []).map((card: any) => {
@@ -314,18 +313,22 @@ async function CardGrid({
       return (
       <Reveal className="h-full" key={card.id || card.title}>
         {link ? (
-          <Link className="group block h-full min-w-0 rounded-[1.75rem] no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={link.href} target={link.newTab ? '_blank' : undefined} rel={link.newTab ? 'noopener noreferrer' : undefined}>
-            <Card className={`${siteCardClass} ${siteCardLiftClass} flex h-full flex-col gap-4 p-6`}>
-              <span className="font-mono text-xs font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
-              <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{card.title}</h3>
-              <p className="break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{card.description}</p>
+          <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={link.href} target={link.newTab ? '_blank' : undefined} rel={link.newTab ? 'noopener noreferrer' : undefined}>
+            <Card className="h-full">
+              <CardContent className="flex h-full flex-col gap-4">
+                <span className="font-mono text-xs font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
+                <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{card.title}</h3>
+                <p className="break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{card.description}</p>
+              </CardContent>
             </Card>
           </Link>
         ) : (
-          <Card className={`${siteCardClass} ${siteCardHoverClass} flex h-full flex-col gap-4 p-6`}>
-            <span className="font-mono text-xs font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
-            <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{card.title}</h3>
-            <p className="break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{card.description}</p>
+          <Card className="h-full">
+            <CardContent className="flex h-full flex-col gap-4">
+              <span className="font-mono text-xs font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
+              <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{card.title}</h3>
+              <p className="break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{card.description}</p>
+            </CardContent>
           </Card>
         )}
       </Reveal>
@@ -338,6 +341,6 @@ async function FormBlock({ block, tone }: { block: any; tone: string }) {
   const form = typeof block.form === 'object' ? block.form : null;
   if (!form) return null;
   return (
-    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}><div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]"><Card className={`${siteCardClass} h-full overflow-hidden p-0`}><PageHeader label={block.eyebrow || 'Form'} title={block.heading || form.title} lead={richTextToText(block.description)} className="h-full border-0 bg-transparent !py-6 md:!py-8" /></Card><PayloadForm form={form} /></div></div></section>
+    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}><div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]"><Card className="h-full gap-0 overflow-hidden py-0"><PageHeader label={block.eyebrow || 'Form'} title={block.heading || form.title} lead={richTextToText(block.description)} className="h-full border-0 bg-transparent !py-6 md:!py-8" /></Card><PayloadForm form={form} /></div></div></section>
   );
 }
