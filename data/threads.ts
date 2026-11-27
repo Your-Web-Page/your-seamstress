@@ -129,10 +129,10 @@ export const THREADS: ThreadEntry[] = [
         ],
       },
       {
-        heading: 'Get a quote before you commit',
+        heading: 'See the price before you commit',
         paragraphs: [
-          'Send a photo of the item, the artwork and the quantity. We will confirm the closest thread matches and include them in your quote, so there is no surprise when the finished order arrives.',
-          'If you are choosing between two options, ask for both on the quote. It is easier to decide with the garment and the threads in front of you.',
+          'Send a photo of the item, the artwork and the quantity. We will confirm the closest thread matches and include them in the price, so there is no surprise when the finished order arrives.',
+          'If you are choosing between two options, ask for both when we confirm the price. It is easier to decide with the garment and the threads in front of you.',
         ],
       },
     ],
@@ -257,14 +257,14 @@ export const THREADS: ThreadEntry[] = [
       {
         paragraphs: [
           'A short update from the shop: our seamstress is taking care of her health and expecting a new arrival. Tailoring and alteration appointments are paused for now, and will return as soon as she is ready.',
-          'Embroidery orders remain open. If you have a design, a monogram or a batch of uniforms to stitch, we can still quote it and complete it.',
+          'Embroidery orders remain open. If you have a design, a monogram or a batch of uniforms to stitch, we can still review it, confirm pricing and complete it.',
         ],
       },
       {
         heading: 'What is available now',
         bullets: [
           'New embroidery orders, including corporate logos and personal monograms',
-          'Quotes within 48 hours',
+          'Pricing confirmed after we review your design',
           'Canada-wide shipping',
           'Pickup in Charlottetown by arrangement',
         ],

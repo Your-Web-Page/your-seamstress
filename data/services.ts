@@ -31,14 +31,14 @@ export const SERVICES: Service[] = [
     short:
       'Everyday alterations, bridal and formal fitting, custom clothing and upholstery from the Charlottetown shop.',
     metaDescription:
-      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery. Clear quotes before work begins.',
+      'Tailoring in Charlottetown, PEI: everyday alterations, bridal and formal wear, custom clothing and upholstery. Pricing confirmed after assessment, before work begins.',
     intro:
-      'From a hem that finally sits right to a bridal gown built around you, every piece starts with a proper fitting, a clear quote and a pickup date you can plan around.',
+      'From a hem that finally sits right to a bridal gown built around you, every piece starts with a proper fitting, an honest assessment and a pickup date you can plan around.',
     content: [
       {
-        heading: 'Tailoring services and quotes',
+        heading: 'Tailoring services and pricing',
         paragraphs: [
-          'Every quote depends on the garment, fabric and amount of work involved. We confirm it after your consultation, before any work begins.',
+          'Every price depends on the garment, fabric and amount of work involved. We assess it at your consultation and confirm the price and timeline before any work begins.',
           'Bring the shoes and undergarments you plan to wear with the piece. That is the difference between a hem that looks right on the stand and one that falls correctly when you move.',
         ],
         bullets: [
@@ -47,12 +47,12 @@ export const SERVICES: Service[] = [
           'Custom clothing: dresses, gowns, trousers, skirts and tops',
           'Upholstery: window treatments, linens, chair covers and cushions',
           'Standard turnaround is 3 to 7 days; rush work is available when the schedule allows',
-          'Every quote and pickup date is confirmed before cutting begins',
+          'Every price and pickup date is confirmed before cutting begins',
         ],
       },
     ],
     overview: [
-      'Every appointment starts with the garment on and a conversation about how you want it to fit. We pin, measure and mark together, then agree on the work, the quote and the date it will be ready. Nothing is cut until you are comfortable with the plan.',
+      'Every appointment starts with the garment on and a conversation about how you want it to fit. We pin, measure and mark together, then agree on the work, the price and the date it will be ready. Nothing is cut until you are comfortable with the plan.',
       'Complex gowns and custom pieces usually need more than one fitting. We plan those appointments into the timeline so the final check is calm rather than rushed.',
     ],
     included: [
@@ -72,7 +72,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Consultation',
         description:
-          'Try the piece on, talk through the fit and agree what needs changing, what the quote covers and when it will be ready.',
+          'Try the piece on, talk through the fit and agree what needs changing, what the work involves and when it will be ready.',
       },
       {
         title: 'Measure and fit',
@@ -106,7 +106,7 @@ export const SERVICES: Service[] = [
         heading: 'Custom sewing and finishing',
         paragraphs: [
           'Custom sewing covers pieces that are made or rebuilt rather than simply adjusted: a garment cut to your measurements, a lining fitted and finished properly, structure added to hold a shape, or a favourite piece repaired beyond a quick fix.',
-          'Bring the fabric, the garment you want copied, or reference photos. We will talk through construction, fit and finish, then confirm the quote and timeline before any cutting begins.',
+          'Bring the fabric, the garment you want copied, or reference photos. We will talk through construction, fit and finish, assess the work and confirm the price and timeline before any cutting begins.',
         ],
         bullets: [
           'Made-to-measure garments and one-off pieces',
@@ -119,7 +119,7 @@ export const SERVICES: Service[] = [
       },
     ],
     overview: [
-      'Every custom sewing project starts with the piece or the idea. We talk about how it needs to fit, how it will be worn and what the finished inside should look like. Then we measure, make a plan and confirm the quote before cutting.',
+      'Every custom sewing project starts with the piece or the idea. We talk about how it needs to fit, how it will be worn and what the finished inside should look like. Then we measure, make a plan and confirm the price before cutting.',
       'Structured garments and delicate fabrics get an extra fitting so the shape and inside finish can be checked before the final stitch.',
     ],
     included: [
@@ -144,7 +144,7 @@ export const SERVICES: Service[] = [
       {
         title: 'Measure and plan',
         description:
-          'We take measurements, plan the construction and confirm the quote and timeline before cutting begins.',
+          'We take measurements, plan the construction, assess the work and confirm the price and timeline before cutting begins.',
       },
       {
         title: 'Sew and fit',
@@ -167,17 +167,17 @@ export const SERVICES: Service[] = [
     metaDescription:
       'Custom embroidery in Charlottetown, PEI: logos, monograms, caps, hoodies and gifts. Over 200 colours, with shipping across Canada.',
     intro:
-      'Your logo, name or design stitched cleanly onto the things you actually wear and use, with a quote inside 48 hours and shipping across Canada.',
+      'Your logo, name or design stitched cleanly onto the things you actually wear and use, with pricing and turnaround confirmed after we review your design, and shipping across Canada.',
     content: [
       {
         heading: 'Embroidery setup and turnaround',
         paragraphs: [
-          'New artwork needs a one-time digitizing fee to convert it into an embroidery file. We include the fee in your detailed quote and confirm it before production begins. Send your design and we will reply with a quote and a production date.',
+          'New artwork needs a one-time digitizing fee to convert it into an embroidery file. We include the fee in the price we confirm before production begins. Send your design and we will review it, then reply with pricing and a production date.',
           'Choose from more than 200 thread colours, including 12 glow-in-the-dark shades. Single items are welcome, and finished orders can be picked up in Charlottetown or shipped anywhere in Canada.',
         ],
         bullets: [
-          'One-time digitizing fee for new artwork, included in your quote',
-          'Detailed quote within 48 hours',
+          'One-time digitizing fee for new artwork, included in the confirmed price',
+          'Pricing confirmed after we review your design',
           '200+ thread colours, including 12 glow-in-the-dark options',
           'Single items and bulk orders both welcome',
           'Canada-wide shipping available',
@@ -186,7 +186,7 @@ export const SERVICES: Service[] = [
       },
     ],
     overview: [
-      'Embroidery starts with a good file. We review your artwork, digitize it for the fabric and stitch direction, and send a quote that covers setup, production and delivery. You approve the design before anything is sewn.',
+      'Embroidery starts with a good file. We review your artwork, digitize it for the fabric and stitch direction, and confirm a price that covers setup, production and delivery. You approve the design before anything is sewn.',
       'From company uniforms and caps to monogrammed towels and gifts, we match thread colours as closely as possible and check every piece before it is packed. Low-resolution artwork may need cleaning up first; we will tell you before the order starts.',
     ],
     included: [
@@ -209,14 +209,14 @@ export const SERVICES: Service[] = [
           'Send your logo, name or idea through the contact form. Tell us the item, quantity and date you need it.',
       },
       {
-        title: 'Digitize and quote',
+        title: 'Review and price',
         description:
-          'We convert the artwork into an embroidery file and send a detailed quote within 48 hours.',
+          'We review the artwork, confirm what digitizing is needed, and send the price and production timing.',
       },
       {
         title: 'Production',
         description:
-          'Once you approve the design and quote, the items are embroidered with the threads and placement you chose.',
+          'Once you approve the design and price, the items are embroidered with the threads and placement you chose.',
       },
       {
         title: 'Quality check and delivery',

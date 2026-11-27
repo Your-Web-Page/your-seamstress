@@ -51,13 +51,13 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'consultations',
         question: 'Do you provide consultations?',
         answer:
-          'Every service starts with a consultation. We look at the garment or design together, talk through what you want, and explain how the quote is prepared.',
+          'Every service starts with a consultation. We look at the garment or design together, talk through what you want, and explain what we need to assess before we can confirm the price.',
       },
       {
         id: 'appointment-fees',
         question: 'Is there a fee for an appointment or consultation?',
         answer:
-          'No. Appointments and consultations are free. If you decide to go ahead, you receive a clear quote before any work begins.',
+          'No. Appointments and consultations are free. If you decide to go ahead, we confirm the price and timeline before any work begins.',
         featuredOnHome: true,
       },
       {
@@ -80,9 +80,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: 'alteration-pricing',
-        question: 'How are alteration quotes calculated?',
+        question: 'How is alteration pricing calculated?',
         answer:
-          'The quote depends on the garment, fabric, complexity and work involved. We confirm it after your consultation, before any work begins. There is no appointment or consultation fee.',
+          'The price depends on the garment, fabric, complexity and work involved. We assess it at your consultation and confirm the price and timeline before any work begins. There is no appointment or consultation fee.',
       },
       {
         id: 'alteration-turnaround',
@@ -105,7 +105,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'embroidery-minimum',
         question: 'Do you have a minimum embroidery order?',
         answer:
-          'No. Single items are welcome. New artwork needs a one-time digitizing fee to prepare it for embroidery; the fee is included in your quote.',
+          'No. Single items are welcome. New artwork needs a one-time digitizing fee to prepare it for embroidery; the fee is included in the confirmed price.',
       },
       {
         id: 'embroidery-colours',
@@ -117,7 +117,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'embroidery-turnaround',
         question: 'How long does an embroidery order take?',
         answer:
-          'You will receive a detailed quote within 48 hours of sending your design. Production usually takes three to seven days after you approve the quote, and Canada-wide shipping is available.',
+          'We review your design first, then confirm the price and turnaround. Production usually takes three to seven days after you approve the design and price, and Canada-wide shipping is available.',
       },
       {
         id: 'what-can-be-embroidered',

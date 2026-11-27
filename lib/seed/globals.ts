@@ -41,7 +41,6 @@ export async function seedSettings(payload: Payload): Promise<void> {
       credit: COMPANY.credit,
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       social: COMPANY.social,
-      analytics: { googleAnalyticsId: '' },
     },
     overrideAccess: true,
   });

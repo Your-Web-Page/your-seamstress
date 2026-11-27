@@ -5,14 +5,11 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SiteBackground } from '@/components/SiteBackground';
-import { normalizeGaMeasurementId } from '@/lib/analytics';
 import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@/lib/cms';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@/lib/seo';
 import { organizationNode, websiteNode } from '@/lib/schema';
 import { JsonLd } from '@/components/JsonLd';
 import { AdminBarGate } from '@/components/AdminBarGate';
-import { ConsentBanner } from '@/components/ConsentBanner';
-import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import './globals.css';
 
 const archivo = Archivo({
@@ -110,8 +107,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     getCmsServices(),
   ]);
 
-  const googleAnalyticsId = normalizeGaMeasurementId(settings?.analytics?.googleAnalyticsId);
-  const analyticsEnabled = Boolean(googleAnalyticsId);
   const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
 
   return (
@@ -125,9 +120,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}
           </main>
-          <SiteFooter settings={settings} footer={footer} analyticsEnabled={analyticsEnabled} />
-          <ConsentBanner enabled={analyticsEnabled} />
-          <GoogleAnalytics measurementId={googleAnalyticsId} />
+          <SiteFooter settings={settings} footer={footer} />
         </ThemeProvider>
       </body>
     </html>

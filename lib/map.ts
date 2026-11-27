@@ -10,7 +10,6 @@ export const MAP_LOCATION = {
 /** Free OpenFreeMap styles; no API key, account or watermark. */
 export const MAP_STYLE_URLS = {
   light: 'https://tiles.openfreemap.org/styles/positron',
-  dark: 'https://tiles.openfreemap.org/styles/dark',
 } as const;
 
 export function googleMapsUrl() {

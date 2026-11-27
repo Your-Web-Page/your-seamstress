@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
-import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
 import { FooterLink } from '@/components/FooterLink';
 import { YelpIcon } from '@/components/YelpIcon';
 import { Button } from '@/components/ui/button';
@@ -12,7 +11,6 @@ import { resolveLink } from '@/lib/links';
 interface SiteFooterProps {
   settings: any;
   footer: any;
-  analyticsEnabled: boolean;
 }
 
 const socialIcons = {
@@ -24,7 +22,7 @@ const socialIcons = {
   x: X,
 };
 
-export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterProps) {
+export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = resolveSocialLinks(settings.social);
   const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
@@ -99,7 +97,6 @@ export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterPro
           <nav aria-label="Site information" className="mb-3 flex flex-wrap gap-x-6 gap-y-2">
             <FooterLink href="/accessibility">Accessibility</FooterLink>
             <FooterLink href="/sitemap">Sitemap</FooterLink>
-            <ConsentSettingsButton enabled={analyticsEnabled} />
           </nav>
           <div className="flex flex-wrap justify-between gap-x-7 gap-y-2">
             <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>

@@ -21,10 +21,11 @@ import { COMPANY } from '@/data/company';
 import { PayloadForm } from '@/components/PayloadForm';
 import { Reveal } from '@/components/Reveal';
 import { ThreadRule } from '@/components/ThreadRule';
-import { StitchingTitle } from '@/components/StitchingTitle';
+import { TypingTitle } from '@/components/TypingTitle';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { getCmsFaqGroups, getCmsProjects, getCmsThreads, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
+import { hasAutoLink } from '@/lib/autolink';
 import { legacyCmsLink, legacyLink, normalizeThreadCopy, resolveLink } from '@/lib/links';
 import { JsonLd } from '@/components/JsonLd';
 import { lexicalToPlainText } from '@/lib/lexical/text';
@@ -169,7 +170,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                       <div className="home-hero-panel-inset pointer-events-none absolute inset-2 border border-dashed border-primary/25" aria-hidden="true" />
                       <div className="relative">
                         {block.eyebrow ? <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(block.eyebrow)}</p> : null}
-                        <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><StitchingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>
+                        <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>
                         {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(block.highlight)}”</p> : null}
                         <ThreadRule className="mx-auto my-6 h-3 w-60 text-primary/70" />
                         {block.lead ? <p className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90"><AutoLinkText text={normalizeThreadCopy(block.lead)} /></p> : null}
@@ -322,9 +323,12 @@ async function CardGrid({
   return (
     <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={cardColumns}>{(block.cards || []).map((card: any) => {
       const link = resolveLink(card.link) ?? legacyLink(card.href, card.title);
+      // A mailto/tel card cannot wrap its own inline contact links; render the
+      // description through AutoLinkText instead so the address is the link.
+      const inlineContactLink = Boolean(link && /^(mailto:|tel:)/i.test(link.href) && hasAutoLink(card.description ?? ''));
       return (
       <Reveal className="h-full" key={card.id || card.title}>
-        {link ? (
+        {link && !inlineContactLink ? (
           <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={link.href} target={link.newTab ? '_blank' : undefined} rel={link.newTab ? 'noopener noreferrer' : undefined}>
             <Card className="h-full">
               <CardContent className="flex h-full flex-col gap-4">

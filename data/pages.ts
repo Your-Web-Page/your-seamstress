@@ -35,7 +35,7 @@ export const HOME_PROCESS_STEPS = [
   {
     number: '01',
     title: 'Consultation',
-    description: 'Try the piece on and talk through the fit, the timeline and the quote.',
+    description: 'Try the piece on and talk through the fit, the work involved and the timeline.',
   },
   {
     number: '02',
@@ -59,11 +59,11 @@ export const PROCESS_STAGES: ProcessStage[] = [
     number: '01',
     title: 'Consultation',
     whatHappens:
-      'You try the piece on and we talk through how it should feel and look. We look at the seams, lining and fabric, agree what needs changing, and give you a quote and pickup date before any work begins.',
+      'You try the piece on and we talk through how it should feel and look. We look at the seams, lining and fabric, agree what needs changing, assess the work, and confirm a price and pickup date before any work begins.',
     whatWeNeed:
       'The garment, the shoes and undergarments you plan to wear with it, and any photos or references that show the fit you want.',
     whatYouGet:
-      'A clear quote, a timeline and a fitting plan. Nothing is cut until you are comfortable with all three.',
+      'A confirmed price, a timeline and a fitting plan. Nothing is cut until you are comfortable with all three.',
   },
   {
     number: '02',
@@ -117,7 +117,7 @@ export const REGION_TIERS: RegionTier[] = [
     title: 'Canada-wide embroidery',
     subtitle: 'Shipping from Prince Edward Island',
     description:
-      'Embroidery orders can be shipped anywhere in Canada. We confirm the quote, production date and shipping details before the order begins.',
+      'Embroidery orders can be shipped anywhere in Canada. We confirm the price, production date and shipping details before the order begins.',
   },
 ];
 
@@ -150,7 +150,7 @@ export const SECTORS: SectorItem[] = [
     number: '05',
     title: 'Gift givers',
     description:
-      'Monograms and personal designs on towels, napkins, bags and keepsakes, with a quote inside 48 hours.',
+      'Monograms and personal designs on towels, napkins, bags and keepsakes, with pricing confirmed after we review the design.',
   },
   {
     number: '06',
@@ -177,13 +177,13 @@ export const REMOTE_PRACTICES: ValueCard[] = [
     number: '03',
     title: 'Start with a consultation',
     description:
-      'Every service begins with a conversation about fit, fabric and timeline, followed by a clear quote before work starts.',
+      'Every service begins with a conversation about fit, fabric and timeline. We assess the work first, then confirm the price before work starts.',
   },
   {
     number: '04',
     title: 'Leave with a plan',
     description:
-      'You will know what is being changed, what the quote covers and when it will be ready. No surprises at pickup.',
+      'You will know what is being changed, what the price covers and when it will be ready. No surprises at pickup.',
   },
 ];
 
@@ -215,7 +215,6 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '4. Cookies and tracking',
     bullets: [
       'Essential cookies keep the website working, including forms and security features.',
-      'Analytics cookies, where enabled, help us understand how visitors use the site.',
       'We do not use third-party advertising cookies on this website.',
       'You can control or clear cookies through your browser settings.',
     ],
@@ -272,18 +271,18 @@ export const TERMS_SECTIONS: LegalSection[] = [
     ],
   },
   {
-    heading: '3. Quotes and payment',
+    heading: '3. Pricing and payment',
     bullets: [
-      'Quotes are prepared after consultation and depend on the garment, fabric, complexity and work required. We confirm the quote before work begins. There is no appointment or consultation fee.',
+      'Pricing is confirmed after we inspect the garment or design and depends on the fabric, complexity and work required. We confirm the price before work begins. There is no appointment or consultation fee.',
       'Payment is due when the service is complete unless we agree otherwise in writing.',
       'We accept cash, credit cards (Visa, MasterCard, American Express) and e-transfers.',
-      'New embroidery artwork requires a one-time digitizing fee, which is included in your quote.',
+      'New embroidery artwork requires a one-time digitizing fee, which is included in the confirmed price.',
     ],
   },
   {
     heading: '4. Tailoring terms',
     bullets: [
-      'Complex alterations may require more than one fitting. Standard fittings are included in the quote.',
+      'Complex alterations may require more than one fitting. Standard fittings are included in the confirmed price.',
       'We take great care, but we are not responsible for fabric shrinkage, colour bleeding, weakened fabric or pre-existing damage that shows up during normal alteration work.',
       'Standard turnaround is three to seven days. Rush work may be available when the schedule allows; we will confirm the timing before work begins.',
       'Please collect finished items within 30 days of completion; long-term storage may not be available.',
@@ -292,7 +291,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '5. Embroidery terms',
     bullets: [
-      'All designs must be approved before production begins. Changes after approval may require a new quote.',
+      'All designs must be approved before production begins. Changes after approval may require updated pricing.',
       'We match thread colours as closely as possible, but exact matches cannot be guaranteed because of thread availability and fabric variation.',
       'High-resolution artwork produces the best result. Low-quality images may limit the finished detail.',
       'We may decline an order that does not meet our quality standards or cannot be produced properly.',

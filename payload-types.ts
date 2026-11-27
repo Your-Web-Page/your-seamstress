@@ -2690,15 +2690,6 @@ export interface Setting {
     github?: string | null;
     x?: string | null;
   };
-  /**
-   * Optional analytics settings. Leave the measurement ID blank to disable Google Analytics and the consent banner.
-   */
-  analytics?: {
-    /**
-     * GA4 measurement ID, for example G-XXXXXXXXXX. Analytics only loads after a visitor accepts the consent banner.
-     */
-    googleAnalyticsId?: string | null;
-  };
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -2942,11 +2933,6 @@ export interface SettingsSelect<T extends boolean = true> {
         linkedin?: T;
         github?: T;
         x?: T;
-      };
-  analytics?:
-    | T
-    | {
-        googleAnalyticsId?: T;
       };
   meta?:
     | T
