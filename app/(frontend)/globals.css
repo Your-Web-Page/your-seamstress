@@ -322,6 +322,91 @@ video {
   border-radius: calc(var(--radius) * 1.5);
 }
 
+/* The home wordmark is stitched along the glyph outlines: a dashed guide
+   surrounds the script lettering while a brighter running stitch travels
+   around the letters and the fill settles in behind it. */
+.stitch-title-fill {
+  fill: currentColor;
+  opacity: 1;
+  animation: stitch-title-fill 2.2s ease 0.35s both;
+}
+
+.stitch-title-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 0.05em 0.07em;
+  stroke-linecap: round;
+  stroke-width: 0.018em;
+  opacity: 0;
+  animation: stitch-title-outline-in 0.65s ease 0.15s both;
+}
+
+.stitch-title-thread {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 0.65em 100em;
+  stroke-linecap: round;
+  stroke-width: 0.026em;
+  opacity: 0;
+  animation: stitch-title-thread 2.8s linear 0.15s both;
+}
+
+@keyframes stitch-title-fill {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stitch-title-outline-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes stitch-title-thread {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  7% {
+    opacity: 1;
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -5em;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stitch-title-fill {
+    animation: none;
+    opacity: 1;
+  }
+
+  .stitch-title-outline {
+    animation: none;
+    opacity: 0;
+  }
+
+  .stitch-title-thread {
+    display: none;
+  }
+}
+
 @media (min-width: 640px) {
   .home-hero-panel {
     border-radius: calc(var(--radius) * 2.75);
@@ -375,6 +460,13 @@ main > section:last-of-type {
    required by OpenStreetMap/OpenMapTiles and stays visible. */
 .contact-map-canvas .maplibregl-canvas {
   outline: none;
+  /* Keep OpenFreeMap's data and labels, but pull the basemap into the
+     site's rose palette. The marker and controls are separate DOM layers. */
+  filter: grayscale(0.35) sepia(0.72) saturate(2.4) hue-rotate(292deg) brightness(1.03) contrast(0.94);
+}
+
+.dark .contact-map-canvas .maplibregl-canvas {
+  filter: grayscale(0.35) sepia(0.6) saturate(2.15) hue-rotate(292deg) brightness(0.84) contrast(1.02);
 }
 
 .contact-map-marker {

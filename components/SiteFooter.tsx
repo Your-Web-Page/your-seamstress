@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
+import { FooterLink } from '@/components/FooterLink';
 import { YelpIcon } from '@/components/YelpIcon';
 import { Button } from '@/components/ui/button';
 import { resolveSocialLinks } from '@/data/company';
@@ -14,7 +15,6 @@ interface SiteFooterProps {
   analyticsEnabled: boolean;
 }
 
-const footerLink = 'w-fit text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 const socialIcons = {
   facebook: Facebook,
   instagram: Instagram,
@@ -45,9 +45,9 @@ export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterPro
               </span>
             </Link>
             <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
-            <address className="grid gap-1 not-italic font-mono text-label font-medium leading-5 tracking-[0.1em]">
-              <a className={footerLink} href={`mailto:${email}`}>{email}</a>
-              <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>
+            <address className="grid gap-1 not-italic">
+              <FooterLink href={`mailto:${email}`}>{email}</FooterLink>
+              <FooterLink href={settings.phoneHref}>{settings.phone}</FooterLink>
             </address>
             {socialLinks.length > 0 ? (
               <nav aria-label="Social media" className="flex flex-wrap gap-3">
@@ -85,14 +85,9 @@ export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterPro
                   if (!link) return null;
                   return (
                     <li key={item.id || link.href}>
-                      <Link
-                        className={footerLink}
-                        href={link.href}
-                        target={link.newTab ? '_blank' : undefined}
-                        rel={link.newTab ? 'noopener noreferrer' : undefined}
-                      >
+                      <FooterLink href={link.href} newTab={link.newTab}>
                         {link.label}
-                      </Link>
+                      </FooterLink>
                     </li>
                   );
                 })}
@@ -102,9 +97,9 @@ export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterPro
         </div>
         <div className="mt-6 border-t border-border/60 pt-6 font-mono text-label font-medium leading-relaxed tracking-[0.04em] text-muted-foreground">
           <nav aria-label="Site information" className="mb-3 flex flex-wrap gap-x-6 gap-y-2">
-            <Link className={`${footerLink} text-copy`} href="/accessibility">Accessibility</Link>
-            <Link className={`${footerLink} text-copy`} href="/sitemap">Sitemap</Link>
-            <ConsentSettingsButton enabled={analyticsEnabled} className={`${footerLink} text-copy cursor-pointer text-left`} />
+            <FooterLink href="/accessibility">Accessibility</FooterLink>
+            <FooterLink href="/sitemap">Sitemap</FooterLink>
+            <ConsentSettingsButton enabled={analyticsEnabled} />
           </nav>
           <div className="flex flex-wrap justify-between gap-x-7 gap-y-2">
             <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
@@ -112,14 +107,9 @@ export function SiteFooter({ settings, footer, analyticsEnabled }: SiteFooterPro
             <p>{settings.location?.summary}</p>
             <p>
               {creditLabel}{' '}
-              <a
-                className="underline decoration-border underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current"
-                href={creditUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <FooterLink href={creditUrl} newTab>
                 {creditName}
-              </a>
+              </FooterLink>
             </p>
           </div>
         </div>

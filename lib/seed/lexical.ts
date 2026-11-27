@@ -1,4 +1,6 @@
+import { randomBytes } from 'node:crypto';
 import type { Newsletter } from '@/payload-types';
+import { autoLinkSegments } from '@/lib/autolink';
 
 interface ThreadSection {
   heading?: string;
@@ -17,8 +19,33 @@ function lexicalText(text: string): LexicalTextNode {
   return { type: 'text', text, format: 0, style: '', mode: 'normal', detail: 0, version: 1 };
 }
 
+/** Seed emails and phone numbers as real Lexical links, not just plain text. */
+function lexicalInline(text: string): LexicalNode[] {
+  const segments = autoLinkSegments(text);
+  if (!segments.length) return [lexicalText('')];
+
+  return segments.map((segment) => {
+    if (!segment.href) return lexicalText(segment.value);
+
+    return {
+      type: 'link',
+      fields: { linkType: 'custom', newTab: false, url: segment.href },
+      format: '',
+      indent: 0,
+      version: 1,
+      direction: 'ltr',
+      children: [lexicalText(segment.value)],
+      id: randomBytes(12).toString('hex'),
+    } as LexicalNode;
+  });
+}
+
 function lexicalParagraph(...children: LexicalNode[]): LexicalParagraphNode {
   return { type: 'paragraph', format: '', indent: 0, version: 1, direction: 'ltr', textStyle: '', textFormat: 0, children };
+}
+
+function lexicalParagraphFromText(text: string): LexicalParagraphNode {
+  return lexicalParagraph(...lexicalInline(text));
 }
 
 function lexicalHeading(tag: 'h2' | 'h3' | 'h4', text: string): LexicalHeadingNode {
@@ -42,7 +69,7 @@ function lexicalBulletList(items: string[]): LexicalListNode {
       indent: 0,
       version: 1,
       direction: 'ltr',
-      children: [lexicalText(text)],
+      children: lexicalInline(text),
     })),
   };
 }
@@ -55,7 +82,7 @@ export function textToLexical(text: string): Newsletter['content'] {
       indent: 0,
       version: 1,
       direction: 'ltr',
-      children: [lexicalParagraph(lexicalText(text))],
+      children: [lexicalParagraphFromText(text)],
     },
   };
 }
@@ -64,12 +91,12 @@ export function sectionsToLexical(sections: ThreadSection[]): Newsletter['conten
   const children: LexicalNode[] = sections.flatMap((section) => {
     const nodes: LexicalNode[] = [];
     if (section.heading) nodes.push(lexicalHeading('h2', section.heading));
-    for (const para of section.paragraphs ?? []) nodes.push(lexicalParagraph(lexicalText(para)));
+    for (const para of section.paragraphs ?? []) nodes.push(lexicalParagraphFromText(para));
     if (section.bullets?.length) nodes.push(lexicalBulletList(section.bullets));
     return nodes;
   });
   // Always have at least one paragraph so Lexical doesn't reject an empty root
-  if (!children.length) children.push(lexicalParagraph(lexicalText('')));
+  if (!children.length) children.push(lexicalParagraphFromText(''));
   return {
     root: {
       type: 'root',

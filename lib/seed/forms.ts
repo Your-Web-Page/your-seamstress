@@ -35,7 +35,7 @@ export const contactAdminHtml = emailDocument({
         ${fieldTable(`
           ${contactFieldRow('Name', '{{name}}')}
           ${contactFieldRow('Email', '<a href="mailto:{{email}}" style="color:' + EMAIL_THEME.primaryStrong + ';">{{email}}</a>')}
-          {{#if phone}}${contactFieldRow('Phone', '{{phone}}')}{{/if}}
+          {{#if phone}}${contactFieldRow('Phone', '<a href="tel:{{phone}}" style="color:' + EMAIL_THEME.primaryStrong + ';">{{phone}}</a>')}{{/if}}
           ${contactFieldRow('Service', '{{type}}')}
         `)}
         <h2 style="margin:34px 0 12px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:26px;font-weight:400;line-height:1.25;">Message</h2>
@@ -58,10 +58,10 @@ export const contactCustomerHtml = emailDocument({
         <h2 style="margin:30px 0 12px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:26px;font-weight:400;line-height:1.25;">What you sent us</h2>
         ${fieldTable(`
           ${contactFieldRow('Service', '{{type}}')}
-          {{#if phone}}${contactFieldRow('Phone', '{{phone}}')}{{/if}}
+          {{#if phone}}${contactFieldRow('Phone', '<a href="tel:{{phone}}" style="color:' + EMAIL_THEME.primaryStrong + ';">{{phone}}</a>')}{{/if}}
         `)}
         <div style="margin-top:20px;border-left:3px solid ${EMAIL_THEME.primary};padding:2px 0 2px 18px;white-space:pre-wrap;">{{message}}</div>
-        <p style="margin:26px 0 0;">You can also call us on ${COMPANY.phone} or email <a href="mailto:${COMPANY.email}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.email}</a>.</p>
+        <p style="margin:26px 0 0;">You can also call us on <a href="${COMPANY.phoneHref}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.phone}</a> or email <a href="mailto:${COMPANY.email}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.email}</a>.</p>
         <p style="margin:24px 0 0;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:20px;line-height:1.5;">With care,<br />${COMPANY.brand}</p>
       </td></tr>
       ${footer(`This is an automated confirmation. Replies go to <a href="mailto:${COMPANY.email}" style="color:${EMAIL_THEME.primaryStrong};text-decoration:underline;">${COMPANY.email}</a>.`)}`,

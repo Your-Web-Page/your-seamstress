@@ -21,7 +21,7 @@ import { COMPANY } from '@/data/company';
 import { PayloadForm } from '@/components/PayloadForm';
 import { Reveal } from '@/components/Reveal';
 import { ThreadRule } from '@/components/ThreadRule';
-import { TypingTitle } from '@/components/TypingTitle';
+import { StitchingTitle } from '@/components/StitchingTitle';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { getCmsFaqGroups, getCmsProjects, getCmsThreads, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
@@ -169,7 +169,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                       <div className="home-hero-panel-inset pointer-events-none absolute inset-2 border border-dashed border-primary/25" aria-hidden="true" />
                       <div className="relative">
                         {block.eyebrow ? <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(block.eyebrow)}</p> : null}
-                        <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>
+                        <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><StitchingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>
                         {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(block.highlight)}”</p> : null}
                         <ThreadRule className="mx-auto my-6 h-3 w-60 text-primary/70" />
                         {block.lead ? <p className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90"><AutoLinkText text={normalizeThreadCopy(block.lead)} /></p> : null}

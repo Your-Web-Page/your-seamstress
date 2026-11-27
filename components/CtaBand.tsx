@@ -15,6 +15,8 @@ interface CtaBandProps {
   secondaryLink?: CmsLink | null;
 }
 
+const ctaLinkClassName = 'font-medium text-primary-strong underline-offset-2 hover:underline';
+
 export async function CtaBand({
   title = 'Ready for your perfect fit?',
   text = 'Book an appointment to talk through alterations, a custom piece or an embroidery order.',
@@ -35,7 +37,7 @@ export async function CtaBand({
               <p className="mb-4 font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong">Book a fitting</p>
               <h2 className="mb-5 max-w-[18ch] break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">{title}</h2>
               <p className="max-w-[62ch] break-words leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
-                <AutoLinkText text={text} />
+                <AutoLinkText linkClassName={ctaLinkClassName} text={text} />
               </p>
             </Reveal>
             <Reveal className="relative flex min-w-0 flex-col items-start gap-3 lg:items-end">
@@ -63,7 +65,7 @@ export async function CtaBand({
                 ) : null}
               </div>
               <p className="break-words font-mono text-label font-medium leading-5 tracking-[0.08em] text-muted-foreground [overflow-wrap:anywhere]">
-                <AutoLinkText text={`${email} · ${settings.phone}`} linkClassName="underline underline-offset-2" />
+                <AutoLinkText linkClassName={ctaLinkClassName} text={`${email} · ${settings.phone}`} />
               </p>
             </Reveal>
           </Card>
