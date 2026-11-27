@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { PageHeader } from '@/components/PageHeader';
+import { TextLink } from '@/components/TextLink';
 import { Card } from '@/components/ui/card';
 import { getCmsPages, getCmsProjects, getCmsServices, getCmsThreads } from '@/lib/cms';
 import { breadcrumbNode, webPageNode } from '@/lib/schema';
@@ -139,12 +140,7 @@ export default async function SitemapPage() {
           </div>
           <p className="mt-8 text-copy leading-relaxed text-muted-foreground">
             Looking for the machine-readable index?{' '}
-            <a
-              className="font-medium text-primary-strong underline underline-offset-4 transition-colors hover:text-primary"
-              href="/sitemap.xml"
-            >
-              Open the XML sitemap
-            </a>
+            <TextLink href="/sitemap.xml">Open the XML sitemap</TextLink>
             .
           </p>
         </div>

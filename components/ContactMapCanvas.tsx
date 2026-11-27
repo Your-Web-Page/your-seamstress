@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from 'next-themes';
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import { MAP_LOCATION, MAP_STYLE_URLS } from '@/lib/map';
 
@@ -9,6 +10,7 @@ type MapStatus = 'loading' | 'ready' | 'error';
 export function ContactMapCanvas({ address }: { address: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  const { resolvedTheme } = useTheme();
   const [status, setStatus] = useState<MapStatus>('loading');
 
   useEffect(() => {
@@ -24,10 +26,12 @@ export function ContactMapCanvas({ address }: { address: string }) {
           new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString(),
         );
 
+        const initialTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+
         map = new maplibregl.Map({
           container: containerRef.current,
-          // Positron keeps roads and labels legible; CSS tints it rose in both themes.
-          style: MAP_STYLE_URLS.light,
+          // Positron and dark both keep roads and labels legible; CSS tints them rose.
+          style: MAP_STYLE_URLS[initialTheme],
           center: [MAP_LOCATION.longitude, MAP_LOCATION.latitude],
           zoom: 15.8,
           minZoom: 12,
@@ -73,6 +77,13 @@ export function ContactMapCanvas({ address }: { address: string }) {
       map?.remove();
     };
   }, [address]);
+
+  useEffect(() => {
+    if (!mapRef.current || !resolvedTheme) return;
+    mapRef.current.setStyle(
+      resolvedTheme === 'dark' ? MAP_STYLE_URLS.dark : MAP_STYLE_URLS.light,
+    );
+  }, [resolvedTheme]);
 
   return (
     <div

@@ -4,9 +4,20 @@ import {
   defaultJSXConverters,
   type JSXConverters,
 } from '@payloadcms/richtext-lexical/react';
+import { TextLink } from '@/components/TextLink';
 import { autoLinkSegments } from '@/lib/autolink';
 
 const defaultText = defaultJSXConverters.text as ((args: any) => ReactNode) | undefined;
+
+/** Every explicit or automatic rich-text link gets the shared inline treatment. */
+function richTextLink({ node, nodesToJSX }: any): ReactNode {
+  const fields = node.fields ?? {};
+  return (
+    <TextLink href={fields.url || '#'} newTab={Boolean(fields.newTab)}>
+      {nodesToJSX({ nodes: node.children })}
+    </TextLink>
+  );
+}
 
 function renderText(args: any, text: string): ReactNode {
   return defaultText ? defaultText({ ...args, node: { ...args.node, text } }) : text;
@@ -30,13 +41,9 @@ function textWithAutoLinks(args: any): ReactNode {
     <>
       {segments.map((segment, index) =>
         segment.href ? (
-          <a
-            key={`${segment.href}-${index}`}
-            className="font-medium text-primary-strong underline underline-offset-2"
-            href={segment.href}
-          >
+          <TextLink key={`${segment.href}-${index}`} href={segment.href}>
             {renderText(args, segment.value)}
-          </a>
+          </TextLink>
         ) : (
           <Fragment key={index}>{renderText(args, segment.value)}</Fragment>
         ),
@@ -58,6 +65,8 @@ export function LexicalContent({ data, converters, className }: LexicalContentPr
   const merged = {
     ...defaultJSXConverters,
     ...(converters ?? {}),
+    autolink: richTextLink,
+    link: richTextLink,
     text: textWithAutoLinks,
   } as unknown as JSXConverters;
 

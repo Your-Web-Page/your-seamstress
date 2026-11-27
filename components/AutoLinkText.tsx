@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { TextLink } from '@/components/TextLink';
 import { autoLinkSegments } from '@/lib/autolink';
 
 interface AutoLinkTextProps {
@@ -7,10 +8,7 @@ interface AutoLinkTextProps {
 }
 
 /** Use anywhere plain copy is rendered so contact details stay tappable. */
-export function AutoLinkText({
-  text,
-  linkClassName = 'font-medium text-primary-strong underline underline-offset-2',
-}: AutoLinkTextProps) {
+export function AutoLinkText({ text, linkClassName }: AutoLinkTextProps) {
   const value = text ?? '';
   const segments = autoLinkSegments(value);
 
@@ -22,9 +20,9 @@ export function AutoLinkText({
     <>
       {segments.map((segment, index) =>
         segment.href ? (
-          <a key={`${segment.href}-${index}`} className={linkClassName} href={segment.href}>
+          <TextLink key={`${segment.href}-${index}`} className={linkClassName} href={segment.href}>
             {segment.value}
-          </a>
+          </TextLink>
         ) : (
           <Fragment key={index}>{segment.value}</Fragment>
         ),

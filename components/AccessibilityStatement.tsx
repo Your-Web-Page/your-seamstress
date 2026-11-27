@@ -1,6 +1,7 @@
 import { Check, Mail, Phone } from 'lucide-react';
 import { AutoLinkText } from '@/components/AutoLinkText';
 import { LexicalContent } from '@/components/LexicalContent';
+import { TextLink } from '@/components/TextLink';
 import { Card } from '@/components/ui/card';
 import { COMPANY } from '@/data/company';
 
@@ -32,8 +33,7 @@ const cardTitle =
 const bodyCopy = 'mt-4 text-base leading-[1.75] text-muted-foreground';
 const label =
   'font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong';
-const contactLink =
-  'inline-flex w-fit items-center gap-2 break-all font-medium text-primary-strong underline underline-offset-4 transition-colors hover:text-primary';
+const contactLink = 'inline-flex w-fit items-center gap-2 break-all';
 
 export function AccessibilityStatement({ block }: { block: AccessibilityStatementBlock }) {
   const features = (block.features ?? []).filter((item) => item.text);
@@ -49,7 +49,7 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
               {block.commitmentHeading ? <h2 className={cardTitle}>{block.commitmentHeading}</h2> : null}
               {block.commitment ? (
                 <LexicalContent
-                  className="mt-4 text-base leading-[1.75] text-muted-foreground [&_a]:font-medium [&_a]:text-primary-strong [&_a]:underline [&_a]:underline-offset-2 [&_p+p]:mt-4"
+                  className="mt-4 text-base leading-[1.75] text-muted-foreground [&_p+p]:mt-4"
                   data={block.commitment}
                 />
               ) : null}
@@ -104,14 +104,14 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
                 </p>
               ) : null}
               <div className="mt-5 grid gap-3">
-                <a className={contactLink} href={`mailto:${COMPANY.email}`}>
+                <TextLink className={contactLink} href={`mailto:${COMPANY.email}`}>
                   <Mail aria-hidden="true" className="size-4 shrink-0" />
                   {COMPANY.email}
-                </a>
-                <a className={contactLink} href={COMPANY.phoneHref}>
+                </TextLink>
+                <TextLink className={contactLink} href={COMPANY.phoneHref}>
                   <Phone aria-hidden="true" className="size-4 shrink-0" />
                   {COMPANY.phone}
-                </a>
+                </TextLink>
               </div>
             </Card>
 

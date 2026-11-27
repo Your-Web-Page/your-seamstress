@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TextLink } from '@/components/TextLink';
 import { Button } from '@/components/ui/button';
 
 interface ThreadLinkBlockProps {
@@ -14,14 +15,9 @@ export function ThreadLinkBlock({ label, href, style, newTab }: ThreadLinkBlockP
 
   if (style === 'link') {
     return (
-      <Link
-        href={href}
-        target={target}
-        rel={rel}
-        className="font-medium text-primary-strong underline underline-offset-2 hover:no-underline"
-      >
+      <TextLink href={href} newTab={Boolean(newTab)}>
         {label}
-      </Link>
+      </TextLink>
     );
   }
 
