@@ -47,6 +47,19 @@ function lexicalBulletList(items: string[]): LexicalListNode {
   };
 }
 
+export function textToLexical(text: string): Newsletter['content'] {
+  return {
+    root: {
+      type: 'root',
+      format: '',
+      indent: 0,
+      version: 1,
+      direction: 'ltr',
+      children: [lexicalParagraph(lexicalText(text))],
+    },
+  };
+}
+
 export function sectionsToLexical(sections: ThreadSection[]): Newsletter['content'] {
   const children: LexicalNode[] = sections.flatMap((section) => {
     const nodes: LexicalNode[] = [];

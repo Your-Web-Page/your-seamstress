@@ -388,7 +388,10 @@ export interface Service {
   image?: (string | null) | Media;
   short: string;
   metaDescription: string;
-  intro: string;
+  /**
+   * Short introduction shown under the service title. Email addresses and phone numbers become links automatically.
+   */
+  intro: LexicalRichText<LexicalNodes_524512AC>;
   /**
    * Long-form detail for this service. Supports links, lists, headings and images from the media library.
    */
@@ -627,9 +630,9 @@ export interface Project {
     id?: string | null;
   }[];
   role: string;
-  summary: string;
-  challenge: string;
-  approach: string;
+  summary: LexicalRichText<LexicalNodes_524512AC>;
+  challenge: LexicalRichText<LexicalNodes_524512AC>;
+  approach: LexicalRichText<LexicalNodes_524512AC>;
   outcomes: {
     text: string;
     id?: string | null;
@@ -1132,7 +1135,10 @@ export interface Faq {
   sortOrder?: number | null;
   groupTitle: 'General' | 'Tailoring' | 'Embroidery';
   question: string;
-  answer: string;
+  /**
+   * Email addresses and phone numbers become mailto: and tel: links automatically on the website.
+   */
+  answer: LexicalRichText<LexicalNodes_524512AC>;
   featuredOnHome?: boolean | null;
   createdBy?: {
     relationTo: 'users';
@@ -2599,6 +2605,7 @@ export interface Setting {
   social?: {
     facebook?: string | null;
     instagram?: string | null;
+    yelp?: string | null;
     linkedin?: string | null;
     github?: string | null;
     x?: string | null;
@@ -2842,6 +2849,7 @@ export interface SettingsSelect<T extends boolean = true> {
     | {
         facebook?: T;
         instagram?: T;
+        yelp?: T;
         linkedin?: T;
         github?: T;
         x?: T;

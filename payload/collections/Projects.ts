@@ -1,5 +1,7 @@
 ﻿import type { CollectionConfig } from 'payload';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
+import { coerceLexical } from '../../lib/lexical/text';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
 
@@ -22,6 +24,14 @@ export const Projects: CollectionConfig = {
   hooks: {
     ...cmsCollectionCacheHooks('projects'),
     beforeValidate: [makeSlugHook('title')],
+    afterRead: [
+      ({ doc }) => ({
+        ...doc,
+        summary: coerceLexical(doc.summary) as typeof doc.summary,
+        challenge: coerceLexical(doc.challenge) as typeof doc.challenge,
+        approach: coerceLexical(doc.approach) as typeof doc.approach,
+      }),
+    ],
   },
   fields: [
     slugField('title'),
@@ -71,17 +81,20 @@ export const Projects: CollectionConfig = {
     },
     {
       name: 'summary',
-      type: 'textarea',
+      type: 'richText',
+      editor: lexicalEditor(),
       required: true,
     },
     {
       name: 'challenge',
-      type: 'textarea',
+      type: 'richText',
+      editor: lexicalEditor(),
       required: true,
     },
     {
       name: 'approach',
-      type: 'textarea',
+      type: 'richText',
+      editor: lexicalEditor(),
       required: true,
     },
     {

@@ -63,7 +63,7 @@ export function Pagination({
       aria-label={label}
       className="mt-10 flex-wrap items-center justify-between gap-4 border-t border-border pt-5"
     >
-      <p className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
+      <p className="font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
         Showing {pageStart + 1} to {pageEnd} of {totalItems} {itemsLabel}
       </p>
       <PaginationContent className="flex flex-wrap items-center gap-1">

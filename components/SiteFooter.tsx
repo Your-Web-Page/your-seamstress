@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { YelpIcon } from '@/components/YelpIcon';
 import { Button } from '@/components/ui/button';
-import { getSocialLinks } from '@/data/company';
+import { resolveSocialLinks } from '@/data/company';
 import { resolveLink } from '@/lib/links';
 
 interface SiteFooterProps {
@@ -14,6 +15,7 @@ const footerLink = 'w-fit text-muted-foreground underline decoration-transparent
 const socialIcons = {
   facebook: Facebook,
   instagram: Instagram,
+  yelp: YelpIcon,
   linkedin: Linkedin,
   github: Github,
   x: X,
@@ -21,7 +23,7 @@ const socialIcons = {
 
 export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
-  const socialLinks = getSocialLinks(settings.social);
+  const socialLinks = resolveSocialLinks(settings.social);
   const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
   const credit = settings.credit;
   const creditLabel = credit?.label?.trim() || 'Made by';
@@ -29,7 +31,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const creditUrl = credit?.url?.trim() || 'https://yourwebpage.ca';
 
   return (
-    <footer className="theme-site-footer relative z-10 rounded-t-[2rem] backdrop-blur-md text-foreground sm:rounded-t-[2.5rem]">
+    <footer className="theme-site-footer relative z-10 backdrop-blur-md text-foreground">
       <div className="mx-auto w-full max-w-[1360px] px-4 py-12 sm:px-6 md:py-16 lg:px-11">
         <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
           <div className="flex min-w-0 flex-col items-start gap-4 py-6 sm:pr-6 lg:py-8 lg:pr-10">
@@ -38,8 +40,8 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
                 <BrandLogo className="h-9 sm:h-10" />
               </span>
             </Link>
-            <p className="max-w-[34ch] break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
-            <address className="grid gap-1 not-italic font-mono text-xs font-medium uppercase leading-5 tracking-[0.1em]">
+            <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
+            <address className="grid gap-1 not-italic font-mono text-label font-medium uppercase leading-5 tracking-[0.1em]">
               <a className={footerLink} href={`mailto:${settings.email}`}>{settings.email}</a>
               <a className={footerLink} href={settings.phoneHref}>{settings.phone}</a>
             </address>
@@ -72,7 +74,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
           </div>
           {(footer.columns || []).map((column: any) => (
             <div className="min-w-0 border-t border-border/60 py-6 sm:py-7 lg:border-l lg:border-t-0 lg:pl-6" key={column.id || column.label}>
-              <h2 className="mb-4 border-l-4 border-primary pl-3 font-mono text-xs font-bold uppercase leading-5 tracking-[0.12em] text-foreground">{column.label}</h2>
+              <h2 className="mb-4 border-l-4 border-primary pl-3 font-mono text-label font-bold uppercase leading-5 tracking-[0.12em] text-foreground">{column.label}</h2>
               <ul className="m-0 grid list-none gap-2 p-0">
                 {(column.items || []).map((item: any) => {
                   const link = resolveLink(item.link ?? item);
@@ -94,7 +96,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-wrap justify-between gap-x-7 gap-y-2 border-t border-border/60 pt-6 font-mono text-xs font-medium leading-relaxed tracking-[0.04em] text-muted-foreground">
+        <div className="mt-6 flex flex-wrap justify-between gap-x-7 gap-y-2 border-t border-border/60 pt-6 font-mono text-label font-medium leading-relaxed tracking-[0.04em] text-muted-foreground">
           <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
           <p>{settings.legal?.tradeNameStatement}</p>
           <p>{settings.location?.summary}</p>

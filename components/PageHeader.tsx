@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { AutoLinkText } from './AutoLinkText';
+import { LexicalContent } from './LexicalContent';
 import { Breadcrumbs, type BreadcrumbItem } from './Breadcrumbs';
 import { FactStrip, type Fact } from './FactStrip';
 import { Reveal } from './Reveal';
@@ -8,6 +10,8 @@ interface PageHeaderProps {
   label: string;
   title: string;
   lead?: string;
+  /** Rich version of `lead`; falls back to the plain string. */
+  leadContent?: unknown;
   highlight?: string;
   breadcrumbs?: BreadcrumbItem[];
   preTitle?: ReactNode;
@@ -26,6 +30,7 @@ export function PageHeader({
   label,
   title,
   lead,
+  leadContent,
   highlight,
   breadcrumbs,
   preTitle,
@@ -44,12 +49,20 @@ export function PageHeader({
         {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
         {preTitle}
         <div className="w-full">
-          {label ? <p className="mb-4 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong [overflow-wrap:anywhere]">{normalizeThreadCopy(label)}</p> : null}
+          {label ? <p className="mb-4 font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong [overflow-wrap:anywhere]">{normalizeThreadCopy(label)}</p> : null}
           <h1 className="my-4 max-w-none break-words font-heading text-[clamp(3rem,7.5vw,7.3rem)] font-medium leading-[0.88] tracking-[-0.06em] [overflow-wrap:anywhere]">
             {normalizedTitle}
             {normalizedHighlight ? <> <mark className="bg-transparent italic text-primary-strong">{normalizedHighlight}</mark></> : null}
           </h1>
-          {normalizedLead ? <p className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">{normalizedLead}</p> : null}
+          {normalizedLead ? (
+            leadContent ? (
+              <LexicalContent data={leadContent} className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground" />
+            ) : (
+              <p className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">
+                <AutoLinkText text={normalizedLead} />
+              </p>
+            )
+          ) : null}
           {children}
           {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
           <FactStrip facts={facts} className="mt-8" />

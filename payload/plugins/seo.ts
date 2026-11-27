@@ -1,6 +1,7 @@
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import type { PayloadRequest } from 'payload';
 import { getServerSideURL } from '@/lib/get-url';
+import { lexicalToPlainText } from '@/lib/lexical/text';
 import { buildSeoTitle } from '@/lib/seo';
 
 const collectionPrefixes: Record<string, string> = {
@@ -35,7 +36,7 @@ export function createSeoPlugin() {
       String(
         doc?.metaDescription ||
           doc?.excerpt ||
-          doc?.summary ||
+          (doc?.summary ? lexicalToPlainText(doc.summary) : '') ||
           doc?.description ||
           doc?.quote ||
           '',

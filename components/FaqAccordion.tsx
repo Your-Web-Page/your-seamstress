@@ -1,5 +1,3 @@
-'use client';
-
 import {
   Accordion,
   AccordionContent,
@@ -8,6 +6,8 @@ import {
 } from '@/components/ui/accordion';
 import type { FaqItem } from '@/lib/cms';
 import { Card } from '@/components/ui/card';
+import { AutoLinkText } from './AutoLinkText';
+import { LexicalContent } from './LexicalContent';
 import { Reveal } from './Reveal';
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
@@ -18,7 +18,13 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
           <Reveal key={item.id}>
             <AccordionItem value={item.id}>
               <AccordionTrigger>{item.question}</AccordionTrigger>
-              <AccordionContent>{item.answer}</AccordionContent>
+              <AccordionContent>
+                {item.answerContent ? (
+                  <LexicalContent data={item.answerContent} className="[&_p]:mb-2 [&_p:last-child]:mb-0" />
+                ) : (
+                  <AutoLinkText text={item.answer} />
+                )}
+              </AccordionContent>
             </AccordionItem>
           </Reveal>
         ))}

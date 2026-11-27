@@ -16,7 +16,7 @@ export default function NotFound() {
         <Reveal>
           <Card className="mx-auto w-full max-w-3xl">
             <CardContent className="flex flex-col items-start gap-5 sm:p-10">
-              <p className="m-0 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.1em] text-primary-strong">Error 404</p>
+              <p className="m-0 font-mono text-label font-semibold uppercase leading-5 tracking-[0.1em] text-primary-strong">Error 404</p>
               <h1 className="m-0 font-heading text-[clamp(5rem,22vw,10rem)] font-medium leading-[0.9] tracking-tight">404</h1>
               <CardDescription className="max-w-[62ch]">We could not find that page. It may have moved, or the address may be mistyped.</CardDescription>
               <div className="mt-2 flex flex-wrap gap-3">

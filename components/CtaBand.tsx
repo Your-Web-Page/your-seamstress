@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getCmsSettings } from '@/lib/cms';
+import { AutoLinkText } from './AutoLinkText';
 import { resolveLink, type CmsLink } from '@/lib/links';
 import { Reveal } from './Reveal';
 
@@ -29,9 +30,11 @@ export async function CtaBand({
         <Reveal>
           <Card className="relative isolate grid gap-8 overflow-hidden p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-12">
             <Reveal className="relative min-w-0">
-              <p className="mb-4 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong">Book a fitting</p>
+              <p className="mb-4 font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong">Book a fitting</p>
               <h2 className="mb-5 max-w-[18ch] break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">{title}</h2>
-              <p className="max-w-[62ch] break-words leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{text}</p>
+              <p className="max-w-[62ch] break-words leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
+                <AutoLinkText text={text} />
+              </p>
             </Reveal>
             <Reveal className="relative flex min-w-0 flex-col items-start gap-3 lg:items-end">
               <div className="flex flex-wrap gap-3">
@@ -57,8 +60,8 @@ export async function CtaBand({
                   </Button>
                 ) : null}
               </div>
-              <p className="break-words font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground [overflow-wrap:anywhere]">
-                {settings.email} · {settings.phone}
+              <p className="break-words font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground [overflow-wrap:anywhere]">
+                <AutoLinkText text={`${settings.email} · ${settings.phone}`} linkClassName="underline underline-offset-2" />
               </p>
             </Reveal>
           </Card>

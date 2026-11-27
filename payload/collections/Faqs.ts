@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload';
+import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
+import { coerceLexical } from '../../lib/lexical/text';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 
 export const Faqs: CollectionConfig = {
@@ -22,7 +24,10 @@ export const Faqs: CollectionConfig = {
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
   },
-  hooks: cmsCollectionCacheHooks('faqs'),
+  hooks: {
+    ...cmsCollectionCacheHooks('faqs'),
+    afterRead: [({ doc }) => ({ ...doc, answer: coerceLexical(doc.answer) as typeof doc.answer })],
+  },
   fields: [
     {
       name: 'keyId',
@@ -52,8 +57,13 @@ export const Faqs: CollectionConfig = {
     },
     {
       name: 'answer',
-      type: 'textarea',
+      type: 'richText',
+      editor: lexicalEditor(),
       required: true,
+      admin: {
+        description:
+          'Email addresses and phone numbers become mailto: and tel: links automatically on the website.',
+      },
     },
     {
       name: 'featuredOnHome',

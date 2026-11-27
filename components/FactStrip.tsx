@@ -21,7 +21,7 @@ export function FactStrip({ facts, className = '' }: FactStripProps) {
 
   return (
     <div
-      className={`grid gap-px overflow-hidden rounded-xl border border-border bg-border font-mono text-[11px] font-semibold uppercase leading-5 tracking-[0.08em] shadow-xs ${columns} ${className}`.trim()}
+      className={`grid gap-px overflow-hidden rounded-xl border border-border bg-border font-mono text-label font-semibold uppercase leading-5 tracking-[0.08em] shadow-xs ${columns} ${className}`.trim()}
     >
       {facts.map((fact) => (
         <p

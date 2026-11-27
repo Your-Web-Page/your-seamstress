@@ -1,6 +1,7 @@
 export interface SocialLinks {
   facebook: string;
   instagram: string;
+  yelp: string;
   linkedin: string;
   github: string;
   x: string;
@@ -10,6 +11,7 @@ export function getSocialLinks(social?: Partial<{ [K in keyof SocialLinks]: stri
   const platforms: { key: keyof SocialLinks; label: string }[] = [
     { key: 'facebook', label: 'Facebook' },
     { key: 'instagram', label: 'Instagram' },
+    { key: 'yelp', label: 'Yelp' },
     { key: 'linkedin', label: 'LinkedIn' },
     { key: 'github', label: 'GitHub' },
     { key: 'x', label: 'X' },
@@ -73,8 +75,16 @@ export const COMPANY = {
   social: {
     facebook: 'https://www.facebook.com/people/Your-Seamstress/61575495053065',
     instagram: 'https://www.instagram.com/your.seamstress/',
+    yelp: 'https://www.yelp.ca/search?find_desc=Your+Seamstress&find_loc=Charlottetown%2C+PE',
     linkedin: '',
     github: '',
     x: '',
   } satisfies SocialLinks,
 } as const;
+
+/** CMS socials win, but fall back to the company defaults until the global is re-seeded. */
+export function resolveSocialLinks(
+  social?: Partial<{ [K in keyof SocialLinks]: string | null }> | null,
+) {
+  return getSocialLinks({ ...COMPANY.social, ...(social ?? {}) });
+}

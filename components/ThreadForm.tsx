@@ -57,7 +57,7 @@ export function ThreadForm() {
               </div>
             </Field>
           </FieldGroup>
-          <p aria-live="polite" className="mt-3 text-sm">{message}</p>
+          <p aria-live="polite" className="mt-3 text-copy">{message}</p>
         </CardContent>
       </form>
     </Card>

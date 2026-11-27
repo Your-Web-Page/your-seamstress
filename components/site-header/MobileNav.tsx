@@ -50,7 +50,7 @@ export function MobileNav({
               >
                 <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
                 <SheetHeader className="mobile-nav-sheet-header">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-strong">
+                  <p className="font-mono text-label font-semibold uppercase tracking-[0.16em] text-primary-strong">
                     Menu
                   </p>
                   <SheetTitle className="mt-1 break-words [overflow-wrap:anywhere]">{brand}</SheetTitle>

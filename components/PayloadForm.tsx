@@ -86,7 +86,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
       <Reveal className="h-full">
         <Card className="h-full gap-0 py-0" role="status">
           <CardHeader className="gap-4 p-6 md:p-8">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary-strong">Message received</p>
+            <p className="font-mono text-label font-semibold uppercase tracking-[0.08em] text-primary-strong">Message received</p>
             <CardTitle className="break-words [overflow-wrap:anywhere]">
               Thank you
             </CardTitle>

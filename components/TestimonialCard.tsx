@@ -17,8 +17,8 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
         </blockquote>
       </CardContent>
       <CardFooter className="mt-auto items-start justify-between gap-3">
-        <div className="min-w-0 break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
-          <b className="mb-1 block font-sans text-xs font-semibold uppercase tracking-wide text-foreground">
+        <div className="min-w-0 break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
+          <b className="mb-1 block font-sans text-label font-semibold uppercase tracking-wide text-foreground">
             {item.authorName}
           </b>
           {item.location}

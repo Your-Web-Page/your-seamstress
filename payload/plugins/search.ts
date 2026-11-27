@@ -1,6 +1,7 @@
 import { searchPlugin } from '@payloadcms/plugin-search';
 import type { Payload, PayloadRequest } from 'payload';
 import { categoryTitle } from '@/lib/cms/mappers';
+import { lexicalToPlainText } from '@/lib/lexical/text';
 
 /**
  * The search index stores plain text, so resolve a category relationship to its
@@ -50,7 +51,9 @@ export function createSearchPlugin() {
           ? await resolveCategory(originalDoc?.category, payload, req)
           : categoryTitle(originalDoc?.category),
       excerpt:
-        originalDoc?.excerpt || originalDoc?.metaDescription || originalDoc?.summary,
+        originalDoc?.excerpt ||
+        originalDoc?.metaDescription ||
+        lexicalToPlainText(originalDoc?.summary),
       slug: originalDoc?.slug,
     }),
     searchOverrides: {

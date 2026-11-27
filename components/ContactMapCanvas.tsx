@@ -99,7 +99,7 @@ export function ContactMapCanvas({ address }: { address: string }) {
     >
       {status !== 'ready' ? (
         <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-muted/80 px-6 text-center backdrop-blur-sm">
-          <p className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
+          <p className="font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
             {status === 'error'
               ? 'The map could not load. Use the OpenStreetMap link above.'
               : 'Loading map…'}

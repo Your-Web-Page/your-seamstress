@@ -1,3 +1,4 @@
+import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
 import { type MediaAsset, type ThreadEntry, type Project, type ProjectType, type Service } from './types';
 
 function textRows(rows: unknown): string[] {
@@ -71,7 +72,8 @@ export function toService(value: unknown): Service {
     image: mediaAsset(doc.image),
     short: String(doc.short),
     metaDescription: String(doc.metaDescription),
-    intro: String(doc.intro),
+    intro: lexicalToPlainText(doc.intro),
+    introContent: lexicalValue(doc.intro),
     overview: textRows(doc.overview),
     included: textRows(doc.included),
     forWho: textRows(doc.forWho),
@@ -99,9 +101,12 @@ export function toProject(value: unknown): Project {
     tags: tagRows(doc.tags),
     image: mediaAsset(doc.image),
     role: String(doc.role),
-    summary: String(doc.summary),
-    challenge: String(doc.challenge),
-    approach: String(doc.approach),
+    summary: lexicalToPlainText(doc.summary),
+    summaryContent: lexicalValue(doc.summary),
+    challenge: lexicalToPlainText(doc.challenge),
+    challengeContent: lexicalValue(doc.challenge),
+    approach: lexicalToPlainText(doc.approach),
+    approachContent: lexicalValue(doc.approach),
     outcomes: textRows(doc.outcomes),
     meta: metaFields(doc.meta),
     updatedAt: typeof doc.updatedAt === 'string' ? doc.updatedAt : undefined,

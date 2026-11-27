@@ -1,6 +1,6 @@
 import type { ThreadEntry } from '@/lib/cms';
 import type { JsonLdNode } from './types';
-import { getSocialLinks } from '@/data/company';
+import { resolveSocialLinks } from '@/data/company';
 import { organizationId, websiteId } from './ids';
 import {
   absoluteUrl,
@@ -91,7 +91,7 @@ export function articleNode({
   const published = entry.isoDate ? new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString() : undefined;
   const modified = entry.updatedAt ? new Date(entry.updatedAt).toISOString() : published;
   const publisherName = settings?.brand || 'Your Seamstress';
-  const sameAs = getSocialLinks(settings?.social).map(({ href }) => href);
+  const sameAs = resolveSocialLinks(settings?.social).map(({ href }) => href);
 
   return {
     '@type': 'NewsArticle',

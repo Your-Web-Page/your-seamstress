@@ -146,6 +146,11 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  /* One small-text floor across the site: 13px labels, 15px supporting copy. */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.45;
+  --text-copy: 0.9375rem;
+  --text-copy--line-height: 1.65;
 }
 
 /* ── DARK MODE: Deep burgundy · pale pink ─────────────────────────────── */
@@ -352,10 +357,17 @@ main > section:last-of-type {
 }
 
 .theme-site-footer {
+  border-radius: calc(var(--radius) * 5.25) calc(var(--radius) * 5.25) 0 0;
   background-color: var(--band-deep);
   background-image:
     linear-gradient(180deg, var(--band-wine), var(--band-deep) 75%),
     repeating-linear-gradient(90deg, transparent 0 47px, var(--band-line) 47px 48px);
+}
+
+@media (min-width: 640px) {
+  .theme-site-footer {
+    border-radius: calc(var(--radius) * 6.75) calc(var(--radius) * 6.75) 0 0;
+  }
 }
 
 /* ── Contact map ────────────────────────────────────────────────────────
@@ -413,7 +425,7 @@ main > section:last-of-type {
 .contact-map-canvas .maplibregl-ctrl-attrib {
   color: var(--muted-foreground);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .contact-map-canvas .maplibregl-ctrl-attrib a {
@@ -464,7 +476,7 @@ main > section:last-of-type {
 [data-slot="button"][data-size="xs"] {
   height: 2rem;
   padding-inline: 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 [data-slot="button"][data-size="sm"] {
@@ -512,6 +524,13 @@ main > section:last-of-type {
   background: #e4405f;
   color: #fff;
   box-shadow: 0 0 16px #e4405f;
+}
+
+[data-slot="button"][data-social="yelp"]:hover {
+  border-color: #d32323;
+  background: #d32323;
+  color: #fff;
+  box-shadow: 0 0 16px #d32323;
 }
 
 [data-slot="button"][data-social="linkedin"]:hover {
@@ -625,6 +644,7 @@ a.group:hover > [data-slot="card"] {
 [data-slot="badge"] {
   height: 1.5rem;
   padding-inline: 0.625rem;
+  font-size: 0.8125rem;
 }
 
 [data-slot="tabs-list"][data-variant="line"] {
@@ -644,7 +664,7 @@ a.group:hover > [data-slot="card"] {
 [data-slot="field-label"],
 [data-slot="label"] {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -717,7 +737,7 @@ a.group:hover > [data-slot="card"] {
   padding-inline: 0.625rem;
   color: var(--muted-foreground);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-align: left;
@@ -733,7 +753,7 @@ a.group:hover > [data-slot="card"] {
 @media (min-width: 1280px) {
   .site-nav-item {
     padding-inline: 1rem;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.06em;
   }
 }

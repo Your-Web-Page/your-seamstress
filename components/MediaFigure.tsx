@@ -21,7 +21,7 @@ interface MediaFigureProps {
    * 'card'  → grid cards             → picks `medium` (900w)
    * 'thumb' → thumbnails             → picks `thumbnail` (300w)
    */
-  aspect?: 'card' | 'wide' | 'thumb';
+  aspect?: 'card' | 'wide' | 'thumb' | 'portrait';
   className?: string;
   /** Extra classes applied to the <img> itself. */
   imageClassName?: string;
@@ -37,12 +37,14 @@ const DEFAULT_SIZES: Record<NonNullable<MediaFigureProps['aspect']>, string> = {
   wide:  '(min-width: 1360px) 1280px, calc(100vw - 2rem)',
   card:  '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
   thumb: '(min-width: 640px) 160px, 100px',
+  portrait: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw',
 };
 
 const ASPECT_CLASS: Record<NonNullable<MediaFigureProps['aspect']>, string> = {
   wide:  'aspect-[21/9]',
   card:  'aspect-[16/9]',
   thumb: 'aspect-square',
+  portrait: 'aspect-[4/5]',
 };
 
 export function MediaFigure({
@@ -79,7 +81,10 @@ export function MediaFigure({
   }
 
   // Full Payload media object - resolve the right size
-  const { src, width, height, alt: mediaAlt } = resolveMediaForDisplay(image, aspect === 'thumb' ? 'thumb' : aspect);
+  const { src, width, height, alt: mediaAlt } = resolveMediaForDisplay(
+    image,
+    aspect === 'thumb' ? 'thumb' : aspect === 'portrait' ? 'card' : aspect,
+  );
   if (!src) return null;
 
   return (

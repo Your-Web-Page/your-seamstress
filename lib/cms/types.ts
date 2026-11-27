@@ -29,6 +29,8 @@ export interface Service {
   short: string;
   metaDescription: string;
   intro: string;
+  /** Same copy as `intro`, kept as Lexical for rich rendering. */
+  introContent?: unknown;
   overview: string[];
   included: string[];
   forWho: string[];
@@ -46,8 +48,11 @@ export interface Project {
   image: MediaAsset | null;
   role: string;
   summary: string;
+  summaryContent?: unknown;
   challenge: string;
+  challengeContent?: unknown;
   approach: string;
+  approachContent?: unknown;
   outcomes: string[];
   meta?: { title?: string | null; description?: string | null; image?: MediaAsset | null };
   updatedAt?: string;
@@ -84,6 +89,8 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  /** Same answer as `answer`, kept as Lexical for rich rendering. */
+  answerContent?: unknown;
   featuredOnHome?: boolean;
 }
 

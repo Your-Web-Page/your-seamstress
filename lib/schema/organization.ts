@@ -1,6 +1,6 @@
 import type { Service } from '@/lib/cms';
 import type { JsonLdNode } from './types';
-import { getSocialLinks } from '@/data/company';
+import { resolveSocialLinks } from '@/data/company';
 import { organizationId, websiteId } from './ids';
 import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo';
 
@@ -29,7 +29,7 @@ export function organizationNode(
   const base = getBaseUrl();
   // Google requires a publisher logo for article rich results, so fall back to the site icon.
   const logo = resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) || `${base}/icon.png`;
-  const sameAs = getSocialLinks(settings?.social).map(({ href }) => href);
+  const sameAs = resolveSocialLinks(settings?.social).map(({ href }) => href);
   const address = postalAddress(settings);
   const areaServed = (settings?.areaServed || [])
     .map((item: { label?: string }) => item?.label)

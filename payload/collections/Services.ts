@@ -1,6 +1,7 @@
 ﻿import type { CollectionConfig } from 'payload';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
+import { coerceLexical } from '../../lib/lexical/text';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
 
@@ -23,6 +24,7 @@ export const Services: CollectionConfig = {
   hooks: {
     ...cmsCollectionCacheHooks('services'),
     beforeValidate: [makeSlugHook('title')],
+    afterRead: [({ doc }) => ({ ...doc, intro: coerceLexical(doc.intro) as typeof doc.intro })],
   },
   fields: [
     slugField('title'),
@@ -59,8 +61,13 @@ export const Services: CollectionConfig = {
     },
     {
       name: 'intro',
-      type: 'textarea',
+      type: 'richText',
+      editor: lexicalEditor(),
       required: true,
+      admin: {
+        description:
+          'Short introduction shown under the service title. Email addresses and phone numbers become links automatically.',
+      },
     },
     {
       name: 'content',

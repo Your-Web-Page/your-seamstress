@@ -41,7 +41,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                       <NavigationMenuContent className="site-nav-content">
                         <div className="grid sm:grid-cols-[minmax(12rem,0.72fr)_minmax(0,1.28fr)]">
                           <div className="border-b border-border bg-muted/40 p-5 sm:border-b-0 sm:border-r sm:p-6">
-                            <p className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-primary-strong">{eyebrow}</p>
+                            <p className="font-mono text-label font-semibold uppercase tracking-[0.1em] text-primary-strong">{eyebrow}</p>
                             {heading ? (
                               <p className="mt-3 max-w-[25ch] font-heading text-2xl leading-tight tracking-tight text-foreground">{heading}</p>
                             ) : null}

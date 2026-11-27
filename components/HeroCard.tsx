@@ -15,7 +15,7 @@ export function HeroCard({ className = '' }: { className?: string }) {
           <i className="block size-[clamp(0.32rem,1.2cqw,0.5rem)] bg-background/50" />
           <i className="block size-[clamp(0.32rem,1.2cqw,0.5rem)] bg-background/30" />
         </div>
-        <span className="truncate text-center font-mono text-[clamp(0.5rem,2.05cqw,0.75rem)] uppercase leading-none tracking-[0.12em] text-background/80">
+        <span className="truncate text-center font-mono text-[clamp(0.625rem,2.05cqw,0.8125rem)] uppercase leading-none tracking-[0.12em] text-background/80">
           A considered digital presence
         </span>
         <span className="size-[clamp(0.32rem,1.2cqw,0.5rem)]" aria-hidden="true" />
@@ -23,17 +23,17 @@ export function HeroCard({ className = '' }: { className?: string }) {
 
       <div className="grid grid-cols-1 gap-[clamp(0.85rem,3.4cqw,2rem)] p-[clamp(0.85rem,3.2cqw,2rem)] @min-[26rem]:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         <div className="flex min-w-0 flex-col justify-center">
-          <span className="mb-[clamp(0.5rem,1.8cqw,1rem)] font-mono text-[clamp(0.5rem,1.7cqw,0.7rem)] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-primary-strong">
+          <span className="mb-[clamp(0.5rem,1.8cqw,1rem)] font-mono text-[clamp(0.625rem,1.7cqw,0.75rem)] font-semibold uppercase leading-[1.4] tracking-[0.12em] text-primary-strong">
             Strategy · Design · Development
           </span>
           <h2 className="mb-[clamp(0.5rem,1.8cqw,1rem)] max-w-[12ch] font-heading text-[clamp(1.35rem,7.2cqw,3rem)] leading-[0.98] tracking-[-0.04em] text-foreground">
             Made for the next chapter.
           </h2>
-          <p className="max-w-[30ch] text-[clamp(0.68rem,2.3cqw,0.875rem)] font-medium leading-relaxed text-foreground">
+          <p className="max-w-[30ch] text-[clamp(0.75rem,2.3cqw,0.9375rem)] font-medium leading-relaxed text-foreground">
             A clear idea, carefully shaped, and built to last.
           </p>
           <div className="mt-[clamp(0.85rem,3cqw,1.5rem)] flex max-w-full items-center gap-[clamp(0.4rem,1.6cqw,0.75rem)]">
-            <span className="inline-flex w-fit max-w-full shrink items-center justify-center whitespace-nowrap rounded-full bg-primary px-[clamp(0.55rem,2.6cqw,1rem)] py-[clamp(0.4rem,1.6cqw,0.55rem)] font-mono text-[clamp(0.55rem,1.9cqw,0.75rem)] font-semibold uppercase leading-none tracking-[0.08em] text-primary-foreground">
+            <span className="inline-flex w-fit max-w-full shrink items-center justify-center whitespace-nowrap rounded-md bg-primary px-[clamp(0.55rem,2.6cqw,1rem)] py-[clamp(0.4rem,1.6cqw,0.55rem)] font-mono text-[clamp(0.6875rem,1.9cqw,0.8125rem)] font-semibold uppercase leading-none tracking-[0.08em] text-primary-foreground">
               Explore the work
             </span>
             <span className="size-[clamp(1.5rem,6.2cqw,2rem)] shrink-0 border border-border" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function HeroCard({ className = '' }: { className?: string }) {
             <span className="block h-[clamp(0.2rem,0.8cqw,0.375rem)] w-[clamp(2rem,10cqw,4rem)] bg-foreground/35" />
             <span className="mt-[clamp(0.15rem,0.6cqw,0.25rem)] block h-[clamp(0.75rem,3.2cqw,1.25rem)] w-[clamp(2rem,10cqw,4rem)] bg-primary" />
           </div>
-          <div className="absolute bottom-[clamp(0.5rem,2cqw,1rem)] right-[clamp(0.5rem,2cqw,1rem)] whitespace-nowrap border border-foreground/10 bg-background/90 px-[clamp(0.4rem,1.8cqw,0.75rem)] py-[clamp(0.2rem,0.9cqw,0.375rem)] font-mono text-[clamp(0.45rem,1.7cqw,0.75rem)] font-semibold uppercase leading-none tracking-[0.1em] text-foreground">
+          <div className="absolute bottom-[clamp(0.5rem,2cqw,1rem)] right-[clamp(0.5rem,2cqw,1rem)] whitespace-nowrap border border-foreground/10 bg-background/90 px-[clamp(0.4rem,1.8cqw,0.75rem)] py-[clamp(0.2rem,0.9cqw,0.375rem)] font-mono text-[clamp(0.625rem,1.7cqw,0.8125rem)] font-semibold uppercase leading-none tracking-[0.1em] text-foreground">
             Built with intent
           </div>
         </div>
@@ -67,7 +67,7 @@ export function HeroCard({ className = '' }: { className?: string }) {
       <div className="grid grid-cols-3 border-t border-border bg-card/80">
         {['Clear thinking', 'Quiet confidence', 'Built to perform'].map((value) => (
           <span
-            className="min-w-0 border-r border-border px-[clamp(0.15rem,1cqw,0.5rem)] py-[clamp(0.45rem,1.8cqw,0.75rem)] text-center font-mono text-[clamp(0.5rem,2.05cqw,0.75rem)] font-semibold uppercase leading-tight tracking-[0.02em] text-foreground last:border-r-0 [overflow-wrap:anywhere]"
+            className="min-w-0 border-r border-border px-[clamp(0.15rem,1cqw,0.5rem)] py-[clamp(0.45rem,1.8cqw,0.75rem)] text-center font-mono text-[clamp(0.625rem,2.05cqw,0.8125rem)] font-semibold uppercase leading-tight tracking-[0.02em] text-foreground last:border-r-0 [overflow-wrap:anywhere]"
             key={value}
           >
             {value}

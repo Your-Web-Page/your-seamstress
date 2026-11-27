@@ -36,7 +36,7 @@ export function ThreadMediaBlock({ image, caption, size }: ThreadMediaBlockProps
         }
       />
       {caption ? (
-        <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+        <figcaption className="mt-2 text-center font-mono text-label text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}

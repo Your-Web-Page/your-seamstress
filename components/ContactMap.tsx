@@ -21,13 +21,13 @@ export function ContactMap({ address }: ContactMapProps) {
       <div className="mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.14em]">Find us</span>
+            <span className="font-mono text-label font-medium uppercase leading-5 tracking-[0.14em]">Find us</span>
             <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]">
               Come by the shop
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="max-w-[38ch] text-sm leading-relaxed text-muted-foreground">{query}</p>
+            <p className="max-w-[38ch] text-copy leading-relaxed text-muted-foreground">{query}</p>
             <div className="flex flex-wrap gap-2">
               <Button asChild variant="outline" size="sm">
                 <a href={googleMapsUrl()} target="_blank" rel="noopener noreferrer">

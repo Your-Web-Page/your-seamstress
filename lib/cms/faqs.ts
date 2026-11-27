@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
 import { getPayloadClient } from './client';
 import type { FaqGroup, FaqItem } from './types';
 
@@ -20,7 +21,8 @@ async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
     const item: FaqItem = {
       id: String(doc.keyId || doc.id),
       question: String(doc.question),
-      answer: String(doc.answer),
+      answer: lexicalToPlainText(doc.answer),
+      answerContent: lexicalValue(doc.answer),
       featuredOnHome: Boolean(doc.featuredOnHome),
     };
     groups.set(title, [...(groups.get(title) || []), item]);

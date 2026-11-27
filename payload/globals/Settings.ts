@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload';
+import { COMPANY } from '../../data/company';
 import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 
@@ -76,6 +77,12 @@ export const Settings: GlobalConfig = {
       fields: [
         { name: 'facebook', type: 'text' },
         { name: 'instagram', type: 'text' },
+        {
+          name: 'yelp',
+          type: 'text',
+          defaultValue: COMPANY.social.yelp,
+          admin: { description: 'Shown as the Yelp icon in the footer and the review band on the home page.' },
+        },
         { name: 'linkedin', type: 'text' },
         { name: 'github', type: 'text' },
         { name: 'x', type: 'text' },

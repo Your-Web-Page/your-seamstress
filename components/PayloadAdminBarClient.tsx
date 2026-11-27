@@ -99,7 +99,7 @@ export function PayloadAdminBarClient({
         {/* Left Side: Brand badge, Status indicator, Current target */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Link
-            className="group inline-flex min-h-7 items-center gap-2 rounded-full border border-border bg-background px-2.5 py-1 text-xs font-mono font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:border-primary hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="group inline-flex min-h-7 items-center gap-2 rounded-full border border-border bg-background px-2.5 py-1 text-label font-mono font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:border-primary hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             href={`${adminUrl}/admin`}
           >
             <LayoutDashboard aria-hidden="true" className="size-3.5 text-primary-strong" />
@@ -111,12 +111,12 @@ export function PayloadAdminBarClient({
             className="inline-flex items-center gap-1.5"
           >
             {draftEnabled ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-strong">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 font-mono text-label font-semibold uppercase tracking-wider text-primary-strong">
                 <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
                 Draft Preview
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-label font-medium uppercase tracking-wider text-muted-foreground">
                 <span className="size-1.5 rounded-full bg-muted-foreground/60" aria-hidden="true" />
                 Published
               </span>
@@ -124,11 +124,11 @@ export function PayloadAdminBarClient({
           </span>
 
           {docInfo?.title ? (
-            <span className="hidden md:inline-flex items-center gap-1.5 border-l border-border pl-3 font-mono text-xs text-muted-foreground">
+            <span className="hidden md:inline-flex items-center gap-1.5 border-l border-border pl-3 font-mono text-label text-muted-foreground">
               <span className="truncate max-w-[180px] font-semibold text-foreground">
                 {docInfo.title}
               </span>
-              <span className="text-[10px] uppercase opacity-60">
+              <span className="text-label uppercase opacity-60">
                 ({formatCollectionLabel(docInfo.collection)})
               </span>
             </span>
@@ -138,13 +138,13 @@ export function PayloadAdminBarClient({
         {/* Right Side: Edit current page button, Preview toggle, New page */}
         <div className="flex flex-wrap items-center gap-2">
           {isLoading ? (
-            <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 font-mono text-xs text-muted-foreground opacity-60">
+            <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-muted/40 px-3 font-mono text-label text-muted-foreground opacity-60">
               <Loader2 className="size-3 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               <span>Locating...</span>
             </span>
           ) : docInfo?.editUrl ? (
             <a
-              className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-primary px-3 font-mono text-xs font-semibold uppercase tracking-wider text-primary-foreground no-underline shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-primary px-3 font-mono text-label font-semibold uppercase tracking-wider text-primary-foreground no-underline shadow-xs transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               href={`${adminUrl}${docInfo.editUrl}`}
               target="_blank"
               rel="noreferrer"
@@ -154,7 +154,7 @@ export function PayloadAdminBarClient({
             </a>
           ) : (
             <a
-              className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground no-underline transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 font-mono text-label font-semibold uppercase tracking-wider text-muted-foreground no-underline transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               href={`${adminUrl}/admin/collections/pages`}
               target="_blank"
               rel="noreferrer"
@@ -165,7 +165,7 @@ export function PayloadAdminBarClient({
           )}
 
           <a
-            className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 font-mono text-xs font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-background px-3 font-mono text-label font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             href={draftEnabled ? exitPreviewHref : previewHref}
           >
             {draftEnabled ? (
@@ -182,7 +182,7 @@ export function PayloadAdminBarClient({
           </a>
 
           <Link
-            className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-background px-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-background px-2.5 font-mono text-label font-semibold uppercase tracking-wider text-foreground no-underline transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             href={`${adminUrl}/admin/collections/pages/create`}
             title="Create a new page"
           >

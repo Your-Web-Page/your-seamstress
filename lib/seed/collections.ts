@@ -1,12 +1,12 @@
 import type { Payload } from 'payload';
-import type { Service as ServiceDoc } from '@/payload-types';
+import type { Faq as FaqDoc, Project as ProjectDoc, Service as ServiceDoc } from '@/payload-types';
 import { FAQ_GROUPS } from '@/data/faqs';
 import { THREAD_CATEGORIES, THREADS } from '@/data/threads';
 import { toSlug } from '@/payload/fields/slug';
 import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
 import { TESTIMONIALS, TESTIMONIAL_SOURCES } from '@/data/testimonials';
-import { sectionsToLexical } from './lexical';
+import { sectionsToLexical, textToLexical } from './lexical';
 
 export async function seedServices(payload: Payload): Promise<number> {
   for (const [index, service] of SERVICES.entries()) {
@@ -19,7 +19,7 @@ export async function seedServices(payload: Payload): Promise<number> {
         short: service.short,
         metaDescription: service.metaDescription,
         meta: { title: service.metaTitle, description: service.metaDescription },
-        intro: service.intro,
+        intro: textToLexical(service.intro) as unknown as ServiceDoc['intro'],
         content: sectionsToLexical(service.content ?? []) as unknown as NonNullable<ServiceDoc['content']>,
         overview: service.overview.map((text) => ({ text })),
         included: service.included.map((text) => ({ text })),
@@ -49,9 +49,9 @@ export async function seedProjects(payload: Payload): Promise<number> {
         type: project.type,
         tags: project.tags.map((tag) => ({ tag })),
         role: project.role,
-        summary: project.summary,
-        challenge: project.challenge,
-        approach: project.approach,
+        summary: textToLexical(project.summary) as unknown as ProjectDoc['summary'],
+        challenge: textToLexical(project.challenge) as unknown as ProjectDoc['challenge'],
+        approach: textToLexical(project.approach) as unknown as ProjectDoc['approach'],
         outcomes: project.outcomes.map((text) => ({ text })),
         _status: 'published' as const,
       },
@@ -141,7 +141,7 @@ export async function seedFaqs(payload: Payload): Promise<number> {
           sortOrder: sortOrder++,
           groupTitle: group.title as 'General' | 'Tailoring' | 'Embroidery',
           question: item.question,
-          answer: item.answer,
+          answer: textToLexical(item.answer) as unknown as FaqDoc['answer'],
           featuredOnHome: Boolean(item.featuredOnHome),
           _status: 'published' as const,
         },

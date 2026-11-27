@@ -13,8 +13,8 @@ export function ServiceCard({ service }: { service: Service }) {
           <CardContent className="flex flex-1 flex-col gap-4">
           <MediaFigure image={service.image} alt={service.title} />
           <h3 className="break-words pt-1 font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-[1.05] tracking-[-0.03em] transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{service.title}</h3>
-          <p className="break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{service.short}</p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-2 font-mono text-xs font-semibold uppercase leading-5 tracking-[0.08em] text-foreground transition-colors duration-200 group-hover:text-primary-strong">Learn more <ArrowRight size={13} strokeWidth={2.5} aria-hidden="true" /></span>
+          <p className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{service.short}</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-2 font-mono text-label font-semibold uppercase leading-5 tracking-[0.08em] text-foreground transition-colors duration-200 group-hover:text-primary-strong">Learn more <ArrowRight size={13} strokeWidth={2.5} aria-hidden="true" /></span>
           </CardContent>
         </Card>
       </Link>

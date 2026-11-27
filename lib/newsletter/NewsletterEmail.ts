@@ -1,6 +1,6 @@
 import type { Payload } from 'payload';
 import type { Newsletter, Setting } from '@/payload-types';
-import { getSocialLinks } from '@/data/company';
+import { resolveSocialLinks } from '@/data/company';
 import {
   EMAIL_THEME,
   emailButton,
@@ -51,7 +51,7 @@ export class NewsletterEmail {
         payload,
       }),
     );
-    const socialLinks = getSocialLinks(settings.social);
+    const socialLinks = resolveSocialLinks(settings.social);
     const socialHtml = socialLinks
       .map(
         ({ label, href }, index) =>

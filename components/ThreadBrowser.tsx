@@ -105,7 +105,7 @@ export function ThreadBrowser({ threads, categoryOptions }: { threads: ThreadEnt
           <div className="flex items-center justify-between">
             <Label htmlFor="thread-search">Search Threads</Label>
             {isSearching && (
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1 font-mono text-label text-muted-foreground">
                 <Loader2 className="size-3 animate-spin" aria-hidden="true" />
                 Searching...
               </span>

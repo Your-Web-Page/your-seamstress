@@ -76,7 +76,7 @@ export function TestimonialsBrowser({ testimonials }: { testimonials: Testimonia
         />
         <span
           aria-live="polite"
-          className="font-mono text-xs font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground"
+          className="font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground"
         >
           {currentTab.items.length} {currentTab.items.length === 1 ? 'testimonial' : 'testimonials'}
         </span>
