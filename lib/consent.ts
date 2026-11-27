@@ -1,4 +1,6 @@
-export const CONSENT_STORAGE_KEY = 'ys-analytics-consent-v1';
+export const CONSENT_COOKIE_NAME = 'ys-analytics-consent-v1';
+export const CONSENT_MAX_AGE_DAYS = 365;
+export const CONSENT_MAX_AGE_SECONDS = CONSENT_MAX_AGE_DAYS * 24 * 60 * 60;
 export const CONSENT_EVENT = 'ys-consent-change';
 export const OPEN_CONSENT_EVENT = 'ys-open-consent';
 
@@ -7,17 +9,34 @@ export type ConsentChoice = 'granted' | 'denied';
 let memoryConsent: ConsentChoice | null = null;
 let useMemoryFallback = false;
 
-/** Analytics consent is opt-in and stored locally, never assumed. */
+export function serializeConsentCookie(choice: ConsentChoice, secure = false): string {
+  return `${CONSENT_COOKIE_NAME}=${choice}; Path=/; Max-Age=${CONSENT_MAX_AGE_SECONDS}; SameSite=Lax${secure ? '; Secure' : ''}`;
+}
+
+export function parseConsentCookie(cookie: string): ConsentChoice | null {
+  for (const part of cookie.split(';')) {
+    const separator = part.indexOf('=');
+    if (separator === -1) continue;
+
+    const name = part.slice(0, separator).trim();
+    if (name !== CONSENT_COOKIE_NAME) continue;
+
+    const value = part.slice(separator + 1).trim();
+    return value === 'granted' || value === 'denied' ? value : null;
+  }
+
+  return null;
+}
+
+/** Analytics consent is opt-in and stored in a first-party cookie, never assumed. */
 export function readConsent(): ConsentChoice | null {
   if (typeof window === 'undefined') return null;
   if (useMemoryFallback) return memoryConsent;
 
   try {
-    const value = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    return value === 'granted' || value === 'denied' ? value : null;
+    return parseConsentCookie(window.document.cookie);
   } catch {
-    // Storage can be blocked in private modes. Keep the choice in memory so the
-    // banner still closes and analytics stays off for this visit.
+    // Cookies can be blocked; keep the current visit's choice in memory.
     useMemoryFallback = true;
     return memoryConsent;
   }
@@ -25,11 +44,12 @@ export function readConsent(): ConsentChoice | null {
 
 export function subscribeConsent(onChange: () => void): () => void {
   window.addEventListener(CONSENT_EVENT, onChange);
-  window.addEventListener('storage', onChange);
+  // Cookies do not emit storage events, so refresh the choice when a tab regains focus.
+  window.addEventListener('focus', onChange);
 
   return () => {
     window.removeEventListener(CONSENT_EVENT, onChange);
-    window.removeEventListener('storage', onChange);
+    window.removeEventListener('focus', onChange);
   };
 }
 
@@ -37,10 +57,11 @@ export function writeConsent(choice: ConsentChoice): void {
   memoryConsent = choice;
 
   try {
-    window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
-    useMemoryFallback = false;
+    const secure = window.location.protocol === 'https:';
+    window.document.cookie = serializeConsentCookie(choice, secure);
+    useMemoryFallback = parseConsentCookie(window.document.cookie) !== choice;
   } catch {
-    // Storage can be unavailable in private modes; the live page honours the
+    // Cookies can be unavailable in private modes; the live page honours the
     // in-memory choice and never grants analytics without it.
     useMemoryFallback = true;
   }
