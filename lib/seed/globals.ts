@@ -74,6 +74,16 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
   const servicesDropdownItems = present(
     SERVICES.map((service) => serviceItem(service.slug, service.title)),
   );
+  const contactPage = pageDocs.docs.find((candidate: any) => candidate.slug === 'contact');
+  const headerCta = contactPage
+    ? {
+        enabled: true,
+        type: 'internal' as const,
+        internal: { relationTo: 'pages' as const, value: String(contactPage.id) },
+        label: textToLexical('Book now'),
+        newTab: false,
+      }
+    : undefined;
 
   await payload.updateGlobal({
     slug: 'navigation',
@@ -96,6 +106,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
         pageItem('threads', 'Threads'),
         pageItem('faq', 'FAQ'),
       ]),
+      ...(headerCta ? { ctaLink: headerCta } : {}),
     },
     overrideAccess: true,
   });
@@ -111,7 +122,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
       ],
       bottomLinks: present([
         pageItem('accessibility', 'Accessibility'),
-        { link: { type: 'external' as const, url: '/sitemap', label: textToLexical('Sitemap'), newTab: false } },
+        pageItem('sitemap', 'Sitemap'),
       ]),
     },
     overrideAccess: true,

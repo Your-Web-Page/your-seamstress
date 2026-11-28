@@ -139,6 +139,66 @@ export const Pages: CollectionConfig = {
           fields: [
             { name: 'source', type: 'select', required: true, options: ['services', 'projects', { label: 'Threads', value: 'newsletter' }, 'faqs', 'testimonials', 'process', 'custom'] },
             { name: 'limit', type: 'number', defaultValue: 6 },
+            {
+              name: 'selectedServices',
+              type: 'relationship',
+              relationTo: 'services',
+              hasMany: true,
+              label: 'Services to display',
+              admin: {
+                condition: (_, siblingData) => siblingData?.source === 'services',
+                description:
+                  'Pick the services to show, in order. Leave empty to show the first services up to the limit.',
+              },
+            },
+            {
+              name: 'selectedProjects',
+              type: 'relationship',
+              relationTo: 'projects',
+              hasMany: true,
+              label: 'Gallery pieces to display',
+              admin: {
+                condition: (_, siblingData) => siblingData?.source === 'projects',
+                description:
+                  'Pick the gallery pieces to show, in order. Leave empty to show the first pieces up to the limit.',
+              },
+            },
+            {
+              name: 'selectedThreads',
+              type: 'relationship',
+              relationTo: 'newsletter',
+              hasMany: true,
+              label: 'Threads to display',
+              admin: {
+                condition: (_, siblingData) => siblingData?.source === 'newsletter',
+                description:
+                  'Pick the Threads issues to show, in order. Leave empty to show the newest issues up to the limit.',
+              },
+            },
+            {
+              name: 'selectedFaqs',
+              type: 'relationship',
+              relationTo: 'faqs',
+              hasMany: true,
+              label: 'FAQs to display',
+              admin: {
+                condition: (_, siblingData) => siblingData?.source === 'faqs',
+                description:
+                  'Pick the questions to show, in order. Leave empty to show every published FAQ.',
+              },
+            },
+            {
+              name: 'selectedTestimonials',
+              type: 'relationship',
+              relationTo: 'testimonials',
+              hasMany: true,
+              label: 'Testimonials to display',
+              admin: {
+                condition: (_, siblingData) => siblingData?.source === 'testimonials',
+                description:
+                  'Pick the quotes to show, in order. Only approved testimonials render. Leave empty to show the newest approved quotes up to the limit.',
+              },
+            },
             optionalSection('Optional heading', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'heading' }),

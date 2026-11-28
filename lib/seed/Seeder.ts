@@ -9,6 +9,7 @@ import {
   seedTestimonials,
 } from './collections';
 import { seedForms } from './forms';
+import { normalizeCmsLinks } from '@/lib/internal-links';
 import { seedNavigationAndFooter, seedSettings } from './globals';
 import { getSeedMacroMap, seedMacros } from './macros';
 import { seedPages } from './pages';
@@ -55,6 +56,9 @@ export class PayloadSeeder {
     this.report.testimonials = await seedTestimonials(this.payload, testimonialSources, macros);
 
     await seedNavigationAndFooter(this.payload);
+    // Seeded copy uses custom URLs for internal destinations. Once every
+    // collection exists, store those as page/entry relationships instead.
+    await normalizeCmsLinks(this.payload, { apply: true });
 
     return this.report;
   }

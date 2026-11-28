@@ -66,6 +66,7 @@ async function queryApprovedTestimonials(draft = false): Promise<Testimonial[]> 
     const doc = value as unknown as Record<string, unknown>;
     return {
       id: String(doc.keyId || doc.id),
+      docId: String(doc.id),
       quote: lexicalToPlainText(doc.quote),
       authorName: String(doc.authorName),
       source: testimonialSource(doc.source, doc.roleAndCompany),

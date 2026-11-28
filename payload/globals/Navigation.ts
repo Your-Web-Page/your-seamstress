@@ -34,5 +34,12 @@ export const Navigation: GlobalConfig = {
         { name: 'dropdownCtaLabel', type: 'text', label: 'Dropdown view-all label' },
       ],
     },
+    linkField({
+      name: 'ctaLink',
+      label: 'Header button',
+      optional: true,
+      description:
+        'The button at the end of the header and the final action in the mobile menu. Pick a page or entry, or use a custom URL. Leave it unchecked to hide the button.',
+    }),
   ],
 };

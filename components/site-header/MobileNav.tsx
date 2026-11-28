@@ -7,10 +7,12 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { ThreadRule } from '@/components/ThreadRule';
 import { cn } from '@/lib/utils';
+import type { ResolvedLink } from '@/lib/links';
 import { isSectionActive, type NavItem } from './nav';
 
 type MobileNavProps = {
   brand: string;
+  ctaLink?: ResolvedLink | null;
   items: NavItem[];
   onNavigate: () => void;
   onOpenChange: (open: boolean) => void;
@@ -20,6 +22,7 @@ type MobileNavProps = {
 
 export function MobileNav({
   brand,
+  ctaLink,
   items,
   onNavigate,
   onOpenChange,
@@ -145,13 +148,20 @@ export function MobileNav({
                     })}
                   </ul>
                 </nav>
-                <div className="mt-auto grid gap-2 border-t border-border/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-                  <Button asChild>
-                    <Link href="/contact" onClick={() => onNavigate()}>
-                      Book now
-                    </Link>
-                  </Button>
-                </div>
+                {ctaLink ? (
+                  <div className="mt-auto grid gap-2 border-t border-border/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                    <Button asChild>
+                      <Link
+                        href={ctaLink.href}
+                        target={ctaLink.newTab ? '_blank' : undefined}
+                        rel={ctaLink.newTab ? 'noopener noreferrer' : undefined}
+                        onClick={() => onNavigate()}
+                      >
+                        {ctaLink.label}
+                      </Link>
+                    </Button>
+                  </div>
+                ) : null}
               </SheetContent>
             </Sheet>
 

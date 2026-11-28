@@ -10,9 +10,10 @@ import { Button } from '@/components/ui/button';
 import { DesktopNav } from '@/components/site-header/DesktopNav';
 import { MobileNav } from '@/components/site-header/MobileNav';
 import { buildNavItems } from '@/components/site-header/nav';
+import { resolveLink, type CmsLink } from '@/lib/links';
 
 interface SiteHeaderProps {
-  navigation: Parameters<typeof buildNavItems>[0];
+  navigation: Parameters<typeof buildNavItems>[0] & { ctaLink?: CmsLink | null };
   settings: {
     brand?: string | null;
   };
@@ -22,6 +23,7 @@ export function SiteHeader({ settings, navigation }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = buildNavItems(navigation);
+  const ctaLink = resolveLink(navigation?.ctaLink);
   const brandName = settings.brand?.trim() || 'Your Seamstress';
 
   return (
@@ -54,11 +56,20 @@ export function SiteHeader({ settings, navigation }: SiteHeaderProps) {
 
           <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0 lg:gap-2">
             <ThemeSwitcher />
-            <Button asChild className="hidden sm:inline-flex">
-              <Link href="/contact">Book now</Link>
-            </Button>
+            {ctaLink ? (
+              <Button asChild className="hidden sm:inline-flex">
+                <Link
+                  href={ctaLink.href}
+                  target={ctaLink.newTab ? '_blank' : undefined}
+                  rel={ctaLink.newTab ? 'noopener noreferrer' : undefined}
+                >
+                  {ctaLink.label}
+                </Link>
+              </Button>
+            ) : null}
             <MobileNav
               brand={brandName}
+              ctaLink={ctaLink}
               items={navItems}
               open={mobileOpen}
               onOpenChange={setMobileOpen}

@@ -17,12 +17,13 @@ import { ThreadBrowser } from '@/components/ThreadBrowser';
 import { ThreadForm } from '@/components/ThreadForm';
 import { ServiceCard } from '@/components/ServiceCard';
 import { SitemapLinks } from '@/components/SitemapLinks';
+import { ProjectBrowser } from '@/components/ProjectBrowser';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { EmptyState } from '@/components/EmptyState';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { COMPANY } from '@/data/company';
-import { MAP_LOCATION, appleMapsUrl, googleMapsUrl, resolveParkingLocations } from '@/lib/map';
+import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION, resolveParkingLocations } from '@/lib/map';
 import { canonicalPagePath } from '@/lib/routes';
 import { PayloadForm } from '@/components/PayloadForm';
 import { Reveal } from '@/components/Reveal';
@@ -105,6 +106,35 @@ function faqPreviewItems(groups: FaqGroup[], limit: number): FaqGroup['items'] {
   }
 
   return picked;
+}
+
+/** Read ids from a hasMany relationship whether Payload returned ids or docs. */
+function relationshipIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    if (entry === null || entry === undefined) return [];
+    if (typeof entry === 'object') {
+      const record = entry as Record<string, unknown>;
+      if ('relationTo' in record && 'value' in record) {
+        const inner = record.value;
+        return inner && typeof inner === 'object'
+          ? [String((inner as { id?: unknown }).id ?? '')]
+          : [String(inner)];
+      }
+      if ('id' in record) return [String(record.id)];
+    }
+    return [String(entry)];
+  }).filter(Boolean);
+}
+
+/** Keep the editor's picked order instead of the collection's sort order. */
+function selectedInOrder<T>(items: T[], ids: string[], getId: (item: T) => string): T[] {
+  if (!ids.length) return [];
+  const byId = new Map(items.map((item) => [getId(item), item]));
+  return ids.flatMap((id) => {
+    const item = byId.get(id);
+    return item ? [item] : [];
+  });
 }
 
 function pageSchemaType(path: string): 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage' {
@@ -288,7 +318,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
           case 'reviewInvite':
             return <ReviewInvite key={block.id || index} />;
           case 'cardGrid':
-            return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index, isHome)} isHome={isHome} />;
+            return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index, isHome)} isHome={isHome} isGallery={pagePath === '/gallery'} />;
           case 'form':
             return <FormBlock key={block.id || index} block={block} tone={bandFor(index, isHome)} />;
           case 'threads':
@@ -345,8 +375,8 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
           address={legacyMapAddress}
           latitude={MAP_LOCATION.latitude}
           longitude={MAP_LOCATION.longitude}
-          googleMapsUrl={googleMapsUrl(MAP_LOCATION)}
-          appleMapsUrl={appleMapsUrl(MAP_LOCATION)}
+          googleMapsUrl={GOOGLE_MAPS_PLACE_URL}
+          appleMapsUrl={APPLE_MAPS_PLACE_URL}
         />
       ) : null}
     </>
@@ -359,12 +389,14 @@ async function CardGrid({
   showEmpty,
   tone,
   isHome,
+  isGallery,
 }: {
   block: any;
   draft: boolean;
   showEmpty: boolean;
   tone: string;
   isHome: boolean;
+  isGallery: boolean;
 }) {
   const limit = Number(block.limit || 6);
   const heading = (action?: ReactNode) =>
@@ -379,7 +411,10 @@ async function CardGrid({
     ) : null;
   if (block.source === 'services') {
     const services = await getCmsServices(draft);
-    const items = services.slice(0, limit);
+    const chosenIds = relationshipIds(block.selectedServices);
+    const items = chosenIds.length
+      ? selectedInOrder(services, chosenIds, (item) => item.id)
+      : services.slice(0, limit);
     const action = isHome ? <SectionViewMore href="/services" label="View all services" /> : undefined;
     if (!items.length) {
       if (!showEmpty) return null;
@@ -389,18 +424,29 @@ async function CardGrid({
   }
   if (block.source === 'projects') {
     const projects = await getCmsProjects(draft);
-    const items = projects.slice(0, limit);
+    const chosenIds = relationshipIds(block.selectedProjects);
+    // The gallery listing tabs and paginates every published piece, so its
+    // block limit must not hide pieces that belong on a later page.
+    const items = chosenIds.length
+      ? selectedInOrder(projects, chosenIds, (item) => item.id)
+      : isGallery
+        ? projects
+        : projects.slice(0, limit);
     const action = isHome ? <SectionViewMore href="/gallery" label="View the gallery" /> : undefined;
     if (!items.length) {
       if (!showEmpty) return null;
       return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<EmptyState title="No projects yet" description="Published projects will appear here." /></div></section>;
     }
+    if (isGallery) return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<ProjectBrowser projects={items} /></div></section>;
     if (limit > 3) return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<ProjectGallery projects={items} /></div></section>;
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<Grid columns={3}>{items.map((item) => <ProjectCard key={item.slug} project={item} />)}</Grid></div></section>;
   }
   if (block.source === 'newsletter') {
     const threads = await getCmsThreads(draft);
-    const items = threads.slice(0, limit);
+    const chosenIds = relationshipIds(block.selectedThreads);
+    const items = chosenIds.length
+      ? selectedInOrder(threads, chosenIds, (item) => item.id)
+      : threads.slice(0, limit);
     if (!items.length) return null;
     const action = isHome ? <SectionViewMore href="/threads" label="View all notes" /> : undefined;
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<Grid columns={3}>{items.map((item) => <ThreadCard key={item.slug} thread={item} />)}</Grid></div></section>;
@@ -408,17 +454,30 @@ async function CardGrid({
   if (block.source === 'faqs') {
     const groups = await getCmsFaqGroups(draft);
     const allItems = groups.flatMap((group) => group.items);
+    const chosenIds = relationshipIds(block.selectedFaqs);
+    const chosen = selectedInOrder(allItems, chosenIds, (item) => item.docId);
+    const visibleGroups = chosenIds.length
+      ? groups
+          .map((group) => ({
+            ...group,
+            items: chosen.filter((item) => group.items.some((groupItem) => groupItem.docId === item.docId)),
+          }))
+          .filter((group) => group.items.length)
+      : groups;
     const action = isHome ? <SectionViewMore href="/faq" label="View all FAQs" /> : undefined;
-    if (!allItems.length) {
+    if (!(chosenIds.length ? chosen.length : allItems.length)) {
       if (!showEmpty) return null;
       return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<EmptyState title="No FAQs yet" description="Published questions and answers will appear here." /></div></section>;
     }
     if (isHome) {
-      return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<FaqAccordion items={faqPreviewItems(groups, limit)} /></div></section>;
+      return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<FaqAccordion items={chosenIds.length ? chosen : faqPreviewItems(groups, limit)} /></div></section>;
     }
-    return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<div className="grid gap-10">{groups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
+    return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<div className="grid gap-10">{visibleGroups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
   }
-  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} eyebrow={plain(block.eyebrow)} heading={plain(block.heading)} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
+  if (block.source === 'testimonials') {
+    const chosenIds = relationshipIds(block.selectedTestimonials);
+    return <TestimonialsSection draft={draft} showEmpty={showEmpty} eyebrow={plain(block.eyebrow)} heading={plain(block.heading)} limit={limit} paginate={showEmpty} selectedIds={chosenIds} showViewMore={isHome && !chosenIds.length} />;
+  }
   const cardColumns = (block.cards || []).length === 4 ? 4 : 3;
   return (
     <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={cardColumns}>{(block.cards || []).map((card: any) => {

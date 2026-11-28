@@ -4,6 +4,7 @@ import { buildNewsSitemap, buildRssFeed, getThreadPublishedDate } from './news-f
 import type { ThreadEntry } from './cms/types';
 
 const entry: ThreadEntry = {
+  id: 'thread-xml-news',
   slug: 'xml-news',
   title: 'News & updates',
   author: { name: 'Alex Writer' },

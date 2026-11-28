@@ -16,6 +16,7 @@ export async function TestimonialsSection({
   heading,
   limit,
   paginate = false,
+  selectedIds = [],
   showViewMore = false,
 }: {
   draft?: boolean;
@@ -24,13 +25,24 @@ export async function TestimonialsSection({
   heading?: string | null;
   limit?: number;
   paginate?: boolean;
+  /** Restrict the section to these testimonial documents, in this order. */
+  selectedIds?: string[];
   showViewMore?: boolean;
 }) {
-  const approvedAll = await getCmsApprovedTestimonials(draft);
+  const allApproved = await getCmsApprovedTestimonials(draft);
+  const approvedAll = selectedIds.length
+    ? selectedIds.flatMap((id) => {
+        const item = allApproved.find((testimonial) => testimonial.docId === id);
+        return item ? [item] : [];
+      })
+    : allApproved;
   // Pagination is the limit for the listing page; a block limit would silently
-  // hide testimonials that should appear on later pages.
+  // hide testimonials that should appear on later pages. A hand-picked list is
+  // already the complete selection, so the limit does not trim it either.
   const approved =
-    !paginate && typeof limit === 'number' ? approvedAll.slice(0, limit) : approvedAll;
+    !paginate && !selectedIds.length && typeof limit === 'number'
+      ? approvedAll.slice(0, limit)
+      : approvedAll;
   if (!approved.length && !showEmpty) return null;
   const hasMore = showViewMore && approvedAll.length > approved.length;
 

@@ -57,6 +57,10 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
 - cardGrid: source is required and must be one of services, projects, newsletter,
   faqs, testimonials, process, custom. When source is "custom", fill cards with
   { eyebrow, title (required), description, link, number }. limit defaults to 6.
+  For a collection source, selectedServices, selectedProjects, selectedThreads,
+  selectedFaqs and selectedTestimonials take an ordered array of document ids;
+  leave the matching field empty to show everything up to the limit. Only
+  approved testimonials render.
 - testimonials: eyebrow, heading, limit.
 - form: form is a required relationship to the forms collection - look the id up
   with findDocuments on forms first; do not invent one.
@@ -116,7 +120,9 @@ All of these are required except image and slug:
   Use a macro's link only for a URL starting with https://, http://, mailto:,
   tel: or /.
 - navigation and footer drive the public chrome on every page; change them only
-  when asked, because an edit is site-wide.
+  when asked, because an edit is site-wide. Navigation.ctaLink is the header
+  button (also shown at the end of the mobile menu) and uses the same link group
+  as any other page or entry link.
 
 ## SEO and social metadata
 Pages, services, projects, newsletter and testimonials all have a meta group from

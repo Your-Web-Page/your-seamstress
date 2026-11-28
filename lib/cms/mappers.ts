@@ -67,6 +67,7 @@ function mediaAsset(value: unknown): MediaAsset | null {
 export function toService(value: unknown): Service {
   const doc = value as Record<string, unknown>;
   return {
+    id: String(doc.id),
     slug: String(doc.slug),
     title: String(doc.title),
     image: mediaAsset(doc.image),
@@ -95,6 +96,7 @@ export function toService(value: unknown): Service {
 export function toProject(value: unknown): Project {
   const doc = value as Record<string, unknown>;
   return {
+    id: String(doc.id),
     slug: String(doc.slug),
     title: String(doc.title),
     type: String(doc.type) as ProjectType,
@@ -133,6 +135,7 @@ export function toThread(value: unknown): ThreadEntry {
   const authorName = typeof author?.name === 'string' ? author.name.trim() : '';
 
   return {
+    id: String(doc.id),
     slug: String(doc.slug),
     title: String(doc.title),
     ...(authorName ? { author: { name: authorName } } : {}),

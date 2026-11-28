@@ -863,6 +863,26 @@ export interface CtaBlock {
 export interface CardGridBlock {
   source: 'services' | 'projects' | 'newsletter' | 'faqs' | 'testimonials' | 'process' | 'custom';
   limit?: number | null;
+  /**
+   * Pick the services to show, in order. Leave empty to show the first services up to the limit.
+   */
+  selectedServices?: (string | Service)[] | null;
+  /**
+   * Pick the gallery pieces to show, in order. Leave empty to show the first pieces up to the limit.
+   */
+  selectedProjects?: (string | Project)[] | null;
+  /**
+   * Pick the Threads issues to show, in order. Leave empty to show the newest issues up to the limit.
+   */
+  selectedThreads?: (string | Newsletter)[] | null;
+  /**
+   * Pick the questions to show, in order. Leave empty to show every published FAQ.
+   */
+  selectedFaqs?: (string | Faq)[] | null;
+  /**
+   * Pick the quotes to show, in order. Only approved testimonials render. Leave empty to show the newest approved quotes up to the limit.
+   */
+  selectedTestimonials?: (string | Testimonial)[] | null;
   eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
   heading?: LexicalRichText<LexicalNodes_AC767709> | null;
   notice?: LexicalRichText<LexicalNodes_AC767709> | null;
@@ -910,6 +930,101 @@ export interface CardGridBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'cardGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: string;
+  keyId: string;
+  sortOrder?: number | null;
+  groupTitle: 'General' | 'Tailoring' | 'Embroidery';
+  question: string;
+  /**
+   * Email addresses and phone numbers also become links automatically.
+   */
+  answer: LexicalRichText<LexicalNodes_AC767709>;
+  featuredOnHome?: boolean | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Only client quotes with "approved" checked appear on the public website. Never add invented quotes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: string;
+  keyId: string;
+  quote: LexicalRichText<LexicalNodes_AC767709>;
+  authorName: string;
+  /**
+   * Where the review was published. Add the source under Testimonial Sources first.
+   */
+  source?: (string | null) | TestimonialSource;
+  /**
+   * Legacy free-text source label. Use the Source relationship above for new and updated quotes.
+   */
+  roleAndCompany?: string | null;
+  location: string;
+  /**
+   * Must be checked with written client permission before displaying publicly.
+   */
+  approved?: boolean | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Google, Facebook, Instagram, Yelp, and any other review source. A source only gets a tab when at least one approved testimonial uses it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-sources".
+ */
+export interface TestimonialSource {
+  id: string;
+  name: string;
+  /**
+   * Lower numbers appear first in the testimonial tabs.
+   */
+  sortOrder?: number | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1305,101 +1420,6 @@ export interface Macro {
   } | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faqs".
- */
-export interface Faq {
-  id: string;
-  keyId: string;
-  sortOrder?: number | null;
-  groupTitle: 'General' | 'Tailoring' | 'Embroidery';
-  question: string;
-  /**
-   * Email addresses and phone numbers also become links automatically.
-   */
-  answer: LexicalRichText<LexicalNodes_AC767709>;
-  featuredOnHome?: boolean | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Google, Facebook, Instagram, Yelp, and any other review source. A source only gets a tab when at least one approved testimonial uses it.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonial-sources".
- */
-export interface TestimonialSource {
-  id: string;
-  name: string;
-  /**
-   * Lower numbers appear first in the testimonial tabs.
-   */
-  sortOrder?: number | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Only client quotes with "approved" checked appear on the public website. Never add invented quotes.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials".
- */
-export interface Testimonial {
-  id: string;
-  keyId: string;
-  quote: LexicalRichText<LexicalNodes_AC767709>;
-  authorName: string;
-  /**
-   * Where the review was published. Add the source under Testimonial Sources first.
-   */
-  source?: (string | null) | TestimonialSource;
-  /**
-   * Legacy free-text source label. Use the Source relationship above for new and updated quotes.
-   */
-  roleAndCompany?: string | null;
-  location: string;
-  /**
-   * Must be checked with written client permission before displaying publicly.
-   */
-  approved?: boolean | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Media;
-  };
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * Files uploaded through public forms. These are kept separate from the media library.
@@ -1943,6 +1963,11 @@ export interface CtaBlockSelect<T extends boolean = true> {
 export interface CardGridBlockSelect<T extends boolean = true> {
   source?: T;
   limit?: T;
+  selectedServices?: T;
+  selectedProjects?: T;
+  selectedThreads?: T;
+  selectedFaqs?: T;
+  selectedTestimonials?: T;
   eyebrow?: T;
   heading?: T;
   notice?: T;
@@ -2968,6 +2993,42 @@ export interface Navigation {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The button at the end of the header and the final action in the mobile menu. Pick a page or entry, or use a custom URL. Leave it unchecked to hide the button.
+   */
+  ctaLink?: {
+    /**
+     * Leave unchecked to hide the link fields and the button on the page.
+     */
+    enabled?: boolean | null;
+    /**
+     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
+     */
+    label?: LexicalRichText<LexicalNodes_AC767709> | null;
+    type?: ('internal' | 'external') | null;
+    internal?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'newsletter';
+          value: string | Newsletter;
+        } | null);
+    /**
+     * Enter a full URL, a site path, a mailto: address or a tel: number.
+     */
+    url?: string | null;
+    newTab?: boolean | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -3199,6 +3260,16 @@ export interface NavigationSelect<T extends boolean = true> {
         dropdownHeading?: T;
         dropdownCtaLabel?: T;
         id?: T;
+      };
+  ctaLink?:
+    | T
+    | {
+        enabled?: T;
+        label?: T;
+        type?: T;
+        internal?: T;
+        url?: T;
+        newTab?: T;
       };
   createdBy?: T;
   updatedBy?: T;

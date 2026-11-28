@@ -11,7 +11,7 @@ import {
   TERMS_SECTIONS,
 } from '@/data/pages';
 import { sectionsToLexical, textToLexical } from './lexical';
-import { MAP_LOCATION, appleMapsUrl, googleMapsUrl } from '@/lib/map';
+import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from '@/lib/map';
 import { PAGE_RICH_TEXT_FIELDS } from '@/lib/lexical/fields';
 import type { MacroMap } from '@/lib/macros';
 
@@ -31,8 +31,8 @@ function shopMapBlock(heading = 'Come by the shop') {
     address: [{ macro: 'address' }],
     latitude: MAP_LOCATION.latitude,
     longitude: MAP_LOCATION.longitude,
-    googleMapsUrl: googleMapsUrl(MAP_LOCATION),
-    appleMapsUrl: appleMapsUrl(MAP_LOCATION),
+    googleMapsUrl: GOOGLE_MAPS_PLACE_URL,
+    appleMapsUrl: APPLE_MAPS_PLACE_URL,
     googleMapsLabel: 'Open in Google Maps',
     appleMapsLabel: 'Open in Apple Maps',
   };

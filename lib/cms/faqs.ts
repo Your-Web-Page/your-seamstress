@@ -23,6 +23,7 @@ async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
     const title = String(doc.groupTitle);
     const item: FaqItem = {
       id: String(doc.keyId || doc.id),
+      docId: String(doc.id),
       question: String(doc.question),
       answer: lexicalToPlainText(doc.answer),
       answerContent: lexicalValue(doc.answer),

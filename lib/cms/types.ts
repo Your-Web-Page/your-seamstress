@@ -23,6 +23,7 @@ export interface MediaAsset {
 }
 
 export interface Service {
+  id: string;
   slug: string;
   title: string;
   image: MediaAsset | null;
@@ -41,6 +42,7 @@ export interface Service {
 }
 
 export interface Project {
+  id: string;
   slug: string;
   title: string;
   type: ProjectType;
@@ -69,6 +71,7 @@ export interface ThreadAuthor {
 }
 
 export interface ThreadEntry {
+  id: string;
   slug: string;
   title: string;
   author?: ThreadAuthor;
@@ -87,6 +90,8 @@ export interface ThreadEntry {
 
 export interface FaqItem {
   id: string;
+  /** The FAQ document id, used when a page block selects specific questions. */
+  docId: string;
   question: string;
   answer: string;
   /** Same answer as `answer`, kept as Lexical for rich rendering. */
@@ -107,6 +112,8 @@ export interface TestimonialSource {
 
 export interface Testimonial {
   id: string;
+  /** The testimonial document id, used when a page block selects specific quotes. */
+  docId: string;
   quote: string;
   authorName: string;
   source: TestimonialSource | null;
