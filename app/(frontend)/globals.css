@@ -748,7 +748,6 @@ a.group:hover > [data-slot="card"] {
 
 [data-slot="breadcrumb-link"] {
   overflow-wrap: anywhere;
-  border-bottom: 1px solid var(--foreground);
   border-radius: var(--radius);
   color: var(--foreground);
   text-decoration: none;
