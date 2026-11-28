@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { AccessibilityStatement } from '@/components/AccessibilityStatement';
 import { AutoLinkText } from '@/components/AutoLinkText';
 import { InlineLexicalContent, LexicalContent } from '@/components/LexicalContent';
 import { ContactMap } from '@/components/ContactMap';
@@ -22,6 +21,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { COMPANY } from '@/data/company';
 import { MAP_LOCATION, appleMapsUrl, googleMapsUrl } from '@/lib/map';
+import { canonicalPagePath } from '@/lib/routes';
 import { PayloadForm } from '@/components/PayloadForm';
 import { Reveal } from '@/components/Reveal';
 import { ThreadRule } from '@/components/ThreadRule';
@@ -109,13 +109,13 @@ function pageSchemaType(path: string): 'WebPage' | 'CollectionPage' | 'AboutPage
   if (path === '/about') return 'AboutPage';
   if (path === '/contact') return 'ContactPage';
   if (path === '/faq') return 'FAQPage';
-  if (path === '/services' || path === '/our-work' || path === '/threads' || path === '/testimonials') return 'CollectionPage';
+  if (path === '/services' || path === '/gallery' || path === '/threads' || path === '/testimonials') return 'CollectionPage';
   return 'WebPage';
 }
 
 export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome: boolean; draft: boolean }) {
   const layout = Array.isArray(page.layout) ? page.layout : [];
-  const pagePath = isHome ? '/' : `/${page.slug}`;
+  const pagePath = isHome ? '/' : canonicalPagePath(String(page.slug ?? ''));
   const pageTitle = normalizeThreadCopy(page.title);
   const pageCrumbs: { label: string; href?: string }[] = isHome
     ? []
@@ -157,7 +157,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
   const ownCollection =
     pagePath === '/services'
       ? 'services'
-      : pagePath === '/our-work'
+      : pagePath === '/gallery'
         ? 'projects'
         : pagePath === '/faq'
           ? 'faqs'
@@ -173,7 +173,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
   const collectionItems =
     pagePath === '/services'
       ? (await getCmsServices(draft)).map((item) => ({ title: item.title, slug: item.slug }))
-      : pagePath === '/our-work'
+      : pagePath === '/gallery'
         ? (await getCmsProjects(draft)).map((item) => ({ title: item.title, slug: item.slug }))
         : pagePath === '/threads'
           ? (await getCmsThreads(draft)).map((item) => ({
@@ -268,18 +268,6 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                   <Reveal><div className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:font-heading [&_h2]:text-[clamp(1.6rem,2.6vw,2.3rem)] [&_h2]:font-medium [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5"><LexicalContent data={block.content} /></div></Reveal>
                 </div>
               </section>
-            );
-          case 'accessibility':
-            return (
-              <AccessibilityStatement
-                key={block.id || index}
-                block={block}
-                contact={{
-                  email: settings?.email,
-                  phone: settings?.phone,
-                  phoneHref: settings?.phoneHref,
-                }}
-              />
             );
           case 'cta':
             return (
@@ -385,7 +373,7 @@ async function CardGrid({
   if (block.source === 'projects') {
     const projects = await getCmsProjects(draft);
     const items = projects.slice(0, limit);
-    const action = isHome ? <SectionViewMore href="/our-work" label="View all work" /> : undefined;
+    const action = isHome ? <SectionViewMore href="/gallery" label="View the gallery" /> : undefined;
     if (!items.length) {
       if (!showEmpty) return null;
       return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading(action)}<EmptyState title="No projects yet" description="Published projects will appear here." /></div></section>;

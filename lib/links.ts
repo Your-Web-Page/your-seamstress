@@ -1,4 +1,5 @@
 import { lexicalToPlainText } from './lexical/text';
+import { canonicalPageSlug, canonicalPublicHref } from './routes';
 
 export interface CmsLink {
   /** Set on optional page links; false hides the link without deleting its values. */
@@ -31,13 +32,13 @@ export function normalizeThreadCopy(value?: string | null): string {
 const ROUTE_PREFIXES: Record<string, string> = {
   pages: '',
   services: '/services/',
-  projects: '/our-work/',
+  projects: '/gallery/',
   newsletter: '/threads/',
 };
 
 /** Accept site-relative paths, anchors, http(s), mailto and tel links only. */
 export function safeHref(value: unknown): string | null {
-  const href = typeof value === 'string' ? value.trim() : '';
+  const href = typeof value === 'string' ? canonicalPublicHref(value.trim()) : '';
   if (!href) return null;
   return /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(href) ? href : null;
 }
@@ -87,7 +88,7 @@ export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): Resolved
   const slug = typeof value.slug === 'string' ? value.slug.trim() : '';
   if (!slug) return null;
 
-  const pagePath = slug === 'newsletters' ? 'threads' : slug;
+  const pagePath = slug === 'newsletters' ? 'threads' : canonicalPageSlug(slug);
   const href = relationTo === 'pages' ? (pagePath === 'home' ? '/' : `/${pagePath}`) : `${prefix}${slug}`;
   const rawLabel =
     linkLabelText(link.label) ||

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { canonicalPublicHref } from '@/lib/routes';
 
 /** The one underline-on-hover treatment for links that sit inside copy. */
 export const textLinkClassName =
@@ -22,14 +23,15 @@ export function TextLink({
   newTab = false,
   ...props
 }: TextLinkProps) {
+  const resolvedHref = canonicalPublicHref(href);
   const linkProps = {
     'data-slot': 'text-link',
     className: cn(textLinkClassName, className),
-    href,
+    href: resolvedHref,
     ...(newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}),
     ...props,
   };
-  const isExternal = /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(href);
+  const isExternal = /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(resolvedHref);
 
   if (isExternal) {
     return <a {...linkProps}>{children}</a>;

@@ -7,6 +7,7 @@ import type { Newsletter } from '@/payload-types';
 import { queryMacroMap } from '@/lib/cms/macros';
 import { resolveMacrosInValue } from '@/lib/macros';
 import { legacyLink, resolveLink, type CmsLink } from '@/lib/links';
+import { canonicalPageSlug } from '@/lib/routes';
 import { EMAIL_THEME } from '@/lib/email/layout';
 import { escapeHtml, safeUrl } from './html';
 
@@ -66,9 +67,10 @@ export async function renderNewsletterContent({
             pages: '',
             newsletter: 'threads/',
             services: 'services/',
-            projects: 'our-work/',
+            projects: 'gallery/',
           };
-          return safeUrl(`/${prefixes[ref.relationTo] || ''}${slug === 'home' ? '' : slug}`, base);
+          const pageSlug = ref.relationTo === 'pages' ? canonicalPageSlug(slug) : slug;
+          return safeUrl(`/${prefixes[ref.relationTo] || ''}${pageSlug === 'home' ? '' : pageSlug}`, base);
         },
       }),
       paragraph: async ({
@@ -88,7 +90,7 @@ export async function renderNewsletterContent({
       }) => {
         const tag = node.tag === 'h3' || node.tag === 'h4' ? node.tag : 'h2';
         const children = (await nodesToHTML({ nodes: node.children })).join('');
-        return `<${tag}${providedDirAttribute} style="margin:32px 0 14px;font-family:${EMAIL_THEME.serif};font-size:${tag === 'h2' ? '27px' : '21px'};font-weight:400;line-height:1.25;color:${EMAIL_THEME.primaryStrong};${providedCSSString}">${children}</${tag}>`;
+        return `<${tag}${providedDirAttribute} style="margin:32px 0 14px;font-family:${EMAIL_THEME.serif};font-size:${tag === 'h2' ? '28px' : '22px'};font-weight:400;line-height:1.25;color:${EMAIL_THEME.primaryStrong};${providedCSSString}">${children}</${tag}>`;
       },
       list: async ({ node, nodesToHTML, providedCSSString, providedDirAttribute }) => {
         const tag = node.tag === 'ol' ? 'ol' : 'ul';
@@ -126,7 +128,7 @@ export async function renderNewsletterContent({
         const caption = node.fields?.caption
           ? `<p style="margin:8px 0 0;font-family:${EMAIL_THEME.sans};font-size:13px;line-height:1.5;color:${EMAIL_THEME.muted};">${escapeHtml(node.fields.caption)}</p>`
           : '';
-        return `<div style="margin:26px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:604px;height:auto;border:0;border-radius:24px;" />${caption}</div>`;
+        return `<div style="margin:26px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:568px;height:auto;border:0;border-radius:2px;" />${caption}</div>`;
       },
       blocks: {
         linkBlock: async ({ node, populate }) => {
@@ -156,7 +158,7 @@ export async function renderNewsletterContent({
           const style =
             fields.style === 'link'
               ? `color:${EMAIL_THEME.primaryStrong};text-decoration:underline;font-weight:bold;`
-              : `display:inline-block;background:${EMAIL_THEME.primary};color:${EMAIL_THEME.page};text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:999px;`;
+              : `display:inline-block;background:${EMAIL_THEME.wine};color:${EMAIL_THEME.card};font-family:${EMAIL_THEME.mono};font-size:11px;font-weight:700;letter-spacing:0.16em;line-height:1.2;text-transform:uppercase;text-decoration:none;padding:17px 28px;border-radius:2px;`;
           const target = resolved.newTab
             ? ' target="_blank" rel="noopener noreferrer"'
             : '';
@@ -177,7 +179,7 @@ export async function renderNewsletterContent({
           const caption = fields.caption
           ? `<p style="margin:8px 0 0;font-family:${EMAIL_THEME.sans};font-size:13px;line-height:1.5;color:${EMAIL_THEME.muted};">${escapeHtml(fields.caption)}</p>`
             : '';
-          return `<div style="margin:26px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:604px;height:auto;border:0;border-radius:24px;" />${caption}</div>`;
+          return `<div style="margin:26px 0;"><img src="${escapeHtml(safeUrl(image.url, base))}" alt="${escapeHtml(image.alt)}" style="display:block;width:100%;max-width:568px;height:auto;border:0;border-radius:2px;" />${caption}</div>`;
         },
       },
     }),

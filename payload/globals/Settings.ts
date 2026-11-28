@@ -2,6 +2,10 @@ import type { GlobalConfig } from 'payload';
 import { COMPANY } from '../../data/company';
 import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import {
+  DEFAULT_SUBSCRIBER_EMAIL_HTML,
+  SUBSCRIBER_EMAIL_TOKEN_HELP,
+} from '../../lib/newsletter/template';
 import { urlField } from '../fields/urlField';
 
 export const Settings: GlobalConfig = {
@@ -66,6 +70,27 @@ export const Settings: GlobalConfig = {
         urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
         urlField({ name: 'github', label: 'GitHub URL' }),
         urlField({ name: 'x', label: 'X URL' }),
+      ],
+    },
+    {
+      name: 'subscriberEmail',
+      type: 'group',
+      label: 'Subscriber email',
+      admin: {
+        description:
+          'The HTML for the Threads issue email sent to subscribers. It is inserted inside the branded email card.',
+      },
+      fields: [
+        {
+          name: 'html',
+          type: 'code',
+          label: 'Email HTML',
+          defaultValue: DEFAULT_SUBSCRIBER_EMAIL_HTML,
+          admin: {
+            language: 'html',
+            description: `Leave blank to use the built-in design. Available tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}. Add {{footer}} for the branded footer and unsubscribe link; it is appended automatically when missing.`,
+          },
+        },
       ],
     },
     {

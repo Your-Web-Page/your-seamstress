@@ -46,7 +46,8 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
   secondaryLink are link groups; facts is an array of { text }. Editorial copy
   fields in page blocks are Lexical rich text.
 - content: content is lexical rich text; columns is "one" or "two". Use this for
-  legal pages too (privacy, terms) instead of a separate legal block.
+  legal and policy pages too (privacy, terms, accessibility) instead of a
+  separate block.
 - cta: title required; eyebrow, text, primaryLink, secondaryLink optional.
 - cardGrid: source is required and must be one of services, projects, newsletter,
   faqs, testimonials, process, custom. When source is "custom", fill cards with
@@ -122,7 +123,7 @@ default image. Fill title (~50-60 characters) and description (~140-160).
 ## URLs
 - pages: /{slug}, nested slugs allowed
 - services: /services/{slug}
-- projects: /our-work/{slug}
+- projects: /gallery/{slug}
 - newsletter: /threads/{slug}
 - testimonials: /testimonials/{slug}
 Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
@@ -167,7 +168,7 @@ export function createMcpPlugin() {
       },
       projects: {
         description:
-          'Gallery / our-work entries: type (Tailoring, Embroidery), tags, role, summary, challenge, approach and outcomes.',
+          'Gallery entries: type (Tailoring, Embroidery), tags, role, summary, challenge, approach and outcomes.',
 
       },
       macros: {

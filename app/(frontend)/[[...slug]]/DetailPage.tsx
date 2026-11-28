@@ -104,26 +104,26 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           );
         }
       }
-      if (slug[0] === 'our-work') {
+      if (slug[0] === 'gallery' || slug[0] === 'our-work') {
         const item = await getCmsProjectBySlug(slug[1], draft);
         if (item) {
           const all = await getCmsProjects(draft);
           const more = all.filter((project) => project.slug !== item.slug).slice(0, 3);
-                    const projectPath = `/our-work/${item.slug}`;
-          const projectCrumbs = [{ label: 'Home', href: '/' }, { label: 'Gallery', href: '/our-work' }, { label: item.title }];
+          const projectHref = `/gallery/${item.slug}`;
+          const projectCrumbs = [{ label: 'Home', href: '/' }, { label: 'Gallery', href: '/gallery' }, { label: item.title }];
           return (
             <>
               <JsonLd
                 nodes={[
                   webPageNode({
-                    path: projectPath,
+                    path: projectHref,
                     title: item.title,
                     description: item.summary,
                     breadcrumb: true,
-                    mainEntity: { '@id': `${absoluteUrl(projectPath)}#project` },
+                    mainEntity: { '@id': `${absoluteUrl(projectHref)}#project` },
                   }),
-                  breadcrumbNode(projectCrumbs, projectPath),
-                  projectNode(item, projectPath),
+                  breadcrumbNode(projectCrumbs, projectHref),
+                  projectNode(item, projectHref),
                 ]}
               />
               <PageHeader label="Gallery piece" title={item.title} lead={item.summary} leadContent={item.summaryContent} breadcrumbs={projectCrumbs} />
@@ -132,7 +132,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                 <Reveal className="h-full"><Card className={`${pageCell} h-full`}><dl className="m-0 grid gap-0">{[['Type', item.type], ['Our role', item.role], ['Techniques', item.tags.join(', ')]].map(([label, value], index) => <div className={`border-t border-border py-4 ${index === 0 ? 'border-t-0 pt-0' : ''}`} key={label}><dt className={`${pageLabel} mb-1 text-muted-foreground`}>{label}</dt><dd className="m-0 break-words font-semibold [overflow-wrap:anywhere]">{value}</dd></div>)}</dl></Card></Reveal>
                 <Reveal className="h-full"><Card className={`${pageCell} h-full max-w-[68ch] justify-center text-base leading-[1.75]`}><p><AutoLinkText text={item.approach} /></p></Card></Reveal>
               </div></div></section>
-              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep looking</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More work</h2></div><Button asChild variant="outline"><Link href="/our-work">All work</Link></Button></Reveal><Grid columns={3}>{more.map((project) => <ProjectCard key={project.slug} project={project} />)}</Grid></div></section>
+              <section className={pageSection}><div className={pageContainer}><Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div><span className={pageLabel}>Keep looking</span><h2 className="mt-2 font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium tracking-tight">More pieces</h2></div><Button asChild variant="outline"><Link href="/gallery">View the gallery</Link></Button></Reveal><Grid columns={3}>{more.map((project) => <ProjectCard key={project.slug} project={project} />)}</Grid></div></section>
               <CtaBand />
             </>
           );

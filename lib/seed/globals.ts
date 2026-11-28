@@ -1,6 +1,7 @@
 import type { Payload } from 'payload';
 import { COMPANY } from '@/data/company';
 import { SERVICES } from '@/data/services';
+import { DEFAULT_SUBSCRIBER_EMAIL_HTML } from '@/lib/newsletter/template';
 import { textToLexical } from './lexical';
 
 export const SETTINGS_SEO = {
@@ -36,6 +37,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
       credit: COMPANY.credit,
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       social: COMPANY.social,
+      subscriberEmail: { html: DEFAULT_SUBSCRIBER_EMAIL_HTML },
     },
     overrideAccess: true,
   });
@@ -51,6 +53,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
     const doc = pageDocs.docs.find(
       (candidate: any) =>
         candidate.slug === slug ||
+        (slug === 'gallery' && candidate.slug === 'our-work') ||
         (slug === 'threads' && candidate.slug === 'newsletters'),
     );
     return doc
@@ -86,7 +89,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
               children: servicesDropdownItems,
             }
           : null,
-        pageItem('our-work', 'Gallery'),
+        pageItem('gallery', 'Gallery'),
         pageItem('about', 'About'),
         pageItem('process', 'Our Process'),
         pageItem('testimonials', 'Testimonials'),
@@ -103,7 +106,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
       tagline: 'A tailoring and embroidery shop in Charlottetown.',
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
-        { label: 'Explore', items: present(['where-we-work', 'about', 'our-work', 'process', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },
+        { label: 'Explore', items: present(['where-we-work', 'about', 'gallery', 'process', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },
       ],
       bottomLinks: present([

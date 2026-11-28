@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { toPreviewPath } from './preview-paths';
+import { canonicalPagePath, projectPath } from './routes';
 
 export function getPreviewSecret(): string {
   const payloadSecret = process.env.PAYLOAD_SECRET?.trim() || 'default-secret-fallback';
@@ -26,13 +27,13 @@ export const livePreviewUrl = (args: LivePreviewUrlArgs = {}) => {
   if (colSlug) {
     switch (colSlug) {
       case 'pages':
-        route = !rawSlug || rawSlug === 'home' ? '/' : `/${rawSlug}`;
+        route = !rawSlug || rawSlug === 'home' ? '/' : canonicalPagePath(rawSlug);
         break;
       case 'services':
         route = rawSlug ? `/services/${rawSlug}` : '/services';
         break;
       case 'projects':
-        route = rawSlug ? `/our-work/${rawSlug}` : '/our-work';
+        route = rawSlug ? projectPath(rawSlug) : '/gallery';
         break;
       case 'newsletter':
         route = rawSlug ? `/threads/${rawSlug}` : '/threads';

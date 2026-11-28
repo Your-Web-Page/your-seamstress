@@ -1,5 +1,5 @@
 import type { Payload } from 'payload';
-import { ACCESSIBILITY_PAGE } from '@/data/accessibility';
+import { ACCESSIBILITY_PAGE, ACCESSIBILITY_SECTIONS } from '@/data/accessibility';
 import { COMPANY } from '@/data/company';
 import {
   HOME_PROCESS_STEPS,
@@ -24,10 +24,10 @@ type PageBlueprint = {
 
 export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', meta: { title: 'Tailoring & Embroidery in Charlottetown | Your Seamstress', description: 'Alterations, custom sewing and machine embroidery from a small shop on Beach Grove Road in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: 'Your Seamstress', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/our-work', label: 'See selected work' }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal work' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
+      { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: 'Your Seamstress', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/gallery', label: 'See the gallery' }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal work' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
       { blockType: 'content', eyebrow: 'Studio update', heading: 'Tailoring is paused. Embroidery is open.', content: sectionsToLexical([{ paragraphs: ['Tailoring and alteration appointments are paused while Sana is on maternity leave. Embroidery orders remain open, with pricing and turnaround confirmed after we review your design, and delivery across Canada. Tailoring will resume as soon as appointments reopen.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Services', heading: 'Tailoring and embroidery', source: 'services', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: 'Selected work', heading: 'Recent pieces', source: 'projects', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: 'Gallery', heading: 'Recent pieces', source: 'projects', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'How it works', heading: 'What a fitting involves', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
       { blockType: 'content', eyebrow: 'Appointments', heading: 'What to expect at a fitting.', content: sectionsToLexical([{ paragraphs: ['A fitting is a working appointment, not a counter drop-off. The shop stays quiet, the piece goes on more than once, and there is time to talk through the details without rushing.', 'For weddings, proms and other fixed dates, book one to two weeks ahead. Custom work and gowns with several fittings need more time.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Customer feedback', heading: 'In their words', source: 'testimonials', limit: 3 },
@@ -93,7 +93,7 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       ]), columns: 'two' },
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Tell us about the piece.', text: 'Send a photo and the date you need it. We will assess the piece, confirm the right service and book the next fitting.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
     ] },
-  { slug: 'our-work', title: 'Gallery', meta: { title: 'Our Gallery of Custom Work | Your Seamstress in PEI', description: 'Browse a gallery of custom garments, bridal alterations and embroidery projects made by Your Seamstress in Charlottetown, PEI.' }, layout: [
+  { slug: 'gallery', title: 'Gallery', meta: { title: 'Gallery of Custom Work | Your Seamstress in PEI', description: 'Browse a gallery of custom garments, bridal alterations and embroidery projects made by Your Seamstress in Charlottetown, PEI.' }, layout: [
       { blockType: 'hero', eyebrow: 'Gallery', title: 'Pieces made to fit.', lead: 'A selection of custom garments, alterations and finishing work from the shop.' },
       { blockType: 'cardGrid', source: 'projects', limit: 50 },
       { blockType: 'cta', eyebrow: 'Your piece next', title: 'Have something in mind?', text: 'Bring a photo, a fabric or a garment that almost fits. We will take it from there.', primaryLink: { type: 'external', url: '/contact', label: 'Start a piece' } },
@@ -145,23 +145,7 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'terms', title: 'Terms of Service', meta: { title: 'Terms of Service | Your Seamstress Tailoring in PEI', description: 'Read the terms for using the Your Seamstress website and shop services, including pricing, appointments, payment and cancellations.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and our services.' }, { blockType: 'content', content: TERMS_SECTIONS, columns: 'one' }] },
   { slug: 'accessibility', title: 'Accessibility', meta: { title: ACCESSIBILITY_PAGE.metaTitle, description: ACCESSIBILITY_PAGE.metaDescription }, layout: [
       { blockType: 'hero', eyebrow: 'Accessibility', title: 'A website everyone can use.', lead: ACCESSIBILITY_PAGE.lead },
-      { blockType: 'accessibility',
-        commitmentLabel: ACCESSIBILITY_PAGE.commitment.label,
-        commitmentHeading: ACCESSIBILITY_PAGE.commitment.heading,
-        commitment: sectionsToLexical([{ paragraphs: [...ACCESSIBILITY_PAGE.commitment.paragraphs] }]),
-        featuresLabel: ACCESSIBILITY_PAGE.features.label,
-        featuresHeading: ACCESSIBILITY_PAGE.features.heading,
-        features: ACCESSIBILITY_PAGE.features.items.map((text) => ({ text })),
-        limitationsLabel: ACCESSIBILITY_PAGE.limitations.label,
-        limitationsHeading: ACCESSIBILITY_PAGE.limitations.heading,
-        limitations: ACCESSIBILITY_PAGE.limitations.items.map((text) => ({ text })),
-        feedbackLabel: ACCESSIBILITY_PAGE.feedback.label,
-        feedbackHeading: ACCESSIBILITY_PAGE.feedback.heading,
-        feedback: ACCESSIBILITY_PAGE.feedback.body,
-        reviewedLabel: ACCESSIBILITY_PAGE.reviewed.label,
-        reviewedDate: ACCESSIBILITY_PAGE.reviewed.date,
-        reviewedNote: ACCESSIBILITY_PAGE.reviewed.note,
-      },
+      { blockType: 'content', content: ACCESSIBILITY_SECTIONS, columns: 'one' },
     ] },
   ];
 

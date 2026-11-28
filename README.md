@@ -12,7 +12,7 @@ no code changes and no separate CMS deployment.
 
 ## What the site includes
 
-- CMS-composed pages: Home, About, Contact, Our Work, FAQ, Privacy, plus any new
+- CMS-composed pages: Home, About, Contact, Gallery, FAQ, Privacy, plus any new
   page an editor adds.
 - Services and projects, each with a detail page, media-library images, and SEO
   metadata.

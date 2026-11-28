@@ -78,7 +78,7 @@ export async function SitemapLinks({
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
     if (!slug || slug === 'home' || slug === 'sitemap' || slug === 'privacy' || slug === 'terms' || slug === 'accessibility') continue;
-    const href = slug === 'newsletters' ? '/threads' : `/${slug}`;
+    const href = slug === 'newsletters' ? '/threads' : slug === 'our-work' ? '/gallery' : `/${slug}`;
     if (seenPages.has(href)) continue;
     seenPages.add(href);
     pageLinks.push({ href, label: String(page.title || slug) });
@@ -89,7 +89,7 @@ export async function SitemapLinks({
     label: service.title,
   }));
   const galleryLinks: GroupLink[] = projects.map((project) => ({
-    href: `/our-work/${project.slug}`,
+    href: `/gallery/${project.slug}`,
     label: project.title,
   }));
   const threadLinks: GroupLink[] = threads.map((entry) => ({

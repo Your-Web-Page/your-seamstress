@@ -8,7 +8,7 @@ import { MediaFigure } from './MediaFigure';
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Reveal className="h-full">
-      <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`/our-work/${project.slug}`}>
+      <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`/gallery/${project.slug}`}>
         <Card className="h-full">
           <CardContent className="flex flex-1 flex-col gap-4">
           <MediaFigure image={project.image} alt={project.title} />

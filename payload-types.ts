@@ -296,7 +296,6 @@ export interface Page {
     | MapBlock
     | TestimonialsBlock
     | FormBlock
-    | AccessibilityBlock
   )[];
   meta?: {
     title?: string | null;
@@ -1193,40 +1192,6 @@ export interface Date {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AccessibilityBlock".
- */
-export interface AccessibilityBlock {
-  commitmentLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
-  commitmentHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
-  commitment?: LexicalRichText<LexicalNodes_AC767709> | null;
-  featuresLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
-  featuresHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
-  features?:
-    | {
-        text: LexicalRichText<LexicalNodes_AC767709>;
-        id?: string | null;
-      }[]
-    | null;
-  limitationsLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
-  limitationsHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
-  limitations?:
-    | {
-        text: LexicalRichText<LexicalNodes_AC767709>;
-        id?: string | null;
-      }[]
-    | null;
-  feedbackLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
-  feedbackHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
-  feedback?: LexicalRichText<LexicalNodes_AC767709> | null;
-  reviewedLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
-  reviewedDate?: string | null;
-  reviewedNote?: LexicalRichText<LexicalNodes_AC767709> | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'accessibility';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers".
  */
 export interface Subscriber {
@@ -1823,7 +1788,6 @@ export interface PagesSelect<T extends boolean = true> {
         map?: T | MapBlockSelect<T>;
         testimonials?: T | TestimonialsBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
-        accessibility?: T | AccessibilityBlockSelect<T>;
       };
   meta?:
     | T
@@ -2008,39 +1972,6 @@ export interface FormBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   description?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AccessibilityBlock_select".
- */
-export interface AccessibilityBlockSelect<T extends boolean = true> {
-  commitmentLabel?: T;
-  commitmentHeading?: T;
-  commitment?: T;
-  featuresLabel?: T;
-  featuresHeading?: T;
-  features?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  limitationsLabel?: T;
-  limitationsHeading?: T;
-  limitations?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  feedbackLabel?: T;
-  feedbackHeading?: T;
-  feedback?: T;
-  reviewedLabel?: T;
-  reviewedDate?: T;
-  reviewedNote?: T;
   id?: T;
   blockName?: T;
 }
@@ -2840,6 +2771,15 @@ export interface Setting {
     github?: string | null;
     x?: string | null;
   };
+  /**
+   * The HTML for the Threads issue email sent to subscribers. It is inserted inside the branded email card.
+   */
+  subscriberEmail?: {
+    /**
+     * Leave blank to use the built-in design. Available tokens: {{header}}, {{label}}, {{title}}, {{excerpt}}, {{hero}}, {{content}}, {{readMoreButton}}, {{footer}}, {{articleUrl}}, {{unsubscribeUrl}}, {{brand}}, {{publishDate}}, {{location}}, {{socialLinks}}. Add {{footer}} for the branded footer and unsubscribe link; it is appended automatically when missing.
+     */
+    html?: string | null;
+  };
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -3119,6 +3059,11 @@ export interface SettingsSelect<T extends boolean = true> {
         linkedin?: T;
         github?: T;
         x?: T;
+      };
+  subscriberEmail?:
+    | T
+    | {
+        html?: T;
       };
   meta?:
     | T

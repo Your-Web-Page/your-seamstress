@@ -46,10 +46,10 @@ export default buildConfig({
       // point the admin tab at the site's icons.
       icons: {
         icon: [
-          { url: '/icon.png', type: 'image/png', sizes: '512x512' },
-          { url: '/favicon.ico', type: 'image/x-icon', sizes: '32x32' },
+          { url: '/icon.png?v=2', type: 'image/png', sizes: '512x512' },
+          { url: '/favicon.ico?v=2', type: 'image/x-icon', sizes: '32x32' },
         ],
-        apple: [{ url: '/apple-icon.png', type: 'image/png', sizes: '180x180' }],
+        apple: [{ url: '/apple-icon.png?v=2', type: 'image/png', sizes: '180x180' }],
       },
     },
     timezones: {

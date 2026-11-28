@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { request as httpRequest } from 'node:http';
 import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
+import { canonicalPagePath, projectPath } from '@/lib/routes';
 
 let cacheRefresh: Promise<void> | null = null;
 let cacheRefreshTimer: ReturnType<typeof setTimeout> | null = null;
@@ -110,7 +111,7 @@ export const CMS_METADATA_REVALIDATE_PATHS = [
 /** The public listing page each collection feeds, refreshed on every change. */
 const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
   services: ['/services'],
-  projects: ['/our-work'],
+  projects: ['/gallery'],
   newsletter: ['/threads'],
   'newsletter-categories': ['/threads'],
   faqs: ['/faq'],
@@ -136,13 +137,12 @@ function documentPath(slug: string, doc: unknown): string | null {
   if (typeof value !== 'string' || !value) return null;
   switch (slug) {
     case 'pages':
-      if (value === 'home') return '/';
       if (value === 'newsletters' || value === 'threads') return '/threads';
-      return `/${value}`;
+      return canonicalPagePath(value);
     case 'services':
       return `/services/${value}`;
     case 'projects':
-      return `/our-work/${value}`;
+      return projectPath(value);
     case 'newsletter':
       return `/threads/${value}`;
     default:
@@ -186,9 +186,8 @@ async function pagesUsingCollection(
       .map((doc) => String((doc as { slug?: unknown }).slug ?? '').trim())
       .filter(Boolean)
       .map((pageSlug) => {
-        if (pageSlug === 'home') return '/';
         if (pageSlug === 'newsletters' || pageSlug === 'threads') return '/threads';
-        return `/${pageSlug}`;
+        return canonicalPagePath(pageSlug);
       });
   } catch (error) {
     console.error(`[cms-cache] could not list pages using ${slug}:`, error);

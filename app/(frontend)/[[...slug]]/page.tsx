@@ -43,7 +43,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
     }
 
     for (const project of projects) {
-      params.push({ slug: ['our-work', project.slug] });
+      params.push({ slug: ['gallery', project.slug] });
     }
 
     for (const entry of threads) {
@@ -77,13 +77,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
         keywords: [service.title, 'Charlottetown', 'Prince Edward Island', 'Canada'],
       });
     }
-    if (slug[0] === 'our-work') {
+    if (slug[0] === 'gallery') {
       const project = await getCmsProjectBySlug(slug[1]);
       if (project) return buildPageMetadata({
         title: project.meta?.title || settingsMeta?.title || project.title,
         brand: settings?.brand,
         description: project.meta?.description || settingsMeta?.description || project.summary,
-        path: `/our-work/${project.slug}`,
+        path: `/gallery/${project.slug}`,
         image: project.meta?.image,
         fallbackImage,
         keywords: [project.title, project.type, ...project.tags, 'Prince Edward Island'],

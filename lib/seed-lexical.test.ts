@@ -82,7 +82,7 @@ test('seed macros become inline blocks that resolve to linked contact details', 
 
   assert.ok(!/\[\[\s*[a-z0-9_-]+\s*\]\]/i.test(JSON.stringify(PAGE_BLUEPRINTS)));
 
-  for (const slug of ['privacy', 'terms']) {
+  for (const slug of ['privacy', 'terms', 'accessibility']) {
     const page = PAGE_BLUEPRINTS.find((candidate) => candidate.slug === slug);
     const block = page?.layout.find((candidate: any) => candidate.blockType === 'content');
 

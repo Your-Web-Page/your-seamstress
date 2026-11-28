@@ -165,7 +165,7 @@ export function buildPageMetadata({
 export const STATIC_ROUTES = [
   '/',
   '/services',
-  '/our-work',
+  '/gallery',
   '/threads',
   '/process',
   '/about',

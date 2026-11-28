@@ -25,7 +25,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             <Link
               aria-label={`View ${project.title}`}
               className="group block min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-              href={`/our-work/${project.slug}`}
+              href={`/gallery/${project.slug}`}
             >
               <div className="relative overflow-hidden rounded-xl border border-border/70 bg-muted">
                 {project.image ? (

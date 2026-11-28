@@ -9,6 +9,7 @@ import { PAGE_RICH_TEXT_FIELDS } from '../../lib/lexical/fields';
 import { macroEditor, macroRichText } from '../fields/macroEditor';
 import { urlField } from '../fields/urlField';
 import { MAP_LOCATION, mapLinkUrl } from '../../lib/map';
+import { accessibilityBlockToContent } from '../../lib/lexical/legacy-blocks';
 
 /** Fold secondary fields away so a page block opens with only its main controls. */
 const optionalSection = (label: string, fields: Field[]): Field => ({
@@ -39,11 +40,17 @@ export const Pages: CollectionConfig = {
   hooks: {
     ...cmsCollectionCacheHooks('pages'),
     afterRead: [
-      ({ doc }) =>
-        withPageLinkToggles({
+      ({ doc }) => {
+        const layout = Array.isArray(doc.layout)
+          ? doc.layout.map((block: any) =>
+              block?.blockType === 'accessibility' ? accessibilityBlockToContent(block) : block,
+            )
+          : doc.layout;
+        return withPageLinkToggles({
           ...doc,
-          layout: coerceRichTextFields(doc.layout, PAGE_RICH_TEXT_FIELDS),
-        }),
+          layout: coerceRichTextFields(layout, PAGE_RICH_TEXT_FIELDS),
+        });
+      },
     ],
     beforeValidate: [makeSlugHook('title', true)],
   },
@@ -270,36 +277,6 @@ export const Pages: CollectionConfig = {
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'heading' }),
               { name: 'description', type: 'richText', editor: macroEditor() },
-            ]),
-          ],
-        },
-        {
-          slug: 'accessibility',
-          interfaceName: 'AccessibilityBlock',
-          admin: { disableBlockName: true },
-          fields: [
-            optionalSection('Commitment', [
-              macroRichText({ name: 'commitmentLabel', defaultValue: 'Our commitment' }),
-              macroRichText({ name: 'commitmentHeading' }),
-              { name: 'commitment', type: 'richText', editor: macroEditor() },
-            ]),
-            optionalSection('Features', [
-              macroRichText({ name: 'featuresLabel', defaultValue: 'What is in place' }),
-              macroRichText({ name: 'featuresHeading' }),
-              { name: 'features', type: 'array', admin: { initCollapsed: true }, fields: [macroRichText({ name: 'text', required: true })] },
-            ]),
-            optionalSection('Limitations', [
-              macroRichText({ name: 'limitationsLabel', defaultValue: 'Known limitations' }),
-              macroRichText({ name: 'limitationsHeading' }),
-              { name: 'limitations', type: 'array', admin: { initCollapsed: true }, fields: [macroRichText({ name: 'text', required: true })] },
-            ]),
-            optionalSection('Feedback and review', [
-              macroRichText({ name: 'feedbackLabel', defaultValue: 'Feedback' }),
-              macroRichText({ name: 'feedbackHeading' }),
-              macroRichText({ name: 'feedback' }),
-              macroRichText({ name: 'reviewedLabel', defaultValue: 'Last reviewed' }),
-              { name: 'reviewedDate', type: 'text' },
-              macroRichText({ name: 'reviewedNote' }),
             ]),
           ],
         },

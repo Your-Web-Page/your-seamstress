@@ -6,6 +6,7 @@ import { queryMacroMap } from '@/lib/cms/macros';
 import { resolveMacrosInValue } from '@/lib/macros';
 import { basename } from 'node:path';
 import type { Payload, PayloadRequest } from 'payload';
+import { formatEmailDate, formatEmailTime } from './format';
 
 type SubmissionField = { field: string; value: unknown };
 
@@ -63,16 +64,24 @@ type EmailWithAttachments = FormattedEmail & {
   attachments?: FormattedAttachment[];
 };
 
-Handlebars.registerHelper('now', () =>
-  new Intl.DateTimeFormat('en-CA', {
+Handlebars.registerHelper('now', () => {
+  const now = new Date();
+  const date = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Halifax',
     year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
+    month: 'long',
+    day: 'numeric',
+  }).format(now);
+  const time = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Halifax',
+    hour: 'numeric',
     minute: '2-digit',
-  }).format(new Date()),
-);
+  }).format(now);
+  return `${date} at ${time}`;
+});
+
+Handlebars.registerHelper('formatDate', formatEmailDate);
+Handlebars.registerHelper('formatTime', formatEmailTime);
 
 function renderTemplate(template: string, fields: SubmissionField[]): string {
   if (!template) return '';

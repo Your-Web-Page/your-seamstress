@@ -69,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const project of projects) {
-    add(`/our-work/${project.slug}`, project.updatedAt, 'monthly', 0.7, absoluteImage(project.image as PayloadMediaObject | null));
+    add(`/gallery/${project.slug}`, project.updatedAt, 'monthly', 0.7, absoluteImage(project.image as PayloadMediaObject | null));
   }
 
   for (const entry of threads) {

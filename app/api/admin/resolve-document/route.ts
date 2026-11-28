@@ -25,7 +25,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     if (segments[0] === 'services') {
       targetCollection = 'services';
       targetSlug = segments[1];
-    } else if (segments[0] === 'our-work') {
+    } else if (segments[0] === 'gallery' || segments[0] === 'our-work') {
       targetCollection = 'projects';
       targetSlug = segments[1];
     } else if (segments[0] === 'threads') {
@@ -65,9 +65,12 @@ export async function GET(request: NextRequest): Promise<Response> {
       }
     }
 
+    const pageSlugs = targetCollection === 'pages'
+      ? [...new Set([targetSlug, ...(targetSlug === 'gallery' ? ['our-work'] : [])])]
+      : [targetSlug];
     const result = await payload.find({
       collection: targetCollection as any,
-      where: { slug: { equals: targetSlug } },
+      where: { slug: { in: pageSlugs } },
       limit: 1,
       draft: true,
       overrideAccess: true,

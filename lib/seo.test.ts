@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { livePreviewUrl } from './live-preview';
+import { canonicalPagePath, canonicalPageSlug, canonicalPublicHref, projectPath } from './routes';
 import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getAllSitemapEntries, getBaseUrl } from './seo';
 import { getServerSideURL } from './get-url';
 
@@ -97,12 +98,23 @@ test('livePreviewUrl stays on the current origin', () => {
   assert.ok(livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'home' } }).includes('path=%2Fpreview'));
 });
 
-test('sitemap entries contain no blog or pricing routes', () => {
+test('gallery keeps legacy page slugs and URLs working', () => {
+  assert.equal(canonicalPageSlug('our-work'), 'gallery');
+  assert.equal(canonicalPagePath('our-work'), '/gallery');
+  assert.equal(projectPath('custom-piece'), '/gallery/custom-piece');
+  assert.equal(canonicalPublicHref('/our-work'), '/gallery');
+  assert.equal(canonicalPublicHref('/our-work/custom-piece?from=old#piece'), '/gallery/custom-piece?from=old#piece');
+  assert.equal(canonicalPublicHref('/contact'), '/contact');
+});
+
+test('sitemap entries contain no blog, pricing or legacy gallery routes', () => {
   process.env.NEXT_PUBLIC_SERVER_URL = 'https://example.com';
   const entries = getAllSitemapEntries();
   assert.ok(entries.length > 0);
+  assert.ok(entries.some((entry) => entry.url.endsWith('/gallery')));
   for (const entry of entries) {
     assert.equal(entry.url.includes('/blog'), false);
     assert.equal(entry.url.includes('/pricing'), false);
+    assert.equal(entry.url.includes('/our-work'), false);
   }
 });

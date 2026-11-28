@@ -73,10 +73,10 @@ export async function buildLlmsTxt(): Promise<string> {
   }
 
   if (projects.length) {
-    lines.push('## Selected work', '');
+    lines.push('## Gallery', '');
     for (const project of projects) {
       const note = [project.type, oneLine(project.summary)].filter(Boolean).join(': ');
-      lines.push(entry(project.title, `${base}/our-work/${project.slug}`, note));
+      lines.push(entry(project.title, `${base}/gallery/${project.slug}`, note));
     }
     lines.push('');
   }
@@ -103,7 +103,7 @@ export async function buildLlmsTxt(): Promise<string> {
   const pageNotes: Record<string, string> = {
     about: 'The shop, the people and how we work.',
     services: 'Design, development, ecommerce, custom software and care plans.',
-    'our-work': 'Selected websites, online stores and software.',
+    gallery: 'Custom garments, alterations and embroidery from the shop.',
     process: 'How projects run from first call to launch.',
     'where-we-work': 'Who we work with and where.',
     testimonials: 'What clients say about working together.',

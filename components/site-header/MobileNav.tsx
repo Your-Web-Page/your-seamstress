@@ -54,7 +54,7 @@ export function MobileNav({
                     Menu
                   </p>
                   <SheetTitle className="mt-1 break-words [overflow-wrap:anywhere]">{brand}</SheetTitle>
-                  <SheetDescription className="sr-only">Explore our work and services.</SheetDescription>
+                  <SheetDescription className="sr-only">Explore our gallery and services.</SheetDescription>
                   <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
                 </SheetHeader>
                 <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto px-3 py-3">

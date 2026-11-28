@@ -3,11 +3,12 @@ import type { PayloadRequest } from 'payload';
 import { getServerSideURL } from '@/lib/get-url';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { buildSeoTitle } from '@/lib/seo';
+import { canonicalPageSlug } from '@/lib/routes';
 
 const collectionPrefixes: Record<string, string> = {
   pages: '',
   services: '/services/',
-  projects: '/our-work/',
+  projects: '/gallery/',
   newsletter: '/threads/',
   testimonials: '/testimonials/',
 };
@@ -44,7 +45,8 @@ export function createSeoPlugin() {
     generateURL: ({ doc, collectionSlug }) => {
       if (!doc?.slug) return getServerSideURL();
       const prefix = collectionSlug ? collectionPrefixes[collectionSlug] : undefined;
-      return `${getServerSideURL()}${prefix || '/'}${doc.slug}`;
+      const slug = collectionSlug === 'pages' ? canonicalPageSlug(String(doc.slug)) : doc.slug;
+      return `${getServerSideURL()}${prefix || '/'}${slug}`;
     },
   });
 }

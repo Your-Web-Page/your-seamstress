@@ -2,17 +2,18 @@ import type { Payload } from 'payload';
 import type { Newsletter, Setting } from '@/payload-types';
 import { resolveSocialLinks } from '@/data/company';
 import {
-  EMAIL_THEME,
   emailButton,
   emailDocument,
   emailFooter,
   emailHeader,
   emailLabel,
+  emailSocialLinks,
 } from '@/lib/email/layout';
 import { cleanEmailHtml, cleanEmailText } from '@/lib/email/text';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { escapeHtml, safeUrl } from './html';
 import { renderNewsletterContent } from './content';
+import { renderSubscriberEmailHtml } from './template';
 
 type CreateNewsletterEmailArgs = {
   base: string;
@@ -31,6 +32,7 @@ type NewsletterEmailParts = {
   location: string;
   publishDate: string;
   socialHtml: string;
+  template: string;
   title: string;
 };
 
@@ -53,15 +55,12 @@ export class NewsletterEmail {
       }),
     );
     const socialLinks = resolveSocialLinks(settings.social);
-    const socialHtml = socialLinks
-      .map(
-        ({ label, href }, index) =>
-          `${index ? `<span style="color:${EMAIL_THEME.muted};"> &middot; </span>` : ''}<a href="${escapeHtml(href)}" style="color:${EMAIL_THEME.primaryStrong};text-decoration:underline;">${escapeHtml(label)}</a>`,
-      )
-      .join('');
+    const socialHtml = emailSocialLinks(
+      socialLinks.map(({ label, href }) => ({ label: escapeHtml(label), href: escapeHtml(href) })),
+    );
     const hero =
       typeof newsletter.image === 'object' && newsletter.image?.url
-        ? `<img src="${escapeHtml(safeUrl(newsletter.image.url, base))}" alt="${escapeHtml(newsletter.image.alt || cleanEmailText(newsletter.title))}" width="604" style="display:block;width:100%;max-width:604px;height:auto;border:0;border-radius:26px;" />`
+        ? `<img src="${escapeHtml(safeUrl(newsletter.image.url, base))}" alt="${escapeHtml(newsletter.image.alt || cleanEmailText(newsletter.title))}" width="640" style="display:block;width:100%;max-width:640px;height:auto;border:0;" />`
         : '';
 
     return new NewsletterEmail({
@@ -74,6 +73,7 @@ export class NewsletterEmail {
       location: escapeHtml(cleanEmailText(settings.location?.summary || '')),
       publishDate: escapeHtml(cleanEmailText(newsletter.publishDate)),
       socialHtml,
+      template: settings.subscriberEmail?.html?.trim() || '',
       title: escapeHtml(cleanEmailText(newsletter.title)),
     });
   }
@@ -89,28 +89,40 @@ export class NewsletterEmail {
       location,
       publishDate,
       socialHtml,
+      template,
       title,
     } = this.parts;
     const dateLabel = publishDate ? ` / ${publishDate}` : '';
+    const href = escapeHtml(articleUrl);
+    const optOut = escapeHtml(unsubscribeUrl);
+    const footer = emailFooter({
+      brand,
+      location,
+      socialHtml,
+      unsubscribeUrl: optOut,
+      note: 'You are receiving this because you subscribed to Threads.',
+    });
+    const tokens = {
+      articleUrl: href,
+      brand,
+      content: contentHtml,
+      excerpt,
+      footer,
+      header: emailHeader({ brand, href: escapeHtml(base) }),
+      hero: hero ? `<tr><td style="padding:34px 0 0;">${hero}</td></tr>` : '',
+      label: emailLabel(`Threads${dateLabel}`),
+      location,
+      publishDate,
+      readMoreButton: emailButton(href, 'Read the full issue'),
+      socialLinks: socialHtml,
+      title,
+      unsubscribeUrl: optOut,
+    };
 
     return emailDocument({
       title,
       preheader: excerpt,
-      content: `${emailHeader({ brand, href: escapeHtml(base) })}
-      <tr><td class="email-tight" style="padding:36px 8px 0;">
-        ${emailLabel(`Threads${dateLabel}`)}
-        <h1 class="email-title" style="margin:0 0 18px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:42px;font-weight:400;letter-spacing:-0.025em;line-height:1.08;">${title}</h1>
-        <p style="margin:0;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:17px;line-height:1.7;">${excerpt}</p>
-      </td></tr>
-      ${hero ? `<tr><td class="email-tight" style="padding:28px 8px 0;">${hero}</td></tr>` : ''}
-      <tr><td class="email-tight" style="padding:30px 8px 0;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;">${contentHtml}${emailButton(escapeHtml(articleUrl), 'Read the full issue')}</td></tr>
-      ${emailFooter({
-        brand,
-        location,
-        socialHtml,
-        unsubscribeUrl: escapeHtml(unsubscribeUrl),
-        note: 'You are receiving this because you subscribed to Threads.',
-      })}`,
+      content: renderSubscriberEmailHtml(template, tokens),
     });
   }
 }

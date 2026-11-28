@@ -1,23 +1,32 @@
 import { unstable_cache } from 'next/cache';
 import { resolveMacrosInValue } from '@/lib/macros';
+import { canonicalPageSlug, pageSlugCandidates } from '@/lib/routes';
 import { getPayloadClient } from './client';
 import { getCmsMacros } from './macros';
 
 async function queryPage(slug: string, draft = false): Promise<any | null> {
   const payload = await getPayloadClient();
   const normalized = slug.replace(/^\/+|\/+$/g, '') || 'home';
-  const result = await payload.find({
-    collection: 'pages',
-    draft,
-    where: draft
-      ? { slug: { equals: normalized } }
-      : { and: [{ slug: { equals: normalized } }, { _status: { equals: 'published' } }] },
-    limit: 1,
-    overrideAccess: draft,
-  });
-  const doc = result.docs[0];
-  if (!doc) return null;
-  return resolveMacrosInValue(doc, await getCmsMacros());
+
+  for (const candidate of pageSlugCandidates(normalized)) {
+    const result = await payload.find({
+      collection: 'pages',
+      draft,
+      where: draft
+        ? { slug: { equals: candidate } }
+        : { and: [{ slug: { equals: candidate } }, { _status: { equals: 'published' } }] },
+      limit: 1,
+      overrideAccess: draft,
+    });
+    const doc = result.docs[0];
+    if (!doc) continue;
+    return resolveMacrosInValue(
+      { ...doc, slug: canonicalPageSlug(String(doc.slug ?? candidate)) },
+      await getCmsMacros(),
+    );
+  }
+
+  return null;
 }
 
 /** Module-scope wrapper: the normalized slug argument is part of the cache key. */
@@ -43,7 +52,16 @@ async function queryPages(draft = false): Promise<any[]> {
     pagination: false,
     overrideAccess: draft,
   });
-  return resolveMacrosInValue(result.docs, await getCmsMacros());
+  const pages = resolveMacrosInValue(result.docs, await getCmsMacros());
+  const bySlug = new Map<string, any>();
+
+  for (const page of pages) {
+    const slug = canonicalPageSlug(String(page.slug ?? ''));
+    if (!slug || bySlug.has(slug)) continue;
+    bySlug.set(slug, { ...page, slug });
+  }
+
+  return [...bySlug.values()];
 }
 
 const getCachedPages = unstable_cache(queryPages, ['cms-pages'], {
