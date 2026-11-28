@@ -23,7 +23,6 @@
     "@hookform/resolvers": "^5.2.1",
     "@payloadcms/db-mongodb": "4.0.0-beta.10",
     "@payloadcms/email-nodemailer": "4.0.0-beta.10",
-    "@payloadcms/email-resend": "4.0.0-beta.10",
     "@payloadcms/live-preview-react": "4.0.0-beta.10",
     "@payloadcms/next": "4.0.0-beta.10",
     "@payloadcms/plugin-form-builder": "4.0.0-beta.10",

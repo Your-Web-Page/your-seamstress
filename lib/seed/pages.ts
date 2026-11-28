@@ -243,7 +243,15 @@ export async function seedPages(
       const withForm = block.blockType === 'form' && contactFormId ? { ...block, form: contactFormId } : block;
       return withPageRichText(withForm, undefined, macros);
     });
-    await payload.create({ collection: 'pages', data: { ...page, layout, _status: 'published' }, overrideAccess: true });
+    await payload.create({
+      collection: 'pages',
+      data: { ...page, layout, _status: 'published' },
+      overrideAccess: true,
+      // The seed is a full replace, so atomicity is unnecessary. Payload v4's
+      // Mongo transactions can falsely reject nested macro relationships
+      // during concurrent validation.
+      disableTransaction: true,
+    });
     count += 1;
   }
 

@@ -1,0 +1,73 @@
+import config from '@payload-config';
+import { getPayload } from 'payload';
+import { type NextRequest, NextResponse } from 'next/server';
+import { getServerSideURL } from '@/lib/get-url';
+import { isMetaPlatform, META_PLATFORM_LABEL } from '@/lib/socials/meta-oauth';
+
+type RouteContext = {
+  params: Promise<{ platform: string }>;
+};
+
+export async function POST(
+  request: NextRequest,
+  { params }: RouteContext,
+): Promise<NextResponse> {
+  const { platform } = await params;
+
+  if (!isMetaPlatform(platform)) {
+    return NextResponse.json({ error: 'Unsupported social platform.' }, { status: 404 });
+  }
+
+  const baseUrl = getServerSideURL() || request.nextUrl.origin;
+  const origin = request.headers.get('origin');
+  const allowedOrigins = new Set([baseUrl, request.nextUrl.origin]);
+
+  if (origin && !allowedOrigins.has(origin)) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
+
+  const payload = await getPayload({ config });
+  const { user } = await payload.auth({ headers: request.headers });
+
+  if (!user) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const social = await payload.findGlobal({
+    slug: 'social',
+    depth: 0,
+    overrideAccess: true,
+    showHiddenFields: true,
+  });
+  const meta = social.meta;
+  const channel = meta?.[platform];
+
+  if (!meta || !channel) {
+    return NextResponse.json(
+      { error: `${META_PLATFORM_LABEL[platform]} is not configured.` },
+      { status: 400 },
+    );
+  }
+
+  await payload.updateGlobal({
+    slug: 'social',
+    data: {
+      meta: {
+        ...meta,
+        [platform]: {
+          ...channel,
+          accessToken: '',
+          accountId: '',
+          accountName: '',
+          availableAccounts: [],
+        },
+      },
+    },
+    depth: 0,
+    overrideAccess: true,
+  });
+
+  const response = NextResponse.json({ ok: true, platform });
+  response.headers.set('Cache-Control', 'no-store');
+  return response;
+}

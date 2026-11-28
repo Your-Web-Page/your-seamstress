@@ -33,15 +33,87 @@ export const Newsletter: CollectionConfig = {
   },
   fields: [
     {
-      name: 'sendNewsletter',
-      type: 'ui',
-      admin: {
-        components: {
-          Field: '@/payload/components/admin/SendNewsletter#SendNewsletter',
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Content',
+          fields: [
+            slugField('title'),
+            {
+              name: 'title',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description: 'Optional image shown on Threads cards and its detail page.',
+              },
+            },
+            macroRichText({ name: 'excerpt', required: true }),
+            {
+              name: 'category',
+              type: 'relationship',
+              relationTo: 'newsletter-categories',
+              required: true,
+              admin: {
+                description: 'Add or rename topics in the Thread Topics collection.',
+              },
+            },
+            {
+              name: 'tags',
+              type: 'array',
+              required: true,
+              fields: [
+                {
+                  name: 'tag',
+                  type: 'text',
+                  required: true,
+                },
+              ],
+            },
+            {
+              name: 'publishDate',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'isoDate',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'readTime',
+              type: 'number',
+              required: true,
+              min: 1,
+            },
+            {
+              name: 'content',
+              type: 'richText',
+              required: true,
+              editor: newsletterEditor(),
+            },
+          ],
         },
-      },
+        {
+          label: 'Publishing',
+          fields: [
+            {
+              name: 'publishing',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/payload/components/admin/PublishingPanel#PublishingPanel',
+                },
+              },
+            },
+          ],
+        },
+      ],
     },
-    slugField('title'),
     {
       name: 'author',
       type: 'relationship',
@@ -54,74 +126,33 @@ export const Newsletter: CollectionConfig = {
     {
       name: 'lastSentAt',
       type: 'date',
-      admin: {
-        position: 'sidebar',
-        readOnly: true,
-        // Show the full timestamp, not just the calendar day.
-        date: {
-          pickerAppearance: 'dayAndTime',
-          displayFormat: 'MMM d, yyyy, h:mm a',
-        },
-        description:
-          'Stamped automatically after this issue is emailed. Stops accidental duplicate sends.',
-      },
+      label: 'Last sent for email',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'title',
+      name: 'facebookPostId',
       type: 'text',
-      required: true,
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'image',
-      type: 'upload',
-      relationTo: 'media',
-      admin: {
-        description: 'Optional image shown on Threads cards and its detail page.',
-      },
-    },
-    macroRichText({ name: 'excerpt', required: true }),
-    {
-      name: 'category',
-      type: 'relationship',
-      relationTo: 'newsletter-categories',
-      required: true,
-      admin: {
-        description: 'Add or rename topics in the Thread Topics collection.',
-      },
+      name: 'facebookPublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'tags',
-      type: 'array',
-      required: true,
-      fields: [
-        {
-          name: 'tag',
-          type: 'text',
-          required: true,
-        },
-      ],
-    },
-    {
-      name: 'publishDate',
+      name: 'instagramPostId',
       type: 'text',
-      required: true,
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'isoDate',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'readTime',
-      type: 'number',
-      required: true,
-      min: 1,
-    },
-    {
-      name: 'content',
-      type: 'richText',
-      required: true,
-      editor: newsletterEditor(),
+      name: 'instagramPublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
   ],
   versions: {

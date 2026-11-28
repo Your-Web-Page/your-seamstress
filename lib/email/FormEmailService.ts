@@ -4,6 +4,7 @@ import Handlebars from 'handlebars';
 import { readFile } from 'node:fs/promises';
 import { queryMacroMap } from '@/lib/cms/macros';
 import { resolveMacrosInValue } from '@/lib/macros';
+import { renderEmailMacros, renderEmailMacrosText } from './macros';
 import { basename } from 'node:path';
 import type { Payload, PayloadRequest } from 'payload';
 import { formatEmailDate, formatEmailTime } from './format';
@@ -283,14 +284,20 @@ export class FormEmailService {
     fields: SubmissionField[],
     macros: Awaited<ReturnType<typeof queryMacroMap>>,
   ): FormattedEmail {
+    const text = (value: unknown) =>
+      renderTemplate(renderEmailMacrosText(String(value ?? ''), macros), fields);
+
     return {
-      to: renderTemplate(String(config.emailTo ?? ''), fields),
-      subject: renderTemplate(String(config.subject ?? ''), fields),
-      from: renderTemplate(String(config.emailFrom ?? ''), fields),
-      cc: renderTemplate(String(config.cc ?? ''), fields),
-      bcc: renderTemplate(String(config.bcc ?? ''), fields),
-      replyTo: renderTemplate(String(config.replyTo ?? ''), fields),
-      html: renderTemplate(this.messageContent(config, macros), fields),
+      to: text(config.emailTo),
+      subject: text(config.subject),
+      from: text(config.emailFrom),
+      cc: text(config.cc),
+      bcc: text(config.bcc),
+      replyTo: text(config.replyTo),
+      html: renderTemplate(
+        renderEmailMacros(this.messageContent(config, macros), macros),
+        fields,
+      ),
     };
   }
 

@@ -1,47 +1,75 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SUBSCRIBER_EMAIL_HTML } from './seed/email';
 import {
-  DEFAULT_SUBSCRIBER_EMAIL_HTML,
   renderSubscriberEmailHtml,
-  SUBSCRIBER_EMAIL_TOKENS,
   type SubscriberEmailTokens,
 } from './newsletter/template';
 
-const tokens = {
-  ...Object.fromEntries(
-    SUBSCRIBER_EMAIL_TOKENS.map((token) => [token, `<${token}>`]),
-  ),
-  brand: 'Your Seamstress',
+const tokens: SubscriberEmailTokens = {
+  articleUrl: 'https://example.com/threads/a-new-issue',
   content: '<p>Issue body</p>',
-  footer: '<tr><td>footer</td></tr>',
+  excerpt: 'A short issue excerpt',
+  heroAlt: 'Issue image',
+  heroUrl: 'https://example.com/issue.jpg',
+  publishDate: 'July 1, 2026',
   title: 'A new issue',
   unsubscribeUrl: 'https://example.com/unsubscribe',
-} as SubscriberEmailTokens;
+};
 
-test('subscriber email falls back to the built-in template', () => {
-  const html = renderSubscriberEmailHtml('', tokens);
+test('a blank subscriber email renders nothing without a fallback', () => {
+  assert.equal(renderSubscriberEmailHtml('', tokens), '');
+});
 
+test('the seeded subscriber email is a complete document with Thread tokens', () => {
+  assert.match(SUBSCRIBER_EMAIL_HTML, /<!doctype html>/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /<html lang="en">/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /Your Seamstress/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{title\}\}/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{content\}\}/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{unsubscribeUrl\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{header\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{footer\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{label\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{hero\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{brand\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{socialLinks\}\}/);
+
+  const html = renderSubscriberEmailHtml(SUBSCRIBER_EMAIL_HTML, tokens);
   assert.match(html, /A new issue/);
   assert.match(html, /Issue body/);
-  assert.match(html, /footer/);
   assert.doesNotMatch(html, /\{\{/);
 });
 
-test('custom subscriber email HTML can use tokens', () => {
+test('subscriber email tokens are replaced', () => {
   const html = renderSubscriberEmailHtml('<h1>{{title}}</h1>{{content}}', tokens);
 
-  assert.equal(html, '<h1>A new issue</h1><p>Issue body</p><tr><td>footer</td></tr>');
+  assert.equal(html, '<h1>A new issue</h1><p>Issue body</p>');
 });
 
-test('custom subscriber email keeps its own footer without duplication', () => {
-  const html = renderSubscriberEmailHtml('{{content}}{{footer}}', tokens);
+test('subscriber email does not add a footer automatically', () => {
+  const html = renderSubscriberEmailHtml('<p>{{title}}</p>', tokens);
 
-  assert.equal(html, '<p>Issue body</p><tr><td>footer</td></tr>');
+  assert.equal(html, '<p>A new issue</p>');
 });
 
 test('unknown tokens are left untouched', () => {
-  const html = renderSubscriberEmailHtml('{{title}} {{unknown}}{{footer}}', tokens);
+  const html = renderSubscriberEmailHtml('<p>{{title}} {{unknown}}</p>', tokens);
 
-  assert.equal(html, 'A new issue {{unknown}}<tr><td>footer</td></tr>');
-  assert.match(DEFAULT_SUBSCRIBER_EMAIL_HTML, /\{\{header\}\}/);
+  assert.equal(html, '<p>A new issue {{unknown}}</p>');
+});
+
+test('subscriber email resolves macro tokens', () => {
+  const html = renderSubscriberEmailHtml(
+    '<p>{{macros-phone}} / {{macros-missing}}</p>',
+    tokens,
+    {
+      phone: {
+        key: 'phone',
+        value: '902 & 315',
+      },
+    },
+  );
+
+  assert.equal(html, '<p>902 &amp; 315 / {{macros-missing}}</p>');
 });

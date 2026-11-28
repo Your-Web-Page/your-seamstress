@@ -18,7 +18,7 @@ export class NewsletterMailer {
   async send(newsletter: Newsletter): Promise<NewsletterDelivery> {
     const settings = await this.payload.findGlobal({
       slug: 'settings',
-      depth: 0,
+      depth: 2,
       overrideAccess: false,
     });
     // Replies go to the site's contact address, which lives in Macros.
@@ -28,6 +28,7 @@ export class NewsletterMailer {
     );
     const email = await NewsletterEmail.create({
       base: this.base,
+      macros,
       newsletter,
       payload: this.payload,
       settings,
@@ -82,9 +83,6 @@ export class NewsletterMailer {
           this.payload.logger.error({ err: error, msg: 'Newsletter email delivery failed.' });
         }
 
-        if (process.env.RESEND_API_KEY) {
-          await new Promise((resolve) => setTimeout(resolve, 550));
-        }
       }
 
       hasNextPage = subscribers.hasNextPage;

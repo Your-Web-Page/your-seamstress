@@ -1,0 +1,53 @@
+import config from '@payload-config';
+import { getPayload } from 'payload';
+import { type NextRequest, NextResponse } from 'next/server';
+
+type ChannelStatus = {
+  accountName: string;
+  connected: boolean;
+  enabled: boolean;
+};
+
+function channelStatus(channel: {
+  accessToken?: string | null;
+  accountId?: string | null;
+  accountName?: string | null;
+  enabled?: boolean | null;
+} | null | undefined): ChannelStatus {
+  const enabled = channel?.enabled === true;
+
+  return {
+    accountName:
+      typeof channel?.accountName === 'string' ? channel.accountName : '',
+    connected: Boolean(enabled && channel?.accessToken && channel?.accountId),
+    enabled,
+  };
+}
+
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const payload = await getPayload({ config });
+  const { user } = await payload.auth({ headers: request.headers });
+
+  if (!user) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const social = await payload.findGlobal({
+    slug: 'social',
+    depth: 0,
+    overrideAccess: true,
+    showHiddenFields: true,
+  });
+  const meta = social.meta;
+
+  const response = NextResponse.json({
+    email: {
+      configured: Boolean(process.env.SMTP_HOST),
+    },
+    facebook: channelStatus(meta?.facebook),
+    instagram: channelStatus(meta?.instagram),
+  });
+  response.headers.set('Cache-Control', 'no-store');
+
+  return response;
+}

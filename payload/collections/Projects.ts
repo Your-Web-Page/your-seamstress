@@ -1,4 +1,4 @@
-﻿import type { CollectionConfig } from 'payload';
+import type { CollectionConfig } from 'payload';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { coerceLexical, coerceRichTextFields } from '../../lib/lexical/text';
 import { TEXT_ROW_FIELDS } from '../../lib/lexical/fields';
@@ -47,62 +47,111 @@ export const Projects: CollectionConfig = {
       },
     },
     {
-      name: 'title',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'image',
-      type: 'upload',
-      relationTo: 'media',
-      admin: {
-        description: 'Optional image shown on project cards and its detail page.',
-      },
-    },
-    {
-      name: 'type',
-      type: 'select',
-      required: true,
-      options: ['Tailoring', 'Embroidery'],
-    },
-    {
-      name: 'tags',
-      type: 'array',
-      required: true,
-      fields: [
+      type: 'tabs',
+      tabs: [
         {
-          name: 'tag',
-          type: 'text',
-          required: true,
+          label: 'Content',
+          fields: [
+            {
+              name: 'title',
+              type: 'text',
+              required: true,
+            },
+            {
+              name: 'image',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description:
+                  'Optional image shown on project cards and its detail page. Social posts fall back to the SEO image, Settings image, then the default OG image.',
+              },
+            },
+            {
+              name: 'type',
+              type: 'select',
+              required: true,
+              options: ['Tailoring', 'Embroidery'],
+            },
+            {
+              name: 'tags',
+              type: 'array',
+              required: true,
+              fields: [
+                {
+                  name: 'tag',
+                  type: 'text',
+                  required: true,
+                },
+              ],
+            },
+            macroRichText({ name: 'role', required: true }),
+            {
+              name: 'summary',
+              type: 'richText',
+              editor: macroEditor(),
+              required: true,
+            },
+            {
+              name: 'challenge',
+              type: 'richText',
+              editor: macroEditor(),
+              required: true,
+            },
+            {
+              name: 'approach',
+              type: 'richText',
+              editor: macroEditor(),
+              required: true,
+            },
+            {
+              name: 'outcomes',
+              type: 'array',
+              required: true,
+              fields: [macroRichText({ name: 'text', required: true })],
+            },
+          ],
+        },
+        {
+          label: 'Publishing',
+          fields: [
+            {
+              name: 'publishing',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field:
+                    '@/payload/components/admin/PublishingPanel#GalleryPublishingPanel',
+                },
+              },
+            },
+          ],
         },
       ],
     },
-    macroRichText({ name: 'role', required: true }),
     {
-      name: 'summary',
-      type: 'richText',
-      editor: macroEditor(),
-      required: true,
+      name: 'facebookPostId',
+      type: 'text',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'challenge',
-      type: 'richText',
-      editor: macroEditor(),
-      required: true,
+      name: 'facebookPublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'approach',
-      type: 'richText',
-      editor: macroEditor(),
-      required: true,
+      name: 'instagramPostId',
+      type: 'text',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
     {
-      name: 'outcomes',
-      type: 'array',
-      required: true,
-      fields: [macroRichText({ name: 'text', required: true })],
+      name: 'instagramPublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
     },
   ],
   versions: { drafts: { autosave: true } },
 };
-

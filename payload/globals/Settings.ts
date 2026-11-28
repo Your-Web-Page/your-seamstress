@@ -1,11 +1,7 @@
 import type { GlobalConfig } from 'payload';
-import { COMPANY } from '../../data/company';
 import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
-import {
-  DEFAULT_SUBSCRIBER_EMAIL_HTML,
-  SUBSCRIBER_EMAIL_TOKEN_HELP,
-} from '../../lib/newsletter/template';
+import { SUBSCRIBER_EMAIL_TOKEN_HELP } from '../../lib/newsletter/template';
 import { urlField } from '../fields/urlField';
 
 export const Settings: GlobalConfig = {
@@ -18,7 +14,7 @@ export const Settings: GlobalConfig = {
   fields: [
     { name: 'brand', type: 'text', required: true },
     { name: 'domain', type: 'text', required: true },
-    { name: 'priceRange', type: 'text', defaultValue: COMPANY.priceRange },
+    { name: 'priceRange', type: 'text' },
     {
       name: 'location',
       type: 'group',
@@ -49,9 +45,9 @@ export const Settings: GlobalConfig = {
       label: 'Website credit',
       admin: { description: 'Small footer backlink for the website designer.' },
       fields: [
-        { name: 'label', type: 'text', defaultValue: 'Made by' },
-        { name: 'name', type: 'text', defaultValue: 'Your Web Page' },
-        urlField({ name: 'url', defaultValue: 'https://yourwebpage.ca' }),
+        { name: 'label', type: 'text' },
+        { name: 'name', type: 'text' },
+        urlField({ name: 'url' }),
       ],
     },
     { name: 'areaServed', type: 'array', fields: [{ name: 'label', type: 'text', required: true }] },
@@ -64,7 +60,6 @@ export const Settings: GlobalConfig = {
         urlField({
           name: 'yelp',
           label: 'Yelp URL',
-          defaultValue: COMPANY.social.yelp,
           description: 'Shown as the Yelp icon in the footer and the review band on the home page.',
         }),
         urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
@@ -78,17 +73,17 @@ export const Settings: GlobalConfig = {
       label: 'Subscriber email',
       admin: {
         description:
-          'The HTML for the Threads issue email sent to subscribers. It is inserted inside the branded email card.',
+          'The complete HTML document for the Threads issue email sent to subscribers. It is populated by the site seed.',
       },
       fields: [
         {
           name: 'html',
           type: 'code',
           label: 'Email HTML',
-          defaultValue: DEFAULT_SUBSCRIBER_EMAIL_HTML,
+          required: true,
           admin: {
             language: 'html',
-            description: `Leave blank to use the built-in design. Available tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}. Add {{footer}} for the branded footer and unsubscribe link; it is appended automatically when missing.`,
+            description: `The full email design lives in this document. Available Thread tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}. Macro tokens use {{macros-key}}, for example {{macros-phone}} or {{macros-email}}; they only expand in emails.`,
           },
         },
       ],

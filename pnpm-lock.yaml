@@ -20,9 +20,6 @@ importers:
       '@payloadcms/email-nodemailer':
         specifier: 4.0.0-beta.10
         version: 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
-      '@payloadcms/email-resend':
-        specifier: 4.0.0-beta.10
-        version: 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
       '@payloadcms/live-preview-react':
         specifier: 4.0.0-beta.10
         version: 4.0.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1681,12 +1678,6 @@ packages:
 
   '@payloadcms/email-nodemailer@4.0.0-beta.10':
     resolution: {integrity: sha512-39SLcAPJK0GLbExJ4bMdPAZAbQaZhPMDKLZSzyHegs+r5uFWi7STqqCu3vvif2QWCOovTT9ca4T1ofIsHpo0NQ==}
-    engines: {node: ^24.22.3 || >=26.13.1}
-    peerDependencies:
-      payload: 4.0.0-beta.10
-
-  '@payloadcms/email-resend@4.0.0-beta.10':
-    resolution: {integrity: sha512-YX2uYRok4H0qSzBri+QtXRpEjg2oq8wYkF/orNNg595R1k7wR4ZajfGzV9oupnNUNx/tngSOYwxh4IQkFYqMkQ==}
     engines: {node: ^24.22.3 || >=26.13.1}
     peerDependencies:
       payload: 4.0.0-beta.10
@@ -9212,10 +9203,6 @@ snapshots:
   '@payloadcms/email-nodemailer@4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))':
     dependencies:
       nodemailer: 10.6.0
-      payload: 4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3)
-
-  '@payloadcms/email-resend@4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))':
-    dependencies:
       payload: 4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3)
 
   '@payloadcms/graphql@4.0.0-beta.10(graphql@17.1.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(typescript@5.9.3)':

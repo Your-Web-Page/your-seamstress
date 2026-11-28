@@ -18,9 +18,9 @@ export async function POST(request: Request) {
     return Response.json({ message: 'Authentication required.' }, { status: 401 });
   }
 
-  if (!process.env.RESEND_API_KEY && !process.env.SMTP_HOST) {
+  if (!process.env.SMTP_HOST) {
     return Response.json(
-      { message: 'Configure RESEND_API_KEY or SMTP_HOST before sending threads.' },
+      { message: 'Configure SMTP_HOST before sending threads.' },
       { status: 503 },
     );
   }
@@ -55,22 +55,42 @@ export async function POST(request: Request) {
     const result = await new NewsletterMailer(payload, base).send(newsletter);
 
     const lastSentAt = result.sent > 0 ? new Date().toISOString() : null;
+    let statusSaved = true;
 
     if (lastSentAt) {
-      await payload.update({
-        collection: 'newsletter',
-        id: newsletter.id,
-        data: { lastSentAt },
-        overrideAccess: true,
-        depth: 0,
-      });
+      try {
+        await payload.update({
+          collection: 'newsletter',
+          id: newsletter.id,
+          data: { lastSentAt },
+          overrideAccess: true,
+          depth: 0,
+        });
+      } catch (error) {
+        statusSaved = false;
+        payload.logger.error({
+          err: error,
+          msg: 'Thread was emailed, but its last-sent date could not be saved.',
+        });
+      }
     }
-    const message = result.failed
+
+    let message = result.failed
       ? `Sent to ${result.sent} subscribers; ${result.failed} deliveries failed. Sending again will resend to everyone who already received it.`
       : `Sent to ${result.sent} subscribers.`;
 
+    if (!statusSaved) {
+      message = `${message} The email was sent, but its last-sent date could not be saved. Check subscriber delivery before retrying.`;
+    }
+
     return Response.json(
-      { message, lastSentAt, sent: result.sent, failed: result.failed },
+      {
+        message,
+        lastSentAt,
+        sent: result.sent,
+        failed: result.failed,
+        ...(statusSaved ? {} : { warning: true }),
+      },
       { status: result.failed ? 207 : 200 },
     );
   } catch (error) {

@@ -232,12 +232,14 @@ export interface Config {
     settings: Setting;
     navigation: Navigation;
     footer: Footer;
+    social: Social;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     settings: SettingsSelect<false> | SettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    social: SocialSelect<false> | SocialSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -654,7 +656,7 @@ export interface Project {
   sortOrder?: number | null;
   title: string;
   /**
-   * Optional image shown on project cards and its detail page.
+   * Optional image shown on project cards and its detail page. Social posts fall back to the SEO image, Settings image, then the default OG image.
    */
   image?: (string | null) | Media;
   type: 'Tailoring' | 'Embroidery';
@@ -670,6 +672,10 @@ export interface Project {
     text: LexicalRichText<LexicalNodes_AC767709>;
     id?: string | null;
   }[];
+  facebookPostId?: string | null;
+  facebookPublishedAt?: string | null;
+  instagramPostId?: string | null;
+  instagramPublishedAt?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -697,14 +703,6 @@ export interface Project {
 export interface Newsletter {
   id: string;
   slug: string;
-  /**
-   * Defaults to the signed-in user who creates this article.
-   */
-  author?: (string | null) | User;
-  /**
-   * Stamped automatically after this issue is emailed. Stops accidental duplicate sends.
-   */
-  lastSentAt?: string | null;
   title: string;
   /**
    * Optional image shown on Threads cards and its detail page.
@@ -731,6 +729,15 @@ export interface Newsletter {
      */
     image?: (string | null) | Media;
   };
+  /**
+   * Defaults to the signed-in user who creates this article.
+   */
+  author?: (string | null) | User;
+  lastSentAt?: string | null;
+  facebookPostId?: string | null;
+  facebookPublishedAt?: string | null;
+  instagramPostId?: string | null;
+  instagramPublishedAt?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -1378,7 +1385,7 @@ export interface Subscriber {
   createdAt: string;
 }
 /**
- * Reusable values for the website. A macro cannot be deleted while content still uses it.
+ * Reusable values for the website and emails. In email templates, use {{macros-key}} — for example {{macros-phone}}. A macro cannot be deleted while content still uses it.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "macros".
@@ -1390,7 +1397,7 @@ export interface Macro {
    */
   title: string;
   /**
-   * Stable identifier for this macro. Keep it stable after content starts using it.
+   * Stable identifier for this macro. In emails, use it as {{macros-key}}. Keep it stable after content starts using it.
    */
   key: string;
   /**
@@ -2150,6 +2157,10 @@ export interface ProjectsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  facebookPostId?: T;
+  facebookPublishedAt?: T;
+  instagramPostId?: T;
+  instagramPublishedAt?: T;
   meta?:
     | T
     | {
@@ -2169,8 +2180,6 @@ export interface ProjectsSelect<T extends boolean = true> {
  */
 export interface NewsletterSelect<T extends boolean = true> {
   slug?: T;
-  author?: T;
-  lastSentAt?: T;
   title?: T;
   image?: T;
   excerpt?: T;
@@ -2192,6 +2201,12 @@ export interface NewsletterSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  author?: T;
+  lastSentAt?: T;
+  facebookPostId?: T;
+  facebookPublishedAt?: T;
+  instagramPostId?: T;
+  instagramPublishedAt?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -2882,13 +2897,13 @@ export interface Setting {
     x?: string | null;
   };
   /**
-   * The HTML for the Threads issue email sent to subscribers. It is inserted inside the branded email card.
+   * The complete HTML document for the Threads issue email sent to subscribers. It is populated by the site seed.
    */
-  subscriberEmail?: {
+  subscriberEmail: {
     /**
-     * Leave blank to use the built-in design. Available tokens: {{header}}, {{label}}, {{title}}, {{excerpt}}, {{hero}}, {{content}}, {{readMoreButton}}, {{footer}}, {{articleUrl}}, {{unsubscribeUrl}}, {{brand}}, {{publishDate}}, {{location}}, {{socialLinks}}. Add {{footer}} for the branded footer and unsubscribe link; it is appended automatically when missing.
+     * The full email design lives in this document. Available Thread tokens: {{articleUrl}}, {{content}}, {{excerpt}}, {{heroAlt}}, {{heroUrl}}, {{publishDate}}, {{title}}, {{unsubscribeUrl}}. Macro tokens use {{macros-key}}, for example {{macros-phone}} or {{macros-email}}; they only expand in emails.
      */
-    html?: string | null;
+    html: string;
   };
   meta?: {
     title?: string | null;
@@ -3138,6 +3153,91 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Choose which social channels can publish, connect the Meta app, and manage the email used for Threads.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social".
+ */
+export interface Social {
+  id: string;
+  /**
+   * Email sends a Thread to subscribers. The sender and template below start with the site seed data.
+   */
+  email?: {
+    enabled?: boolean | null;
+    /**
+     * The email title. Use {{title}} to insert the Thread title.
+     */
+    title?: string | null;
+    /**
+     * The sender name shown in the inbox for Thread emails.
+     */
+    fromName?: string | null;
+    /**
+     * The verified sender address used for Thread emails.
+     */
+    fromEmail?: string | null;
+    /**
+     * HTML for the Thread email. Available tokens: {{articleUrl}}, {{content}}, {{excerpt}}, {{heroAlt}}, {{heroUrl}}, {{publishDate}}, {{title}}, {{unsubscribeUrl}}. Macro tokens use {{macros-key}}, for example {{macros-phone}} or {{macros-email}}; they only expand in emails.
+     */
+    template?: string | null;
+  };
+  /**
+   * Facebook and Instagram both use this Meta app. Enter the app ID and secret to show the channels below.
+   */
+  meta?: {
+    enabled?: boolean | null;
+    /**
+     * Meta for Developers → your app → App settings → Basic.
+     */
+    appId?: string | null;
+    /**
+     * The Meta app secret. Both the app ID and secret are required before Facebook or Instagram can be enabled.
+     */
+    appSecret?: string | null;
+    facebook?: {
+      enabled?: boolean | null;
+      accessToken?: string | null;
+      accountId?: string | null;
+      accountName?: string | null;
+      availableAccounts?:
+        | {
+            [k: string]: unknown;
+          }
+        | unknown[]
+        | string
+        | number
+        | boolean
+        | null;
+    };
+    instagram?: {
+      enabled?: boolean | null;
+      accessToken?: string | null;
+      accountId?: string | null;
+      accountName?: string | null;
+      availableAccounts?:
+        | {
+            [k: string]: unknown;
+          }
+        | unknown[]
+        | string
+        | number
+        | boolean
+        | null;
+    };
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -3321,6 +3421,51 @@ export interface FooterSelect<T extends boolean = true> {
   createdBy?: T;
   updatedBy?: T;
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social_select".
+ */
+export interface SocialSelect<T extends boolean = true> {
+  email?:
+    | T
+    | {
+        enabled?: T;
+        title?: T;
+        fromName?: T;
+        fromEmail?: T;
+        template?: T;
+      };
+  meta?:
+    | T
+    | {
+        enabled?: T;
+        appId?: T;
+        appSecret?: T;
+        facebook?:
+          | T
+          | {
+              enabled?: T;
+              accessToken?: T;
+              accountId?: T;
+              accountName?: T;
+              availableAccounts?: T;
+            };
+        instagram?:
+          | T
+          | {
+              enabled?: T;
+              accessToken?: T;
+              accountId?: T;
+              accountName?: T;
+              availableAccounts?: T;
+            };
+      };
+  createdBy?: T;
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

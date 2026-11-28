@@ -413,8 +413,8 @@ export function createMcpPlugin() {
             `Already sent on ${new Date(newsletter.lastSentAt).toUTCString()}. Pass resend: true only if the user asked to send it again.`,
           );
         }
-        if (!process.env.RESEND_API_KEY && !process.env.SMTP_HOST) {
-          return fail('No email provider is configured (RESEND_API_KEY or SMTP_HOST).');
+        if (!process.env.SMTP_HOST) {
+          return fail('No email provider is configured (SMTP_HOST).');
         }
 
         const result = await new NewsletterMailer(req.payload, getServerSideURL()).send(newsletter);

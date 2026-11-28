@@ -34,7 +34,7 @@ no code changes and no separate CMS deployment.
 - Payload 4 on MongoDB, with Lexical rich text, drafts, versions, and live preview
 - S3-compatible media storage with Sharp image variants
 - ClamAV virus scanning for form uploads
-- Nodemailer and Resend adapters for transactional email
+- Nodemailer over SMTP for transactional email
 - A Docker image published to GitHub Container Registry and deployed by Dokploy
 
 ## CMS data and preview
@@ -105,7 +105,7 @@ runs lint and tests first, then creates a GitHub Release with generated notes.
 
 Configure a `prod` GitHub environment with an `ENV` secret containing a JSON
 object of the production environment variables. It must include `NEXT_PUBLIC_SERVER_URL`,
-`PAYLOAD_SECRET`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `DATABASE_URI`,
+`PAYLOAD_SECRET`, `EMAIL_FROM`, `EMAIL_FROM_NAME`, `SMTP_HOST`, `DATABASE_URI`,
 `S3_ACCESS_KEY_ID`, `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`,
 `S3_SECRET_ACCESS_KEY`,
 `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, `CF_ACCESS_CLIENT_ID`,

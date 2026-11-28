@@ -1,7 +1,7 @@
 import type { Payload } from 'payload';
 import { COMPANY } from '@/data/company';
 import { SERVICES } from '@/data/services';
-import { DEFAULT_SUBSCRIBER_EMAIL_HTML } from '@/lib/newsletter/template';
+import { SUBSCRIBER_EMAIL_HTML } from './email';
 import { textToLexical } from './lexical';
 
 export const SETTINGS_SEO = {
@@ -9,6 +9,53 @@ export const SETTINGS_SEO = {
   description:
     `Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open ${COMPANY.hours}.`,
 };
+
+type SocialSeedState = {
+  meta?: {
+    appId?: string | null;
+    appSecret?: string | null;
+  } | null;
+};
+
+export async function seedSocial(payload: Payload): Promise<void> {
+  const current = (await payload.findGlobal({
+    slug: 'social',
+    depth: 0,
+    overrideAccess: true,
+  })) as SocialSeedState | null;
+  const meta = current?.meta;
+  const hasMetaCredentials = Boolean(
+    typeof meta?.appId === 'string' &&
+      meta.appId.trim() &&
+      typeof meta?.appSecret === 'string' &&
+      meta.appSecret.trim(),
+  );
+
+  await payload.updateGlobal({
+    slug: 'social',
+    data: {
+      email: {
+        enabled: true,
+        fromName: COMPANY.brand,
+        fromEmail: COMPANY.email,
+        title: '{{title}}',
+        template: SUBSCRIBER_EMAIL_HTML,
+      },
+      ...(hasMetaCredentials
+        ? {}
+        : {
+            meta: {
+              enabled: false,
+              appId: '',
+              appSecret: '',
+              facebook: { enabled: false, accessToken: '' },
+              instagram: { enabled: false, accessToken: '' },
+            },
+          }),
+    },
+    overrideAccess: true,
+  });
+}
 
 export async function seedSettings(payload: Payload): Promise<void> {
   await payload.updateGlobal({
@@ -37,7 +84,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
       credit: COMPANY.credit,
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       social: COMPANY.social,
-      subscriberEmail: { html: DEFAULT_SUBSCRIBER_EMAIL_HTML },
+      subscriberEmail: { html: SUBSCRIBER_EMAIL_HTML },
     },
     overrideAccess: true,
   });

@@ -32,6 +32,7 @@ import { Users } from './payload/collections/Users';
 import { Footer } from './payload/globals/Footer';
 import { Navigation } from './payload/globals/Navigation';
 import { Settings } from './payload/globals/Settings';
+import { Social } from './payload/globals/Social';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const allowedOrigins = getAllowedOrigins();
@@ -105,7 +106,7 @@ export default buildConfig({
     // Scheduled publishes need a long-running Node process (`next start`).
     autoRun: [{ cron: '* * * * *', queue: 'default', limit: 10 }],
   },
-  globals: [Settings, Navigation, Footer],
+  globals: [Settings, Navigation, Footer, Social],
   editor: macroEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

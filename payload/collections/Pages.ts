@@ -338,7 +338,7 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           labels: { singular: 'Parking', plural: 'Parking areas' },
           fields: [
-            optionalSection('Parking copy', [
+            optionalSection('Parking content', [
               macroRichText({ name: 'eyebrow', defaultValue: 'Parking' }),
               macroRichText({ name: 'heading', defaultValue: 'Where to park' }),
               {

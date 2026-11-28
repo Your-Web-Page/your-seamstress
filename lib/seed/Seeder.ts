@@ -10,7 +10,7 @@ import {
 } from './collections';
 import { seedForms } from './forms';
 import { normalizeCmsLinks } from '@/lib/internal-links';
-import { seedNavigationAndFooter, seedSettings } from './globals';
+import { seedNavigationAndFooter, seedSettings, seedSocial } from './globals';
 import { getSeedMacroMap, seedMacros } from './macros';
 import { seedPages } from './pages';
 import type { SeedReport } from './types';
@@ -40,6 +40,7 @@ export class PayloadSeeder {
     await wipeSearchIndex(this.payload);
 
     await seedSettings(this.payload);
+    await seedSocial(this.payload);
     this.report.macros = await seedMacros(this.payload);
     const macros = await getSeedMacroMap(this.payload);
     const forms = await seedForms(this.payload);

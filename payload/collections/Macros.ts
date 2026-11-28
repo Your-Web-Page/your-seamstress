@@ -15,7 +15,7 @@ export const Macros: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'key', 'value', 'updatedAt'],
     description:
-      'Reusable values for the website. A macro cannot be deleted while content still uses it.',
+      'Reusable values for the website and emails. In email templates, use {{macros-key}} — for example {{macros-phone}}. A macro cannot be deleted while content still uses it.',
   },
   access: {
     read: () => true,
@@ -116,7 +116,7 @@ export const Macros: CollectionConfig = {
           : 'Use lowercase letters, numbers, hyphens or underscores, starting with a letter or number.',
       admin: {
         description:
-          'Stable identifier for this macro. Keep it stable after content starts using it.',
+          'Stable identifier for this macro. In emails, use it as {{macros-key}}. Keep it stable after content starts using it.',
       },
     },
     {

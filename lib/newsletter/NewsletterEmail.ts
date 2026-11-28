@@ -1,22 +1,19 @@
 import type { Payload } from 'payload';
 import type { Newsletter, Setting } from '@/payload-types';
-import { resolveSocialLinks } from '@/data/company';
-import {
-  emailButton,
-  emailDocument,
-  emailFooter,
-  emailHeader,
-  emailLabel,
-  emailSocialLinks,
-} from '@/lib/email/layout';
+import type { MacroMap } from '@/lib/macros';
+import { resolveThreadImage } from '@/lib/thread-image';
 import { cleanEmailHtml, cleanEmailText } from '@/lib/email/text';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { escapeHtml, safeUrl } from './html';
 import { renderNewsletterContent } from './content';
-import { renderSubscriberEmailHtml } from './template';
+import {
+  renderSubscriberEmailHtml,
+  type SubscriberEmailTokens,
+} from './template';
 
 type CreateNewsletterEmailArgs = {
   base: string;
+  macros: MacroMap;
   newsletter: Newsletter;
   payload: Payload;
   settings: Setting;
@@ -24,14 +21,12 @@ type CreateNewsletterEmailArgs = {
 
 type NewsletterEmailParts = {
   articleUrl: string;
-  base: string;
-  brand: string;
   contentHtml: string;
   excerpt: string;
-  hero: string;
-  location: string;
+  heroAlt: string;
+  heroUrl: string;
+  macros: MacroMap;
   publishDate: string;
-  socialHtml: string;
   template: string;
   title: string;
 };
@@ -41,6 +36,7 @@ export class NewsletterEmail {
 
   static async create({
     base,
+    macros,
     newsletter,
     payload,
     settings,
@@ -54,26 +50,30 @@ export class NewsletterEmail {
         payload,
       }),
     );
-    const socialLinks = resolveSocialLinks(settings.social);
-    const socialHtml = emailSocialLinks(
-      socialLinks.map(({ label, href }) => ({ label: escapeHtml(label), href: escapeHtml(href) })),
-    );
-    const hero =
-      typeof newsletter.image === 'object' && newsletter.image?.url
-        ? `<img src="${escapeHtml(safeUrl(newsletter.image.url, base))}" alt="${escapeHtml(newsletter.image.alt || cleanEmailText(newsletter.title))}" width="640" style="display:block;width:100%;max-width:640px;height:auto;border:0;" />`
-        : '';
+    const heroImage = resolveThreadImage({ base, newsletter, settings });
+    const resolvedHeroUrl = safeUrl(heroImage.url, base);
+    const heroUrl =
+      resolvedHeroUrl && resolvedHeroUrl !== base
+        ? resolvedHeroUrl
+        : `${base}/og-default.jpg`;
+    const heroAlt = escapeHtml(heroImage.alt || cleanEmailText(newsletter.title));
+    const template = settings.subscriberEmail?.html?.trim() || '';
+
+    if (!template) {
+      throw new Error(
+        'The subscriber email HTML is missing. Re-seed the site or add the email template in Settings.',
+      );
+    }
 
     return new NewsletterEmail({
       articleUrl,
-      base,
-      brand: escapeHtml(settings.brand),
       contentHtml,
       excerpt: escapeHtml(cleanEmailText(lexicalToPlainText(newsletter.excerpt))),
-      hero,
-      location: escapeHtml(cleanEmailText(settings.location?.summary || '')),
+      heroAlt,
+      heroUrl: escapeHtml(heroUrl),
+      macros,
       publishDate: escapeHtml(cleanEmailText(newsletter.publishDate)),
-      socialHtml,
-      template: settings.subscriberEmail?.html?.trim() || '',
+      template,
       title: escapeHtml(cleanEmailText(newsletter.title)),
     });
   }
@@ -81,48 +81,28 @@ export class NewsletterEmail {
   render(unsubscribeUrl: string): string {
     const {
       articleUrl,
-      base,
-      brand,
       contentHtml,
       excerpt,
-      hero,
-      location,
+      heroAlt,
+      heroUrl,
+      macros,
       publishDate,
-      socialHtml,
       template,
       title,
     } = this.parts;
-    const dateLabel = publishDate ? ` / ${publishDate}` : '';
     const href = escapeHtml(articleUrl);
     const optOut = escapeHtml(unsubscribeUrl);
-    const footer = emailFooter({
-      brand,
-      location,
-      socialHtml,
-      unsubscribeUrl: optOut,
-      note: 'You are receiving this because you subscribed to Threads.',
-    });
-    const tokens = {
+    const tokens: SubscriberEmailTokens = {
       articleUrl: href,
-      brand,
       content: contentHtml,
       excerpt,
-      footer,
-      header: emailHeader({ brand, href: escapeHtml(base) }),
-      hero: hero ? `<tr><td style="padding:34px 0 0;">${hero}</td></tr>` : '',
-      label: emailLabel(`Threads${dateLabel}`),
-      location,
+      heroAlt,
+      heroUrl,
       publishDate,
-      readMoreButton: emailButton(href, 'Read the full issue'),
-      socialLinks: socialHtml,
       title,
       unsubscribeUrl: optOut,
     };
 
-    return emailDocument({
-      title,
-      preheader: excerpt,
-      content: renderSubscriberEmailHtml(template, tokens),
-    });
+    return renderSubscriberEmailHtml(template, tokens, macros);
   }
 }

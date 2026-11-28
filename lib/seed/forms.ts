@@ -79,10 +79,10 @@ export const contactCustomerHtml = emailDocument({
         </div>
         ${sectionTitle('Your message')}
         ${messagePanel('{{message}}')}
-        <p style="margin:26px 0 0;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;">You can also call us on <a href="${COMPANY.phoneHref}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.phone}</a> or email <a href="mailto:${COMPANY.email}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.email}</a>.</p>
+        <p style="margin:26px 0 0;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;">You can also call us on <a href="tel:{{macros-phone}}" style="color:${EMAIL_THEME.primaryStrong};">{{macros-phone}}</a> or email <a href="mailto:{{macros-email}}" style="color:${EMAIL_THEME.primaryStrong};">{{macros-email}}</a>.</p>
         <p style="margin:30px 0 0;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:21px;line-height:1.5;">With care,<br />${COMPANY.brand}</p>
       </td></tr>
-      ${footer(`This is an automated confirmation. Replies go to <a href="mailto:${COMPANY.email}" style="color:${EMAIL_THEME.rose};text-decoration:underline;">${COMPANY.email}</a>.`)}`,
+      ${footer(`This is an automated confirmation. Replies go to <a href="mailto:{{macros-email}}" style="color:${EMAIL_THEME.rose};text-decoration:underline;">{{macros-email}}</a>.`)}`,
 });
 
 const inboxMailbox = `"${COMPANY.brand}" <${process.env.EMAIL_TO || COMPANY.email}>`;
