@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import type { Map as MapLibreMap } from 'maplibre-gl';
+import { collapseMapAttribution } from '@/lib/map-attribution';
 import { MAP_STYLE_URLS } from '@/lib/map';
 
 type MapStatus = 'loading' | 'ready' | 'error';
@@ -50,6 +51,7 @@ export function ContactMapCanvas({ address, latitude, longitude }: ContactMapCan
           new maplibregl.NavigationControl({ showCompass: false }),
           'top-right',
         );
+        collapseMapAttribution(map);
 
         const markerElement = document.createElement('div');
         markerElement.className = 'contact-map-marker';
@@ -62,6 +64,7 @@ export function ContactMapCanvas({ address, latitude, longitude }: ContactMapCan
 
         map.on('style.load', () => {
           if (!disposed) setStatus('ready');
+          if (map) collapseMapAttribution(map);
         });
 
         map.on('error', (event) => {

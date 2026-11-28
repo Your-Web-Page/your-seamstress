@@ -39,6 +39,23 @@ export const Pages: CollectionConfig = {
   },
   hooks: {
     ...cmsCollectionCacheHooks('pages'),
+    beforeOperation: [
+      async ({ operation, req }) => {
+        // Payload v4 + MongoDB driver 7 can send the first transaction command
+        // more than once when field validation runs concurrently, which makes
+        // macro relationships fail with a false validation error. One
+        // unpaginated read establishes the transaction before validation.
+        if (operation !== 'create' || !req.transactionID) return;
+        await req.payload.find({
+          collection: 'pages',
+          limit: 1,
+          pagination: false,
+          depth: 0,
+          overrideAccess: true,
+          req,
+        });
+      },
+    ],
     afterRead: [
       ({ doc }) => {
         const layout = Array.isArray(doc.layout)
@@ -253,6 +270,89 @@ export const Pages: CollectionConfig = {
               macroRichText({ name: 'eyebrow', defaultValue: 'Find us' }),
               macroRichText({ name: 'heading', defaultValue: 'Come by the shop' }),
             ]),
+          ],
+        },
+        {
+          slug: 'parking',
+          interfaceName: 'ParkingBlock',
+          admin: { disableBlockName: true },
+          labels: { singular: 'Parking', plural: 'Parking areas' },
+          fields: [
+            optionalSection('Parking copy', [
+              macroRichText({ name: 'eyebrow', defaultValue: 'Parking' }),
+              macroRichText({ name: 'heading', defaultValue: 'Where to park' }),
+              {
+                name: 'intro',
+                type: 'textarea',
+                label: 'Intro',
+                admin: { description: 'A short note shown under the heading.' },
+              },
+            ]),
+            {
+              name: 'locations',
+              type: 'array',
+              label: 'Parking locations',
+              labels: { singular: 'Parking location', plural: 'Parking locations' },
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Add one row per parking area. Each row is numbered in the list and linked to Google and Apple Maps. The map is fixed in place and does not pan or zoom.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'name',
+                      type: 'text',
+                      label: 'Name',
+                      required: true,
+                      admin: {
+                        width: '50%',
+                        description: 'For example, “Rear lot” or “Street parking on Kent Street”.',
+                      },
+                    },
+                    {
+                      name: 'note',
+                      type: 'textarea',
+                      label: 'Directions or note',
+                      admin: {
+                        width: '50%',
+                        description: 'Shown in the list beside the static map.',
+                      },
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'latitude',
+                      type: 'number',
+                      label: 'Latitude',
+                      required: true,
+                      min: -90,
+                      max: 90,
+                      admin: {
+                        step: 0.00000000000001,
+                        width: '50%',
+                        description:
+                          'Decimal degrees. Right-click the parking spot in Google Maps to copy the coordinates.',
+                      },
+                    },
+                    {
+                      name: 'longitude',
+                      type: 'number',
+                      label: 'Longitude',
+                      required: true,
+                      min: -180,
+                      max: 180,
+                      admin: { step: 0.00000000000001, width: '50%' },
+                    },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {

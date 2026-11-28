@@ -86,9 +86,23 @@
   --band-rose: #f8c5d9;
   --band-thread: #efdced;
   --band-line: rgba(177, 24, 82, 0.11);
-  --hero-panel-1: rgba(255, 246, 251, 0.88);
-  --hero-panel-2: rgba(249, 207, 223, 0.9);
   --hero-glow: rgba(177, 24, 82, 0.18);
+  /* Hero cloth: pink cloth, magenta thread. */
+  --hero-cloth: var(--band-rose);
+  --hero-cloth-weave: rgba(255, 255, 255, 0.18);
+  --hero-cloth-shade: rgba(138, 18, 64, 0.09);
+  --hero-cloth-line: rgba(138, 18, 64, 0.08);
+  --hero-thread: var(--primary);
+  --hero-thread-1: var(--primary);
+  --hero-thread-2: var(--primary-strong);
+  --hero-thread-3: var(--chart-3);
+  --hero-thread-fresh: #e0427f;
+  --hero-thread-edge: #6f0d32;
+  --hero-thread-shadow: rgba(111, 13, 50, 0.4);
+  --hero-thread-hole: rgba(80, 4, 30, 0.55);
+  --hero-thread-light: rgba(255, 247, 252, 0.72);
+  --hero-thread-sheen: rgba(255, 245, 250, 0.8);
+  --hero-thread-sheen-soft: rgba(255, 245, 250, 0);
   --sidebar: #fce6ef;
   --sidebar-foreground: #b11852;
   --sidebar-primary: var(--primary);
@@ -188,9 +202,23 @@
   --band-rose: #4d182f;
   --band-thread: #3a1626;
   --band-line: rgba(252, 230, 239, 0.13);
-  --hero-panel-1: rgba(82, 24, 46, 0.92);
-  --hero-panel-2: rgba(38, 8, 20, 0.94);
   --hero-glow: rgba(235, 140, 178, 0.25);
+  /* Hero cloth: dark wine cloth, warm cream thread. */
+  --hero-cloth: #2a0d1a;
+  --hero-cloth-weave: rgba(255, 214, 226, 0.05);
+  --hero-cloth-shade: rgba(12, 0, 6, 0.18);
+  --hero-cloth-line: rgba(255, 214, 226, 0.05);
+  --hero-thread: var(--primary);
+  --hero-thread-1: #e9d8c6;
+  --hero-thread-2: #f3e6d6;
+  --hero-thread-3: #eddecb;
+  --hero-thread-fresh: #fff8ee;
+  --hero-thread-edge: #a58e7d;
+  --hero-thread-shadow: rgba(10, 0, 6, 0.55);
+  --hero-thread-hole: rgba(14, 2, 8, 0.85);
+  --hero-thread-light: rgba(255, 255, 255, 0.4);
+  --hero-thread-sheen: rgba(255, 248, 238, 0.85);
+  --hero-thread-sheen-soft: rgba(255, 248, 238, 0);
   --sidebar: #3b1023;
   --sidebar-foreground: #fce6ef;
   --sidebar-primary: var(--primary);
@@ -314,12 +342,43 @@ video {
 
 .home-hero-panel {
   border-radius: calc(var(--radius) * 2);
-  background: linear-gradient(145deg, var(--hero-panel-1), var(--hero-panel-2));
-  box-shadow: 0 32px 90px -42px rgba(0, 0, 0, 0.78);
+  background: var(--hero-cloth);
 }
 
 .home-hero-panel-inset {
   border-radius: calc(var(--radius) * 1.5);
+}
+
+/* The stitched hero wordmark sits directly on the hero's cloth card. */
+.stitched-wordmark {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 1240px;
+  aspect-ratio: 700 / 132;
+  pointer-events: none;
+}
+
+.stitched-wordmark-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--hero-thread);
+  font-family: var(--font-script);
+  font-size: clamp(2.4rem, 8.5vw, 7rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.stitched-wordmark canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 
@@ -373,7 +432,8 @@ main > section:last-of-type {
 /* ── Contact map ────────────────────────────────────────────────────────
    MapLibre is themed through the surrounding CSS variables so its controls
    stay legible in both light and dark modes. The provider attribution is
-   required by OpenStreetMap/OpenMapTiles and stays visible. */
+   required by OpenStreetMap/OpenMapTiles; it stays available behind the
+   compact info button and opens only when a reader clicks it. */
 .contact-map-canvas .maplibregl-canvas {
   outline: none;
   /* Keep OpenFreeMap's data and labels, but pull the basemap into the
@@ -403,6 +463,41 @@ main > section:last-of-type {
   border: 4px solid var(--primary-foreground);
   border-radius: 999px;
   background: var(--primary);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent),
+    0 8px 20px -8px rgba(0, 0, 0, 0.7);
+}
+
+/* The parking map is display-only: no pan, zoom, popups, cursor changes or
+   touch capture. The surrounding list carries the directions and map links. */
+.parking-map-canvas,
+.parking-map-canvas .maplibregl-canvas,
+.parking-map-canvas .maplibregl-marker {
+  pointer-events: none !important;
+  touch-action: pan-y !important;
+}
+
+.parking-map-canvas {
+  user-select: none;
+}
+
+.parking-map-canvas .maplibregl-canvas {
+  cursor: default;
+}
+
+.parking-map-marker {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--primary-foreground);
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
   box-shadow:
     0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent),
     0 8px 20px -8px rgba(0, 0, 0, 0.7);

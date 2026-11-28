@@ -69,7 +69,7 @@ export const FormUploads: CollectionConfig = {
     ],
   },
   upload: {
-    mimeTypes: ['image/*', 'application/pdf'],
+    // Public forms accept any file type: images, PDFs and embroidery formats.
   },
   fields: [],
 };

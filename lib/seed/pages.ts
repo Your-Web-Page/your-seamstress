@@ -22,6 +22,47 @@ type PageBlueprint = {
   layout: any[];
 };
 
+/** The shop map is shared by Contact and Visit; headings differ per page. */
+function shopMapBlock(heading = 'Come by the shop') {
+  return {
+    blockType: 'map',
+    eyebrow: 'Find us',
+    heading,
+    address: [{ macro: 'address' }],
+    latitude: MAP_LOCATION.latitude,
+    longitude: MAP_LOCATION.longitude,
+    googleMapsUrl: googleMapsUrl(MAP_LOCATION),
+    appleMapsUrl: appleMapsUrl(MAP_LOCATION),
+    googleMapsLabel: 'Open in Google Maps',
+    appleMapsLabel: 'Open in Apple Maps',
+  };
+}
+
+const PARKING_LOCATIONS = [
+  {
+    name: 'Back parking',
+    latitude: 46.256133694780154,
+    longitude: -63.15773219489222,
+    note: 'Preferred. Continue on Beach Grove Road until you reach the back of the building. You will see parking spots at the side or back. Use the first door on the left.',
+  },
+  {
+    name: 'Front parking',
+    latitude: 46.256034426325094,
+    longitude: -63.15730644836621,
+    note: 'Also okay. Park in front and ring bell three. You will be buzzed in.',
+  },
+];
+
+function parkingBlock() {
+  return {
+    blockType: 'parking',
+    eyebrow: 'Parking',
+    heading: 'Where to park',
+    intro: 'Parking 1 at the back is preferred. Parking 2 in front is also okay. Directions for each are below.',
+    locations: PARKING_LOCATIONS.map((location) => ({ ...location })),
+  };
+}
+
 export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', meta: { title: 'Tailoring & Embroidery in Charlottetown | Your Seamstress', description: 'Alterations, custom sewing and machine embroidery from a small shop on Beach Grove Road in Charlottetown, PEI.' }, layout: [
       { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: 'Your Seamstress', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/gallery', label: 'See the gallery' }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal work' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
@@ -77,6 +118,8 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
           'Embroidery orders can be collected in Charlottetown or shipped anywhere in Canada.',
         ] },
       ], columns: 'two' },
+      shopMapBlock('Find the shop'),
+      parkingBlock(),
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Plan your visit.', text: 'Tell us what you are bringing and when you need it, and we will find a time that works.', primaryLink: { type: 'external', url: '/contact', label: 'Request a time' } },
     ] },
   { slug: 'testimonials', title: 'Testimonials', meta: { title: 'Client Reviews | Your Seamstress Tailoring PEI', description: 'Read reviews from Your Seamstress customers in Charlottetown and across PEI.' }, layout: [
@@ -124,18 +167,8 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'content', eyebrow: 'Next steps', heading: 'What happens after you reach out', content: sectionsToLexical([
         { paragraphs: ['If a fitting is needed, we will book a time, assess the work and confirm the price before work starts.', 'For embroidery, we review your design first, then confirm pricing, digitizing and delivery options.'] },
       ]) },
-      {
-        blockType: 'map',
-        eyebrow: 'Find us',
-        heading: 'Come by the shop',
-        address: [{ macro: 'address' }],
-        latitude: MAP_LOCATION.latitude,
-        longitude: MAP_LOCATION.longitude,
-        googleMapsUrl: googleMapsUrl(MAP_LOCATION),
-        appleMapsUrl: appleMapsUrl(MAP_LOCATION),
-        googleMapsLabel: 'Open in Google Maps',
-        appleMapsLabel: 'Open in Apple Maps',
-      },
+      shopMapBlock(),
+      parkingBlock(),
     ] },
   { slug: 'sitemap', title: 'Sitemap', meta: { title: 'Sitemap | Your Seamstress', description: 'A visual sitemap of Your Seamstress: every page, service, gallery piece and Threads note in one place.' }, layout: [
       { blockType: 'hero', eyebrow: 'Sitemap', title: 'Every page, in one place.', lead: 'A visual index of the shop website: pages, services, gallery pieces and notes from the workroom.' },
@@ -144,7 +177,7 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'privacy', title: 'Privacy Policy', meta: { title: 'Privacy Policy | Your Seamstress in Charlottetown, PEI', description: 'Learn how Your Seamstress collects, uses and protects personal information when you visit the website, book a fitting or place an order.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled at Your Seamstress.' }, { blockType: 'content', content: PRIVACY_SECTIONS, columns: 'one' }] },
   { slug: 'terms', title: 'Terms of Service', meta: { title: 'Terms of Service | Your Seamstress Tailoring in PEI', description: 'Read the terms for using the Your Seamstress website and shop services, including pricing, appointments, payment and cancellations.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and our services.' }, { blockType: 'content', content: TERMS_SECTIONS, columns: 'one' }] },
   { slug: 'accessibility', title: 'Accessibility', meta: { title: ACCESSIBILITY_PAGE.metaTitle, description: ACCESSIBILITY_PAGE.metaDescription }, layout: [
-      { blockType: 'hero', eyebrow: 'Accessibility', title: 'A website everyone can use.', lead: ACCESSIBILITY_PAGE.lead },
+      { blockType: 'hero', eyebrow: 'Accessibility', title: ACCESSIBILITY_PAGE.heroTitle, lead: ACCESSIBILITY_PAGE.lead },
       { blockType: 'content', content: ACCESSIBILITY_SECTIONS, columns: 'one' },
     ] },
   ];

@@ -89,7 +89,7 @@ export function FileUpload({
 
     for (const file of incoming) {
       if (!matchesAccept(file, accept)) {
-        errors.push(`${file.name} is not an image or PDF.`);
+        errors.push(`${file.name} is not an accepted file type.`);
         continue;
       }
 
@@ -152,7 +152,7 @@ export function FileUpload({
           <UploadCloud aria-hidden="true" />
         </span>
         <span className="upload-dropzone-copy">
-          <span className="upload-dropzone-title">{title || 'Add folder or PDF file'}</span>
+          <span className="upload-dropzone-title">{title || 'Add images, PDFs, embroidery files or any file'}</span>
           <span className="upload-dropzone-hint">
             Drag and drop, or click to browse. Up to {limit} {limit === 1 ? 'file' : 'files'}
             {maxFileSize ? `, ${formatBytes(maxFileSize)} each` : ''}.

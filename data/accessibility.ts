@@ -10,8 +10,9 @@ import type { LegalSection } from './pages';
 export const ACCESSIBILITY_PAGE = {
   metaTitle: 'Accessibility | Your Seamstress',
   metaDescription:
-    'How Your Seamstress makes this website usable for everyone, what is in place, known limitations, and how to get help.',
-  lead: 'What we have put in place so the site works for keyboard, screen reader and touch users — and how to tell us when it does not.',
+    'The practical accessibility steps at Your Seamstress, what is still outside our control, and how to get help. We are not certified or accredited.',
+  heroTitle: 'A site we keep working on.',
+  lead: 'We do not have accessibility certification or accreditation. We do try our best to make this site easier to use for people who need extra support, and we want to hear when it still falls short.',
 };
 
 export const ACCESSIBILITY_SECTIONS: LegalSection[] = [
@@ -19,13 +20,14 @@ export const ACCESSIBILITY_SECTIONS: LegalSection[] = [
     heading: 'Our commitment',
     paragraphs: [
       'The shop should be easy to reach online, too.',
-      'Your Seamstress aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at AA level for this website. We review new pages and components against those guidelines as they are added, and we fix barriers when someone tells us about them.',
-      'This page describes the current site, not a certification. If something here does not work for you, please get in touch so we can put it right or give you the information another way.',
+      'We do not have accessibility certification or accreditation, and we do not claim formal compliance with an accessibility standard. What we can do is keep adding the practical things that make the site easier to use, especially for people who rely on a keyboard, a screen reader, magnification or other support.',
+      'We try our best to keep as many of those supports in place as we can. This page describes what is here now; it is not a certificate or an outside audit.',
+      'If something here does not work for you, please get in touch so we can put it right or give you the information another way.',
     ],
   },
   {
     heading: 'What is in place',
-    paragraphs: ['Built for keyboard, screen reader and small screens.'],
+    paragraphs: ['The practical supports we have added so far.'],
     bullets: [
       'A skip link lets keyboard users jump straight to the main content.',
       'Each page has one main landmark, ordered headings and descriptive link text.',
@@ -39,12 +41,12 @@ export const ACCESSIBILITY_SECTIONS: LegalSection[] = [
   },
   {
     heading: 'Known limitations',
-    paragraphs: ['Where we still rely on other people.'],
+    paragraphs: ['Where we still rely on other people, or have not been able to check everything.'],
     bullets: [
       'The contact map is an interactive third-party map. The full address, email and phone number are always listed beside it, with a link to open the location in Google Maps.',
       'Google, Facebook and Yelp pages are run by those platforms, so their accessibility is outside our control.',
       'Some photographs and files supplied by customers arrive without descriptions. We add useful alt text where we can before publishing.',
-      'We have not commissioned an independent accessibility audit. This statement reflects our own review and current practice.',
+      'We have not commissioned an independent accessibility audit, and we do not have certification or accreditation. This statement reflects our own review and current practice.',
     ],
   },
   {
@@ -67,7 +69,7 @@ export const ACCESSIBILITY_SECTIONS: LegalSection[] = [
     heading: 'Last reviewed',
     paragraphs: [
       'November 2026',
-      'This statement covers the public pages at yourseamstress.ca. We will update it when the site changes substantially or when a new barrier is found and resolved.',
+      'This statement covers the public pages at yourseamstress.ca. We will update it when the site changes substantially or when we find and fix a barrier.',
     ],
   },
 ];

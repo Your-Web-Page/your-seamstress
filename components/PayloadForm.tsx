@@ -119,7 +119,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
             const id = `form-${field.id || field.name}`;
 
             if (field.blockType === 'upload') {
-              const accept = Array.isArray(field.mimeTypes)
+              const accept = Array.isArray(field.mimeTypes) && field.mimeTypes.length > 0
                 ? field.mimeTypes.map((mime: any) => mime.mimeType).filter(Boolean).join(',')
                 : undefined;
 

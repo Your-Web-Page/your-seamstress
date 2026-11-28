@@ -294,6 +294,7 @@ export interface Page {
     | ThreadsBlock
     | SitemapBlock
     | MapBlock
+    | ParkingBlock
     | TestimonialsBlock
     | FormBlock
   )[];
@@ -959,6 +960,42 @@ export interface MapBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'map';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ParkingBlock".
+ */
+export interface ParkingBlock {
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  /**
+   * A short note shown under the heading.
+   */
+  intro?: string | null;
+  /**
+   * Add one row per parking area. Each row is numbered in the list and linked to Google and Apple Maps. The map is fixed in place and does not pan or zoom.
+   */
+  locations?:
+    | {
+        /**
+         * For example, “Rear lot” or “Street parking on Kent Street”.
+         */
+        name: string;
+        /**
+         * Shown in the list beside the static map.
+         */
+        note?: string | null;
+        /**
+         * Decimal degrees. Right-click the parking spot in Google Maps to copy the coordinates.
+         */
+        latitude: number;
+        longitude: number;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'parking';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1801,6 +1838,7 @@ export interface PagesSelect<T extends boolean = true> {
         threads?: T | ThreadsBlockSelect<T>;
         sitemap?: T | SitemapBlockSelect<T>;
         map?: T | MapBlockSelect<T>;
+        parking?: T | ParkingBlockSelect<T>;
         testimonials?: T | TestimonialsBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
       };
@@ -1964,6 +2002,26 @@ export interface MapBlockSelect<T extends boolean = true> {
   appleMapsLabel?: T;
   eyebrow?: T;
   heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ParkingBlock_select".
+ */
+export interface ParkingBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  intro?: T;
+  locations?:
+    | T
+    | {
+        name?: T;
+        note?: T;
+        latitude?: T;
+        longitude?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

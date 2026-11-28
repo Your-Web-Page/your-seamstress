@@ -3,6 +3,12 @@ export interface MapLocation {
   longitude: number;
 }
 
+export interface ParkingLocation extends MapLocation {
+  id?: string | null;
+  name: string;
+  note?: string | null;
+}
+
 /**
  * The default shop pin for 44 Beach Grove Road Unit 3, Charlottetown. The Map
  * block owns the live pin and address; keep this fallback in sync if the
@@ -62,4 +68,35 @@ export function googleMapsSearchUrl(address: string) {
 export function appleMapsUrl(location: MapLocation = MAP_LOCATION) {
   const { latitude, longitude } = location;
   return `https://maps.apple.com/?daddr=${latitude},${longitude}&dirflg=d`;
+}
+
+/** Resolve only complete parking rows so a half-filled CMS row never places a pin. */
+export function resolveParkingLocations(value: unknown): ParkingLocation[] {
+  if (!Array.isArray(value)) return [];
+
+  return value.flatMap((row) => {
+    if (!row || typeof row !== 'object') return [];
+    const record = row as Record<string, unknown>;
+    const name = typeof record.name === 'string' ? record.name.trim() : '';
+    const latitude = validCoordinate(record.latitude, -90, 90);
+    const longitude = validCoordinate(record.longitude, -180, 180);
+    if (!name || latitude === null || longitude === null) return [];
+
+    const note = typeof record.note === 'string' ? record.note.trim() : '';
+    return [{
+      id: typeof record.id === 'string' ? record.id : null,
+      name,
+      latitude,
+      longitude,
+      note: note || null,
+    }];
+  });
+}
+
+export function googleMapsPointUrl(location: MapLocation): string {
+  return `https://www.google.com/maps/search/?api=1&query=${location.latitude},${location.longitude}`;
+}
+
+export function appleMapsPointUrl(location: MapLocation): string {
+  return `https://maps.apple.com/?q=${location.latitude},${location.longitude}`;
 }

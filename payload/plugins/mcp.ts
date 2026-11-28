@@ -37,11 +37,16 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
 - title: required.
 - layout: required array of blocks. Block keys are prefixed with the block slug,
   for example layout[0].blockType = "hero".
-- Available blocks: hero, content, cta, cardGrid, testimonials, map, form.
+- Available blocks: hero, content, cta, cardGrid, testimonials, map, parking,
+  form.
 - map: optional eyebrow and heading; address (a Lexical field that can call the
   address macro), latitude, longitude, Google/Apple Maps URLs and their button
   labels all live on the block. Add it where the map should appear, and delete it
   to remove the section.
+- parking: optional eyebrow, heading and intro; and locations as an array of
+  { name, latitude, longitude, note }. Each location is numbered in the list and
+  links to Google and Apple Maps. The section renders a fixed map that cannot
+  be panned or zoomed, so use one row per parking area.
 - hero: title required; eyebrow, highlight, lead optional; primaryLink and
   secondaryLink are link groups; facts is an array of { text }. Editorial copy
   fields in page blocks are Lexical rich text.

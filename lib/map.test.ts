@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { appleMapsUrl, googleMapsUrl, mapLinkUrl } from './map';
+import { appleMapsPointUrl, appleMapsUrl, googleMapsPointUrl, googleMapsUrl, mapLinkUrl, resolveParkingLocations } from './map';
 
 test('map links come from full http(s) URLs', () => {
   assert.equal(
@@ -24,4 +24,31 @@ test('seed helpers build the initial Map block links from the shop pin', () => {
   const location = { latitude: 46.25, longitude: -63.15 };
   assert.match(googleMapsUrl(location), /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=46\.25,-63\.15$/);
   assert.equal(appleMapsUrl(location), 'https://maps.apple.com/?daddr=46.25,-63.15&dirflg=d');
+});
+
+test('parking point links open the exact coordinates in each maps app', () => {
+  const location = { latitude: 46.25, longitude: -63.15 };
+  assert.equal(
+    googleMapsPointUrl(location),
+    'https://www.google.com/maps/search/?api=1&query=46.25,-63.15',
+  );
+  assert.equal(appleMapsPointUrl(location), 'https://maps.apple.com/?q=46.25,-63.15');
+});
+
+test('parking locations require a name and valid coordinates', () => {
+  const locations = resolveParkingLocations([
+    { id: 'rear-lot', name: ' Rear lot ', latitude: '46.25', longitude: -63.15, note: ' Enter from Kent Street. ' },
+    { name: 'Out of range', latitude: 100, longitude: -63.15 },
+    { name: '   ', latitude: 46.25, longitude: -63.15 },
+    null,
+  ]);
+
+  assert.deepEqual(locations, [{
+    id: 'rear-lot',
+    name: 'Rear lot',
+    latitude: 46.25,
+    longitude: -63.15,
+    note: 'Enter from Kent Street.',
+  }]);
+  assert.deepEqual(resolveParkingLocations(null), []);
 });

@@ -76,7 +76,7 @@ function extendUploadField(field: MutableField): MutableField {
             name: 'dropzoneTitle',
             type: 'text',
             label: 'Upload box title',
-            defaultValue: 'Add folder or PDF file',
+            defaultValue: 'Add images, PDFs, embroidery files or any file',
             admin: {
               description: 'Text shown inside the upload box.',
               width: '50%',
