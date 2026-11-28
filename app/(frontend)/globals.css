@@ -90,17 +90,6 @@
   --hero-cloth-weave: rgba(255, 255, 255, 0.18);
   --hero-cloth-shade: rgba(138, 18, 64, 0.09);
   --hero-cloth-line: rgba(138, 18, 64, 0.08);
-  --hero-thread: var(--primary);
-  --hero-thread-1: var(--primary);
-  --hero-thread-2: var(--primary-strong);
-  --hero-thread-3: var(--chart-3);
-  --hero-thread-fresh: #e0427f;
-  --hero-thread-edge: #6f0d32;
-  --hero-thread-shadow: rgba(111, 13, 50, 0.4);
-  --hero-thread-hole: rgba(80, 4, 30, 0.55);
-  --hero-thread-light: rgba(255, 247, 252, 0.72);
-  --hero-thread-sheen: rgba(255, 245, 250, 0.8);
-  --hero-thread-sheen-soft: rgba(255, 245, 250, 0);
   --sidebar: #fce6ef;
   --sidebar-foreground: #b11852;
   --sidebar-primary: var(--primary);
@@ -206,17 +195,6 @@
   --hero-cloth-weave: rgba(255, 214, 226, 0.05);
   --hero-cloth-shade: rgba(12, 0, 6, 0.18);
   --hero-cloth-line: rgba(255, 214, 226, 0.05);
-  --hero-thread: var(--primary);
-  --hero-thread-1: #e9d8c6;
-  --hero-thread-2: #f3e6d6;
-  --hero-thread-3: #eddecb;
-  --hero-thread-fresh: #fff8ee;
-  --hero-thread-edge: #a58e7d;
-  --hero-thread-shadow: rgba(10, 0, 6, 0.55);
-  --hero-thread-hole: rgba(14, 2, 8, 0.85);
-  --hero-thread-light: rgba(255, 255, 255, 0.4);
-  --hero-thread-sheen: rgba(255, 248, 238, 0.85);
-  --hero-thread-sheen-soft: rgba(255, 248, 238, 0);
   --sidebar: #3b1023;
   --sidebar-foreground: #fce6ef;
   --sidebar-primary: var(--primary);
@@ -346,39 +324,6 @@ video {
 .home-hero-panel-inset {
   border-radius: calc(var(--radius) * 1.5);
 }
-
-/* The stitched hero wordmark sits directly on the hero's cloth card. */
-.stitched-wordmark {
-  position: relative;
-  z-index: 20;
-  width: 100%;
-  max-width: 1240px;
-  aspect-ratio: 700 / 132;
-  pointer-events: none;
-}
-
-.stitched-wordmark-fallback {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  color: var(--hero-thread);
-  font-family: var(--font-script);
-  font-size: clamp(2.4rem, 8.5vw, 7rem);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.stitched-wordmark canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 
 @media (min-width: 640px) {
   .home-hero-panel {

@@ -17,7 +17,6 @@ import { ThreadBrowser } from '@/components/ThreadBrowser';
 import { ThreadForm } from '@/components/ThreadForm';
 import { ServiceCard } from '@/components/ServiceCard';
 import { SitemapLinks } from '@/components/SitemapLinks';
-import { StitchedWordmark } from '@/components/StitchedWordmark';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { EmptyState } from '@/components/EmptyState';
@@ -211,7 +210,6 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
             const primary = resolveLink(block.primaryLink) ?? legacyLink(block.primaryHref, block.primaryLabel);
             const secondary = resolveLink(block.secondaryLink) ?? legacyLink(block.secondaryHref, block.secondaryLabel);
             const heroTitle = normalizeThreadCopy(plain(block.title));
-            const useStitchedTitle = heroTitle.includes(' ') && heroTitle.includes('e');
 
             if (isHome) {
               return (
@@ -228,17 +226,8 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                       <div className="home-hero-panel-inset pointer-events-none absolute inset-2 border border-dashed border-primary/25" aria-hidden="true" />
                       <div className="relative">
                         {block.eyebrow ? <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(plain(block.eyebrow))}</p> : null}
-                        {useStitchedTitle ? (
-                          <>
-                            <h1 className="sr-only">{heroTitle}</h1>
-                            <div className="-mx-5 flow-root sm:-mx-10 lg:-mx-16">
-                              <StitchedWordmark className="mt-2 sm:mt-3 lg:mt-4" text={heroTitle} />
-                            </div>
-                          </>
-                        ) : (
-                          <h1 aria-label={heroTitle} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={heroTitle} /></h1>
-                        )}
-                        {block.highlight ? <p className="mt-2 sm:mt-3 lg:mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(plain(block.highlight))}”</p> : null}
+                        <h1 aria-label={heroTitle} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={heroTitle} /></h1>
+                        {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(plain(block.highlight))}”</p> : null}
                         <ThreadRule className="mx-auto my-6 h-3 w-60 text-primary/70" />
                         <RichCopy value={block.lead} className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90" />
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
