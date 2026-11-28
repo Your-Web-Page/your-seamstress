@@ -992,7 +992,7 @@ export interface FormBlock {
 export interface Form {
   id: string;
   title: string;
-  fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date)[] | null;
+  fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date | Time)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
   confirmationMessage?: LexicalRichText<LexicalNodes_AC767709>;
@@ -1189,6 +1189,21 @@ export interface Date {
   id?: string | null;
   blockName?: string | null;
   blockType: 'date';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Time".
+ */
+export interface Time {
+  name: string;
+  label?: string | null;
+  width?: number | null;
+  required?: boolean | null;
+  placeholder?: string | null;
+  defaultValue?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'time';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2566,6 +2581,18 @@ export interface FormsSelect<T extends boolean = true> {
               label?: T;
               width?: T;
               required?: T;
+              defaultValue?: T;
+              id?: T;
+              blockName?: T;
+            };
+        time?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              width?: T;
+              required?: T;
+              placeholder?: T;
               defaultValue?: T;
               id?: T;
               blockName?: T;

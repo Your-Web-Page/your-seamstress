@@ -27,6 +27,38 @@ type UploadFormField = {
 const emailsDescription =
   "Send custom emails when the form submits. Use comma separated lists to send the same email to multiple recipients. To reference a value from this form, wrap that field's name with double curly brackets, i.e. {{firstName}}. Handlebars expressions are supported.";
 
+/**
+ * The form builder ships a date block but no time block. Add the matching
+ * block so a form can collect an optional appointment time.
+ */
+const TIME_BLOCK: MutableBlock = {
+  slug: 'time',
+  labels: { singular: 'Time', plural: 'Times' },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'name', type: 'text', label: 'Name', required: true, admin: { width: '50%' } },
+        { name: 'label', type: 'text', label: 'Label', localized: true, admin: { width: '50%' } },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'width', type: 'number', label: 'Field Width', admin: { width: '50%' } },
+        { name: 'required', type: 'checkbox', label: 'Required', admin: { width: '50%' } },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'placeholder', type: 'text', label: 'Placeholder', admin: { width: '50%' } },
+        { name: 'defaultValue', type: 'text', label: 'Default Value', admin: { width: '50%' } },
+      ],
+    },
+  ],
+};
+
 function extendUploadField(field: MutableField): MutableField {
   if (field.name !== 'fields' || !Array.isArray(field.blocks)) return field;
 
@@ -112,6 +144,13 @@ function extendEmailsField(field: MutableField): MutableField {
   };
 }
 
+function extendTimeField(field: MutableField): MutableField {
+  if (field.name !== 'fields' || !Array.isArray(field.blocks)) return field;
+  if (field.blocks.some((block) => block.slug === 'time')) return field;
+
+  return { ...field, blocks: [...field.blocks, TIME_BLOCK] };
+}
+
 const validateUploadCount: CollectionBeforeValidateHook = async ({ data, req }) => {
   const formRef = data?.form;
   const formId = typeof formRef === 'string' ? formRef : formRef?.id;
@@ -164,7 +203,6 @@ export function createFormBuilderPlugin() {
       state: false,
       country: true,
       date: true,
-      time: true,
       upload: true,
     },
     formSubmissionOverrides: {
@@ -183,6 +221,7 @@ export function createFormBuilderPlugin() {
       fields: ({ defaultFields }) =>
         (defaultFields as unknown as MutableField[])
           .map(extendUploadField)
+          .map(extendTimeField)
           .map(extendEmailsField) as unknown as Field[],
     },
   });
