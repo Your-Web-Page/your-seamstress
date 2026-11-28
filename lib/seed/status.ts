@@ -5,6 +5,7 @@ import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
 import { TESTIMONIALS } from '@/data/testimonials';
 import { FORM_COUNT } from './forms';
+import { MACROS } from './macros';
 import { PAGE_COUNT } from './pages';
 import type { SeedStatus } from './types';
 
@@ -15,7 +16,7 @@ const THREAD_CATEGORY_COUNT = new Set([
 ]).size;
 
 export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus> {
-  const [services, projects, newsletterCategories, newsletter, faqs, testimonials, pages, forms] =
+  const [services, projects, newsletterCategories, newsletter, faqs, testimonials, macros, pages, forms] =
     await Promise.all([
       payload.count({ collection: 'services', overrideAccess: true }),
       payload.count({ collection: 'projects', overrideAccess: true }),
@@ -23,6 +24,7 @@ export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus
       payload.count({ collection: 'newsletter', overrideAccess: true }),
       payload.count({ collection: 'faqs', overrideAccess: true }),
       payload.count({ collection: 'testimonials', overrideAccess: true }),
+      payload.count({ collection: 'macros', overrideAccess: true }),
       payload.count({ collection: 'pages', overrideAccess: true }),
       payload.count({ collection: 'forms', overrideAccess: true }),
     ]);
@@ -35,6 +37,7 @@ export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus
       newsletter: newsletter.totalDocs,
       faqs: faqs.totalDocs,
       testimonials: testimonials.totalDocs,
+      macros: macros.totalDocs,
       pages: pages.totalDocs,
       forms: forms.totalDocs,
     },
@@ -45,6 +48,7 @@ export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus
       newsletter: THREADS.length,
       faqs: FAQ_GROUPS.reduce((sum, group) => sum + group.items.length, 0),
       testimonials: TESTIMONIALS.length,
+      macros: MACROS.length,
       pages: PAGE_COUNT,
       forms: FORM_COUNT,
     },

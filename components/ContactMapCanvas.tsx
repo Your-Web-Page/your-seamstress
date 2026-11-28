@@ -3,11 +3,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { MAP_LOCATION, MAP_STYLE_URLS } from '@/lib/map';
+import { MAP_STYLE_URLS } from '@/lib/map';
 
 type MapStatus = 'loading' | 'ready' | 'error';
 
-export function ContactMapCanvas({ address }: { address: string }) {
+interface ContactMapCanvasProps {
+  address: string;
+  latitude: number;
+  longitude: number;
+}
+
+export function ContactMapCanvas({ address, latitude, longitude }: ContactMapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const { resolvedTheme } = useTheme();
@@ -32,7 +38,7 @@ export function ContactMapCanvas({ address }: { address: string }) {
           container: containerRef.current,
           // Positron and dark both keep roads and labels legible; CSS tints them rose.
           style: MAP_STYLE_URLS[initialTheme],
-          center: [MAP_LOCATION.longitude, MAP_LOCATION.latitude],
+          center: [longitude, latitude],
           zoom: 15.8,
           minZoom: 12,
           maxZoom: 18,
@@ -51,7 +57,7 @@ export function ContactMapCanvas({ address }: { address: string }) {
         markerElement.setAttribute('aria-label', `Your Seamstress at ${address}`);
 
         new maplibregl.Marker({ element: markerElement, anchor: 'center' })
-          .setLngLat([MAP_LOCATION.longitude, MAP_LOCATION.latitude])
+          .setLngLat([longitude, latitude])
           .addTo(map);
 
         map.on('style.load', () => {
@@ -76,7 +82,7 @@ export function ContactMapCanvas({ address }: { address: string }) {
       mapRef.current = null;
       map?.remove();
     };
-  }, [address]);
+  }, [address, latitude, longitude]);
 
   useEffect(() => {
     if (!mapRef.current || !resolvedTheme) return;

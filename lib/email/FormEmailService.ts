@@ -2,6 +2,8 @@ import type { FormattedEmail } from '@payloadcms/plugin-form-builder/types';
 import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html';
 import Handlebars from 'handlebars';
 import { readFile } from 'node:fs/promises';
+import { queryMacroMap } from '@/lib/cms/macros';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { basename } from 'node:path';
 import type { Payload, PayloadRequest } from 'payload';
 
@@ -116,8 +118,12 @@ export class FormEmailService {
     const submitterEmail = String(
       fields.find(({ field }) => field === 'email')?.value ?? '',
     ).trim().toLowerCase();
+    const macros = await queryMacroMap(req.payload).catch(() => ({}));
     const emails = (form.emails ?? []).map((config) => {
-      const email: EmailWithAttachments = this.render(config, fields);
+      const rendered = this.render(config, fields, macros);
+      const email: EmailWithAttachments = {
+        ...rendered,
+      };
       const isSubmitter = submitterEmail
         ? email.to.toLowerCase().includes(submitterEmail)
         : false;
@@ -263,7 +269,11 @@ export class FormEmailService {
     );
   }
 
-  private render(config: FormEmailConfig, fields: SubmissionField[]): FormattedEmail {
+  private render(
+    config: FormEmailConfig,
+    fields: SubmissionField[],
+    macros: Awaited<ReturnType<typeof queryMacroMap>>,
+  ): FormattedEmail {
     return {
       to: renderTemplate(String(config.emailTo ?? ''), fields),
       subject: renderTemplate(String(config.subject ?? ''), fields),
@@ -271,18 +281,23 @@ export class FormEmailService {
       cc: renderTemplate(String(config.cc ?? ''), fields),
       bcc: renderTemplate(String(config.bcc ?? ''), fields),
       replyTo: renderTemplate(String(config.replyTo ?? ''), fields),
-      html: renderTemplate(this.messageContent(config), fields),
+      html: renderTemplate(this.messageContent(config, macros), fields),
     };
   }
 
-  private messageContent(config: FormEmailConfig): string {
+  private messageContent(
+    config: FormEmailConfig,
+    macros: Awaited<ReturnType<typeof queryMacroMap>>,
+  ): string {
     if (config.messageType === 'html') return String(config.htmlMessage ?? '');
 
     if (typeof config.message === 'string') return config.message;
 
     if (config.message && typeof config.message === 'object') {
       try {
-        return convertLexicalToHTML({ data: config.message as never });
+        return convertLexicalToHTML({
+          data: resolveMacrosInValue(config.message, macros) as never,
+        });
       } catch {
         return '';
       }

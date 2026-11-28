@@ -18,6 +18,7 @@ export function BrandLogo({ className = '' }: BrandLogoProps) {
         aria-hidden="true"
         width={1467}
         height={483}
+        loading="eager"
         decoding="async"
         className={`w-auto dark:hidden ${className}`.trim()}
       />
@@ -27,6 +28,7 @@ export function BrandLogo({ className = '' }: BrandLogoProps) {
         aria-hidden="true"
         width={1467}
         height={483}
+        loading="eager"
         decoding="async"
         className={`hidden w-auto dark:block ${className}`.trim()}
       />

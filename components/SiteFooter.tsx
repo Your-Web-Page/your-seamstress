@@ -5,6 +5,7 @@ import { FooterLink } from '@/components/FooterLink';
 import { YelpIcon } from '@/components/YelpIcon';
 import { Button } from '@/components/ui/button';
 import { resolveSocialLinks } from '@/data/company';
+import { telHref } from '@/lib/autolink';
 import { normalizeEmailAddress } from '@/lib/email-address';
 import { resolveLink } from '@/lib/links';
 
@@ -25,12 +26,15 @@ const socialIcons = {
 export function SiteFooter({ settings, footer }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = resolveSocialLinks(settings.social);
-  const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
+  const brandName = settings.brand?.trim() || 'Your Seamstress';
   const email = normalizeEmailAddress(settings.email);
   const credit = settings.credit;
   const creditLabel = credit?.label?.trim() || 'Made by';
   const creditName = credit?.name?.trim() || 'Your Web Page';
   const creditUrl = credit?.url?.trim() || 'https://yourwebpage.ca';
+  const bottomLinks = (footer.bottomLinks || [])
+    .map((item: any) => resolveLink(item.link ?? item))
+    .filter(Boolean);
 
   return (
     <footer className="theme-site-footer relative z-10 backdrop-blur-md text-foreground">
@@ -45,7 +49,7 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
             <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
             <address className="grid gap-1 not-italic">
               <FooterLink href={`mailto:${email}`}>{email}</FooterLink>
-              <FooterLink href={settings.phoneHref}>{settings.phone}</FooterLink>
+              <FooterLink href={settings.phoneHref || telHref(settings.phone)}>{settings.phone}</FooterLink>
             </address>
             {socialLinks.length > 0 ? (
               <nav aria-label="Social media" className="flex flex-wrap gap-3">
@@ -94,10 +98,15 @@ export function SiteFooter({ settings, footer }: SiteFooterProps) {
           ))}
         </div>
         <div className="mt-6 border-t border-border/60 pt-6 font-mono text-label font-medium leading-relaxed tracking-[0.04em] text-muted-foreground">
-          <nav aria-label="Site information" className="mb-3 flex flex-wrap gap-x-6 gap-y-2">
-            <FooterLink href="/accessibility">Accessibility</FooterLink>
-            <FooterLink href="/sitemap">Sitemap</FooterLink>
-          </nav>
+          {bottomLinks.length > 0 ? (
+            <nav aria-label="Site information" className="mb-3 flex flex-wrap gap-x-6 gap-y-2">
+              {bottomLinks.map((link: any) => (
+                <FooterLink href={link.href} key={`${link.href}-${link.label}`} newTab={link.newTab}>
+                  {link.label}
+                </FooterLink>
+              ))}
+            </nav>
+          ) : null}
           <div className="flex flex-wrap justify-between gap-x-7 gap-y-2">
             <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
             <p>{settings.legal?.tradeNameStatement}</p>

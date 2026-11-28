@@ -38,7 +38,7 @@ test('RSS items fall back to the publication when the article has no author', ()
   assert.match(xml, /<dc:creator[^>]*>Example &amp; Co<\/dc:creator>/);
 });
 
-test('news sitemap generation includes news and image extensions, excluding stale entries', async () => {
+test('news sitemap generation includes news and image extensions, with a plain fallback when no article is recent', async () => {
   const xml = await buildNewsSitemap([entry], 'https://example.com', 'Example & Co', Date.parse('2026-11-23T12:00:00Z'));
 
   assert.match(xml, /xmlns:news="http:\/\/www\.google\.com\/schemas\/sitemap-news\/0\.9"/);
@@ -55,7 +55,14 @@ test('news sitemap generation includes news and image extensions, excluding stal
     'Example & Co',
     Date.parse('2026-11-25T13:00:01Z'),
   );
-  assert.doesNotMatch(staleXml, /xml-news/);
+  assert.match(staleXml, /<url>/);
+  assert.match(staleXml, /xml-news/);
+  assert.doesNotMatch(staleXml, /<news:news>/);
+
+  const emptyXml = await buildNewsSitemap([], 'https://example.com', 'Example & Co', Date.parse('2026-11-23T12:00:00Z'));
+  assert.match(emptyXml, /<url>/);
+  assert.match(emptyXml, /https:\/\/example\.com\/threads/);
+  assert.doesNotMatch(emptyXml, /<news:news>/);
 });
 
 test('feed date conversion rejects invalid publication dates', () => {

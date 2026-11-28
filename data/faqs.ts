@@ -1,7 +1,9 @@
+import type { SeedText } from '@/lib/seed/types';
+
 export interface FaqItem {
   id: string;
   question: string;
-  answer: string;
+  answer: SeedText;
   featuredOnHome?: boolean;
 }
 
@@ -17,15 +19,23 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'business-hours',
         question: 'What are your business hours?',
-        answer:
-          'We are open 9 AM to 8 PM daily, by appointment only. Call, email or send a message through the contact page to book a time.',
+        answer: [
+          'We are open ',
+          { macro: 'hours' },
+          '. Call, email or send a message through the contact page to book a time.',
+        ],
         featuredOnHome: true,
       },
       {
         id: 'how-to-book',
         question: 'How do I book an appointment?',
-        answer:
-          'Call 902-315-3691, email info@yourseamstress.ca, or use the form on the contact page. Tell us what the piece is and when you need it, and we will confirm a fitting time.',
+        answer: [
+          'Call ',
+          { macro: 'phone' },
+          ', email ',
+          { macro: 'email' },
+          ', or use the form on the contact page. Tell us what the piece is and when you need it, and we will confirm a fitting time.',
+        ],
         featuredOnHome: true,
       },
       {

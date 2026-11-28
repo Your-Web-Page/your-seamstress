@@ -24,5 +24,15 @@ export const Footer: GlobalConfig = {
         },
       ],
     },
+    {
+      name: 'bottomLinks',
+      type: 'array',
+      label: 'Bottom links',
+      admin: {
+        description:
+          'Small links shown below the footer columns, for example Accessibility and Sitemap.',
+      },
+      fields: [linkField({ name: 'link', label: 'Link' })],
+    },
   ],
 };

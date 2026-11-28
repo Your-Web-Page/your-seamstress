@@ -1,3 +1,7 @@
+/** Seed-only copy can mix plain text with explicit macro references. */
+export type SeedTextPart = string | { macro: string };
+export type SeedText = string | SeedTextPart[];
+
 export interface SeedReport {
   services: number;
   projects: number;
@@ -5,6 +9,7 @@ export interface SeedReport {
   newsletter: number;
   faqs: number;
   testimonials: number;
+  macros: number;
   pages: number;
   forms: number;
   seededAt: string;
@@ -18,6 +23,7 @@ export interface SeedStatus {
     newsletter: number;
     faqs: number;
     testimonials: number;
+    macros: number;
     pages: number;
     forms: number;
   };
@@ -28,6 +34,7 @@ export interface SeedStatus {
     newsletter: number;
     faqs: number;
     testimonials: number;
+    macros: number;
     pages: number;
     forms: number;
   };

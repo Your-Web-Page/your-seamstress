@@ -4,6 +4,8 @@ import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { makeSlugHook, slugField } from '../fields/slug';
 import { newsletterEditor } from './newsletter/editor';
 import { stampThreadAuthor, stampPublishDate } from './newsletter/hooks';
+import { coerceLexical } from '../../lib/lexical/text';
+import { macroRichText } from '../fields/macroEditor';
 
 export const Newsletter: CollectionConfig = {
   slug: 'newsletter',
@@ -25,6 +27,7 @@ export const Newsletter: CollectionConfig = {
   },
   hooks: {
     ...cmsCollectionCacheHooks('newsletter'),
+    afterRead: [({ doc }) => ({ ...doc, excerpt: coerceLexical(doc.excerpt) as typeof doc.excerpt })],
     beforeValidate: [makeSlugHook('title')],
     beforeChange: [stampPublishDate, stampThreadAuthor],
   },
@@ -76,11 +79,7 @@ export const Newsletter: CollectionConfig = {
         description: 'Optional image shown on Threads cards and its detail page.',
       },
     },
-    {
-      name: 'excerpt',
-      type: 'textarea',
-      required: true,
-    },
+    macroRichText({ name: 'excerpt', required: true }),
     {
       name: 'category',
       type: 'relationship',

@@ -21,10 +21,19 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { lexicalToPlainText } from '@/lib/lexical/text';
 import { Reveal } from './Reveal';
 
 interface PayloadFormProps {
   form: any;
+}
+
+/** Form labels are plain text; tolerate an older rich-text value in cached data. */
+function fieldLabel(field: any): string {
+  const label = typeof field.label === 'string'
+    ? field.label.trim()
+    : lexicalToPlainText(field.label).trim();
+  return label || field.name;
 }
 
 export function PayloadForm({ form }: PayloadFormProps) {
@@ -44,7 +53,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
       (field: any) => field.required && !(filesByField[field.name]?.length),
     );
     if (missingUpload) {
-      setError(`${missingUpload.label || missingUpload.name} is required.`);
+      setError(`${fieldLabel(missingUpload)} is required.`);
       return;
     }
 
@@ -105,7 +114,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
         <form className="grid grid-cols-1 gap-6 p-5 md:grid-cols-2 md:p-8" onSubmit={handleSubmit}>
           <FieldGroup className="col-span-full grid grid-cols-1 gap-5 md:grid-cols-2">
           {inputFields.map((field: any) => {
-            const label = field.label || field.name;
+            const label = fieldLabel(field);
             const fieldClass = Number(field.width || 100) > 50 ? 'md:col-span-2' : 'md:col-span-1';
             const id = `form-${field.id || field.name}`;
 
@@ -131,6 +140,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
                       [field.name]: files,
                     }))}
                     required={Boolean(field.required)}
+                    title={field.dropzoneTitle || undefined}
                   />
                 </Field>
               );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { AccessibilityStatement } from '@/components/AccessibilityStatement';
 import { AutoLinkText } from '@/components/AutoLinkText';
-import { LexicalContent } from '@/components/LexicalContent';
+import { InlineLexicalContent, LexicalContent } from '@/components/LexicalContent';
 import { ContactMap } from '@/components/ContactMap';
 import { CtaBand } from '@/components/CtaBand';
 import { FactStrip } from '@/components/FactStrip';
@@ -12,7 +12,10 @@ import { PageHeader } from '@/components/PageHeader';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ReviewInvite } from '@/components/ReviewInvite';
 import { ThreadCard } from '@/components/ThreadCard';
+import { ThreadBrowser } from '@/components/ThreadBrowser';
+import { ThreadForm } from '@/components/ThreadForm';
 import { ServiceCard } from '@/components/ServiceCard';
+import { SitemapLinks } from '@/components/SitemapLinks';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { EmptyState } from '@/components/EmptyState';
@@ -24,14 +27,40 @@ import { ThreadRule } from '@/components/ThreadRule';
 import { TypingTitle } from '@/components/TypingTitle';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { getCmsFaqGroups, getCmsProjects, getCmsThreads, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
+import { getCmsFaqGroups, getCmsProjects, getCmsThreadCategories, getCmsThreads, getCmsServices, getCmsSettings, type FaqGroup } from '@/lib/cms';
 import { hasAutoLink } from '@/lib/autolink';
 import { legacyCmsLink, legacyLink, normalizeThreadCopy, resolveLink } from '@/lib/links';
 import { JsonLd } from '@/components/JsonLd';
-import { lexicalToPlainText } from '@/lib/lexical/text';
+import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
 import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@/lib/schema';
 
 const pageLabel = 'font-mono text-label font-medium uppercase leading-5 tracking-[0.14em]';
+const plain = (value: unknown): string => lexicalToPlainText(value);
+
+function RichCopy({ value, className }: { value: unknown; className?: string }) {
+  const content = lexicalValue(value);
+  if (content) return <LexicalContent data={content} className={className} />;
+  if (!value) return null;
+  return (
+    <p className={className}>
+      <AutoLinkText text={lexicalToPlainText(value)} />
+    </p>
+  );
+}
+
+function InlineRichCopy({ value }: { value: unknown }) {
+  const content = lexicalValue(value);
+  if (content) return <InlineLexicalContent data={content} />;
+  return <AutoLinkText text={lexicalToPlainText(value)} />;
+}
+
+function richFacts(facts: unknown) {
+  if (!Array.isArray(facts)) return undefined;
+  return facts.map((fact) => {
+    const row = (fact ?? {}) as { id?: string; text?: unknown };
+    return { id: row.id, text: plain(row.text) };
+  });
+}
 const pageWrap = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';
 const pageTightSection = 'relative overflow-x-clip border-b border-border py-10 md:py-14 lg:py-20';
 const sectionBands = ['theme-band-wine', 'theme-band-deep', 'theme-band-rose', 'theme-band-thread'] as const;
@@ -79,7 +108,7 @@ function pageSchemaType(path: string): 'WebPage' | 'CollectionPage' | 'AboutPage
   if (path === '/about') return 'AboutPage';
   if (path === '/contact') return 'ContactPage';
   if (path === '/faq') return 'FAQPage';
-  if (path === '/services' || path === '/our-work' || path === '/testimonials') return 'CollectionPage';
+  if (path === '/services' || path === '/our-work' || path === '/threads' || path === '/testimonials') return 'CollectionPage';
   return 'WebPage';
 }
 
@@ -106,7 +135,22 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
   if (isHome && !renderBlocks.some(({ block }) => block.blockType === 'reviewInvite')) {
     renderBlocks.push({ block: { blockType: 'reviewInvite', id: 'review-invite' }, index: layout.length });
   }
-  const settings = pagePath === '/contact' ? await getCmsSettings(draft) : null;
+  // Pages seeded before the Threads or Sitemap listings became CMS blocks keep
+  // working without a content migration. Once the block is added in the CMS,
+  // the fallback stops rendering and editors control it like any other block.
+  if (!isHome && pagePath === '/threads' && !layout.some((block: any) => block.blockType === 'threads')) {
+    renderBlocks.push({
+      block: { blockType: 'threads', id: 'legacy-threads', showSubscribe: true },
+      index: layout.length,
+    });
+  }
+  if (!isHome && pagePath === '/sitemap' && !layout.some((block: any) => block.blockType === 'sitemap')) {
+    renderBlocks.push({
+      block: { blockType: 'sitemap', id: 'legacy-sitemap', showXmlLink: true },
+      index: layout.length,
+    });
+  }
+  const settings = await getCmsSettings(draft);
   /** Listing pages name the collection they exist to show, so an empty
    * collection gets an explanation there but stays silent on the home page. */
   const ownCollection =
@@ -120,7 +164,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
             ? 'testimonials'
             : null;
   const hero = layout.find((block: any) => block.blockType === 'hero');
-  const description = normalizeThreadCopy(page?.meta?.description || hero?.lead || '');
+  const description = normalizeThreadCopy(page?.meta?.description || plain(hero?.lead) || '');
   const hasFaqs = layout.some((block: any) => block.blockType === 'cardGrid' && block.source === 'faqs');
   const isFaqPage = pagePath === '/faq';
   const faqItems = hasFaqs ? (await getCmsFaqGroups(draft)).flatMap((group) => group.items) : [];
@@ -129,7 +173,13 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
       ? (await getCmsServices(draft)).map((item) => ({ title: item.title, slug: item.slug }))
       : pagePath === '/our-work'
         ? (await getCmsProjects(draft)).map((item) => ({ title: item.title, slug: item.slug }))
-        : [];
+        : pagePath === '/threads'
+          ? (await getCmsThreads(draft)).map((item) => ({
+              title: item.title,
+              slug: item.slug,
+              date: item.isoDate,
+            }))
+          : [];
   const schemaNodes = [
     webPageNode({
       path: pagePath,
@@ -169,19 +219,19 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
                     <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden border border-border/70 px-5 py-10 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
                       <div className="home-hero-panel-inset pointer-events-none absolute inset-2 border border-dashed border-primary/25" aria-hidden="true" />
                       <div className="relative">
-                        {block.eyebrow ? <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(block.eyebrow)}</p> : null}
-                        <h1 aria-label={normalizeThreadCopy(String(block.title ?? ''))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={normalizeThreadCopy(String(block.title ?? ''))} /></h1>
-                        {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(block.highlight)}”</p> : null}
+                        {block.eyebrow ? <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">{normalizeThreadCopy(plain(block.eyebrow))}</p> : null}
+                        <h1 aria-label={normalizeThreadCopy(plain(block.title))} className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"><TypingTitle text={normalizeThreadCopy(plain(block.title))} /></h1>
+                        {block.highlight ? <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">“{normalizeThreadCopy(plain(block.highlight))}”</p> : null}
                         <ThreadRule className="mx-auto my-6 h-3 w-60 text-primary/70" />
-                        {block.lead ? <p className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90"><AutoLinkText text={normalizeThreadCopy(block.lead)} /></p> : null}
+                        <RichCopy value={block.lead} className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90" />
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
                           {primary ? <Button asChild size="lg"><Link href={primary.href} target={primary.newTab ? '_blank' : undefined} rel={primary.newTab ? 'noopener noreferrer' : undefined}>{primary.label}<ArrowRight size={15} aria-hidden="true" /></Link></Button> : null}
                           {secondary ? <Button asChild variant="outline" size="lg"><Link href={secondary.href} target={secondary.newTab ? '_blank' : undefined} rel={secondary.newTab ? 'noopener noreferrer' : undefined}>{secondary.label}</Link></Button> : null}
                         </div>
-                        <p className="mt-7 font-heading text-[clamp(0.95rem,1.5vw,1.2rem)] font-semibold leading-tight text-foreground">{COMPANY.hours}</p>
+                        <p className="mt-7 font-heading text-[clamp(0.95rem,1.5vw,1.2rem)] font-semibold leading-tight text-foreground">{settings?.hours || COMPANY.hours}</p>
                       </div>
                     </div>
-                    <FactStrip facts={block.facts} className="mt-8" />
+                    <FactStrip facts={richFacts(block.facts)} className="mt-8" />
                   </div>
                 </section>
               );
@@ -190,12 +240,13 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
             return (
               <PageHeader
                 key={block.id || index}
-                label={block.eyebrow}
-                title={block.title}
-                highlight={block.highlight}
-                lead={block.lead}
+                label={plain(block.eyebrow)}
+                title={plain(block.title)}
+                highlight={plain(block.highlight)}
+                lead={plain(block.lead)}
+                leadContent={lexicalValue(block.lead) ?? undefined}
                 breadcrumbs={isHome ? undefined : pageCrumbs}
-                facts={block.facts}
+                facts={richFacts(block.facts)}
                 actions={
                   primary || secondary ? (
                     <>
@@ -211,44 +262,80 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
             return (
               <section className={`${pageTightSection} ${bandFor(index, isHome)}`} key={block.id || index}>
                 <div className={pageWrap}>
-                  {block.eyebrow || block.heading ? <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{block.eyebrow ? <span className={pageLabel}>{normalizeThreadCopy(block.eyebrow)}</span> : null}{block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{normalizeThreadCopy(block.heading)}</h2> : null}</div></Reveal> : null}
+                  {block.eyebrow || block.heading ? <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-6"><div>{block.eyebrow ? <span className={pageLabel}>{normalizeThreadCopy(plain(block.eyebrow))}</span> : null}{block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{normalizeThreadCopy(plain(block.heading))}</h2> : null}</div></Reveal> : null}
                   <Reveal><div className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:font-heading [&_h2]:text-[clamp(1.6rem,2.6vw,2.3rem)] [&_h2]:font-medium [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5"><LexicalContent data={block.content} /></div></Reveal>
                 </div>
               </section>
             );
           case 'accessibility':
-            return <AccessibilityStatement key={block.id || index} block={block} />;
+            return (
+              <AccessibilityStatement
+                key={block.id || index}
+                block={block}
+                contact={{
+                  email: settings?.email,
+                  phone: settings?.phone,
+                  phoneHref: settings?.phoneHref,
+                }}
+              />
+            );
           case 'cta':
             return (
               <CtaBand
                 key={block.id || index}
-                title={block.title}
-                text={block.text}
+                title={plain(block.title)}
+                text={plain(block.text)}
                 primaryLink={block.primaryLink ?? legacyCmsLink(block.primaryHref, block.primaryLabel)}
                 secondaryLink={block.secondaryLink ?? legacyCmsLink(block.secondaryHref, block.secondaryLabel)}
               />
             );
           case 'testimonials':
-            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} eyebrow={block.eyebrow} heading={block.heading} limit={Number(block.limit || 12)} paginate={ownCollection === 'testimonials'} />;
+            return <TestimonialsSection key={block.id || index} draft={draft} showEmpty={ownCollection === 'testimonials'} eyebrow={plain(block.eyebrow)} heading={plain(block.heading)} limit={Number(block.limit || 12)} paginate={ownCollection === 'testimonials'} />;
           case 'reviewInvite':
             return <ReviewInvite key={block.id || index} />;
           case 'cardGrid':
             return <CardGrid key={block.id || index} block={block} draft={draft} showEmpty={ownCollection === block.source} tone={bandFor(index, isHome)} isHome={isHome} />;
           case 'form':
             return <FormBlock key={block.id || index} block={block} tone={bandFor(index, isHome)} />;
-          case 'legal':
+          case 'threads':
+            return <ThreadsBlock key={block.id || index} draft={draft} showSubscribe={block.showSubscribe !== false} />;
+          case 'sitemap':
             return (
               <section className={`${pageTightSection} ${bandFor(index, isHome)}`} key={block.id || index}>
-                <div className={pageWrap}><Reveal className="max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:font-heading [&_h2]:text-[clamp(1.6rem,2.6vw,2.3rem)] [&_h2]:font-medium [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5">{(block.sections || []).map((section: any) => (
-                  <div key={section.id || section.heading}><h2>{section.heading}</h2>{(section.paragraphs || []).map((row: any) => <p key={row.id}><AutoLinkText text={row.text} /></p>)}{(section.bullets || []).length ? <ul>{section.bullets.map((row: any) => <li key={row.id}><AutoLinkText text={row.text} /></li>)}</ul> : null}</div>
-                ))}</Reveal></div>
+                <div className={pageWrap}>
+                  {block.eyebrow || block.heading || block.notice ? (
+                    <Reveal className="mb-10">
+                      {block.eyebrow ? <span className={pageLabel}>{plain(block.eyebrow)}</span> : null}
+                      {block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{plain(block.heading)}</h2> : null}
+                      {block.notice ? <RichCopy value={block.notice} className="mt-4 max-w-[68ch] text-copy leading-relaxed text-muted-foreground" /> : null}
+                    </Reveal>
+                  ) : null}
+                  <SitemapLinks draft={draft} showXmlLink={block.showXmlLink !== false} />
+                </div>
               </section>
+            );
+          case 'map':
+            return (
+              <ContactMap
+                key={block.id || index}
+                eyebrow={plain(block.eyebrow)}
+                heading={plain(block.heading)}
+                address={plain(block.address) || settings?.address}
+                latitude={block.latitude}
+                longitude={block.longitude}
+                googleMapsUrl={block.googleMapsUrl}
+                googleMapsLabel={block.googleMapsLabel}
+                appleMapsUrl={block.appleMapsUrl}
+                appleMapsLabel={block.appleMapsLabel}
+              />
             );
           default:
             return null;
         }
       })}
-      {pagePath === '/contact' ? <ContactMap address={settings?.map?.address} /> : null}
+      {pagePath === '/contact' && !layout.some((block: any) => block.blockType === 'map') ? (
+        <ContactMap address={settings?.map?.address} />
+      ) : null}
     </>
   );
 }
@@ -271,8 +358,8 @@ async function CardGrid({
     block.eyebrow || block.heading ? (
       <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          {block.eyebrow ? <span className={pageLabel}>{normalizeThreadCopy(block.eyebrow)}</span> : null}
-          {block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]">{normalizeThreadCopy(block.heading)}</h2> : null}
+          {block.eyebrow ? <span className={pageLabel}>{normalizeThreadCopy(plain(block.eyebrow))}</span> : null}
+          {block.heading ? <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]">{normalizeThreadCopy(plain(block.heading))}</h2> : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </Reveal>
@@ -318,23 +405,33 @@ async function CardGrid({
     }
     return <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<div className="grid gap-10">{groups.map((group) => <div key={group.title}><Reveal><h3 className="mb-5 font-heading text-[clamp(1.25rem,2.4vw,1.8rem)] font-medium">{group.title}</h3></Reveal><FaqAccordion items={group.items} /></div>)}</div></div></section>;
   }
-  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} eyebrow={block.eyebrow} heading={block.heading} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
+  if (block.source === 'testimonials') return <TestimonialsSection draft={draft} showEmpty={showEmpty} eyebrow={plain(block.eyebrow)} heading={plain(block.heading)} limit={limit} paginate={showEmpty} showViewMore={isHome} />;
   const cardColumns = (block.cards || []).length === 4 ? 4 : 3;
   return (
     <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}>{heading()}<Grid columns={cardColumns}>{(block.cards || []).map((card: any) => {
-      const link = resolveLink(card.link) ?? legacyLink(card.href, card.title);
-      // A mailto/tel card cannot wrap its own inline contact links; render the
-      // description through AutoLinkText instead so the address is the link.
-      const inlineContactLink = Boolean(link && /^(mailto:|tel:)/i.test(link.href) && hasAutoLink(card.description ?? ''));
+      const cardTitle = plain(card.title);
+      const cardDescription = plain(card.description);
+      const link = resolveLink(card.link) ?? legacyLink(card.href, cardTitle);
+      // A macro link in the card copy is the card's link. Do not wrap the card
+      // in a second anchor around it; render the rich text so the macro's URL
+      // and current value are the visible link.
+      const hasInlineLink = Boolean(link) && (
+        hasLexicalLink(card.title) ||
+        hasLexicalLink(card.description) ||
+        hasAutoLink(cardTitle) ||
+        hasAutoLink(cardDescription)
+      );
       return (
-      <Reveal className="h-full" key={card.id || card.title}>
-        {link && !inlineContactLink ? (
+      <Reveal className="h-full" key={card.id || cardTitle}>
+        {link && !hasInlineLink ? (
           <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={link.href} target={link.newTab ? '_blank' : undefined} rel={link.newTab ? 'noopener noreferrer' : undefined}>
             <Card className="h-full">
               <CardContent className="flex h-full flex-col gap-4">
                 <span className="font-mono text-label font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
-                <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{card.title}</h3>
-                <p className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{card.description}</p>
+                <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]"><InlineRichCopy value={card.title} /></h3>
+                <div className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere] [&_p]:m-0 [&_p+p]:mt-3">
+                  {lexicalValue(card.description) ? <LexicalContent data={card.description} /> : <AutoLinkText text={cardDescription} />}
+                </div>
               </CardContent>
             </Card>
           </Link>
@@ -342,8 +439,10 @@ async function CardGrid({
           <Card className="h-full">
             <CardContent className="flex h-full flex-col gap-4">
               <span className="font-mono text-label font-semibold tracking-[0.04em] text-primary-strong">{card.number}</span>
-              <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">{card.title}</h3>
-              <p className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]"><AutoLinkText text={card.description} /></p>
+              <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]"><InlineRichCopy value={card.title} /></h3>
+              <div className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere] [&_p]:m-0 [&_p+p]:mt-3">
+                {lexicalValue(card.description) ? <LexicalContent data={card.description} /> : <AutoLinkText text={cardDescription} />}
+              </div>
             </CardContent>
           </Card>
         )}
@@ -353,10 +452,25 @@ async function CardGrid({
   );
 }
 
+async function ThreadsBlock({ draft, showSubscribe }: { draft: boolean; showSubscribe: boolean }) {
+  const [threads, categories] = await Promise.all([
+    getCmsThreads(draft),
+    getCmsThreadCategories(),
+  ]);
+  return (
+    <section className="theme-band-deep border-b border-border py-8 md:py-16">
+      <div className={pageWrap}>
+        {showSubscribe ? <ThreadForm /> : null}
+        <ThreadBrowser threads={threads} categoryOptions={categories.map((category) => category.title)} />
+      </div>
+    </section>
+  );
+}
+
 async function FormBlock({ block, tone }: { block: any; tone: string }) {
   const form = typeof block.form === 'object' ? block.form : null;
   if (!form) return null;
   return (
-    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}><div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]"><Card className="h-full gap-0 overflow-hidden py-0"><PageHeader label={block.eyebrow || 'Form'} title={block.heading || form.title} lead={lexicalToPlainText(block.description)} leadContent={block.description} className="h-full bg-transparent !py-6 md:!py-8" /></Card><PayloadForm form={form} /></div></div></section>
+    <section className={`${pageTightSection} ${tone}`}><div className={pageWrap}><div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]"><Card className="h-full gap-0 overflow-hidden py-0"><PageHeader label={plain(block.eyebrow) || 'Form'} title={plain(block.heading) || plain(form.title)} lead={lexicalToPlainText(block.description)} leadContent={block.description} className="h-full bg-transparent !py-6 md:!py-8" /></Card><PayloadForm form={form} /></div></div></section>
   );
 }

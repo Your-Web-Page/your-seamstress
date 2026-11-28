@@ -41,6 +41,16 @@ function extendUploadField(field: MutableField): MutableField {
         fields: [
           ...(block.fields ?? []),
           {
+            name: 'dropzoneTitle',
+            type: 'text',
+            label: 'Upload box title',
+            defaultValue: 'Add folder or PDF file',
+            admin: {
+              description: 'Text shown inside the upload box.',
+              width: '50%',
+            },
+          },
+          {
             name: 'maxFiles',
             type: 'number',
             label: 'Maximum files',

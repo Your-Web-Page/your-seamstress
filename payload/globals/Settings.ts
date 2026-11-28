@@ -2,6 +2,7 @@ import type { GlobalConfig } from 'payload';
 import { COMPANY } from '../../data/company';
 import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { urlField } from '../fields/urlField';
 
 export const Settings: GlobalConfig = {
   slug: 'settings',
@@ -12,13 +13,8 @@ export const Settings: GlobalConfig = {
   versions: { drafts: { autosave: true } },
   fields: [
     { name: 'brand', type: 'text', required: true },
-    { name: 'shortMark', type: 'text', required: true },
     { name: 'domain', type: 'text', required: true },
-    { name: 'email', type: 'email', required: true },
-    { name: 'phone', type: 'text', required: true },
-    { name: 'phoneHref', type: 'text', required: true },
-    { name: 'schemaTelephone', type: 'text', required: true },
-    { name: 'priceRange', type: 'text' },
+    { name: 'priceRange', type: 'text', defaultValue: COMPANY.priceRange },
     {
       name: 'location',
       type: 'group',
@@ -32,22 +28,6 @@ export const Settings: GlobalConfig = {
         { name: 'countryCode', type: 'text', required: true },
         { name: 'postalCode', type: 'text' },
         { name: 'summary', type: 'textarea', required: true },
-      ],
-    },
-    {
-      name: 'map',
-      type: 'group',
-      label: 'Map',
-      admin: { description: 'Address shown beside the OpenStreetMap map on the contact page.' },
-      fields: [
-        {
-          name: 'address',
-          type: 'text',
-          admin: {
-            description:
-              'Paste the shop address shown beside the OpenStreetMap map, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
-          },
-        },
       ],
     },
     {
@@ -67,7 +47,7 @@ export const Settings: GlobalConfig = {
       fields: [
         { name: 'label', type: 'text', defaultValue: 'Made by' },
         { name: 'name', type: 'text', defaultValue: 'Your Web Page' },
-        { name: 'url', type: 'text', defaultValue: 'https://yourwebpage.ca' },
+        urlField({ name: 'url', defaultValue: 'https://yourwebpage.ca' }),
       ],
     },
     { name: 'areaServed', type: 'array', fields: [{ name: 'label', type: 'text', required: true }] },
@@ -75,17 +55,17 @@ export const Settings: GlobalConfig = {
       name: 'social',
       type: 'group',
       fields: [
-        { name: 'facebook', type: 'text' },
-        { name: 'instagram', type: 'text' },
-        {
+        urlField({ name: 'facebook', label: 'Facebook URL' }),
+        urlField({ name: 'instagram', label: 'Instagram URL' }),
+        urlField({
           name: 'yelp',
-          type: 'text',
+          label: 'Yelp URL',
           defaultValue: COMPANY.social.yelp,
-          admin: { description: 'Shown as the Yelp icon in the footer and the review band on the home page.' },
-        },
-        { name: 'linkedin', type: 'text' },
-        { name: 'github', type: 'text' },
-        { name: 'x', type: 'text' },
+          description: 'Shown as the Yelp icon in the footer and the review band on the home page.',
+        }),
+        urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
+        urlField({ name: 'github', label: 'GitHub URL' }),
+        urlField({ name: 'x', label: 'X URL' }),
       ],
     },
     {

@@ -37,10 +37,16 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
 - title: required.
 - layout: required array of blocks. Block keys are prefixed with the block slug,
   for example layout[0].blockType = "hero".
-- Available blocks: hero, content, cta, cardGrid, testimonials, form, legal.
+- Available blocks: hero, content, cta, cardGrid, testimonials, map, form.
+- map: optional eyebrow and heading; address (a Lexical field that can call the
+  address macro), latitude, longitude, Google/Apple Maps URLs and their button
+  labels all live on the block. Add it where the map should appear, and delete it
+  to remove the section.
 - hero: title required; eyebrow, highlight, lead optional; primaryLink and
-  secondaryLink are link groups; facts is an array of { text }.
-- content: content is lexical rich text; columns is "one" or "two".
+  secondaryLink are link groups; facts is an array of { text }. Editorial copy
+  fields in page blocks are Lexical rich text.
+- content: content is lexical rich text; columns is "one" or "two". Use this for
+  legal pages too (privacy, terms) instead of a separate legal block.
 - cta: title required; eyebrow, text, primaryLink, secondaryLink optional.
 - cardGrid: source is required and must be one of services, projects, newsletter,
   faqs, testimonials, process, custom. When source is "custom", fill cards with
@@ -48,14 +54,12 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
 - testimonials: eyebrow, heading, limit.
 - form: form is a required relationship to the forms collection - look the id up
   with findDocuments on forms first; do not invent one.
-- legal: sections is required, each { heading (required), paragraphs[],
-  bullets[] }.
 - Pages are versioned with drafts: save with _status "draft" and let a human
   publish. Never set _status to "published" unless explicitly asked to publish.
 
 ## Newsletter (collection: newsletter)
 All of these are required except image and slug:
-- title, excerpt (textarea), category, tags (array of { tag }), publishDate
+- title, excerpt (Lexical rich text), category, tags (array of { tag }), publishDate
   (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
   readTime (number, at least 1), content (lexical rich text).
 - category is a relationship to the newsletter-categories collection: call
@@ -70,13 +74,15 @@ All of these are required except image and slug:
 
 ## Services, projects, FAQs, testimonials
 - services: title, short, metaDescription, intro, overview[], included[],
-  forWho[], steps[{ title, description }] are all required.
+  forWho[], steps[{ title, description }] are all required. short, overview,
+  included, forWho and step copy are Lexical rich text.
 - projects: title, type, tags[{ tag }], role, summary, challenge, approach,
-  outcomes[] are required. type must be Tailoring or Embroidery.
+  outcomes[] are required. role and outcomes are Lexical rich text. type must be
+  Tailoring or Embroidery.
 - faqs: keyId (unique string), groupTitle, question, answer required. groupTitle
   must be one of: General, Tailoring, Embroidery.
-- testimonials: keyId (unique), quote, authorName, source, location required,
-  approved checkbox. source is a required relationship to the
+- testimonials: keyId (unique), quote (Lexical rich text), authorName, source,
+  location required, approved checkbox. source is a required relationship to the
   testimonial-sources collection: look the source id up with findDocuments on
   testimonial-sources first. Never write a testimonial that is not a real,
   client-approved quote, and leave approved false unless you were told the client
@@ -88,15 +94,21 @@ All of these are required except image and slug:
 ## Link groups
 - type is required: "internal" or "external".
 - internal: relationship to pages, services, projects or newsletter - pass the
-  document id. external: url must be a full URL or start with /, mailto: or tel:.
+  document id. external: url must be a full URL or start with /, mailto: or tel.
 - label is optional (falls back to the linked document title); newTab is boolean.
 
-## Globals
-- settings: brand, shortMark, domain, email, phone, phoneHref, schemaTelephone,
-  location (city, province, provinceCode, country, countryCode, summary),
-  legal (entity, tradeNameStatement, copyrightHolder) are required. priceRange,
-  streetNumber, streetAddress, postalCode, social links and areaServed are
-  optional. Location and legal values feed JSON-LD, so keep them exact.
+## Global and macros
+- settings: brand, domain, location (city, province, provinceCode, country,
+  countryCode, summary) and legal (entity, tradeNameStatement, copyrightHolder)
+  are required. priceRange, streetNumber, streetAddress, postalCode, social links
+  and areaServed are optional. Location and legal values feed JSON-LD, so keep
+  them exact. Map address, pin and Google/Apple links live on the page's map block.
+- macros: reusable inline values. Each macro has a title, a unique key, a value,
+  and an optional link { url, newTab }. Phone, email, address and hours are the
+  standard contact macros; change a macro once to update every page that uses it.
+  A macro cannot be deleted while any page, entry or global still references it.
+  Use a macro's link only for a URL starting with https://, http://, mailto:,
+  tel: or /.
 - navigation and footer drive the public chrome on every page; change them only
   when asked, because an edit is site-wide.
 
@@ -140,7 +152,7 @@ export function createMcpPlugin() {
     collections: {
       pages: {
         description:
-          'Website pages: title, slug, SEO, and a layout array of hero/content/cta/cardGrid/testimonials/form/legal blocks. Drafts are versioned.',
+          'Website pages: title, slug, SEO, and a layout array of hero/content/cta/cardGrid/testimonials/form blocks. Drafts are versioned.',
 
       },
       newsletter: {
@@ -157,6 +169,10 @@ export function createMcpPlugin() {
         description:
           'Gallery / our-work entries: type (Tailoring, Embroidery), tags, role, summary, challenge, approach and outcomes.',
 
+      },
+      macros: {
+        description:
+          'Reusable inline values: title, unique key, value and optional link { url, newTab }. Contact details live here; a macro is protected from deletion while content references it.',
       },
       faqs: {
         description:
@@ -198,13 +214,14 @@ export function createMcpPlugin() {
     globals: {
       settings: {
         description:
-          'Site-wide settings: brand, contact details, postal address, price range, legal entity and social profiles. These values feed the Organization JSON-LD.',
+          'Site-wide settings: brand, structured location, price range, legal entity and social profiles. Contact details and the displayed postal address live in Macros; the map address, pin and Google/Apple links live on each page\'s map block. These values feed the Organization JSON-LD.',
       },
       navigation: {
         description: 'Header navigation: items with links, optional dropdown children and dropdown copy.',
       },
       footer: {
-        description: 'Footer tagline and link columns shown on every page.',
+        description:
+          'Footer tagline, link columns and the small bottom links (Accessibility, Sitemap) shown on every page.',
       },
     },
     resources: {

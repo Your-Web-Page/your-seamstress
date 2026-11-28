@@ -93,6 +93,7 @@ export function organizationNode(
       ? { disambiguatingDescription: settings.legal.tradeNameStatement }
       : {}),
     ...(settings?.domain ? { identifier: settings.domain } : {}),
+    ...(settings?.priceRange ? { priceRange: settings.priceRange } : {}),
   };
 }
 

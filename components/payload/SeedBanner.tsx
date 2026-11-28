@@ -12,6 +12,7 @@ interface SeedStatusResponse {
     newsletter: number;
     faqs: number;
     testimonials: number;
+    macros: number;
     pages: number;
     forms: number;
   };
@@ -22,6 +23,7 @@ interface SeedStatusResponse {
     newsletter: number;
     faqs: number;
     testimonials: number;
+    macros: number;
     pages: number;
     forms: number;
   };
@@ -36,6 +38,7 @@ interface SeedPostResponse {
     newsletter: number;
     faqs: number;
     testimonials: number;
+    macros: number;
     pages: number;
     forms: number;
     seededAt: string;
@@ -113,7 +116,7 @@ export const SeedBanner: React.FC = () => {
 
       const r = data.report;
       setFeedback(
-        `Seed complete: ${r.services} services, ${r.projects} projects, ${r.newsletterCategories} thread topics, ${r.newsletter} threads, ${r.faqs} FAQs, ${r.testimonials} testimonials, ${r.pages} pages and ${r.forms} forms created.`
+        `Seed complete: ${r.services} services, ${r.projects} projects, ${r.newsletterCategories} thread topics, ${r.newsletter} threads, ${r.faqs} FAQs, ${r.testimonials} testimonials, ${r.macros} macros, ${r.pages} pages and ${r.forms} forms created.`
       );
       router.refresh();
     } catch {
@@ -132,7 +135,8 @@ export const SeedBanner: React.FC = () => {
       status.counts.faqs >= status.totals.faqs &&
       status.counts.pages >= status.totals.pages &&
       status.counts.forms >= status.totals.forms &&
-      status.counts.testimonials >= status.totals.testimonials
+      status.counts.testimonials >= status.totals.testimonials &&
+      status.counts.macros >= status.totals.macros
   );
 
   return (
@@ -225,6 +229,9 @@ export const SeedBanner: React.FC = () => {
           </span>
           <span>
             <strong>Testimonials:</strong> {status.counts.testimonials} / {status.totals.testimonials}
+          </span>
+          <span>
+            <strong>Macros:</strong> {status.counts.macros} / {status.totals.macros}
           </span>
         </div>
       ) : null}

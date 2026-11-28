@@ -1,11 +1,12 @@
 import type { Payload } from 'payload';
 import { COMPANY } from '@/data/company';
 import { SERVICES } from '@/data/services';
+import { textToLexical } from './lexical';
 
 export const SETTINGS_SEO = {
   title: 'Tailoring and Custom Embroidery | Your Seamstress PEI',
   description:
-    'Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open 9 AM to 8 PM daily, by appointment only.',
+    `Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open ${COMPANY.hours}.`,
 };
 
 export async function seedSettings(payload: Payload): Promise<void> {
@@ -13,13 +14,8 @@ export async function seedSettings(payload: Payload): Promise<void> {
     slug: 'settings',
     data: {
       brand: COMPANY.brand,
-      shortMark: COMPANY.shortMark,
       domain: COMPANY.domain,
       meta: SETTINGS_SEO,
-      email: COMPANY.email,
-      phone: COMPANY.phone,
-      phoneHref: COMPANY.phoneHref,
-      schemaTelephone: COMPANY.schemaTelephone,
       priceRange: COMPANY.priceRange,
       location: {
         streetNumber: COMPANY.location.streetNumber,
@@ -32,7 +28,6 @@ export async function seedSettings(payload: Payload): Promise<void> {
         postalCode: COMPANY.location.postalCode,
         summary: COMPANY.location.summary,
       },
-      map: { address: COMPANY.mapAddress },
       legal: {
         entity: COMPANY.legal.entity,
         tradeNameStatement: COMPANY.legal.tradeNameStatement,
@@ -59,14 +54,14 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
         (slug === 'threads' && candidate.slug === 'newsletters'),
     );
     return doc
-      ? { link: { type: 'internal' as const, internal: { relationTo: 'pages' as const, value: String(doc.id) }, label: label ?? doc.title } }
+      ? { link: { type: 'internal' as const, internal: { relationTo: 'pages' as const, value: String(doc.id) }, label: textToLexical(label ?? doc.title) } }
       : null;
   };
 
   const serviceItem = (slug: string, label?: string) => {
     const doc = serviceDocs.docs.find((candidate: any) => candidate.slug === slug);
     return doc
-      ? { link: { type: 'internal' as const, internal: { relationTo: 'services' as const, value: String(doc.id) }, label: label ?? doc.title } }
+      ? { link: { type: 'internal' as const, internal: { relationTo: 'services' as const, value: String(doc.id) }, label: textToLexical(label ?? doc.title) } }
       : null;
   };
 
@@ -95,7 +90,7 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
         pageItem('about', 'About'),
         pageItem('process', 'Our Process'),
         pageItem('testimonials', 'Testimonials'),
-        pageItem('threads', 'The Thread'),
+        pageItem('threads', 'Threads'),
         pageItem('faq', 'FAQ'),
       ]),
     },
@@ -111,6 +106,10 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
         { label: 'Explore', items: present(['where-we-work', 'about', 'our-work', 'process', 'testimonials', 'threads', 'faq'].map((slug) => pageItem(slug))) },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },
       ],
+      bottomLinks: present([
+        pageItem('accessibility', 'Accessibility'),
+        { link: { type: 'external' as const, url: '/sitemap', label: textToLexical('Sitemap'), newTab: false } },
+      ]),
     },
     overrideAccess: true,
   });

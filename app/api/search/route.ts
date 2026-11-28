@@ -1,6 +1,6 @@
 import config from '@payload-config';
 import { getPayload, type Where } from 'payload';
-import { categoryTitle } from '@/lib/cms/mappers';
+import { toThread } from '@/lib/cms/mappers';
 import { type NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest): Promise<Response> {
@@ -38,11 +38,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         depth: 1, sort: ['-isoDate', '-createdAt'], overrideAccess: false,
       });
       return NextResponse.json({
-        docs: result.docs.map((doc) => ({
-          ...doc,
-          category: categoryTitle(doc.category),
-          tags: (doc.tags || []).map((tag) => tag.tag),
-        })),
+        docs: result.docs.map((doc) => toThread(doc)),
         totalDocs: result.totalDocs,
         source: 'collection',
       });

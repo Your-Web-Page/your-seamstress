@@ -100,7 +100,7 @@ export function buildPageMetadata({
   const ogImage = resolveOgImageUrl(selectedImage) ?? buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH);
   const isArticle = type === 'article';
   const cleanKeywords = keywords?.map((keyword) => keyword.trim()).filter(Boolean);
-  const siteName = brand?.trim() || process.env.NEXT_PUBLIC_SITE_NAME || '';
+  const siteName = brand?.trim() || '';
   const socialTitle = buildSeoTitle(title, siteName);
 
   return {

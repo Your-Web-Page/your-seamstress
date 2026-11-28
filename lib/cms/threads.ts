@@ -1,5 +1,7 @@
 import { unstable_cache } from 'next/cache';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 import { toThread } from './mappers';
 import type { ThreadEntry } from './types';
 
@@ -16,7 +18,8 @@ async function queryThreads(draft = false): Promise<ThreadEntry[]> {
     limit: 100,
     overrideAccess: draft,
   });
-  return result.docs.map(toThread);
+  const macros = await getCmsMacros();
+  return resolveMacrosInValue(result.docs, macros).map(toThread);
 }
 
 const getCachedThreads = unstable_cache(queryThreads, ['cms-threads'], {
@@ -38,7 +41,9 @@ async function queryThreadBySlug(slug: string, draft = false): Promise<ThreadEnt
     limit: 1,
     overrideAccess: draft,
   });
-  return result.docs[0] ? toThread(result.docs[0]) : undefined;
+  if (!result.docs[0]) return undefined;
+  const macros = await getCmsMacros();
+  return toThread(resolveMacrosInValue(result.docs[0], macros));
 }
 
 /** Module-scope wrapper: the slug argument is part of the cache key. */

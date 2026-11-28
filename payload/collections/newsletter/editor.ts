@@ -21,6 +21,7 @@ import {
   UploadFeature,
 } from '@payloadcms/richtext-lexical';
 import { linkField } from '../../fields/link';
+import { MACRO_INLINE_BLOCK } from '../../fields/macroEditor';
 
 export function newsletterEditor() {
   return lexicalEditor({
@@ -60,6 +61,7 @@ export function newsletterEditor() {
         },
       }),
       BlocksFeature({
+        inlineBlocks: [MACRO_INLINE_BLOCK],
         blocks: [
           {
             slug: 'mediaBlock',

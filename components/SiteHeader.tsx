@@ -15,7 +15,6 @@ interface SiteHeaderProps {
   navigation: Parameters<typeof buildNavItems>[0];
   settings: {
     brand?: string | null;
-    shortMark?: string | null;
   };
 }
 
@@ -23,7 +22,7 @@ export function SiteHeader({ settings, navigation }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = buildNavItems(navigation);
-  const brandName = settings.brand?.trim() || settings.shortMark?.trim() || 'Your Seamstress';
+  const brandName = settings.brand?.trim() || 'Your Seamstress';
 
   return (
     <>

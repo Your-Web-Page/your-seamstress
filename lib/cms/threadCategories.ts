@@ -1,5 +1,7 @@
 import { unstable_cache } from 'next/cache';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 import type { ThreadCategoryEntry } from './types';
 
 async function queryThreadCategories(): Promise<ThreadCategoryEntry[]> {
@@ -11,7 +13,8 @@ async function queryThreadCategories(): Promise<ThreadCategoryEntry[]> {
     pagination: false,
     overrideAccess: false,
   });
-  return result.docs.map((value) => {
+  const macros = await getCmsMacros();
+  return resolveMacrosInValue(result.docs, macros).map((value) => {
     const doc = value as unknown as Record<string, unknown>;
     return {
       id: String(doc.id),

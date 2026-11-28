@@ -1,5 +1,7 @@
 import { unstable_cache } from 'next/cache';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 import { toService } from './mappers';
 import type { Service } from './types';
 
@@ -14,7 +16,8 @@ async function queryServices(draft = false): Promise<Service[]> {
     where: draft ? undefined : { _status: { equals: 'published' } },
     overrideAccess: draft,
   });
-  return result.docs.map(toService);
+  const macros = await getCmsMacros();
+  return resolveMacrosInValue(result.docs, macros).map(toService);
 }
 
 const getCachedServices = unstable_cache(queryServices, ['cms-services'], {
@@ -38,7 +41,9 @@ async function queryServiceBySlug(slug: string, draft = false): Promise<Service 
     limit: 1,
     overrideAccess: draft,
   });
-  return result.docs[0] ? toService(result.docs[0]) : undefined;
+  if (!result.docs[0]) return undefined;
+  const macros = await getCmsMacros();
+  return toService(resolveMacrosInValue(result.docs[0], macros));
 }
 
 /** Module-scope wrapper: unstable_cache keys on the slug argument, so creating

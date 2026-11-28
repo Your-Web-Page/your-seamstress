@@ -1,5 +1,4 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { redirectsPlugin } from '@payloadcms/plugin-redirects';
 import { sharpTransformer } from '@payloadcms/transformer-sharp';
 import path from 'path';
@@ -16,7 +15,9 @@ import { createMcpPlugin } from './payload/plugins/mcp';
 import { createMediaStoragePlugin } from './payload/plugins/mediaStorage';
 import { createSearchPlugin } from './payload/plugins/search';
 import { createSeoPlugin } from './payload/plugins/seo';
+import { macroEditor } from './payload/fields/macroEditor';
 import { Faqs } from './payload/collections/Faqs';
+import { Macros } from './payload/collections/Macros';
 import { FormUploads } from './payload/collections/FormUploads';
 import { Media } from './payload/collections/Media';
 import { Newsletter } from './payload/collections/Newsletter';
@@ -92,6 +93,7 @@ export default buildConfig({
     Newsletter,
     NewsletterCategories,
     Subscribers,
+    Macros,
     Faqs,
     TestimonialSources,
     Testimonials,
@@ -104,7 +106,7 @@ export default buildConfig({
     autoRun: [{ cron: '* * * * *', queue: 'default', limit: 10 }],
   },
   globals: [Settings, Navigation, Footer],
-  editor: lexicalEditor(),
+  editor: macroEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: mongooseAdapter({ url: requireEnv('DATABASE_URI') }),

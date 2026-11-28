@@ -35,10 +35,10 @@ export function createSeoPlugin() {
     generateDescription: ({ doc }) =>
       String(
         doc?.metaDescription ||
-          doc?.excerpt ||
-          (doc?.summary ? lexicalToPlainText(doc.summary) : '') ||
-          doc?.description ||
-          doc?.quote ||
+          lexicalToPlainText(doc?.excerpt) ||
+          lexicalToPlainText(doc?.summary) ||
+          lexicalToPlainText(doc?.description) ||
+          lexicalToPlainText(doc?.quote) ||
           '',
       ),
     generateURL: ({ doc, collectionSlug }) => {

@@ -1,5 +1,7 @@
 import { unstable_cache } from 'next/cache';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 
 async function queryPage(slug: string, draft = false): Promise<any | null> {
   const payload = await getPayloadClient();
@@ -13,7 +15,9 @@ async function queryPage(slug: string, draft = false): Promise<any | null> {
     limit: 1,
     overrideAccess: draft,
   });
-  return result.docs[0] || null;
+  const doc = result.docs[0];
+  if (!doc) return null;
+  return resolveMacrosInValue(doc, await getCmsMacros());
 }
 
 /** Module-scope wrapper: the normalized slug argument is part of the cache key. */
@@ -28,21 +32,25 @@ export function getCmsPage(slug: string, draft = false): Promise<any | null> {
   const normalized = slug.replace(/^\/+|\/+$/g, '') || 'home';
   return getCachedPage(normalized);
 }
-async function queryPages(): Promise<any[]> {
+async function queryPages(draft = false): Promise<any[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({
     collection: 'pages',
-    draft: false,
+    draft,
     sort: 'slug',
     limit: 100,
-    where: { _status: { equals: 'published' } },
+    where: draft ? undefined : { _status: { equals: 'published' } },
     pagination: false,
-    overrideAccess: false,
+    overrideAccess: draft,
   });
-  return result.docs;
+  return resolveMacrosInValue(result.docs, await getCmsMacros());
 }
 
-export const getCmsPages = unstable_cache(queryPages, ['cms-pages'], {
+const getCachedPages = unstable_cache(queryPages, ['cms-pages'], {
   tags: ['collection-pages'],
   revalidate: false,
 });
+
+export function getCmsPages(draft = false): Promise<any[]> {
+  return draft ? queryPages(true) : getCachedPages();
+}

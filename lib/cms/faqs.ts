@@ -1,6 +1,8 @@
 import { unstable_cache } from 'next/cache';
 import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 import type { FaqGroup, FaqItem } from './types';
 
 async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
@@ -14,9 +16,10 @@ async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
     overrideAccess: draft,
   });
   const groups = new Map<string, FaqItem[]>();
+  const macros = await getCmsMacros();
 
   for (const value of result.docs) {
-    const doc = value as unknown as Record<string, unknown>;
+    const doc = resolveMacrosInValue(value, macros) as unknown as Record<string, unknown>;
     const title = String(doc.groupTitle);
     const item: FaqItem = {
       id: String(doc.keyId || doc.id),

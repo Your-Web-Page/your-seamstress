@@ -1,8 +1,31 @@
 import type { Metadata } from 'next';
 import { getCmsPage, getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsThreadBySlug, getCmsThreads, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
+import { lexicalToPlainText } from '@/lib/lexical/text';
 import { buildPageMetadata } from '@/lib/seo';
 import { CmsPageLayout } from './CmsPageLayout';
 import { DetailPage } from './DetailPage';
+
+/** The sitemap was a fixed route before it became a CMS page. Keep a matching
+ * fallback so a database seeded before that change still serves /sitemap; a
+ * published CMS page always takes precedence. */
+const SITEMAP_FALLBACK_PAGE = {
+  slug: 'sitemap',
+  title: 'Sitemap',
+  meta: {
+    title: 'Sitemap | Your Seamstress',
+    description:
+      'A visual sitemap of Your Seamstress: every page, service, gallery piece and Threads note in one place.',
+  },
+  layout: [
+    {
+      blockType: 'hero',
+      eyebrow: 'Sitemap',
+      title: 'Every page, in one place.',
+      lead: 'A visual index of the shop website: pages, services, gallery pieces and notes from the workroom.',
+    },
+    { blockType: 'sitemap', showXmlLink: true },
+  ],
+};
 
 /** Public pages are prerendered and stay cached until a CMS edit or a new
  * deployment invalidates them. Draft previews live under /preview instead. */
@@ -26,10 +49,15 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
       { slug: [] },
     ];
 
+    const pageSlugs = new Set<string>();
     for (const page of pages) {
       const s = String((page as { slug?: unknown }).slug ?? '');
-      if (s && s !== 'home' && s !== 'threads' && s !== 'newsletters') params.push({ slug: s.split('/') });
+      if (s && s !== 'home' && s !== 'newsletters') {
+        pageSlugs.add(s);
+        params.push({ slug: s.split('/') });
+      }
     }
+    if (!pageSlugs.has('sitemap')) params.push({ slug: ['sitemap'] });
 
     for (const service of services) {
       params.push({ slug: ['services', service.slug] });
@@ -52,7 +80,9 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;
-  const [page, settings] = await Promise.all([getCmsPage(slug.join('/')), getCmsSettings()]);
+  const cmsPage = await getCmsPage(slug.join('/'));
+  const page = cmsPage ?? (slug.length === 1 && slug[0] === 'sitemap' ? SITEMAP_FALLBACK_PAGE : null);
+  const settings = await getCmsSettings();
   const settingsMeta = settings?.meta;
   const fallbackImage = settingsMeta?.image;
   if (!page && slug.length === 2) {
@@ -104,20 +134,33 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const hero = Array.isArray(page.layout)
     ? page.layout.find((block: { blockType?: string }) => block.blockType === 'hero')
     : undefined;
+  const path = slug.length ? `/${slug.join('/')}` : '/';
+  const isThreads = path === '/threads';
   return buildPageMetadata({
     title: meta?.title || settingsMeta?.title || page.title,
     brand: settings?.brand,
-    description: meta?.description || settingsMeta?.description || hero?.lead || '',
-    path: slug.length ? `/${slug.join('/')}` : '/',
+    description: meta?.description || settingsMeta?.description || lexicalToPlainText(hero?.lead),
+    path,
     image: meta?.image,
     fallbackImage,
-    keywords: [page.title, 'Charlottetown', 'Prince Edward Island', 'Canada'],
+    keywords: isThreads
+      ? [
+          'alteration advice',
+          'fitting tips',
+          'embroidery care',
+          'bridal alterations',
+          'tailoring Charlottetown',
+          'Your Seamstress',
+        ]
+      : [page.title, 'Charlottetown', 'Prince Edward Island', 'Canada'],
+    rss: isThreads,
   });
 }
 
 export default async function CatchAllPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
-  const page = await getCmsPage(slug.join('/'));
+  const cmsPage = await getCmsPage(slug.join('/'));
+  const page = cmsPage ?? (slug.length === 1 && slug[0] === 'sitemap' ? SITEMAP_FALLBACK_PAGE : null);
   if (!page) return <DetailPage slug={slug} draft={false} />;
   return <CmsPageLayout page={page} isHome={slug.length === 0} draft={false} />;
 }

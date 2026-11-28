@@ -99,17 +99,18 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_524512AC".
+ * via the `definition` "LexicalNodes_AC767709".
  */
-export type LexicalNodes_524512AC =
+export type LexicalNodes_AC767709 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_524512AC>
+  | SerializedParagraphNode<LexicalNodes_AC767709>
+  | SerializedInlineBlockNode<MacroInlineBlock>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_524512AC>
+  | SerializedQuoteNode<LexicalNodes_AC767709>
   | SerializedRelationshipNode<
       | 'pages'
       | 'services'
@@ -117,6 +118,7 @@ export type LexicalNodes_524512AC =
       | 'newsletter'
       | 'newsletter-categories'
       | 'subscribers'
+      | 'macros'
       | 'faqs'
       | 'testimonial-sources'
       | 'testimonials'
@@ -128,30 +130,31 @@ export type LexicalNodes_524512AC =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_524512AC, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_524512AC, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_524512AC>
-  | SerializedListItemNode<LexicalNodes_524512AC>
-  | SerializedHeadingNode<LexicalNodes_524512AC>;
+  | SerializedAutoLinkNode<LexicalNodes_AC767709, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_AC767709, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_AC767709>
+  | SerializedListItemNode<LexicalNodes_AC767709>
+  | SerializedHeadingNode<LexicalNodes_AC767709>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_2BB88722".
+ * via the `definition` "LexicalNodes_1335E361".
  */
-export type LexicalNodes_2BB88722 =
+export type LexicalNodes_1335E361 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_2BB88722>
+  | SerializedParagraphNode<LexicalNodes_1335E361>
   | SerializedBlockNode<ThreadMediaBlock | ThreadLinkBlock>
+  | SerializedInlineBlockNode<MacroInlineBlock>
   | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media', LexicalUploadFields_EDEBC1E9>
-  | SerializedAutoLinkNode<LexicalNodes_2BB88722, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_2BB88722, LexicalLinkFields>
+  | SerializedAutoLinkNode<LexicalNodes_1335E361, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_1335E361, LexicalLinkFields>
   | SerializedHorizontalRuleNode
-  | SerializedQuoteNode<LexicalNodes_2BB88722>
-  | SerializedListNode<LexicalNodes_2BB88722>
-  | SerializedListItemNode<LexicalNodes_2BB88722>
-  | SerializedHeadingNode<LexicalNodes_2BB88722, 'h2' | 'h3' | 'h4'>;
+  | SerializedQuoteNode<LexicalNodes_1335E361>
+  | SerializedListNode<LexicalNodes_1335E361>
+  | SerializedListItemNode<LexicalNodes_1335E361>
+  | SerializedHeadingNode<LexicalNodes_1335E361, 'h2' | 'h3' | 'h4'>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -177,6 +180,7 @@ export interface Config {
     newsletter: Newsletter;
     'newsletter-categories': NewsletterCategory;
     subscribers: Subscriber;
+    macros: Macro;
     faqs: Faq;
     'testimonial-sources': TestimonialSource;
     testimonials: Testimonial;
@@ -202,6 +206,7 @@ export interface Config {
     newsletter: NewsletterSelect<false> | NewsletterSelect<true>;
     'newsletter-categories': NewsletterCategoriesSelect<false> | NewsletterCategoriesSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
+    macros: MacrosSelect<false> | MacrosSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     'testimonial-sources': TestimonialSourcesSelect<false> | TestimonialSourcesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -286,10 +291,12 @@ export interface Page {
     | ContentBlock
     | CtaBlock
     | CardGridBlock
+    | ThreadsBlock
+    | SitemapBlock
+    | MapBlock
     | TestimonialsBlock
     | FormBlock
     | AccessibilityBlock
-    | LegalBlock
   )[];
   meta?: {
     title?: string | null;
@@ -316,68 +323,82 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
-  eyebrow?: string | null;
-  title: string;
-  highlight?: string | null;
-  lead?: string | null;
-  primaryLink: {
-    /**
-     * Leave blank to use the linked document title.
-     */
-    label?: string | null;
-    type: 'internal' | 'external';
-    internal?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'services';
-          value: string | Service;
-        } | null)
-      | ({
-          relationTo: 'projects';
-          value: string | Project;
-        } | null)
-      | ({
-          relationTo: 'newsletter';
-          value: string | Newsletter;
-        } | null);
-    url?: string | null;
-    newTab?: boolean | null;
-  };
-  secondaryLink: {
-    /**
-     * Leave blank to use the linked document title.
-     */
-    label?: string | null;
-    type: 'internal' | 'external';
-    internal?:
-      | ({
-          relationTo: 'pages';
-          value: string | Page;
-        } | null)
-      | ({
-          relationTo: 'services';
-          value: string | Service;
-        } | null)
-      | ({
-          relationTo: 'projects';
-          value: string | Project;
-        } | null)
-      | ({
-          relationTo: 'newsletter';
-          value: string | Newsletter;
-        } | null);
-    url?: string | null;
-    newTab?: boolean | null;
-  };
+  title: LexicalRichText<LexicalNodes_AC767709>;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  highlight?: LexicalRichText<LexicalNodes_AC767709> | null;
+  lead?: LexicalRichText<LexicalNodes_AC767709> | null;
   facts?:
     | {
-        text: string;
+        text: LexicalRichText<LexicalNodes_AC767709>;
         id?: string | null;
       }[]
     | null;
+  primaryLink?: {
+    /**
+     * Leave unchecked to hide the link fields and the button on the page.
+     */
+    enabled?: boolean | null;
+    /**
+     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
+     */
+    label?: LexicalRichText<LexicalNodes_AC767709> | null;
+    type?: ('internal' | 'external') | null;
+    internal?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'newsletter';
+          value: string | Newsletter;
+        } | null);
+    /**
+     * Enter a full URL, a site path, a mailto: address or a tel: number.
+     */
+    url?: string | null;
+    newTab?: boolean | null;
+  };
+  secondaryLink?: {
+    /**
+     * Leave unchecked to hide the link fields and the button on the page.
+     */
+    enabled?: boolean | null;
+    /**
+     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
+     */
+    label?: LexicalRichText<LexicalNodes_AC767709> | null;
+    type?: ('internal' | 'external') | null;
+    internal?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'newsletter';
+          value: string | Newsletter;
+        } | null);
+    /**
+     * Enter a full URL, a site path, a mailto: address or a tel: number.
+     */
+    url?: string | null;
+    newTab?: boolean | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -395,31 +416,34 @@ export interface Service {
    * Optional image shown on service cards and its detail page.
    */
   image?: (string | null) | Media;
-  short: string;
+  /**
+   * One or two lines used on service cards.
+   */
+  short: LexicalRichText<LexicalNodes_AC767709>;
   metaDescription: string;
   /**
-   * Short introduction shown under the service title. Email addresses and phone numbers become links automatically.
+   * Email addresses and phone numbers also become links automatically.
    */
-  intro: LexicalRichText<LexicalNodes_524512AC>;
+  intro: LexicalRichText<LexicalNodes_AC767709>;
   /**
-   * Long-form detail for this service. Supports links, lists, headings and images from the media library.
+   * Supports links, lists, headings and images from the media library.
    */
-  content?: LexicalRichText<LexicalNodes_524512AC> | null;
+  content?: LexicalRichText<LexicalNodes_AC767709> | null;
   overview: {
-    text: string;
+    text: LexicalRichText<LexicalNodes_AC767709>;
     id?: string | null;
   }[];
   included: {
-    text: string;
+    text: LexicalRichText<LexicalNodes_AC767709>;
     id?: string | null;
   }[];
   forWho: {
-    text: string;
+    text: LexicalRichText<LexicalNodes_AC767709>;
     id?: string | null;
   }[];
   steps: {
-    title: string;
-    description: string;
+    title: LexicalRichText<LexicalNodes_AC767709>;
+    description: LexicalRichText<LexicalNodes_AC767709>;
     id?: string | null;
   }[];
   meta?: {
@@ -638,12 +662,12 @@ export interface Project {
     tag: string;
     id?: string | null;
   }[];
-  role: string;
-  summary: LexicalRichText<LexicalNodes_524512AC>;
-  challenge: LexicalRichText<LexicalNodes_524512AC>;
-  approach: LexicalRichText<LexicalNodes_524512AC>;
+  role: LexicalRichText<LexicalNodes_AC767709>;
+  summary: LexicalRichText<LexicalNodes_AC767709>;
+  challenge: LexicalRichText<LexicalNodes_AC767709>;
+  approach: LexicalRichText<LexicalNodes_AC767709>;
   outcomes: {
-    text: string;
+    text: LexicalRichText<LexicalNodes_AC767709>;
     id?: string | null;
   }[];
   meta?: {
@@ -686,7 +710,7 @@ export interface Newsletter {
    * Optional image shown on Threads cards and its detail page.
    */
   image?: (string | null) | Media;
-  excerpt: string;
+  excerpt: LexicalRichText<LexicalNodes_AC767709>;
   /**
    * Add or rename topics in the Thread Topics collection.
    */
@@ -698,7 +722,7 @@ export interface Newsletter {
   publishDate: string;
   isoDate: string;
   readTime: number;
-  content: LexicalRichText<LexicalNodes_2BB88722>;
+  content: LexicalRichText<LexicalNodes_1335E361>;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -746,9 +770,9 @@ export interface NewsletterCategory {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
-  eyebrow?: string | null;
-  heading?: string | null;
-  content?: LexicalRichText<LexicalNodes_524512AC> | null;
+  content?: LexicalRichText<LexicalNodes_AC767709> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -759,15 +783,19 @@ export interface ContentBlock {
  * via the `definition` "CtaBlock".
  */
 export interface CtaBlock {
-  eyebrow?: string | null;
-  title: string;
-  text?: string | null;
-  primaryLink: {
+  title: LexicalRichText<LexicalNodes_AC767709>;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  text?: LexicalRichText<LexicalNodes_AC767709> | null;
+  primaryLink?: {
     /**
-     * Leave blank to use the linked document title.
+     * Leave unchecked to hide the link fields and the button on the page.
      */
-    label?: string | null;
-    type: 'internal' | 'external';
+    enabled?: boolean | null;
+    /**
+     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
+     */
+    label?: LexicalRichText<LexicalNodes_AC767709> | null;
+    type?: ('internal' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -785,15 +813,22 @@ export interface CtaBlock {
           relationTo: 'newsletter';
           value: string | Newsletter;
         } | null);
+    /**
+     * Enter a full URL, a site path, a mailto: address or a tel: number.
+     */
     url?: string | null;
     newTab?: boolean | null;
   };
-  secondaryLink: {
+  secondaryLink?: {
     /**
-     * Leave blank to use the linked document title.
+     * Leave unchecked to hide the link fields and the button on the page.
      */
-    label?: string | null;
-    type: 'internal' | 'external';
+    enabled?: boolean | null;
+    /**
+     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
+     */
+    label?: LexicalRichText<LexicalNodes_AC767709> | null;
+    type?: ('internal' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -811,6 +846,9 @@ export interface CtaBlock {
           relationTo: 'newsletter';
           value: string | Newsletter;
         } | null);
+    /**
+     * Enter a full URL, a site path, a mailto: address or a tel: number.
+     */
     url?: string | null;
     newTab?: boolean | null;
   };
@@ -823,18 +861,25 @@ export interface CtaBlock {
  * via the `definition` "CardGridBlock".
  */
 export interface CardGridBlock {
-  eyebrow?: string | null;
-  heading?: string | null;
   source: 'services' | 'projects' | 'newsletter' | 'faqs' | 'testimonials' | 'process' | 'custom';
   limit?: number | null;
-  notice?: string | null;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  notice?: LexicalRichText<LexicalNodes_AC767709> | null;
   cards?:
     | {
-        eyebrow?: string | null;
-        title: string;
-        description?: string | null;
-        link: {
-          type: 'internal' | 'external';
+        title: LexicalRichText<LexicalNodes_AC767709>;
+        eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+        description?: LexicalRichText<LexicalNodes_AC767709> | null;
+        /**
+         * Optional whole-card link. A Macro link in the card title or description is shown instead.
+         */
+        link?: {
+          /**
+           * Leave unchecked to hide the link fields and the button on the page.
+           */
+          enabled?: boolean | null;
+          type?: ('internal' | 'external') | null;
           internal?:
             | ({
                 relationTo: 'pages';
@@ -852,6 +897,9 @@ export interface CardGridBlock {
                 relationTo: 'newsletter';
                 value: string | Newsletter;
               } | null);
+          /**
+           * Enter a full URL, a site path, a mailto: address or a tel: number.
+           */
           url?: string | null;
           newTab?: boolean | null;
         };
@@ -865,12 +913,62 @@ export interface CardGridBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ThreadsBlock".
+ */
+export interface ThreadsBlock {
+  showSubscribe?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'threads';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SitemapBlock".
+ */
+export interface SitemapBlock {
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  notice?: LexicalRichText<LexicalNodes_AC767709> | null;
+  showXmlLink?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sitemap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MapBlock".
+ */
+export interface MapBlock {
+  /**
+   * The address shown beside the map. Insert the address macro so it stays in sync with the rest of the site.
+   */
+  address?: LexicalRichText<LexicalNodes_AC767709> | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /**
+   * Full Google Maps link for the button beside the map. Leave blank to hide it.
+   */
+  googleMapsUrl?: string | null;
+  googleMapsLabel?: string | null;
+  /**
+   * Full Apple Maps link for the button beside the map. Leave blank to hide it.
+   */
+  appleMapsUrl?: string | null;
+  appleMapsLabel?: string | null;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'map';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TestimonialsBlock".
  */
 export interface TestimonialsBlock {
-  eyebrow?: string | null;
-  heading?: string | null;
   limit?: number | null;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'testimonials';
@@ -881,9 +979,9 @@ export interface TestimonialsBlock {
  */
 export interface FormBlock {
   form: string | Form;
-  eyebrow?: string | null;
-  heading?: string | null;
-  description?: LexicalRichText<LexicalNodes_524512AC> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_AC767709> | null;
+  heading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  description?: LexicalRichText<LexicalNodes_AC767709> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -898,7 +996,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_524512AC>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_AC767709>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -919,7 +1017,7 @@ export interface Form {
         emailFrom?: string | null;
         subject: string;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_524512AC> | null;
+        message?: LexicalRichText<LexicalNodes_AC767709> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -980,7 +1078,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_524512AC> | null;
+  message?: LexicalRichText<LexicalNodes_AC767709> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1068,6 +1166,10 @@ export interface Upload {
   required?: boolean | null;
   multiple?: boolean | null;
   /**
+   * Text shown inside the upload box.
+   */
+  dropzoneTitle?: string | null;
+  /**
    * Maximum number of files allowed for this field.
    */
   maxFiles?: number | null;
@@ -1094,59 +1196,34 @@ export interface Date {
  * via the `definition` "AccessibilityBlock".
  */
 export interface AccessibilityBlock {
-  commitmentLabel?: string | null;
-  commitmentHeading?: string | null;
-  commitment?: LexicalRichText<LexicalNodes_524512AC> | null;
-  featuresLabel?: string | null;
-  featuresHeading?: string | null;
+  commitmentLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
+  commitmentHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  commitment?: LexicalRichText<LexicalNodes_AC767709> | null;
+  featuresLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
+  featuresHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
   features?:
     | {
-        text: string;
+        text: LexicalRichText<LexicalNodes_AC767709>;
         id?: string | null;
       }[]
     | null;
-  limitationsLabel?: string | null;
-  limitationsHeading?: string | null;
+  limitationsLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
+  limitationsHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
   limitations?:
     | {
-        text: string;
+        text: LexicalRichText<LexicalNodes_AC767709>;
         id?: string | null;
       }[]
     | null;
-  feedbackLabel?: string | null;
-  feedbackHeading?: string | null;
-  feedback?: string | null;
-  reviewedLabel?: string | null;
+  feedbackLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
+  feedbackHeading?: LexicalRichText<LexicalNodes_AC767709> | null;
+  feedback?: LexicalRichText<LexicalNodes_AC767709> | null;
+  reviewedLabel?: LexicalRichText<LexicalNodes_AC767709> | null;
   reviewedDate?: string | null;
-  reviewedNote?: string | null;
+  reviewedNote?: LexicalRichText<LexicalNodes_AC767709> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'accessibility';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LegalBlock".
- */
-export interface LegalBlock {
-  sections: {
-    heading: string;
-    paragraphs?:
-      | {
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    bullets?:
-      | {
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    id?: string | null;
-  }[];
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'legal';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1169,6 +1246,50 @@ export interface Subscriber {
   createdAt: string;
 }
 /**
+ * Reusable values for the website. A macro cannot be deleted while content still uses it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "macros".
+ */
+export interface Macro {
+  id: string;
+  /**
+   * Human name shown in this collection, for example “Phone”.
+   */
+  title: string;
+  /**
+   * Stable identifier for this macro. Keep it stable after content starts using it.
+   */
+  key: string;
+  /**
+   * The text inserted by the macro block, for example the phone number or the shop address.
+   */
+  value: string;
+  /**
+   * Leave the URL empty for plain text. With a URL, rich-text uses the value as a link label.
+   */
+  link?: {
+    /**
+     * Examples: mailto:info@example.com or tel:+19025551234.
+     */
+    url?: string | null;
+    /**
+     * Open the link in a new tab when the macro is used as a link.
+     */
+    newTab?: boolean | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs".
  */
@@ -1179,9 +1300,9 @@ export interface Faq {
   groupTitle: 'General' | 'Tailoring' | 'Embroidery';
   question: string;
   /**
-   * Email addresses and phone numbers become mailto: and tel: links automatically on the website.
+   * Email addresses and phone numbers also become links automatically.
    */
-  answer: LexicalRichText<LexicalNodes_524512AC>;
+  answer: LexicalRichText<LexicalNodes_AC767709>;
   featuredOnHome?: boolean | null;
   createdBy?: {
     relationTo: 'users';
@@ -1228,7 +1349,7 @@ export interface TestimonialSource {
 export interface Testimonial {
   id: string;
   keyId: string;
-  quote: string;
+  quote: LexicalRichText<LexicalNodes_AC767709>;
   authorName: string;
   /**
    * Where the review was published. Add the source under Testimonial Sources first.
@@ -1576,6 +1697,10 @@ export interface PayloadLockedDocument {
         value: string | Subscriber;
       } | null)
     | ({
+        relationTo: 'macros';
+        value: string | Macro;
+      } | null)
+    | ({
         relationTo: 'faqs';
         value: string | Faq;
       } | null)
@@ -1693,10 +1818,12 @@ export interface PagesSelect<T extends boolean = true> {
         content?: T | ContentBlockSelect<T>;
         cta?: T | CtaBlockSelect<T>;
         cardGrid?: T | CardGridBlockSelect<T>;
+        threads?: T | ThreadsBlockSelect<T>;
+        sitemap?: T | SitemapBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
         testimonials?: T | TestimonialsBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
         accessibility?: T | AccessibilityBlockSelect<T>;
-        legal?: T | LegalBlockSelect<T>;
       };
   meta?:
     | T
@@ -1716,13 +1843,20 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "HeroBlock_select".
  */
 export interface HeroBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
   title?: T;
+  eyebrow?: T;
   highlight?: T;
   lead?: T;
+  facts?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   primaryLink?:
     | T
     | {
+        enabled?: T;
         label?: T;
         type?: T;
         internal?: T;
@@ -1732,17 +1866,12 @@ export interface HeroBlockSelect<T extends boolean = true> {
   secondaryLink?:
     | T
     | {
+        enabled?: T;
         label?: T;
         type?: T;
         internal?: T;
         url?: T;
         newTab?: T;
-      };
-  facts?:
-    | T
-    | {
-        text?: T;
-        id?: T;
       };
   id?: T;
   blockName?: T;
@@ -1752,9 +1881,9 @@ export interface HeroBlockSelect<T extends boolean = true> {
  * via the `definition` "ContentBlock_select".
  */
 export interface ContentBlockSelect<T extends boolean = true> {
+  content?: T;
   eyebrow?: T;
   heading?: T;
-  content?: T;
   columns?: T;
   id?: T;
   blockName?: T;
@@ -1764,12 +1893,13 @@ export interface ContentBlockSelect<T extends boolean = true> {
  * via the `definition` "CtaBlock_select".
  */
 export interface CtaBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
   title?: T;
+  eyebrow?: T;
   text?: T;
   primaryLink?:
     | T
     | {
+        enabled?: T;
         label?: T;
         type?: T;
         internal?: T;
@@ -1779,6 +1909,7 @@ export interface CtaBlockSelect<T extends boolean = true> {
   secondaryLink?:
     | T
     | {
+        enabled?: T;
         label?: T;
         type?: T;
         internal?: T;
@@ -1793,20 +1924,21 @@ export interface CtaBlockSelect<T extends boolean = true> {
  * via the `definition` "CardGridBlock_select".
  */
 export interface CardGridBlockSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
   source?: T;
   limit?: T;
+  eyebrow?: T;
+  heading?: T;
   notice?: T;
   cards?:
     | T
     | {
-        eyebrow?: T;
         title?: T;
+        eyebrow?: T;
         description?: T;
         link?:
           | T
           | {
+              enabled?: T;
               type?: T;
               internal?: T;
               url?: T;
@@ -1820,12 +1952,50 @@ export interface CardGridBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ThreadsBlock_select".
+ */
+export interface ThreadsBlockSelect<T extends boolean = true> {
+  showSubscribe?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SitemapBlock_select".
+ */
+export interface SitemapBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  notice?: T;
+  showXmlLink?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MapBlock_select".
+ */
+export interface MapBlockSelect<T extends boolean = true> {
+  address?: T;
+  latitude?: T;
+  longitude?: T;
+  googleMapsUrl?: T;
+  googleMapsLabel?: T;
+  appleMapsUrl?: T;
+  appleMapsLabel?: T;
+  eyebrow?: T;
+  heading?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TestimonialsBlock_select".
  */
 export interface TestimonialsBlockSelect<T extends boolean = true> {
+  limit?: T;
   eyebrow?: T;
   heading?: T;
-  limit?: T;
   id?: T;
   blockName?: T;
 }
@@ -1871,32 +2041,6 @@ export interface AccessibilityBlockSelect<T extends boolean = true> {
   reviewedLabel?: T;
   reviewedDate?: T;
   reviewedNote?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LegalBlock_select".
- */
-export interface LegalBlockSelect<T extends boolean = true> {
-  sections?:
-    | T
-    | {
-        heading?: T;
-        paragraphs?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-        bullets?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-        id?: T;
-      };
   id?: T;
   blockName?: T;
 }
@@ -2046,6 +2190,25 @@ export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
   status?: T;
   unsubscribeToken?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "macros_select".
+ */
+export interface MacrosSelect<T extends boolean = true> {
+  title?: T;
+  key?: T;
+  value?: T;
+  link?:
+    | T
+    | {
+        url?: T;
+        newTab?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -2460,6 +2623,7 @@ export interface FormsSelect<T extends boolean = true> {
               maxFileSize?: T;
               required?: T;
               multiple?: T;
+              dropzoneTitle?: T;
               maxFiles?: T;
               id?: T;
               blockName?: T;
@@ -2633,12 +2797,7 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
 export interface Setting {
   id: string;
   brand: string;
-  shortMark: string;
   domain: string;
-  email: string;
-  phone: string;
-  phoneHref: string;
-  schemaTelephone: string;
   priceRange?: string | null;
   location: {
     streetNumber?: string | null;
@@ -2650,15 +2809,6 @@ export interface Setting {
     countryCode: string;
     postalCode?: string | null;
     summary: string;
-  };
-  /**
-   * Address shown beside the OpenStreetMap map on the contact page.
-   */
-  map?: {
-    /**
-     * Paste the shop address shown beside the OpenStreetMap map, e.g. 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.
-     */
-    address?: string | null;
   };
   legal: {
     entity: string;
@@ -2720,9 +2870,9 @@ export interface Navigation {
     | {
         link: {
           /**
-           * Leave blank to use the linked document title.
+           * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
            */
-          label?: string | null;
+          label?: LexicalRichText<LexicalNodes_AC767709> | null;
           type: 'internal' | 'external';
           internal?:
             | ({
@@ -2741,6 +2891,9 @@ export interface Navigation {
                 relationTo: 'newsletter';
                 value: string | Newsletter;
               } | null);
+          /**
+           * Enter a full URL, a site path, a mailto: address or a tel: number.
+           */
           url?: string | null;
           newTab?: boolean | null;
         };
@@ -2751,9 +2904,9 @@ export interface Navigation {
           | {
               link: {
                 /**
-                 * Leave blank to use the linked document title.
+                 * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
                  */
-                label?: string | null;
+                label?: LexicalRichText<LexicalNodes_AC767709> | null;
                 type: 'internal' | 'external';
                 internal?:
                   | ({
@@ -2772,6 +2925,9 @@ export interface Navigation {
                       relationTo: 'newsletter';
                       value: string | Newsletter;
                     } | null);
+                /**
+                 * Enter a full URL, a site path, a mailto: address or a tel: number.
+                 */
                 url?: string | null;
                 newTab?: boolean | null;
               };
@@ -2813,9 +2969,9 @@ export interface Footer {
           | {
               link: {
                 /**
-                 * Leave blank to use the linked document title.
+                 * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
                  */
-                label?: string | null;
+                label?: LexicalRichText<LexicalNodes_AC767709> | null;
                 type: 'internal' | 'external';
                 internal?:
                   | ({
@@ -2834,12 +2990,52 @@ export interface Footer {
                       relationTo: 'newsletter';
                       value: string | Newsletter;
                     } | null);
+                /**
+                 * Enter a full URL, a site path, a mailto: address or a tel: number.
+                 */
                 url?: string | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
             }[]
           | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Small links shown below the footer columns, for example Accessibility and Sitemap.
+   */
+  bottomLinks?:
+    | {
+        link: {
+          /**
+           * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
+           */
+          label?: LexicalRichText<LexicalNodes_AC767709> | null;
+          type: 'internal' | 'external';
+          internal?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'services';
+                value: string | Service;
+              } | null)
+            | ({
+                relationTo: 'projects';
+                value: string | Project;
+              } | null)
+            | ({
+                relationTo: 'newsletter';
+                value: string | Newsletter;
+              } | null);
+          /**
+           * Enter a full URL, a site path, a mailto: address or a tel: number.
+           */
+          url?: string | null;
+          newTab?: boolean | null;
+        };
         id?: string | null;
       }[]
     | null;
@@ -2879,12 +3075,7 @@ export interface PayloadJobsStat {
  */
 export interface SettingsSelect<T extends boolean = true> {
   brand?: T;
-  shortMark?: T;
   domain?: T;
-  email?: T;
-  phone?: T;
-  phoneHref?: T;
-  schemaTelephone?: T;
   priceRange?: T;
   location?:
     | T
@@ -2898,11 +3089,6 @@ export interface SettingsSelect<T extends boolean = true> {
         countryCode?: T;
         postalCode?: T;
         summary?: T;
-      };
-  map?:
-    | T
-    | {
-        address?: T;
       };
   legal?:
     | T
@@ -3017,6 +3203,20 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  bottomLinks?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              internal?: T;
+              url?: T;
+              newTab?: T;
+            };
+        id?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   _status?: T;
@@ -3068,6 +3268,7 @@ export interface CollectionQueryWidget {
       | 'newsletter'
       | 'newsletter-categories'
       | 'subscribers'
+      | 'macros'
       | 'faqs'
       | 'testimonial-sources'
       | 'testimonials'
@@ -3107,6 +3308,7 @@ export interface ActivityWidget {
           | 'newsletter'
           | 'newsletter-categories'
           | 'subscribers'
+          | 'macros'
           | 'faqs'
           | 'testimonial-sources'
           | 'testimonials'
@@ -3154,6 +3356,18 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MacroInlineBlock".
+ */
+export interface MacroInlineBlock {
+  id: string;
+  blockType: 'macro';
+  /**
+   * Choose the macro whose current value should appear here.
+   */
+  macro: string | Macro;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ThreadMediaBlock".
  */
 export interface ThreadMediaBlock {
@@ -3173,9 +3387,9 @@ export interface ThreadLinkBlock {
   blockType: 'linkBlock';
   link: {
     /**
-     * Leave blank to use the linked document title.
+     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
      */
-    label?: string | null;
+    label?: LexicalRichText<LexicalNodes_AC767709> | null;
     type: 'internal' | 'external';
     internal?:
       | ({
@@ -3194,6 +3408,9 @@ export interface ThreadLinkBlock {
           relationTo: 'newsletter';
           value: string | Newsletter;
         } | null);
+    /**
+     * Enter a full URL, a site path, a mailto: address or a tel: number.
+     */
     url?: string | null;
     newTab?: boolean | null;
   };
@@ -3266,6 +3483,20 @@ export interface SerializedParagraphNode<TChildren> extends SerializedLexicalEle
   textFormat: number;
   textStyle: string;
 }
+
+export type SerializedBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
+  type: 'block';
+  format: LexicalElementFormat;
+  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
+  version: number;
+  fields: { id: string; blockName?: string | null } & Omit<TFields, 'id' | 'blockName'>;
+} : never;
+export type SerializedInlineBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
+  type: 'inlineBlock';
+  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
+  version: number;
+  fields: { id: string } & Omit<TFields, 'id'>;
+} : never;
 
 export interface SerializedHorizontalRuleNode {
   type: 'horizontalrule';
@@ -3357,20 +3588,6 @@ export interface LexicalRichText<TNode> {
     version: number;
   };
 }
-
-export type SerializedBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
-  type: 'block';
-  format: LexicalElementFormat;
-  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
-  version: number;
-  fields: { id: string; blockName?: string | null } & Omit<TFields, 'id' | 'blockName'>;
-} : never;
-export type SerializedInlineBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
-  type: 'inlineBlock';
-  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
-  version: number;
-  fields: { id: string } & Omit<TFields, 'id'>;
-} : never;
 
 
 declare module 'payload' {

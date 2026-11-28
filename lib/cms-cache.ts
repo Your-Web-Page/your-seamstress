@@ -3,7 +3,8 @@ import { request as httpRequest } from 'node:http';
 import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
 
 let cacheRefresh: Promise<void> | null = null;
-let cacheRefreshBlockedUntil = 0;
+let cacheRefreshTimer: ReturnType<typeof setTimeout> | null = null;
+let cacheRefreshResolve: (() => void) | null = null;
 
 const EXPECTED_OUTSIDE_REQUEST = [
   "can't be called during render",
@@ -16,23 +17,11 @@ const EXPECTED_OUTSIDE_REQUEST = [
  * one, so ask the running server to perform the same cache bust over HTTP.
  * The endpoint authenticates with the existing server-only Payload secret.
  */
-function requestCacheRefresh(): Promise<void> {
-  if (cacheRefresh) return cacheRefresh;
-  if (Date.now() < cacheRefreshBlockedUntil) return Promise.resolve();
-
-  const secret = process.env.PAYLOAD_SECRET;
-  if (!secret) {
-    console.warn('[cms-cache] PAYLOAD_SECRET is missing; scheduled changes cannot bust the cache');
-    return Promise.resolve();
-  }
-
-  // One publish triggers several hook revalidations. Coalesce the burst into
-  // one server request instead of firing a request for every failed tag/path.
-  cacheRefreshBlockedUntil = Date.now() + 5_000;
-
+function sendCacheRefresh(secret: string): Promise<void> {
   const port = process.env.PORT?.trim();
   const base = `http://127.0.0.1:${port && port !== '0' ? port : 3001}`;
-  cacheRefresh = new Promise<void>((resolve, reject) => {
+
+  return new Promise<void>((resolve, reject) => {
     const request = httpRequest(
       `${base}/api/revalidate-all`,
       {
@@ -54,13 +43,37 @@ function requestCacheRefresh(): Promise<void> {
     request.setTimeout(10_000, () => request.destroy(new Error('timed out')));
     request.on('error', reject);
     request.end();
-  })
-    .catch((error) => {
-      console.error('[cms-cache] remote cache refresh failed:', error);
-    })
-    .finally(() => {
-      cacheRefresh = null;
-    });
+  });
+}
+
+function requestCacheRefresh(): Promise<void> {
+  if (cacheRefresh) return cacheRefresh;
+
+  const secret = process.env.PAYLOAD_SECRET;
+  if (!secret) {
+    console.warn('[cms-cache] PAYLOAD_SECRET is missing; scheduled changes cannot bust the cache');
+    return Promise.resolve();
+  }
+
+  // A publish can fire several revalidation hooks at once. Debounce the burst
+  // into one server request, but never skip a later edit: the previous fixed
+  // cooldown could swallow a second save made seconds after the first.
+  cacheRefresh = new Promise<void>((resolve) => {
+    cacheRefreshResolve = resolve;
+  });
+
+  cacheRefreshTimer = setTimeout(() => {
+    cacheRefreshTimer = null;
+    void sendCacheRefresh(secret)
+      .catch((error) => {
+        console.error('[cms-cache] remote cache refresh failed:', error);
+      })
+      .finally(() => {
+        cacheRefresh = null;
+        cacheRefreshResolve?.();
+        cacheRefreshResolve = null;
+      });
+  }, 250);
 
   return cacheRefresh;
 }
@@ -87,6 +100,7 @@ function safelyRevalidate(run: () => void): void {
 
 /** Content endpoints assembled from several CMS collections or settings. */
 export const CMS_METADATA_REVALIDATE_PATHS = [
+  '/sitemap',
   '/sitemap.xml',
   '/feed.xml',
   '/news-sitemap.xml',
@@ -294,6 +308,35 @@ export function cmsMediaCacheHooks(): NonNullable<CollectionConfig['hooks']> {
       },
     ],
   };
+}
+
+/**
+ * Macro values are resolved into cached pages, FAQs, services, projects,
+ * newsletters and the chrome. A macro edit invalidates every one of those
+ * cached readers plus the metadata routes that quote contact details.
+ */
+export function revalidateCmsMacros(): void {
+  for (const tag of [
+    'collection-macros',
+    'collection-pages',
+    'collection-services',
+    'collection-projects',
+    'collection-newsletter',
+    'collection-faqs',
+    'collection-testimonials',
+    'global-settings',
+    'global-navigation',
+    'global-footer',
+  ]) {
+    safelyRevalidate(() => revalidateTag(tag, { expire: 0 }));
+  }
+
+  safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
+  safelyRevalidate(() => revalidatePath('/', 'layout'));
+
+  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
+    safelyRevalidate(() => revalidatePath(path));
+  }
 }
 
 export function cmsGlobalCacheHooks(

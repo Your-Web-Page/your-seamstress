@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { coerceLexical } from '../../lib/lexical/text';
+import { macroRichText } from '../fields/macroEditor';
 
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
@@ -20,7 +22,10 @@ export const Testimonials: CollectionConfig = {
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),
   },
-  hooks: cmsCollectionCacheHooks('testimonials'),
+  hooks: {
+    ...cmsCollectionCacheHooks('testimonials'),
+    afterRead: [({ doc }) => ({ ...doc, quote: coerceLexical(doc.quote) as typeof doc.quote })],
+  },
   fields: [
     {
       name: 'keyId',
@@ -29,11 +34,7 @@ export const Testimonials: CollectionConfig = {
       unique: true,
       index: true,
     },
-    {
-      name: 'quote',
-      type: 'textarea',
-      required: true,
-    },
+    macroRichText({ name: 'quote', required: true }),
     {
       name: 'authorName',
       type: 'text',

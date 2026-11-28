@@ -6,9 +6,10 @@ import { toSlug } from '@/payload/fields/slug';
 import { PROJECTS } from '@/data/projects';
 import { SERVICES } from '@/data/services';
 import { TESTIMONIALS, TESTIMONIAL_SOURCES } from '@/data/testimonials';
+import type { MacroMap } from '@/lib/macros';
 import { sectionsToLexical, textToLexical } from './lexical';
 
-export async function seedServices(payload: Payload): Promise<number> {
+export async function seedServices(payload: Payload, macros?: MacroMap): Promise<number> {
   for (const [index, service] of SERVICES.entries()) {
     await payload.create({
       collection: 'services',
@@ -16,17 +17,17 @@ export async function seedServices(payload: Payload): Promise<number> {
         slug: service.slug,
         sortOrder: index + 1,
         title: service.title,
-        short: service.short,
+        short: textToLexical(service.short, macros),
         metaDescription: service.metaDescription,
         meta: { title: service.metaTitle, description: service.metaDescription },
-        intro: textToLexical(service.intro) as unknown as ServiceDoc['intro'],
-        content: sectionsToLexical(service.content ?? []) as unknown as NonNullable<ServiceDoc['content']>,
-        overview: service.overview.map((text) => ({ text })),
-        included: service.included.map((text) => ({ text })),
-        forWho: service.forWho.map((text) => ({ text })),
+        intro: textToLexical(service.intro, macros) as unknown as ServiceDoc['intro'],
+        content: sectionsToLexical(service.content ?? [], macros) as unknown as NonNullable<ServiceDoc['content']>,
+        overview: service.overview.map((text) => ({ text: textToLexical(text, macros) })),
+        included: service.included.map((text) => ({ text: textToLexical(text, macros) })),
+        forWho: service.forWho.map((text) => ({ text: textToLexical(text, macros) })),
         steps: service.steps.map((step) => ({
-          title: step.title,
-          description: step.description,
+          title: textToLexical(step.title, macros),
+          description: textToLexical(step.description, macros),
         })),
         _status: 'published' as const,
       },
@@ -37,7 +38,7 @@ export async function seedServices(payload: Payload): Promise<number> {
   return SERVICES.length;
 }
 
-export async function seedProjects(payload: Payload): Promise<number> {
+export async function seedProjects(payload: Payload, macros?: MacroMap): Promise<number> {
   for (const [index, project] of PROJECTS.entries()) {
     await payload.create({
       collection: 'projects',
@@ -48,11 +49,11 @@ export async function seedProjects(payload: Payload): Promise<number> {
         meta: { title: project.metaTitle, description: project.metaDescription },
         type: project.type,
         tags: project.tags.map((tag) => ({ tag })),
-        role: project.role,
-        summary: textToLexical(project.summary) as unknown as ProjectDoc['summary'],
-        challenge: textToLexical(project.challenge) as unknown as ProjectDoc['challenge'],
-        approach: textToLexical(project.approach) as unknown as ProjectDoc['approach'],
-        outcomes: project.outcomes.map((text) => ({ text })),
+        role: textToLexical(project.role, macros),
+        summary: textToLexical(project.summary, macros) as unknown as ProjectDoc['summary'],
+        challenge: textToLexical(project.challenge, macros) as unknown as ProjectDoc['challenge'],
+        approach: textToLexical(project.approach, macros) as unknown as ProjectDoc['approach'],
+        outcomes: project.outcomes.map((text) => ({ text: textToLexical(text, macros) })),
         _status: 'published' as const,
       },
       overrideAccess: true,
@@ -102,6 +103,7 @@ export async function seedThreads(
   payload: Payload,
   authorId: string,
   categoryIds: Map<string, string>,
+  macros?: MacroMap,
 ): Promise<number> {
   for (const thread of THREADS) {
     const category = categoryIds.get(thread.category);
@@ -113,13 +115,13 @@ export async function seedThreads(
         author: authorId,
         title: thread.title,
         meta: { title: thread.metaTitle, description: thread.metaDescription },
-        excerpt: thread.excerpt,
+        excerpt: textToLexical(thread.excerpt, macros),
         category,
         tags: thread.tags.map((tag) => ({ tag })),
         publishDate: thread.publishDate,
         isoDate: thread.isoDate,
         readTime: thread.readTime,
-        content: sectionsToLexical(thread.sections),
+        content: sectionsToLexical(thread.sections, macros),
         _status: 'published' as const,
       },
       overrideAccess: true,
@@ -129,7 +131,7 @@ export async function seedThreads(
   return THREADS.length;
 }
 
-export async function seedFaqs(payload: Payload): Promise<number> {
+export async function seedFaqs(payload: Payload, macros?: MacroMap): Promise<number> {
   let sortOrder = 1;
 
   for (const group of FAQ_GROUPS) {
@@ -141,7 +143,7 @@ export async function seedFaqs(payload: Payload): Promise<number> {
           sortOrder: sortOrder++,
           groupTitle: group.title as 'General' | 'Tailoring' | 'Embroidery',
           question: item.question,
-          answer: textToLexical(item.answer) as unknown as FaqDoc['answer'],
+          answer: textToLexical(item.answer, macros) as unknown as FaqDoc['answer'],
           featuredOnHome: Boolean(item.featuredOnHome),
           _status: 'published' as const,
         },
@@ -181,6 +183,7 @@ export async function seedTestimonialSources(payload: Payload): Promise<Map<stri
 export async function seedTestimonials(
   payload: Payload,
   sourceIds: Map<string, string>,
+  macros?: MacroMap,
 ): Promise<number> {
   for (const testimonial of TESTIMONIALS) {
     const source = sourceIds.get(testimonial.source);
@@ -189,7 +192,7 @@ export async function seedTestimonials(
       collection: 'testimonials',
       data: {
         keyId: testimonial.id,
-        quote: testimonial.quote,
+        quote: textToLexical(testimonial.quote, macros),
         authorName: testimonial.authorName,
         source,
         location: testimonial.location,

@@ -1,3 +1,5 @@
+import type { SeedText } from '@/lib/seed/types';
+
 export interface ProcessStage {
   number: string;
   title: string;
@@ -27,8 +29,8 @@ export interface RegionTier {
 
 export interface LegalSection {
   heading: string;
-  paragraphs?: string[];
-  bullets?: string[];
+  paragraphs?: SeedText[];
+  bullets?: SeedText[];
 }
 
 export const HOME_PROCESS_STEPS = [
@@ -243,7 +245,15 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '8. Privacy contact',
     paragraphs: [
-      'For privacy questions or requests, email info@yourseamstress.ca, call 902-315-3691, or write to 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
+      [
+        'For privacy questions or requests, email ',
+        { macro: 'email' },
+        ', call ',
+        { macro: 'phone' },
+        ', or write to ',
+        { macro: 'address' },
+        '.',
+      ],
     ],
   },
   {
@@ -264,7 +274,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '2. Appointments',
     bullets: [
-      'All services are by appointment only, 9 AM to 8 PM daily.',
+      ['All services run ', { macro: 'hours' }, '.'],
       'Book at least 24 hours ahead where possible. For weddings, proms and other fixed dates, one to two weeks is recommended.',
       'Please give at least 24 hours notice to cancel or reschedule. Late cancellations may incur a fee.',
       'Late arrivals may need to be rescheduled so other appointments are not delayed.',
@@ -321,7 +331,15 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '9. Contact',
     paragraphs: [
-      'Questions about these terms can be sent to info@yourseamstress.ca, by phone at 902-315-3691, or by mail to 44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5.',
+      [
+        'Questions about these terms can be sent to ',
+        { macro: 'email' },
+        ', by phone at ',
+        { macro: 'phone' },
+        ', or by mail to ',
+        { macro: 'address' },
+        '.',
+      ],
     ],
   },
 ];

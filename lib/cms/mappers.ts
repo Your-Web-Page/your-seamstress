@@ -6,7 +6,7 @@ function textRows(rows: unknown): string[] {
   return rows
     .map((row) =>
       typeof row === 'object' && row !== null && 'text' in row
-        ? String((row as { text: unknown }).text)
+        ? lexicalToPlainText((row as { text: unknown }).text)
         : '',
     )
     .filter(Boolean);
@@ -70,7 +70,7 @@ export function toService(value: unknown): Service {
     slug: String(doc.slug),
     title: String(doc.title),
     image: mediaAsset(doc.image),
-    short: String(doc.short),
+    short: lexicalToPlainText(doc.short),
     metaDescription: String(doc.metaDescription),
     intro: lexicalToPlainText(doc.intro),
     introContent: lexicalValue(doc.intro),
@@ -81,8 +81,8 @@ export function toService(value: unknown): Service {
       ? doc.steps.map((row) => {
           const step = row as { title?: unknown; description?: unknown };
           return {
-            title: String(step.title ?? ''),
-            description: String(step.description ?? ''),
+            title: lexicalToPlainText(step.title),
+            description: lexicalToPlainText(step.description),
           };
         })
       : [],
@@ -100,7 +100,7 @@ export function toProject(value: unknown): Project {
     type: String(doc.type) as ProjectType,
     tags: tagRows(doc.tags),
     image: mediaAsset(doc.image),
-    role: String(doc.role),
+    role: lexicalToPlainText(doc.role),
     summary: lexicalToPlainText(doc.summary),
     summaryContent: lexicalValue(doc.summary),
     challenge: lexicalToPlainText(doc.challenge),
@@ -137,7 +137,7 @@ export function toThread(value: unknown): ThreadEntry {
     title: String(doc.title),
     ...(authorName ? { author: { name: authorName } } : {}),
     image: mediaAsset(doc.image),
-    excerpt: String(doc.excerpt),
+    excerpt: lexicalToPlainText(doc.excerpt),
     category: categoryTitle(doc.category),
     tags: tagRows(doc.tags),
     publishDate: String(doc.publishDate),

@@ -51,7 +51,7 @@ export function createSearchPlugin() {
           ? await resolveCategory(originalDoc?.category, payload, req)
           : categoryTitle(originalDoc?.category),
       excerpt:
-        originalDoc?.excerpt ||
+        lexicalToPlainText(originalDoc?.excerpt) ||
         originalDoc?.metaDescription ||
         lexicalToPlainText(originalDoc?.summary),
       slug: originalDoc?.slug,

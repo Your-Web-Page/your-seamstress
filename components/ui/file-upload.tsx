@@ -25,6 +25,7 @@ type FileUploadProps = {
   multiple?: boolean;
   onFilesChange: (files: File[]) => void;
   required?: boolean;
+  title?: string;
 };
 
 function formatBytes(bytes: number): string {
@@ -69,6 +70,7 @@ export function FileUpload({
   multiple = false,
   onFilesChange,
   required = false,
+  title,
 }: FileUploadProps) {
   const generatedId = React.useId();
   const inputId = id || generatedId;
@@ -150,7 +152,7 @@ export function FileUpload({
           <UploadCloud aria-hidden="true" />
         </span>
         <span className="upload-dropzone-copy">
-          <span className="upload-dropzone-title">Add photos or a PDF</span>
+          <span className="upload-dropzone-title">{title || 'Add folder or PDF file'}</span>
           <span className="upload-dropzone-hint">
             Drag and drop, or click to browse. Up to {limit} {limit === 1 ? 'file' : 'files'}
             {maxFileSize ? `, ${formatBytes(maxFileSize)} each` : ''}.

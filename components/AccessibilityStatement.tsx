@@ -4,25 +4,34 @@ import { LexicalContent } from '@/components/LexicalContent';
 import { TextLink } from '@/components/TextLink';
 import { Card } from '@/components/ui/card';
 import { COMPANY } from '@/data/company';
+import { telHref } from '@/lib/autolink';
+import { lexicalToPlainText } from '@/lib/lexical/text';
 
-type TextRow = { id?: string; text?: string };
+type TextRow = { id?: string; text?: unknown };
+const plain = (value: unknown): string => lexicalToPlainText(value);
+
+export type AccessibilityContact = {
+  email?: string | null;
+  phone?: string | null;
+  phoneHref?: string | null;
+};
 
 export type AccessibilityStatementBlock = {
-  commitmentLabel?: string;
-  commitmentHeading?: string;
+  commitmentLabel?: unknown;
+  commitmentHeading?: unknown;
   commitment?: unknown;
-  featuresLabel?: string;
-  featuresHeading?: string;
+  featuresLabel?: unknown;
+  featuresHeading?: unknown;
   features?: TextRow[];
-  limitationsLabel?: string;
-  limitationsHeading?: string;
+  limitationsLabel?: unknown;
+  limitationsHeading?: unknown;
   limitations?: TextRow[];
-  feedbackLabel?: string;
-  feedbackHeading?: string;
-  feedback?: string;
-  reviewedLabel?: string;
+  feedbackLabel?: unknown;
+  feedbackHeading?: unknown;
+  feedback?: unknown;
+  reviewedLabel?: unknown;
   reviewedDate?: string;
-  reviewedNote?: string;
+  reviewedNote?: unknown;
 };
 
 const pageWrap = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';
@@ -35,9 +44,18 @@ const label =
   'font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong';
 const contactLink = 'inline-flex w-fit items-center gap-2 break-all';
 
-export function AccessibilityStatement({ block }: { block: AccessibilityStatementBlock }) {
-  const features = (block.features ?? []).filter((item) => item.text);
-  const limitations = (block.limitations ?? []).filter((item) => item.text);
+export function AccessibilityStatement({
+  block,
+  contact,
+}: {
+  block: AccessibilityStatementBlock;
+  contact?: AccessibilityContact;
+}) {
+  const features = (block.features ?? []).filter((item) => plain(item.text));
+  const limitations = (block.limitations ?? []).filter((item) => plain(item.text));
+  const email = contact?.email?.trim() || COMPANY.email;
+  const phone = contact?.phone?.trim() || COMPANY.phone;
+  const phoneHref = contact?.phoneHref?.trim() || telHref(phone);
 
   return (
     <section className={pageSection}>
@@ -45,8 +63,8 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
         <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
           <div className="grid gap-5">
             <Card className="p-6 md:p-8">
-              {block.commitmentLabel ? <span className={label}>{block.commitmentLabel}</span> : null}
-              {block.commitmentHeading ? <h2 className={cardTitle}>{block.commitmentHeading}</h2> : null}
+              {block.commitmentLabel ? <span className={label}>{plain(block.commitmentLabel)}</span> : null}
+              {block.commitmentHeading ? <h2 className={cardTitle}>{plain(block.commitmentHeading)}</h2> : null}
               {block.commitment ? (
                 <LexicalContent
                   className="mt-4 text-base leading-[1.75] text-muted-foreground [&_p+p]:mt-4"
@@ -57,18 +75,18 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
 
             {features.length ? (
               <Card className="p-6 md:p-8">
-                {block.featuresLabel ? <span className={label}>{block.featuresLabel}</span> : null}
-                {block.featuresHeading ? <h2 className={cardTitle}>{block.featuresHeading}</h2> : null}
+                {block.featuresLabel ? <span className={label}>{plain(block.featuresLabel)}</span> : null}
+                {block.featuresHeading ? <h2 className={cardTitle}>{plain(block.featuresHeading)}</h2> : null}
                 <ul className="mt-5 grid list-none gap-3 p-0 sm:grid-cols-2">
                   {features.map((feature) => (
-                    <li className="flex gap-3 text-copy leading-relaxed" key={feature.id || feature.text}>
+                    <li className="flex gap-3 text-copy leading-relaxed" key={feature.id || plain(feature.text)}>
                       <Check
                         aria-hidden="true"
                         className="mt-0.5 size-4 shrink-0 text-primary-strong"
                         strokeWidth={2.5}
                       />
                       <span>
-                        <AutoLinkText text={feature.text ?? ''} />
+                        <AutoLinkText text={plain(feature.text)} />
                       </span>
                     </li>
                   ))}
@@ -78,15 +96,15 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
 
             {limitations.length ? (
               <Card className="p-6 md:p-8">
-                {block.limitationsLabel ? <span className={label}>{block.limitationsLabel}</span> : null}
-                {block.limitationsHeading ? <h2 className={cardTitle}>{block.limitationsHeading}</h2> : null}
+                {block.limitationsLabel ? <span className={label}>{plain(block.limitationsLabel)}</span> : null}
+                {block.limitationsHeading ? <h2 className={cardTitle}>{plain(block.limitationsHeading)}</h2> : null}
                 <ul className="mt-5 grid list-none gap-3 p-0">
                   {limitations.map((limitation) => (
                     <li
                       className="relative pl-6 text-copy leading-relaxed text-muted-foreground before:absolute before:left-0 before:top-[0.68em] before:size-[7px] before:bg-primary before:content-['']"
-                      key={limitation.id || limitation.text}
+                      key={limitation.id || plain(limitation.text)}
                     >
-                      <AutoLinkText text={limitation.text ?? ''} />
+                      <AutoLinkText text={plain(limitation.text)} />
                     </li>
                   ))}
                 </ul>
@@ -96,28 +114,28 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
 
           <aside className="grid content-start gap-5">
             <Card className="p-6 md:p-8">
-              {block.feedbackLabel ? <span className={label}>{block.feedbackLabel}</span> : null}
-              {block.feedbackHeading ? <h2 className={cardTitle}>{block.feedbackHeading}</h2> : null}
+              {block.feedbackLabel ? <span className={label}>{plain(block.feedbackLabel)}</span> : null}
+              {block.feedbackHeading ? <h2 className={cardTitle}>{plain(block.feedbackHeading)}</h2> : null}
               {block.feedback ? (
                 <p className={bodyCopy}>
-                  <AutoLinkText text={block.feedback} />
+                  <AutoLinkText text={plain(block.feedback)} />
                 </p>
               ) : null}
               <div className="mt-5 grid gap-3">
-                <TextLink className={contactLink} href={`mailto:${COMPANY.email}`}>
+                <TextLink className={contactLink} href={`mailto:${email}`}>
                   <Mail aria-hidden="true" className="size-4 shrink-0" />
-                  {COMPANY.email}
+                  {email}
                 </TextLink>
-                <TextLink className={contactLink} href={COMPANY.phoneHref}>
+                <TextLink className={contactLink} href={phoneHref}>
                   <Phone aria-hidden="true" className="size-4 shrink-0" />
-                  {COMPANY.phone}
+                  {phone}
                 </TextLink>
               </div>
             </Card>
 
             {block.reviewedLabel || block.reviewedDate || block.reviewedNote ? (
               <Card className="p-6 md:p-8">
-                {block.reviewedLabel ? <span className={label}>{block.reviewedLabel}</span> : null}
+                {block.reviewedLabel ? <span className={label}>{plain(block.reviewedLabel)}</span> : null}
                 {block.reviewedDate ? (
                   <p className="mt-3 font-heading text-[clamp(1.6rem,2.4vw,2rem)] font-medium leading-tight">
                     {block.reviewedDate}
@@ -125,7 +143,7 @@ export function AccessibilityStatement({ block }: { block: AccessibilityStatemen
                 ) : null}
                 {block.reviewedNote ? (
                   <p className={bodyCopy}>
-                    <AutoLinkText text={block.reviewedNote} />
+                    <AutoLinkText text={plain(block.reviewedNote)} />
                   </p>
                 ) : null}
               </Card>

@@ -31,15 +31,13 @@ export function getSocialLinks(social?: Partial<{ [K in keyof SocialLinks]: stri
 
 export const COMPANY = {
   brand: 'Your Seamstress',
-  shortMark: 'YOUR SEAMSTRESS',
   tagline: 'Tailoring and embroidery in Charlottetown.',
   domain: 'yourseamstress.ca',
   url: 'https://yourseamstress.ca',
   email: 'info@yourseamstress.ca',
   phone: '902-315-3691',
   phoneHref: 'tel:+19023153691',
-  schemaTelephone: '+1-902-315-3691',
-  priceRange: '',
+  priceRange: '$$',
   credit: {
     label: 'Made by',
     name: 'Your Web Page',

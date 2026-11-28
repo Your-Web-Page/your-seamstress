@@ -1,9 +1,10 @@
 ﻿import type { CollectionConfig } from 'payload';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
-import { coerceLexical } from '../../lib/lexical/text';
+import { coerceLexical, coerceRichTextFields } from '../../lib/lexical/text';
+import { TEXT_ROW_FIELDS } from '../../lib/lexical/fields';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
+import { macroEditor, macroRichText } from '../fields/macroEditor';
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -30,6 +31,8 @@ export const Projects: CollectionConfig = {
         summary: coerceLexical(doc.summary) as typeof doc.summary,
         challenge: coerceLexical(doc.challenge) as typeof doc.challenge,
         approach: coerceLexical(doc.approach) as typeof doc.approach,
+        role: coerceLexical(doc.role) as typeof doc.role,
+        outcomes: coerceRichTextFields(doc.outcomes, TEXT_ROW_FIELDS),
       }),
     ],
   },
@@ -74,40 +77,30 @@ export const Projects: CollectionConfig = {
         },
       ],
     },
-    {
-      name: 'role',
-      type: 'text',
-      required: true,
-    },
+    macroRichText({ name: 'role', required: true }),
     {
       name: 'summary',
       type: 'richText',
-      editor: lexicalEditor(),
+      editor: macroEditor(),
       required: true,
     },
     {
       name: 'challenge',
       type: 'richText',
-      editor: lexicalEditor(),
+      editor: macroEditor(),
       required: true,
     },
     {
       name: 'approach',
       type: 'richText',
-      editor: lexicalEditor(),
+      editor: macroEditor(),
       required: true,
     },
     {
       name: 'outcomes',
       type: 'array',
       required: true,
-      fields: [
-        {
-          name: 'text',
-          type: 'text',
-          required: true,
-        },
-      ],
+      fields: [macroRichText({ name: 'text', required: true })],
     },
   ],
   versions: { drafts: { autosave: true } },

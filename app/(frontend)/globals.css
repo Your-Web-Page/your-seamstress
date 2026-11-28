@@ -381,10 +381,20 @@ main > section:last-of-type {
   filter: grayscale(0.35) sepia(0.72) saturate(2.4) hue-rotate(292deg) brightness(1.03) contrast(0.94);
 }
 
+.dark .contact-map-canvas {
+  /* Screen-blending the near-black basemap over the section band lands it on
+     the page's dark surface, so the map matches instead of reading as a hole. */
+  background-color: var(--band-deep);
+}
+
 .dark .contact-map-canvas .maplibregl-canvas {
   /* OpenFreeMap's dark style supplies the dark basemap; this only gives it a
      subtle rose cast and dims it to sit inside the theme. */
   filter: grayscale(0.12) sepia(0.25) saturate(1.3) hue-rotate(292deg) brightness(0.9) contrast(1.02);
+  /* The dark basemap is nearly black, so it reads as a hole against the
+     burgundy card. Screen-blending it with the card lifts the basemap to the
+     card tone while keeping roads, water and labels legible. */
+  mix-blend-mode: screen;
 }
 
 .contact-map-marker {
@@ -701,6 +711,7 @@ a.group:hover > [data-slot="card"] {
 [data-slot="breadcrumb-link"] {
   overflow-wrap: anywhere;
   border-bottom: 1px solid var(--foreground);
+  border-radius: var(--radius);
   color: var(--foreground);
   text-decoration: none;
 }

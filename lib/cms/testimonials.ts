@@ -1,5 +1,8 @@
 import { unstable_cache } from 'next/cache';
+import { lexicalToPlainText } from '@/lib/lexical/text';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 import type { Testimonial, TestimonialSource } from './types';
 
 const LEGACY_SOURCE_ORDER: Record<string, number> = {
@@ -58,11 +61,12 @@ async function queryApprovedTestimonials(draft = false): Promise<Testimonial[]> 
     depth: 1,
     overrideAccess: draft,
   });
-  return result.docs.map((value) => {
+  const macros = await getCmsMacros();
+  return resolveMacrosInValue(result.docs, macros).map((value) => {
     const doc = value as unknown as Record<string, unknown>;
     return {
       id: String(doc.keyId || doc.id),
-      quote: String(doc.quote),
+      quote: lexicalToPlainText(doc.quote),
       authorName: String(doc.authorName),
       source: testimonialSource(doc.source, doc.roleAndCompany),
       location: String(doc.location),

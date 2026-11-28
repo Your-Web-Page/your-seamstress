@@ -10,6 +10,7 @@ import {
   emailLabel,
 } from '@/lib/email/layout';
 import { cleanEmailHtml, cleanEmailText } from '@/lib/email/text';
+import { lexicalToPlainText } from '@/lib/lexical/text';
 import { escapeHtml, safeUrl } from './html';
 import { renderNewsletterContent } from './content';
 
@@ -68,7 +69,7 @@ export class NewsletterEmail {
       base,
       brand: escapeHtml(settings.brand),
       contentHtml,
-      excerpt: escapeHtml(cleanEmailText(newsletter.excerpt)),
+      excerpt: escapeHtml(cleanEmailText(lexicalToPlainText(newsletter.excerpt))),
       hero,
       location: escapeHtml(cleanEmailText(settings.location?.summary || '')),
       publishDate: escapeHtml(cleanEmailText(newsletter.publishDate)),

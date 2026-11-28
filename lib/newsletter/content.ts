@@ -4,6 +4,8 @@ import {
 } from '@payloadcms/richtext-lexical/html-async';
 import type { Payload } from 'payload';
 import type { Newsletter } from '@/payload-types';
+import { queryMacroMap } from '@/lib/cms/macros';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { legacyLink, resolveLink, type CmsLink } from '@/lib/links';
 import { EMAIL_THEME } from '@/lib/email/layout';
 import { escapeHtml, safeUrl } from './html';
@@ -21,8 +23,10 @@ export async function renderNewsletterContent({
   newsletter,
   payload,
 }: RenderContentArgs): Promise<string> {
+  const macros = await queryMacroMap(payload);
+
   return convertLexicalToHTMLAsync({
-    data: newsletter.content,
+    data: resolveMacrosInValue(newsletter.content, macros),
     populate: async ({ collectionSlug, id }) => {
       if (
         collectionSlug !== 'media' &&

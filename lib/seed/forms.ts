@@ -13,7 +13,7 @@ const contactFieldRow = (label: string, value: string) =>
   `<tr><td style="width:132px;padding:14px 18px 14px 0;border-bottom:1px solid ${EMAIL_THEME.rule};font-family:${EMAIL_THEME.mono};font-size:10px;font-weight:700;letter-spacing:0.12em;line-height:1.5;text-transform:uppercase;color:${EMAIL_THEME.primaryStrong};vertical-align:top;">${label}</td><td style="padding:14px 0;border-bottom:1px solid ${EMAIL_THEME.rule};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.6;color:${EMAIL_THEME.ink};">${value}</td></tr>`;
 
 const fieldTable = (rows: string) =>
-  `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">${rows}</table>`;
+  `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid ${EMAIL_THEME.rule};border-radius:18px;overflow:hidden;">${rows}</table>`;
 
 const footer = (note: string) =>
   emailFooter({
@@ -39,7 +39,7 @@ export const contactAdminHtml = emailDocument({
           ${contactFieldRow('Service', '{{type}}')}
         `)}
         <h2 style="margin:34px 0 12px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:26px;font-weight:400;line-height:1.25;">Message</h2>
-        <div style="border-left:3px solid ${EMAIL_THEME.primary};padding:2px 0 2px 18px;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;white-space:pre-wrap;">{{message}}</div>
+        <div style="background:#fff;border:1px solid ${EMAIL_THEME.rule};border-left:4px solid ${EMAIL_THEME.primary};border-radius:18px;padding:16px 18px;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;white-space:pre-wrap;">{{message}}</div>
         ${emailButton('mailto:{{email}}', 'Reply to {{name}}')}
       </td></tr>
       ${footer(`Sent from the contact form at <a href="${COMPANY.url}" style="color:${EMAIL_THEME.primaryStrong};text-decoration:underline;">${COMPANY.domain}</a>.`)}`,
@@ -60,7 +60,7 @@ export const contactCustomerHtml = emailDocument({
           ${contactFieldRow('Service', '{{type}}')}
           {{#if phone}}${contactFieldRow('Phone', '<a href="tel:{{phone}}" style="color:' + EMAIL_THEME.primaryStrong + ';">{{phone}}</a>')}{{/if}}
         `)}
-        <div style="margin-top:20px;border-left:3px solid ${EMAIL_THEME.primary};padding:2px 0 2px 18px;white-space:pre-wrap;">{{message}}</div>
+        <div style="margin-top:20px;background:#fff;border:1px solid ${EMAIL_THEME.rule};border-left:4px solid ${EMAIL_THEME.primary};border-radius:18px;padding:16px 18px;white-space:pre-wrap;">{{message}}</div>
         <p style="margin:26px 0 0;">You can also call us on <a href="${COMPANY.phoneHref}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.phone}</a> or email <a href="mailto:${COMPANY.email}" style="color:${EMAIL_THEME.primaryStrong};">${COMPANY.email}</a>.</p>
         <p style="margin:24px 0 0;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:20px;line-height:1.5;">With care,<br />${COMPANY.brand}</p>
       </td></tr>
@@ -81,12 +81,13 @@ const FORM_DEFINITIONS = [
       { name: 'message', label: 'Message', blockType: 'textarea', required: true, width: 100 },
       {
         name: 'references',
-        label: 'Reference photos (optional)',
+        label: 'Reference photos, folders or PDF files (optional)',
         blockType: 'upload',
         uploadCollection: 'form-uploads',
         mimeTypes: [{ mimeType: 'image/*' }, { mimeType: 'application/pdf' }],
         maxFileSize: 10 * 1024 * 1024,
         maxFiles: 3,
+        dropzoneTitle: 'Add folder or PDF file',
         multiple: true,
         required: false,
         width: 100,

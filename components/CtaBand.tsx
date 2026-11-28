@@ -23,7 +23,12 @@ export async function CtaBand({
 }: CtaBandProps) {
   const settings = await getCmsSettings();
   const email = normalizeEmailAddress(settings.email);
-  const primary = resolveLink(primaryLink) ?? { href: '/contact', label: 'Book an appointment', newTab: false };
+  // Keep the default button for old CTA blocks that never had a link group,
+  // but respect a link group the editor explicitly disabled.
+  const primary =
+    primaryLink == null
+      ? { href: '/contact', label: 'Book an appointment', newTab: false }
+      : resolveLink(primaryLink);
   const secondary = resolveLink(secondaryLink);
 
   return (
@@ -40,16 +45,18 @@ export async function CtaBand({
             </Reveal>
             <Reveal className="relative flex min-w-0 flex-col items-start gap-3 lg:items-end">
               <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link
-                    href={primary.href}
-                    target={primary.newTab ? '_blank' : undefined}
-                    rel={primary.newTab ? 'noopener noreferrer' : undefined}
-                  >
-                    <span>{primary.label}</span>
-                    <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" />
-                  </Link>
-                </Button>
+                {primary ? (
+                  <Button asChild size="lg">
+                    <Link
+                      href={primary.href}
+                      target={primary.newTab ? '_blank' : undefined}
+                      rel={primary.newTab ? 'noopener noreferrer' : undefined}
+                    >
+                      <span>{primary.label}</span>
+                      <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" />
+                    </Link>
+                  </Button>
+                ) : null}
                 {secondary ? (
                   <Button asChild variant="outline" size="lg">
                     <Link

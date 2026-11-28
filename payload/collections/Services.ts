@@ -1,9 +1,10 @@
 ﻿import type { CollectionConfig } from 'payload';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
-import { coerceLexical } from '../../lib/lexical/text';
+import { coerceLexical, coerceRichTextFields } from '../../lib/lexical/text';
+import { STEP_RICH_TEXT_FIELDS, TEXT_ROW_FIELDS } from '../../lib/lexical/fields';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
+import { macroEditor, macroRichText } from '../fields/macroEditor';
 
 export const Services: CollectionConfig = {
   slug: 'services',
@@ -24,7 +25,17 @@ export const Services: CollectionConfig = {
   hooks: {
     ...cmsCollectionCacheHooks('services'),
     beforeValidate: [makeSlugHook('title')],
-    afterRead: [({ doc }) => ({ ...doc, intro: coerceLexical(doc.intro) as typeof doc.intro })],
+    afterRead: [
+      ({ doc }) => ({
+        ...doc,
+        intro: coerceLexical(doc.intro) as typeof doc.intro,
+        short: coerceLexical(doc.short) as typeof doc.short,
+        overview: coerceRichTextFields(doc.overview, TEXT_ROW_FIELDS),
+        included: coerceRichTextFields(doc.included, TEXT_ROW_FIELDS),
+        forWho: coerceRichTextFields(doc.forWho, TEXT_ROW_FIELDS),
+        steps: coerceRichTextFields(doc.steps, STEP_RICH_TEXT_FIELDS),
+      }),
+    ],
   },
   fields: [
     slugField('title'),
@@ -49,11 +60,11 @@ export const Services: CollectionConfig = {
         description: 'Optional image shown on service cards and its detail page.',
       },
     },
-    {
+    macroRichText({
       name: 'short',
-      type: 'textarea',
       required: true,
-    },
+      admin: { description: 'One or two lines used on service cards.' },
+    }),
     {
       name: 'metaDescription',
       type: 'textarea',
@@ -62,73 +73,45 @@ export const Services: CollectionConfig = {
     {
       name: 'intro',
       type: 'richText',
-      editor: lexicalEditor(),
+      editor: macroEditor(),
       required: true,
       admin: {
-        description:
-          'Short introduction shown under the service title. Email addresses and phone numbers become links automatically.',
+        description: 'Email addresses and phone numbers also become links automatically.',
       },
     },
     {
       name: 'content',
       type: 'richText',
-      editor: lexicalEditor(),
+      editor: macroEditor(),
       admin: {
-        description:
-          'Long-form detail for this service. Supports links, lists, headings and images from the media library.',
+        description: 'Supports links, lists, headings and images from the media library.',
       },
     },
     {
       name: 'overview',
       type: 'array',
       required: true,
-      fields: [
-        {
-          name: 'text',
-          type: 'textarea',
-          required: true,
-        },
-      ],
+      fields: [macroRichText({ name: 'text', required: true })],
     },
     {
       name: 'included',
       type: 'array',
       required: true,
-      fields: [
-        {
-          name: 'text',
-          type: 'text',
-          required: true,
-        },
-      ],
+      fields: [macroRichText({ name: 'text', required: true })],
     },
     {
       name: 'forWho',
       type: 'array',
       required: true,
-      fields: [
-        {
-          name: 'text',
-          type: 'text',
-          required: true,
-        },
-      ],
+      fields: [macroRichText({ name: 'text', required: true })],
     },
     {
       name: 'steps',
       type: 'array',
       required: true,
       fields: [
-        {
-          name: 'title',
-          type: 'text',
-          required: true,
-        },
-        {
-          name: 'description',
-          type: 'textarea',
-          required: true,
-        },
+        macroRichText({ name: 'title', required: true }),
+        macroRichText({ name: 'description', required: true }),
       ],
     },
   ],

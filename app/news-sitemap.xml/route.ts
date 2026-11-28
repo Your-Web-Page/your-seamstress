@@ -3,7 +3,8 @@ import { buildNewsSitemap } from '@/lib/news-feed';
 import { getBaseUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
-export const revalidate = false;
+// The 48-hour news window changes with time even when no content changes.
+export const revalidate = 3600;
 
 export async function GET() {
   const base = getBaseUrl();

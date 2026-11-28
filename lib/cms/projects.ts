@@ -1,5 +1,7 @@
 import { unstable_cache } from 'next/cache';
+import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
+import { getCmsMacros } from './macros';
 import { toProject } from './mappers';
 import type { Project } from './types';
 
@@ -14,7 +16,8 @@ async function queryProjects(draft = false): Promise<Project[]> {
     where: draft ? undefined : { _status: { equals: 'published' } },
     overrideAccess: draft,
   });
-  return result.docs.map(toProject);
+  const macros = await getCmsMacros();
+  return resolveMacrosInValue(result.docs, macros).map(toProject);
 }
 
 const getCachedProjects = unstable_cache(queryProjects, ['cms-projects'], {
@@ -38,7 +41,9 @@ async function queryProjectBySlug(slug: string, draft = false): Promise<Project 
     limit: 1,
     overrideAccess: draft,
   });
-  return result.docs[0] ? toProject(result.docs[0]) : undefined;
+  if (!result.docs[0]) return undefined;
+  const macros = await getCmsMacros();
+  return toProject(resolveMacrosInValue(result.docs[0], macros));
 }
 
 /** Module-scope wrapper: the slug argument is part of the cache key. */

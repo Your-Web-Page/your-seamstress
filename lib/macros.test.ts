@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { macroHref, resolveMacrosInValue, type MacroMap } from './macros';
+
+const macros: MacroMap = {
+  phone: {
+    id: 'macro-phone',
+    key: 'phone',
+    value: '902-315-3691',
+    url: 'tel:+19023153691',
+  },
+  email: {
+    id: 'macro-email',
+    key: 'email',
+    value: 'info@yourseamstress.ca',
+    url: 'mailto:info@yourseamstress.ca',
+  },
+  address: {
+    id: 'macro-address',
+    key: 'address',
+    value: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5',
+    url: 'https://maps.example.com/shop',
+  },
+  hours: {
+    id: 'macro-hours',
+    key: 'hours',
+    value: '9 AM to 8 PM daily, by appointment only',
+  },
+};
+
+function textNode(text: string) {
+  return { type: 'text', text, format: 0, style: '', mode: 'normal', detail: 0, version: 1 };
+}
+
+function paragraph(...children: unknown[]) {
+  return {
+    type: 'paragraph',
+    format: '',
+    indent: 0,
+    version: 1,
+    direction: 'ltr',
+    textStyle: '',
+    textFormat: 0,
+    children,
+  };
+}
+
+function inlineMacroBlock(blockType: string, macro: unknown) {
+  return {
+    type: 'inlineBlock',
+    fields: { blockType, macro },
+    format: 0,
+    version: 1,
+  };
+}
+
+test('macro inline blocks resolve by record instead of a typed key', () => {
+  const document = {
+    root: {
+      type: 'root',
+      children: [
+        paragraph(
+          textNode('Call '),
+          inlineMacroBlock('macro', 'macro-phone'),
+          textNode(' or visit '),
+          inlineMacroBlock('macro', { id: 'macro-hours', key: 'hours' }),
+          textNode('.'),
+        ),
+      ],
+    },
+  };
+
+  const resolved = resolveMacrosInValue(document, macros) as typeof document;
+  const children = resolved.root.children[0].children as any[];
+
+  assert.equal(children[1].type, 'link');
+  assert.equal(children[1].fields.url, 'tel:+19023153691');
+  assert.equal(children[1].children[0].text, '902-315-3691');
+  assert.equal(children[3].type, 'text');
+  assert.equal(children[3].text, '9 AM to 8 PM daily, by appointment only');
+});
+
+test('plain macros resolve without adding a link', () => {
+  const document = {
+    root: {
+      type: 'root',
+      children: [paragraph(textNode('Open '), inlineMacroBlock('macro', 'macro-hours'), textNode('.'))],
+    },
+  };
+  const resolved = resolveMacrosInValue(document, macros) as typeof document;
+  const children = resolved.root.children[0].children as any[];
+
+  assert.equal(children.length, 3);
+  assert.equal(children[1].type, 'text');
+  assert.equal(children[1].text, '9 AM to 8 PM daily, by appointment only');
+});
+
+test('a macro inside an existing link does not create a nested link', () => {
+  const link = {
+    type: 'link',
+    fields: { linkType: 'custom', url: 'https://example.com', newTab: false },
+    format: '',
+    indent: 0,
+    version: 1,
+    direction: 'ltr',
+    children: [inlineMacroBlock('macro', 'macro-phone')],
+  };
+  const document = { root: { type: 'root', children: [paragraph(link)] } };
+  const resolved = resolveMacrosInValue(document, macros) as typeof document;
+  const resolvedLink = resolved.root.children[0].children[0] as any;
+
+  assert.equal(resolvedLink.type, 'link');
+  assert.equal(resolvedLink.children.length, 1);
+  assert.equal(resolvedLink.children[0].type, 'text');
+  assert.equal(resolvedLink.children[0].text, '902-315-3691');
+});
+
+test('tel and mailto links follow the current value', () => {
+  assert.equal(
+    macroHref({ value: '902-555-0100', url: 'tel:+19023153691' }),
+    'tel:+19025550100',
+  );
+  assert.equal(
+    macroHref({ value: 'new@example.com', url: 'mailto:old@example.com' }),
+    'mailto:new@example.com',
+  );
+  assert.equal(macroHref({ value: '9 AM to 8 PM', url: 'tel:' }), null);
+  assert.equal(macroHref({ value: 'Map', url: '' }), null);
+  assert.equal(
+    macroHref({
+      key: 'address',
+      value: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5',
+      url: 'https://www.google.com/maps/dir/?api=1&destination=46.25,-63.15',
+    }),
+    'https://www.google.com/maps/search/?api=1&query=44%20Beach%20Grove%20Road%20Unit%203%2C%20Charlottetown%2C%20PE%20C1E%201Y5',
+  );
+});
+
+test('a link macro uses the current value even when the stored URL is old', () => {
+  const document = {
+    root: {
+      type: 'root',
+      children: [paragraph(textNode('Call '), inlineMacroBlock('macro', 'macro-phone'), textNode('.'))],
+    },
+  };
+  const resolved = resolveMacrosInValue(document, {
+    ...macros,
+    phone: { ...macros.phone, value: '902-555-0100' },
+  }) as typeof document;
+  const phoneLink = resolved.root.children[0].children[1] as any;
+
+  assert.equal(phoneLink.type, 'link');
+  assert.equal(phoneLink.fields.url, 'tel:+19025550100');
+  assert.equal(phoneLink.children[0].text, '902-555-0100');
+});

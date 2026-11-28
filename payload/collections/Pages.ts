@@ -1,9 +1,22 @@
-﻿import type { CollectionConfig } from 'payload';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
+﻿import type { CollectionConfig, Field } from 'payload';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { withPageLinkToggles } from '../../lib/links';
 import { slugField, makeSlugHook } from '../fields/slug';
 import { linkField } from '../fields/link';
+import { coerceRichTextFields } from '../../lib/lexical/text';
+import { PAGE_RICH_TEXT_FIELDS } from '../../lib/lexical/fields';
+import { macroEditor, macroRichText } from '../fields/macroEditor';
+import { urlField } from '../fields/urlField';
+import { MAP_LOCATION, mapLinkUrl } from '../../lib/map';
+
+/** Fold secondary fields away so a page block opens with only its main controls. */
+const optionalSection = (label: string, fields: Field[]): Field => ({
+  type: 'collapsible',
+  label,
+  fields,
+  admin: { initCollapsed: true },
+});
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -25,6 +38,13 @@ export const Pages: CollectionConfig = {
   },
   hooks: {
     ...cmsCollectionCacheHooks('pages'),
+    afterRead: [
+      ({ doc }) =>
+        withPageLinkToggles({
+          ...doc,
+          layout: coerceRichTextFields(doc.layout, PAGE_RICH_TEXT_FIELDS),
+        }),
+    ],
     beforeValidate: [makeSlugHook('title', true)],
   },
   fields: [
@@ -34,117 +54,253 @@ export const Pages: CollectionConfig = {
       name: 'layout',
       type: 'blocks',
       required: true,
+      admin: { initCollapsed: true },
       blocks: [
         {
           slug: 'hero',
           interfaceName: 'HeroBlock',
+          admin: { disableBlockName: true },
           fields: [
-            { name: 'eyebrow', type: 'text' },
-            { name: 'title', type: 'textarea', required: true },
-            { name: 'highlight', type: 'text' },
-            { name: 'lead', type: 'textarea' },
-            linkField({ name: 'primaryLink', label: 'Primary link' }),
-            linkField({ name: 'secondaryLink', label: 'Secondary link' }),
-            {
-              name: 'facts',
-              type: 'array',
-              fields: [{ name: 'text', type: 'text', required: true }],
-            },
+            macroRichText({ name: 'title', required: true }),
+            optionalSection('Optional hero content', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'highlight' }),
+              macroRichText({ name: 'lead' }),
+              {
+                name: 'facts',
+                type: 'array',
+                admin: { initCollapsed: true },
+                fields: [macroRichText({ name: 'text', required: true })],
+              },
+            ]),
+            linkField({ name: 'primaryLink', label: 'Primary link', optional: true }),
+            linkField({ name: 'secondaryLink', label: 'Secondary link', optional: true }),
           ],
         },
         {
           slug: 'content',
           interfaceName: 'ContentBlock',
+          admin: { disableBlockName: true },
           fields: [
-            { name: 'eyebrow', type: 'text' },
-            { name: 'heading', type: 'text' },
-            { name: 'content', type: 'richText', editor: lexicalEditor() },
-            { name: 'columns', type: 'select', defaultValue: 'one', options: ['one', 'two'] },
+            {
+              name: 'content',
+              type: 'richText',
+              editor: macroEditor(),
+            },
+            optionalSection('Optional heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+              { name: 'columns', type: 'select', defaultValue: 'one', options: ['one', 'two'] },
+            ]),
           ],
         },
         {
           slug: 'cta',
           interfaceName: 'CtaBlock',
+          admin: { disableBlockName: true },
           fields: [
-            { name: 'eyebrow', type: 'text' },
-            { name: 'title', type: 'text', required: true },
-            { name: 'text', type: 'textarea' },
-            linkField({ name: 'primaryLink', label: 'Primary link' }),
-            linkField({ name: 'secondaryLink', label: 'Secondary link' }),
+            macroRichText({ name: 'title', required: true }),
+            optionalSection('Optional copy', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'text' }),
+            ]),
+            linkField({ name: 'primaryLink', label: 'Primary link', optional: true }),
+            linkField({ name: 'secondaryLink', label: 'Secondary link', optional: true }),
           ],
         },
         {
           slug: 'cardGrid',
           interfaceName: 'CardGridBlock',
+          admin: { disableBlockName: true },
           fields: [
-            { name: 'eyebrow', type: 'text' },
-            { name: 'heading', type: 'text' },
             { name: 'source', type: 'select', required: true, options: ['services', 'projects', { label: 'Threads', value: 'newsletter' }, 'faqs', 'testimonials', 'process', 'custom'] },
             { name: 'limit', type: 'number', defaultValue: 6 },
-            { name: 'notice', type: 'text' },
+            optionalSection('Optional heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+              macroRichText({ name: 'notice' }),
+            ]),
             {
               name: 'cards',
               type: 'array',
-              admin: { condition: (_, siblingData) => siblingData?.source === 'custom' },
+              admin: {
+                condition: (_, siblingData) => siblingData?.source === 'custom',
+                initCollapsed: true,
+              },
               fields: [
-                { name: 'eyebrow', type: 'text' },
-                { name: 'title', type: 'text', required: true },
-                { name: 'description', type: 'textarea' },
-                linkField({ name: 'link', label: 'Link', withLabel: false }),
-                { name: 'number', type: 'text' },
+                macroRichText({ name: 'title', required: true }),
+                optionalSection('Optional card details', [
+                  macroRichText({ name: 'eyebrow' }),
+                  macroRichText({ name: 'description' }),
+                  linkField({
+                    name: 'link',
+                    label: 'Link',
+                    withLabel: false,
+                    optional: true,
+                    description:
+                      'Optional whole-card link. A Macro link in the card title or description is shown instead.',
+                  }),
+                  { name: 'number', type: 'text' },
+                ]),
               ],
             },
           ],
         },
         {
+          slug: 'threads',
+          interfaceName: 'ThreadsBlock',
+          admin: { disableBlockName: true },
+          labels: { singular: 'Threads listing', plural: 'Threads listings' },
+          fields: [
+            {
+              name: 'showSubscribe',
+              type: 'checkbox',
+              label: 'Show subscribe form',
+              defaultValue: true,
+            },
+          ],
+        },
+        {
+          slug: 'sitemap',
+          interfaceName: 'SitemapBlock',
+          admin: { disableBlockName: true },
+          labels: { singular: 'Sitemap', plural: 'Sitemaps' },
+          fields: [
+            optionalSection('Optional heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+              macroRichText({ name: 'notice' }),
+            ]),
+            {
+              name: 'showXmlLink',
+              type: 'checkbox',
+              label: 'Show XML sitemap link',
+              defaultValue: true,
+            },
+          ],
+        },
+        {
+          slug: 'map',
+          interfaceName: 'MapBlock',
+          admin: { disableBlockName: true },
+          labels: { singular: 'Map', plural: 'Maps' },
+          fields: [
+            macroRichText({
+              name: 'address',
+              admin: {
+                description:
+                  'The address shown beside the map. Insert the address macro so it stays in sync with the rest of the site.',
+              },
+            }),
+            optionalSection('Map pin', [
+              {
+                name: 'latitude',
+                type: 'number',
+                min: -90,
+                max: 90,
+                defaultValue: MAP_LOCATION.latitude,
+                admin: { step: 0.00000000000001 },
+              },
+              {
+                name: 'longitude',
+                type: 'number',
+                min: -180,
+                max: 180,
+                defaultValue: MAP_LOCATION.longitude,
+                admin: { step: 0.00000000000001 },
+              },
+            ]),
+            optionalSection('Map links', [
+              urlField({
+                name: 'googleMapsUrl',
+                label: 'Google Maps URL',
+                description: 'Full Google Maps link for the button beside the map. Leave blank to hide it.',
+                validate: (value: unknown) => {
+                  const url = typeof value === 'string' ? value.trim() : '';
+                  return !url || mapLinkUrl(url) ? true : 'Enter a full http:// or https:// URL.';
+                },
+              }),
+              {
+                name: 'googleMapsLabel',
+                type: 'text',
+                label: 'Google Maps button label',
+                defaultValue: 'Open in Google Maps',
+              },
+              urlField({
+                name: 'appleMapsUrl',
+                label: 'Apple Maps URL',
+                description: 'Full Apple Maps link for the button beside the map. Leave blank to hide it.',
+                validate: (value: unknown) => {
+                  const url = typeof value === 'string' ? value.trim() : '';
+                  return !url || mapLinkUrl(url) ? true : 'Enter a full http:// or https:// URL.';
+                },
+              }),
+              {
+                name: 'appleMapsLabel',
+                type: 'text',
+                label: 'Apple Maps button label',
+                defaultValue: 'Open in Apple Maps',
+              },
+            ]),
+            optionalSection('Map heading', [
+              macroRichText({ name: 'eyebrow', defaultValue: 'Find us' }),
+              macroRichText({ name: 'heading', defaultValue: 'Come by the shop' }),
+            ]),
+          ],
+        },
+        {
           slug: 'testimonials',
           interfaceName: 'TestimonialsBlock',
+          admin: { disableBlockName: true },
           fields: [
-            { name: 'eyebrow', type: 'text', defaultValue: 'What clients say' },
-            { name: 'heading', type: 'text', defaultValue: 'In their words' },
             { name: 'limit', type: 'number', defaultValue: 12 },
+            optionalSection('Optional heading', [
+              macroRichText({ name: 'eyebrow', defaultValue: 'What clients say' }),
+              macroRichText({ name: 'heading', defaultValue: 'In their words' }),
+            ]),
           ],
         },
         {
           slug: 'form',
           interfaceName: 'FormBlock',
+          admin: { disableBlockName: true },
           fields: [
             { name: 'form', type: 'relationship', relationTo: 'forms', required: true },
-            { name: 'eyebrow', type: 'text' },
-            { name: 'heading', type: 'text' },
-            { name: 'description', type: 'richText', editor: lexicalEditor() },
+            optionalSection('Optional form copy', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+              { name: 'description', type: 'richText', editor: macroEditor() },
+            ]),
           ],
         },
         {
           slug: 'accessibility',
           interfaceName: 'AccessibilityBlock',
+          admin: { disableBlockName: true },
           fields: [
-            { name: 'commitmentLabel', type: 'text', defaultValue: 'Our commitment' },
-            { name: 'commitmentHeading', type: 'text' },
-            { name: 'commitment', type: 'richText', editor: lexicalEditor() },
-            { name: 'featuresLabel', type: 'text', defaultValue: 'What is in place' },
-            { name: 'featuresHeading', type: 'text' },
-            { name: 'features', type: 'array', fields: [{ name: 'text', type: 'text', required: true }] },
-            { name: 'limitationsLabel', type: 'text', defaultValue: 'Known limitations' },
-            { name: 'limitationsHeading', type: 'text' },
-            { name: 'limitations', type: 'array', fields: [{ name: 'text', type: 'textarea', required: true }] },
-            { name: 'feedbackLabel', type: 'text', defaultValue: 'Feedback' },
-            { name: 'feedbackHeading', type: 'text' },
-            { name: 'feedback', type: 'textarea' },
-            { name: 'reviewedLabel', type: 'text', defaultValue: 'Last reviewed' },
-            { name: 'reviewedDate', type: 'text' },
-            { name: 'reviewedNote', type: 'textarea' },
-          ],
-        },
-        {
-          slug: 'legal',
-          interfaceName: 'LegalBlock',
-          fields: [
-            { name: 'sections', type: 'array', required: true, fields: [
-              { name: 'heading', type: 'text', required: true },
-              { name: 'paragraphs', type: 'array', fields: [{ name: 'text', type: 'textarea', required: true }] },
-              { name: 'bullets', type: 'array', fields: [{ name: 'text', type: 'textarea', required: true }] },
-            ] },
+            optionalSection('Commitment', [
+              macroRichText({ name: 'commitmentLabel', defaultValue: 'Our commitment' }),
+              macroRichText({ name: 'commitmentHeading' }),
+              { name: 'commitment', type: 'richText', editor: macroEditor() },
+            ]),
+            optionalSection('Features', [
+              macroRichText({ name: 'featuresLabel', defaultValue: 'What is in place' }),
+              macroRichText({ name: 'featuresHeading' }),
+              { name: 'features', type: 'array', admin: { initCollapsed: true }, fields: [macroRichText({ name: 'text', required: true })] },
+            ]),
+            optionalSection('Limitations', [
+              macroRichText({ name: 'limitationsLabel', defaultValue: 'Known limitations' }),
+              macroRichText({ name: 'limitationsHeading' }),
+              { name: 'limitations', type: 'array', admin: { initCollapsed: true }, fields: [macroRichText({ name: 'text', required: true })] },
+            ]),
+            optionalSection('Feedback and review', [
+              macroRichText({ name: 'feedbackLabel', defaultValue: 'Feedback' }),
+              macroRichText({ name: 'feedbackHeading' }),
+              macroRichText({ name: 'feedback' }),
+              macroRichText({ name: 'reviewedLabel', defaultValue: 'Last reviewed' }),
+              { name: 'reviewedDate', type: 'text' },
+              macroRichText({ name: 'reviewedNote' }),
+            ]),
           ],
         },
       ],

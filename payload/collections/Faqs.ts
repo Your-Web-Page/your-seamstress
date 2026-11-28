@@ -1,8 +1,8 @@
 import type { CollectionConfig } from 'payload';
-import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { coerceLexical } from '../../lib/lexical/text';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { macroEditor } from '../fields/macroEditor';
 
 export const Faqs: CollectionConfig = {
   slug: 'faqs',
@@ -58,11 +58,10 @@ export const Faqs: CollectionConfig = {
     {
       name: 'answer',
       type: 'richText',
-      editor: lexicalEditor(),
+      editor: macroEditor(),
       required: true,
       admin: {
-        description:
-          'Email addresses and phone numbers become mailto: and tel: links automatically on the website.',
+        description: 'Email addresses and phone numbers also become links automatically.',
       },
     },
     {

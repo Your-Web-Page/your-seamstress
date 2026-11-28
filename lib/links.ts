@@ -1,7 +1,12 @@
+import { lexicalToPlainText } from './lexical/text';
+
 export interface CmsLink {
+  /** Set on optional page links; false hides the link without deleting its values. */
+  enabled?: boolean | null;
   /** Set on navigation/footer array items; the link value itself is nested here. */
   link?: CmsLink | null;
-  label?: string | null;
+  /** Link labels are Lexical so the editor can hold Macro inline blocks. */
+  label?: unknown;
   type?: 'internal' | 'external' | string | null;
   internal?: {
     relationTo?: string | null;
@@ -52,16 +57,22 @@ export function legacyCmsLink(href?: string | null, label?: string | null): CmsL
   return href ? { type: 'external', url: href, label: label ?? '' } : undefined;
 }
 
-export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): ResolvedLink | null {
-  if (!link) return null;
+/** Rich-text link labels are stored for the editor; links render their label text. */
+export function linkLabelText(value: unknown): string {
+  if (typeof value === 'string') return normalizeThreadCopy(value.trim());
+  return normalizeThreadCopy(lexicalToPlainText(value).trim());
+}
 
-  const direct = legacyLink(link.href, link.label, link.newTab);
+export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): ResolvedLink | null {
+  if (!link || link.enabled === false) return null;
+
+  const direct = legacyLink(link.href, linkLabelText(link.label), link.newTab);
   if (direct) return direct;
 
   if (link.type === 'external') {
     const href = safeHref(link.url);
     if (!href) return null;
-    return { href, label: normalizeThreadCopy((link.label || '').trim() || fallbackLabel) || href, newTab: Boolean(link.newTab) };
+    return { href, label: linkLabelText(link.label) || fallbackLabel || href, newTab: Boolean(link.newTab) };
   }
 
   if (link.type !== 'internal') return null;
@@ -79,7 +90,7 @@ export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): Resolved
   const pagePath = slug === 'newsletters' ? 'threads' : slug;
   const href = relationTo === 'pages' ? (pagePath === 'home' ? '/' : `/${pagePath}`) : `${prefix}${slug}`;
   const rawLabel =
-    (link.label || '').trim() ||
+    linkLabelText(link.label) ||
     (typeof value.title === 'string' ? value.title.trim() : '') ||
     fallbackLabel ||
     href;
@@ -91,5 +102,40 @@ export function resolveLink(link?: CmsLink | null, fallbackLabel = ''): Resolved
 /** Navigation/footer items now store their link in a nested group; older items stored it inline. */
 export function resolveItemLink(item?: CmsLink | null): ResolvedLink | null {
   if (!item) return null;
-  return resolveLink(item.link ?? item, item.label ?? '');
+  return resolveLink(item.link ?? item, linkLabelText(item.label));
+}
+
+/** Existing optional links predate the enable checkbox, so show them as enabled. */
+export function normalizeOptionalLink<T extends CmsLink | null | undefined>(link: T): T {
+  if (!link || typeof link !== 'object' || typeof link.enabled === 'boolean') return link;
+  const hasValue = Boolean(link.href || link.url || link.internal?.relationTo || link.internal?.value);
+  return (hasValue ? { ...link, enabled: true } : link) as T;
+}
+
+/** Keep the admin checkbox in sync with links saved before it existed. */
+export function withPageLinkToggles<T extends { layout?: unknown }>(doc: T): T {
+  if (!Array.isArray(doc.layout)) return doc;
+
+  const layout = doc.layout.map((block: any) => {
+    if (!block || typeof block !== 'object') return block;
+    if (block.blockType === 'hero' || block.blockType === 'cta') {
+      return {
+        ...block,
+        primaryLink: normalizeOptionalLink(block.primaryLink),
+        secondaryLink: normalizeOptionalLink(block.secondaryLink),
+      };
+    }
+    if (block.blockType === 'cardGrid' && Array.isArray(block.cards)) {
+      return {
+        ...block,
+        cards: block.cards.map((card: any) => ({
+          ...card,
+          link: normalizeOptionalLink(card.link),
+        })),
+      };
+    }
+    return block;
+  });
+
+  return { ...doc, layout };
 }

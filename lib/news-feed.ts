@@ -94,13 +94,17 @@ export async function buildNewsSitemap(
   now = Date.now(),
 ): Promise<string> {
   const cutoff = now - 48 * 60 * 60 * 1000;
-  const items = entries.flatMap((entry) => {
+  const datedEntries = entries.flatMap((entry) => {
     const published = getThreadPublishedDate(entry.isoDate);
-    if (!published || published.getTime() < cutoff) return [];
+    return published ? [{ entry, published }] : [];
+  });
+  const recentEntries = datedEntries.filter(({ published }) => published.getTime() >= cutoff);
 
-    return [{
-      published,
-      sitemapItem: {
+  let sitemapItems;
+  if (recentEntries.length) {
+    sitemapItems = recentEntries
+      .sort((a, b) => b.published.getTime() - a.published.getTime())
+      .map(({ entry, published }) => ({
         url: `/threads/${entry.slug}`,
         news: {
           publication: { name: publicationName, language: 'en' },
@@ -111,18 +115,19 @@ export async function buildNewsSitemap(
         ...(entry.image?.url
           ? { img: [{ url: new URL(entry.image.url, base).toString(), caption: entry.image.alt || undefined }] }
           : {}),
-      },
-    }];
-  });
-
-  if (!items.length) {
-    return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"></urlset>`;
+      }));
+  } else {
+    // An empty <urlset> is rejected by Search Console as a missing required
+    // <url> tag. Keep a plain sitemap entry while there is no fresh news; old
+    // articles must not carry news metadata after the 48-hour window.
+    const latest = [...datedEntries].sort((a, b) => b.published.getTime() - a.published.getTime())[0];
+    sitemapItems = latest
+      ? [{
+          url: `/threads/${latest.entry.slug}`,
+          lastmod: latest.entry.updatedAt ?? latest.published,
+        }]
+      : [{ url: '/threads' }];
   }
-
-  const sitemapItems = items
-    .sort((a, b) => b.published.getTime() - a.published.getTime())
-    .map(({ sitemapItem }) => sitemapItem);
   const sitemap = new SitemapStream({
     hostname: base,
     level: ErrorLevel.THROW,

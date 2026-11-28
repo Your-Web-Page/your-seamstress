@@ -1,5 +1,6 @@
 import type { Payload } from 'payload';
 import type { Newsletter } from '@/payload-types';
+import { queryMacroMap } from '@/lib/cms/macros';
 import { NewsletterEmail } from './NewsletterEmail';
 import { normalizeEmailAddress } from '@/lib/email-address';
 
@@ -20,8 +21,11 @@ export class NewsletterMailer {
       depth: 0,
       overrideAccess: false,
     });
-    // Replies go to the site's contact address.
-    const replyTo = normalizeEmailAddress(settings.email || process.env.EMAIL_TO || '');
+    // Replies go to the site's contact address, which lives in Macros.
+    const macros = await queryMacroMap(this.payload);
+    const replyTo = normalizeEmailAddress(
+      macros.email?.value || process.env.EMAIL_TO || '',
+    );
     const email = await NewsletterEmail.create({
       base: this.base,
       newsletter,

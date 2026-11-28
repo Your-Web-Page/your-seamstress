@@ -10,6 +10,7 @@ import {
 } from './collections';
 import { seedForms } from './forms';
 import { seedNavigationAndFooter, seedSettings } from './globals';
+import { getSeedMacroMap, seedMacros } from './macros';
 import { seedPages } from './pages';
 import type { SeedReport } from './types';
 import { wipeSearchIndex, wipeSeedCollections } from './wipe';
@@ -22,6 +23,7 @@ export class PayloadSeeder {
     newsletter: 0,
     faqs: 0,
     testimonials: 0,
+    macros: 0,
     pages: 0,
     forms: 0,
     seededAt: new Date().toISOString(),
@@ -37,18 +39,20 @@ export class PayloadSeeder {
     await wipeSearchIndex(this.payload);
 
     await seedSettings(this.payload);
+    this.report.macros = await seedMacros(this.payload);
+    const macros = await getSeedMacroMap(this.payload);
     const forms = await seedForms(this.payload);
     this.report.forms = forms.count;
 
-    this.report.pages = await seedPages(this.payload, forms.contactFormId);
-    this.report.services = await seedServices(this.payload);
-    this.report.projects = await seedProjects(this.payload);
+    this.report.pages = await seedPages(this.payload, forms.contactFormId, macros);
+    this.report.services = await seedServices(this.payload, macros);
+    this.report.projects = await seedProjects(this.payload, macros);
     const categories = await seedThreadCategories(this.payload);
     this.report.newsletterCategories = categories.count;
-    this.report.newsletter = await seedThreads(this.payload, this.authorId, categories.ids);
-    this.report.faqs = await seedFaqs(this.payload);
+    this.report.newsletter = await seedThreads(this.payload, this.authorId, categories.ids, macros);
+    this.report.faqs = await seedFaqs(this.payload, macros);
     const testimonialSources = await seedTestimonialSources(this.payload);
-    this.report.testimonials = await seedTestimonials(this.payload, testimonialSources);
+    this.report.testimonials = await seedTestimonials(this.payload, testimonialSources, macros);
 
     await seedNavigationAndFooter(this.payload);
 

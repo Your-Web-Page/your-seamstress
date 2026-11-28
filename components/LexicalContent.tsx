@@ -58,6 +58,38 @@ interface LexicalContentProps {
   className?: string;
 }
 
+/** Paragraphs become inline spans so rich text can sit inside a heading without
+ * block wrappers. A real element is required: the converter adds a `dir` prop
+ * to direction-aware nodes, which React rejects on a Fragment. */
+function inlineParagraph({ node, nodesToJSX }: any): ReactNode {
+  return <span dir={node.direction === 'rtl' ? 'rtl' : undefined}>{nodesToJSX({ nodes: node.children })}</span>;
+}
+
+/**
+ * Renders a rich-text value without block wrappers. Use this where the field is
+ * already inside a heading or another inline element.
+ */
+export function InlineLexicalContent({ data, className }: Omit<LexicalContentProps, 'converters'>) {
+  if (!data) return null;
+
+  const merged = {
+    ...defaultJSXConverters,
+    autolink: richTextLink,
+    link: richTextLink,
+    text: textWithAutoLinks,
+    paragraph: inlineParagraph,
+  } as unknown as JSXConverters;
+
+  return (
+    <RichText
+      className={className}
+      converters={merged}
+      data={data as any}
+      disableContainer
+    />
+  );
+}
+
 /** One renderer for every rich text field, so auto-linking can never be missed. */
 export function LexicalContent({ data, converters, className }: LexicalContentProps) {
   if (!data) return null;
