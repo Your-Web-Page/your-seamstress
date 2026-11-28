@@ -2,30 +2,9 @@ import type { Metadata } from 'next';
 import { getCmsPage, getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsThreadBySlug, getCmsThreads, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { buildPageMetadata } from '@/lib/seo';
+import { pageFallback } from '@/lib/page-fallbacks';
 import { CmsPageLayout } from './CmsPageLayout';
 import { DetailPage } from './DetailPage';
-
-/** The sitemap was a fixed route before it became a CMS page. Keep a matching
- * fallback so a database seeded before that change still serves /sitemap; a
- * published CMS page always takes precedence. */
-const SITEMAP_FALLBACK_PAGE = {
-  slug: 'sitemap',
-  title: 'Sitemap',
-  meta: {
-    title: 'Sitemap | Your Seamstress',
-    description:
-      'A visual sitemap of Your Seamstress: every page, service, gallery piece and Threads note in one place.',
-  },
-  layout: [
-    {
-      blockType: 'hero',
-      eyebrow: 'Sitemap',
-      title: 'Every page, in one place.',
-      lead: 'A visual index of the shop website: pages, services, gallery pieces and notes from the workroom.',
-    },
-    { blockType: 'sitemap', showXmlLink: true },
-  ],
-};
 
 /** Public pages are prerendered and stay cached until a CMS edit or a new
  * deployment invalidates them. Draft previews live under /preview instead. */
@@ -81,7 +60,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;
   const cmsPage = await getCmsPage(slug.join('/'));
-  const page = cmsPage ?? (slug.length === 1 && slug[0] === 'sitemap' ? SITEMAP_FALLBACK_PAGE : null);
+  const page = cmsPage ?? pageFallback(slug);
   const settings = await getCmsSettings();
   const settingsMeta = settings?.meta;
   const fallbackImage = settingsMeta?.image;
@@ -160,7 +139,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 export default async function CatchAllPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
   const cmsPage = await getCmsPage(slug.join('/'));
-  const page = cmsPage ?? (slug.length === 1 && slug[0] === 'sitemap' ? SITEMAP_FALLBACK_PAGE : null);
+  const page = cmsPage ?? pageFallback(slug);
   if (!page) return <DetailPage slug={slug} draft={false} />;
   return <CmsPageLayout page={page} isHome={slug.length === 0} draft={false} />;
 }
