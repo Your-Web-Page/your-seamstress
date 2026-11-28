@@ -10,7 +10,6 @@
 @source not "../../components/ui/avatar.tsx";
 @source not "../../components/ui/bubble.tsx";
 @source not "../../components/ui/button-group.tsx";
-@source not "../../components/ui/calendar.tsx";
 @source not "../../components/ui/carousel.tsx";
 @source not "../../components/ui/chart.tsx";
 @source not "../../components/ui/code-block.tsx";
@@ -28,7 +27,6 @@
 @source not "../../components/ui/message-scroller.tsx";
 @source not "../../components/ui/message.tsx";
 @source not "../../components/ui/native-select.tsx";
-@source not "../../components/ui/popover.tsx";
 @source not "../../components/ui/progress.tsx";
 @source not "../../components/ui/questionnaire.tsx";
 @source not "../../components/ui/radio-group.tsx";
