@@ -21,6 +21,7 @@ import { TestimonialsSection } from '@/components/TestimonialsSection';
 import { EmptyState } from '@/components/EmptyState';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { COMPANY } from '@/data/company';
+import { MAP_LOCATION, appleMapsUrl, googleMapsUrl } from '@/lib/map';
 import { PayloadForm } from '@/components/PayloadForm';
 import { Reveal } from '@/components/Reveal';
 import { ThreadRule } from '@/components/ThreadRule';
@@ -165,6 +166,7 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
             : null;
   const hero = layout.find((block: any) => block.blockType === 'hero');
   const description = normalizeThreadCopy(page?.meta?.description || plain(hero?.lead) || '');
+  const legacyMapAddress = settings?.address || settings?.location?.summary;
   const hasFaqs = layout.some((block: any) => block.blockType === 'cardGrid' && block.source === 'faqs');
   const isFaqPage = pagePath === '/faq';
   const faqItems = hasFaqs ? (await getCmsFaqGroups(draft)).flatMap((group) => group.items) : [];
@@ -334,7 +336,13 @@ export async function CmsPageLayout({ page, isHome, draft }: { page: any; isHome
         }
       })}
       {pagePath === '/contact' && !layout.some((block: any) => block.blockType === 'map') ? (
-        <ContactMap address={settings?.map?.address} />
+        <ContactMap
+          address={legacyMapAddress}
+          latitude={MAP_LOCATION.latitude}
+          longitude={MAP_LOCATION.longitude}
+          googleMapsUrl={googleMapsUrl(MAP_LOCATION)}
+          appleMapsUrl={appleMapsUrl(MAP_LOCATION)}
+        />
       ) : null}
     </>
   );
