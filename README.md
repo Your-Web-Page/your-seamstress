@@ -156,8 +156,3 @@ It never signs in or writes CMS data.
 ## Build
 
 `pnpm build`
-
-For the one-time reseed deployment, `prebuild` runs `scripts/reset-and-seed.ts`
-before Next.js builds. It clears seeded content and redirects, then reseeds the
-database while keeping media, users, subscribers and form uploads. Remove the
-`prebuild` hook and the script after that deployment.

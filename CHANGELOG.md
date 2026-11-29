@@ -14,7 +14,6 @@ No unreleased changes yet.
 
 - **Read-only full-site verifier** — `pnpm test:e2e` checks `robots.txt`, every advertised section and news sitemap, the full sitemap, the HTML sitemap, the RSS feed, `llms.txt`, every indexable URL and the 404 routes. It accepts `SITE_URL` and never signs in or writes CMS data.
 - **Cache and MCP regression coverage** — tests now assert the exact tags and paths cleared for collection writes, deletes, macros, Settings, section-page globals, sitemaps and metadata routes, plus the MCP Social Integration global, content guide and LinkedIn status.
-- **One-time reset-and-seed build step** — `scripts/reset-and-seed.ts` clears seeded content and redirects, then rebuilds the site from the seed data. Media, users, subscribers and form uploads are preserved. The temporary `prebuild` hook runs it during the next deployment build; remove both after that reseed.
 - **Testimonials section** — Testimonials now has a landing-page global, a Settings route, and a section link type like Projects, Posts and Services. Existing Testimonials Pages content is migrated on startup.
 - **FAQs section** — FAQs now has a landing-page global, a Settings route and a section link type like the other content sections. Existing FAQ Pages content is migrated on startup, and old FAQ navigation/footer links are repaired.
 - **FAQ categories** — added a `faq-categories` collection with title, slug and sort order. FAQs reference a required category, and existing FAQ groups are migrated into categories on startup.
