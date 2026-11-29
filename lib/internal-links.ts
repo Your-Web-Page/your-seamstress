@@ -33,7 +33,7 @@ const LEGACY_THREAD_PREFIX = '/newsletters/';
 export function internalPath(value: unknown): string | null {
   if (typeof value !== 'string') return null;
   const raw = value.trim();
-  if (!raw) return null;
+  if (!raw || raw.startsWith('//')) return null;
 
   let path = raw;
   if (/^https?:\/\//i.test(raw)) {
@@ -61,8 +61,13 @@ export async function getLinkTargets(payload: Payload): Promise<LinkTargets> {
   ]);
 
   const targets: LinkTargets = new Map();
-  const add = (path: string, relationTo: InternalCollection, id: string) => {
-    if (!targets.has(path)) targets.set(path, { relationTo, id, path });
+  const add = (
+    path: string,
+    relationTo: InternalCollection,
+    id: string,
+    canonicalPath = path,
+  ) => {
+    if (!targets.has(path)) targets.set(path, { relationTo, id, path: canonicalPath });
   };
 
   for (const page of pages.docs) {
@@ -80,8 +85,9 @@ export async function getLinkTargets(payload: Payload): Promise<LinkTargets> {
   for (const thread of newsletter.docs) {
     const slug = String(thread.slug ?? '').replace(/^\/+|\/+$/g, '');
     if (!slug) continue;
-    add(`/threads/${slug}`, 'newsletter', String(thread.id));
-    add(`${LEGACY_THREAD_PREFIX}${slug}`, 'newsletter', String(thread.id));
+    const canonicalPath = `/threads/${slug}`;
+    add(canonicalPath, 'newsletter', String(thread.id));
+    add(`${LEGACY_THREAD_PREFIX}${slug}`, 'newsletter', String(thread.id), canonicalPath);
   }
 
   return targets;
@@ -125,6 +131,16 @@ function upgradeLexicalNode(
   onLink: (link: any) => any,
 ): { node: any; changed: boolean } {
   if (!node || typeof node !== 'object') return { node, changed: false };
+
+  // Stored rich text is a `{ root }` document; start inside the wrapper so
+  // link blocks in the root's children are audited too.
+  if (node.root && typeof node.root === 'object') {
+    const root = upgradeLexicalNode(node.root, onLink);
+    return root.changed
+      ? { node: { ...node, root: root.node }, changed: true }
+      : { node, changed: false };
+  }
+
   let next = node;
   let changed = false;
 

@@ -38,7 +38,12 @@ const ROUTE_PREFIXES: Record<string, string> = {
 
 /** Accept site-relative paths, anchors, http(s), mailto and tel links only. */
 export function safeHref(value: unknown): string | null {
-  const href = typeof value === 'string' ? canonicalPublicHref(value.trim()) : '';
+  if (typeof value !== 'string') return null;
+  const raw = value.trim();
+  // `//host` is protocol-relative and leaves this site, so it is not a
+  // site-relative path even though it starts with a slash.
+  if (raw.startsWith('//')) return null;
+  const href = canonicalPublicHref(raw);
   if (!href) return null;
   return /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(href) ? href : null;
 }

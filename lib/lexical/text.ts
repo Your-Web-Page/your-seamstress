@@ -68,6 +68,11 @@ export function hasLexicalLink(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false;
   if (Array.isArray(value)) return value.some(hasLexicalLink);
 
+  const wrapper = value as { root?: unknown };
+  if (wrapper.root && typeof wrapper.root === 'object') {
+    return hasLexicalLink(wrapper.root);
+  }
+
   const node = value as { children?: unknown[]; type?: unknown };
   if (node.type === 'link' || node.type === 'autolink') return true;
   return Array.isArray(node.children) && node.children.some(hasLexicalLink);

@@ -28,6 +28,12 @@ test('the seeded subscriber email is a complete document with Thread tokens', ()
   assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{title\}\}/);
   assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{content\}\}/);
   assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{unsubscribeUrl\}\}/);
+  for (const key of ['phone', 'email', 'address', 'hours']) {
+    assert.ok(
+      SUBSCRIBER_EMAIL_HTML.includes(`{{macros-${key}}}`),
+      `the seeded email should use the ${key} macro`,
+    );
+  }
   assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{header\}\}/);
   assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{footer\}\}/);
   assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{label\}\}/);
@@ -35,9 +41,19 @@ test('the seeded subscriber email is a complete document with Thread tokens', ()
   assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{brand\}\}/);
   assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{socialLinks\}\}/);
 
-  const html = renderSubscriberEmailHtml(SUBSCRIBER_EMAIL_HTML, tokens);
+  const macros = {
+    phone: { key: 'phone', value: '902-315-3691' },
+    email: { key: 'email', value: 'info@yourseamstress.ca' },
+    address: { key: 'address', value: '44 Beach Grove Road Unit 3, Charlottetown, PE C1E 1Y5' },
+    hours: { key: 'hours', value: '9 AM to 8 PM daily, by appointment only' },
+  };
+  const html = renderSubscriberEmailHtml(SUBSCRIBER_EMAIL_HTML, tokens, macros);
   assert.match(html, /A new issue/);
   assert.match(html, /Issue body/);
+  assert.match(html, /902-315-3691/);
+  assert.match(html, /info@yourseamstress\.ca/);
+  assert.match(html, /44 Beach Grove Road Unit 3/);
+  assert.match(html, /9 AM to 8 PM daily/);
   assert.doesNotMatch(html, /\{\{/);
 });
 

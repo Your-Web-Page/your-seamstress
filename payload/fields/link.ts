@@ -19,7 +19,7 @@ interface LinkFieldOptions {
 }
 
 /**
- * Reusable link field: pick a document from Pages, Services, Projects or Newsletters,
+ * Reusable link field: pick a document from Pages, Services, Projects or Threads,
  * or provide a custom URL. Resolve at render time with `resolveLink` from `lib/links`.
  */
 export function linkField({

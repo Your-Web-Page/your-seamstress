@@ -1,8 +1,8 @@
 /**
  * Seeded HTML for the Threads subscriber email.
  *
- * The complete email design lives here in the seed data. Only the values that
- * change per issue are tokens; everything else is part of the template.
+ * The complete email design lives here in the seed data. Issue values use
+ * tokens, and the footer contact details use the site macro tokens.
  */
 export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
 <html lang="en">
@@ -74,7 +74,13 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
           <tr>
             <td class="email-footer" style="background:#35081b;padding:36px 24px 38px;">
               <p style="margin:0;text-align:center;color:#f4e3ea;font-family:'Iowan Old Style',Baskerville,'Palatino Linotype',Georgia,serif;font-size:25px;line-height:1.25;">Your Seamstress</p>
-              <p style="margin:8px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;">Charlottetown, Prince Edward Island, Canada</p>
+              <p style="margin:8px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;">{{macros-address}}</p>
+              <p style="margin:8px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;">
+                <a href="tel:{{macros-phone}}" style="color:#e6aec2;text-decoration:none;">{{macros-phone}}</a>
+                <span style="color:#9c7185;"> &middot; </span>
+                <a href="mailto:{{macros-email}}" style="color:#e6aec2;text-decoration:none;">{{macros-email}}</a>
+              </p>
+              <p style="margin:8px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;">Open {{macros-hours}}</p>
               <p style="margin:14px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;"><a href="https://www.facebook.com/people/Your-Seamstress/61575495053065" style="color:#e6aec2;text-decoration:none;">Facebook</a><span style="color:#9c7185;"> &middot; </span><a href="https://www.instagram.com/your.seamstress/" style="color:#e6aec2;text-decoration:none;">Instagram</a><span style="color:#9c7185;"> &middot; </span><a href="https://www.yelp.ca/biz/your-seamstress-charlottetown?osq=Your+Seamstress" style="color:#e6aec2;text-decoration:none;">Yelp</a></p>
               <div style="width:34px;height:1px;background:#e6aec2;opacity:0.5;margin:22px auto 0;font-size:0;line-height:0;">&nbsp;</div>
               <p style="margin:18px 0 0;text-align:center;">

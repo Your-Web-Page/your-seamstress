@@ -31,7 +31,7 @@ or global you are about to touch, and match its fields exactly.
 ## Slugs
 Send slug yourself when creating: the auto-slug hook runs after MCP validates,
 so omitting it fails with "data.slug: Invalid input". Lowercase words joined by
-hyphens. Pages support nested paths such as about/team; newsletter slugs are flat.
+hyphens. Pages support nested paths such as about/team; Thread slugs are flat.
 
 ## Pages (collection: pages)
 - title: required.
@@ -54,8 +54,9 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
   legal and policy pages too (privacy, terms, accessibility) instead of a
   separate block.
 - cta: title required; eyebrow, text, primaryLink, secondaryLink optional.
-- cardGrid: source is required and must be one of services, projects, newsletter,
-  faqs, testimonials, process, custom. When source is "custom", fill cards with
+- cardGrid: source is required. Use services, projects, faqs, testimonials,
+  process or custom. For Threads, pass the stored source value "newsletter".
+  When source is "custom", fill cards with
   { eyebrow, title (required), description, link, number }. limit defaults to 6.
   For a collection source, selectedServices, selectedProjects, selectedThreads,
   selectedFaqs and selectedTestimonials take an ordered array of document ids;
@@ -67,7 +68,7 @@ hyphens. Pages support nested paths such as about/team; newsletter slugs are fla
 - Pages are versioned with drafts: save with _status "draft" and let a human
   publish. Never set _status to "published" unless explicitly asked to publish.
 
-## Newsletter (collection: newsletter)
+## Threads (collection: newsletter)
 All of these are required except image and slug:
 - title, excerpt (Lexical rich text), category, tags (array of { tag }), publishDate
   (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
@@ -77,9 +78,9 @@ All of these are required except image and slug:
   To add a new category, create it there (title is required, slug is generated)
   and then use its id.
 - image is an optional upload relationship to media.
-- Sending happens through the sendNewsletter tool, only for a published newsletter,
+- Sending happens through the sendThread tool, only for a published Thread,
   and it refuses a second send unless resend is true. Never call it unless the user
-  explicitly asks to send this newsletter: it emails every subscriber and cannot be
+  explicitly asks to send this Thread: it emails every subscriber and cannot be
   recalled.
 
 ## Services, projects, FAQs, testimonials
@@ -103,7 +104,7 @@ All of these are required except image and slug:
 
 ## Link groups
 - type is required: "internal" or "external".
-- internal: relationship to pages, services, projects or newsletter - pass the
+- internal: relationship to pages, services, projects or Threads - pass the
   document id. external: url must be a full URL or start with /, mailto: or tel.
 - label is optional (falls back to the linked document title); newTab is boolean.
 
@@ -125,7 +126,7 @@ All of these are required except image and slug:
   as any other page or entry link.
 
 ## SEO and social metadata
-Pages, services, projects, newsletter and testimonials all have a meta group from
+Pages, services, projects, Threads and testimonials all have a meta group from
 the SEO plugin: { title, description, image }. image is an upload relationship to
 media and becomes the OpenGraph and Twitter image (1200x630). Most documents have
 an empty meta today, so their social tags fall back to the visible title and a
@@ -135,7 +136,7 @@ default image. Fill title (~50-60 characters) and description (~140-160).
 - pages: /{slug}, nested slugs allowed
 - services: /services/{slug}
 - projects: /gallery/{slug}
-- newsletter: /threads/{slug}
+- Threads: /threads/{slug}
 - testimonials: /testimonials/{slug}
 Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
 
@@ -169,7 +170,7 @@ export function createMcpPlugin() {
       },
       newsletter: {
         description:
-          'Newsletter issues: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Drafts and scheduled publish are supported.',
+          'Threads: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Drafts and scheduled publish are supported.',
 
       },
       services: {
@@ -207,11 +208,11 @@ export function createMcpPlugin() {
       },
       'newsletter-categories': {
         description:
-          'Newsletter categories: title, slug and sortOrder. Newsletter issues reference a category; add rows here to extend the category filter on /threads.',
+          'Thread topics: title, slug and sortOrder. Threads reference a topic; add rows here to extend the category filter on /threads.',
       },
       subscribers: {
         description:
-          'Newsletter subscribers: email, status (subscribed or unsubscribed) and a hidden unsubscribe token. Only add an email address the user has given you.',
+          'Thread subscribers: email, status (subscribed or unsubscribed) and a hidden unsubscribe token. Only add an email address the user has given you.',
       },
       users: {
         description:
@@ -248,13 +249,13 @@ export function createMcpPlugin() {
         }),
       },
       contentIndex: {
-        title: 'Index of pages and newsletters',
+        title: 'Index of pages and Threads',
         description:
-          'Live list of every page and newsletter (id, title, slug, status, last updated) so you can pick the right document to edit.',
+          'Live list of every page and Thread (id, title, slug, status, last updated) so you can pick the right document to edit.',
         uri: 'payload://content-index',
         mimeType: 'application/json',
         handler: async ({ req }: { req: PayloadRequest }) => {
-          const [pages, newsletters] = await Promise.all([
+          const [pages, threads] = await Promise.all([
             req.payload.find({
               collection: 'pages',
               limit: 200,
@@ -283,7 +284,7 @@ export function createMcpPlugin() {
                 uri: 'payload://content-index',
                 mimeType: 'application/json',
                 text: JSON.stringify(
-                  { pages: pages.docs, newsletter: newsletters.docs },
+                  { pages: pages.docs, threads: threads.docs },
                   null,
                   2,
                 ),
@@ -371,14 +372,14 @@ export function createMcpPlugin() {
           structuredContent: { id: media.id, filename: media.filename, alt: media.alt },
         };
       }),
-      sendNewsletter: defineTool({
+      sendThread: defineTool({
         description:
-          'Email one published newsletter to every subscriber with status "subscribed". This sends real email that cannot be recalled: call it only when the user explicitly asks to send this specific newsletter. It refuses drafts, refuses a second send unless resend is true, and stamps lastSentAt on success.',
+          'Email one published Thread to every subscriber with status "subscribed". This sends real email that cannot be recalled: call it only when the user explicitly asks to send this specific Thread. It refuses drafts, refuses a second send unless resend is true, and stamps lastSentAt on success.',
         annotations: { destructiveHint: true, idempotentHint: false, openWorldHint: false },
         input: {
           type: 'object',
           properties: {
-            id: { type: 'string', description: 'The newsletter document id.' },
+            id: { type: 'string', description: 'The Thread document id.' },
             resend: {
               type: 'boolean',
               description:
@@ -391,7 +392,7 @@ export function createMcpPlugin() {
       }).handler(async ({ input, req }) => {
         const fail = (text: string) => ({ content: [{ type: 'text' as const, text }], isError: true });
         const id = typeof input.id === 'string' ? input.id.trim() : '';
-        if (!id) return fail('A newsletter id is required.');
+        if (!id) return fail('A Thread id is required.');
 
         const newsletter = await req.payload
           .findByID({
@@ -404,9 +405,9 @@ export function createMcpPlugin() {
           })
           .catch(() => null);
 
-        if (!newsletter) return fail(`No newsletter found with id ${id}.`);
+        if (!newsletter) return fail(`No Thread found with id ${id}.`);
         if (newsletter._status !== 'published') {
-          return fail('This newsletter is still a draft. Publish it before sending.');
+          return fail('This Thread is still a draft. Publish it before sending.');
         }
         if (newsletter.lastSentAt && input.resend !== true) {
           return fail(
@@ -431,7 +432,7 @@ export function createMcpPlugin() {
 
         if (result.sent === 0) {
           return fail(
-            `Nothing was sent: no subscribers have status "subscribed"${result.failed ? `, and ${result.failed} deliveries failed` : ''}. No email went out and lastSentAt was not stamped. Add or re-subscribe a subscriber, then call sendNewsletter again.`,
+            `Nothing was sent: no subscribers have status "subscribed"${result.failed ? `, and ${result.failed} deliveries failed` : ''}. No email went out and lastSentAt was not stamped. Add or re-subscribe a subscriber, then call sendThread again.`,
           );
         }
 

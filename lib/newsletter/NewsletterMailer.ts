@@ -80,7 +80,7 @@ export class NewsletterMailer {
           sent += 1;
         } catch (error) {
           failed += 1;
-          this.payload.logger.error({ err: error, msg: 'Newsletter email delivery failed.' });
+          this.payload.logger.error({ err: error, msg: 'Thread email delivery failed.' });
         }
 
       }

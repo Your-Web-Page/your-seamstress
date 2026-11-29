@@ -1,7 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import type { Payload } from 'payload';
 import { normalizeMacroKey, type MacroDefinition, type MacroMap } from '@/lib/macros';
-import { getPayloadClient } from './client';
 
 function toMacro(value: unknown): MacroDefinition | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
@@ -47,7 +46,13 @@ export async function queryMacroMap(payload: Payload): Promise<MacroMap> {
 }
 
 const getCachedMacroMap = unstable_cache(
-  async () => queryMacroMap(await getPayloadClient()),
+  async () => {
+    // Keep the Payload config out of modules that only need the raw query
+    // helper (email jobs and their tests), so importing it does not require a
+    // full database configuration.
+    const { getPayloadClient } = await import('./client');
+    return queryMacroMap(await getPayloadClient());
+  },
   ['cms-macros'],
   { tags: ['collection-macros'], revalidate: false },
 );

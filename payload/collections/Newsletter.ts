@@ -10,7 +10,7 @@ import { macroRichText } from '../fields/macroEditor';
 export const Newsletter: CollectionConfig = {
   slug: 'newsletter',
   dbName: 'newsletter',
-  labels: { singular: 'Issue', plural: 'Threads' },
+  labels: { singular: 'Thread', plural: 'Threads' },
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishDate', 'readTime'],

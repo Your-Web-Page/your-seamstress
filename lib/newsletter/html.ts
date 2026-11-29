@@ -12,6 +12,7 @@ export function escapeHtml(value: unknown): string {
 
 export function safeUrl(value: unknown, base: string): string {
   const raw = String(value || '');
+  if (!raw.trim()) return base;
   if (/^(mailto:|tel:)/i.test(raw)) return raw;
 
   try {
