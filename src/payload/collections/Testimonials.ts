@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { macroRichText } from '../fields/macroEditor';
@@ -6,37 +7,36 @@ import { macroRichText } from '../fields/macroEditor';
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   admin: {
+    group: 'Content',
     useAsTitle: 'authorName',
     defaultColumns: ['authorName', 'source', 'location', 'approved'],
     livePreview: {
       url: ({ req }) => livePreviewUrl({ data: {}, collectionSlug: 'testimonials', payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
     },
-    description:
-      'Only client quotes with "approved" checked appear on the public website. Never add invented quotes.',
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: {
     ...cmsCollectionCacheHooks('testimonials'),
   },
   fields: [
     {
-      name: 'keyId',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-    },
-    macroRichText({ name: 'quote', required: true }),
-    {
       name: 'authorName',
       type: 'text',
       required: true,
+    },
+    {
+      name: 'location',
+      type: 'text',
+      required: true,
+    },
+    macroRichText({ name: 'quote', required: true }),
+    {
+      name: 'approved',
+      type: 'checkbox',
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'source',
@@ -45,22 +45,16 @@ export const Testimonials: CollectionConfig = {
       index: true,
       admin: {
         position: 'sidebar',
-        description:
-          'Where the review was published. Add the source under Testimonial Sources first.',
       },
     },
     {
-      name: 'location',
+      name: 'keyId',
       type: 'text',
       required: true,
-    },
-    {
-      name: 'approved',
-      type: 'checkbox',
-      defaultValue: false,
+      unique: true,
+      index: true,
       admin: {
         position: 'sidebar',
-        description: 'Must be checked with written client permission before displaying publicly.',
       },
     },
   ],

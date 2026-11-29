@@ -80,8 +80,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const settings = await getCmsSettings();
   const routes = contentRoutes(settings);
   const pageSlug = pageLookupSlug(slug, routes);
-  const cmsPage = pageSlug ? await getCmsPage(pageSlug.join('/')) : null;
-  const page = cmsPage;
+  const page = pageSlug ? await getCmsPage(pageSlug.join('/')) : null;
   const settingsMeta = settings?.meta;
   const fallbackImage = settingsMeta?.image;
   if (!page && slug.length === 2) {
@@ -160,8 +159,7 @@ export default async function CatchAllPage({ params }: { params: Promise<{ slug?
   const settings = await getCmsSettings();
   const routes = contentRoutes(settings);
   const pageSlug = pageLookupSlug(slug, routes);
-  const cmsPage = pageSlug ? await getCmsPage(pageSlug.join('/')) : null;
-  const page = cmsPage;
+  const page = pageSlug ? await getCmsPage(pageSlug.join('/')) : null;
   if (!page) return <DetailPage slug={slug} draft={false} />;
   return <CmsPageLayout page={page} isHome={slug.length === 0} draft={false} />;
 }

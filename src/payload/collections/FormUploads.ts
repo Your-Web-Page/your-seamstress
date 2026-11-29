@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { APIError, type CollectionConfig } from 'payload';
+import { adminOnly } from '../access';
 import {
   scanBuffer,
   VirusScanUnavailableError,
@@ -9,17 +10,11 @@ export const FormUploads: CollectionConfig = {
   slug: 'form-uploads',
   labels: { singular: 'Form upload', plural: 'Form uploads' },
   admin: {
+    group: 'Forms & Audience',
     useAsTitle: 'filename',
     defaultColumns: ['filename', 'mimeType', 'filesize', 'createdAt'],
-    description:
-      'Files uploaded through public forms. These are kept separate from the media library.',
   },
-  access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: adminOnly,
   hooks: {
     beforeValidate: [
       async ({ data, req }) => {

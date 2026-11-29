@@ -1,6 +1,5 @@
 import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import type { Block, Field } from 'payload';
-import { coerceLexical } from '../../lib/lexical/text';
 
 export const MACRO_INLINE_BLOCK: Block = {
   slug: 'macro',
@@ -16,9 +15,6 @@ export const MACRO_INLINE_BLOCK: Block = {
       type: 'relationship',
       relationTo: 'macros',
       required: true,
-      admin: {
-        description: 'Choose the macro whose current value should appear here.',
-      },
     },
   ],
 };
@@ -36,7 +32,6 @@ export function macroEditor() {
 type MacroRichTextOptions = {
   name: string;
   required?: boolean;
-  defaultValue?: string;
   admin?: { description?: string };
 };
 
@@ -44,7 +39,6 @@ type MacroRichTextOptions = {
 export function macroRichText({
   name,
   required = false,
-  defaultValue,
   admin,
 }: MacroRichTextOptions): Field {
   return {
@@ -52,7 +46,6 @@ export function macroRichText({
     type: 'richText',
     editor: macroEditor(),
     ...(required ? { required: true } : {}),
-    ...(defaultValue ? { defaultValue: coerceLexical(defaultValue) } : {}),
     ...(admin?.description ? { admin: { description: admin.description } } : {}),
   } as Field;
 }

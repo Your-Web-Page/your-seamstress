@@ -15,8 +15,8 @@ import {
 import { getRequestOrigin } from '../src/lib/request-origin';
 import { canonicalPagePath, canonicalPageSlug } from '../src/lib/routes';
 import { isValidEmail, isValidOptionalUrl } from '../src/lib/validation';
-import { COMPANY } from '../src/seed/company';
-import { textToLexical } from '../src/seed/lexical';
+import { COMPANY } from '../src/payload/seed/company';
+import { textToLexical } from '../src/payload/seed/lexical';
 
 function restoreEnv(name: string, value: string | undefined) {
   if (value === undefined) delete process.env[name];

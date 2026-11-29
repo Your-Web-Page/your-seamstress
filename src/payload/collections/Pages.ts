@@ -1,4 +1,5 @@
 ﻿import type { CollectionConfig, Field } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
@@ -8,17 +9,22 @@ import { urlField } from '../fields/urlField';
 import { mapLinkUrl } from '../../lib/map';
 
 /** Fold secondary fields away so a page block opens with only its main controls. */
-const optionalSection = (label: string, fields: Field[]): Field => ({
+const optionalSection = (
+  label: string,
+  fields: Field[],
+  admin?: Extract<Field, { type: 'collapsible' }>['admin'],
+): Field => ({
   type: 'collapsible',
   label,
   fields,
-  admin: { initCollapsed: true },
+  admin: { initCollapsed: true, ...admin },
 });
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: 'Page', plural: 'Pages' },
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     livePreview: {
@@ -27,12 +33,7 @@ export const Pages: CollectionConfig = {
       openByDefault: false,
     },
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: {
     ...cmsCollectionCacheHooks('pages'),
     beforeOperation: [
@@ -69,10 +70,12 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           fields: [
             macroRichText({ name: 'title', required: true }),
-            optionalSection('Optional hero content', [
+            optionalSection('Eyebrow, highlight & lead', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'highlight' }),
               macroRichText({ name: 'lead' }),
+            ]),
+            optionalSection('Stats / facts', [
               {
                 name: 'facts',
                 type: 'array',
@@ -80,8 +83,10 @@ export const Pages: CollectionConfig = {
                 fields: [macroRichText({ name: 'text', required: true })],
               },
             ]),
-            linkField({ name: 'primaryLink', label: 'Primary link', optional: true }),
-            linkField({ name: 'secondaryLink', label: 'Secondary link', optional: true }),
+            optionalSection('Links', [
+              linkField({ name: 'primaryLink', label: 'Primary link', optional: true }),
+              linkField({ name: 'secondaryLink', label: 'Secondary link', optional: true }),
+            ]),
           ],
         },
         {
@@ -89,14 +94,16 @@ export const Pages: CollectionConfig = {
           interfaceName: 'ContentBlock',
           admin: { disableBlockName: true },
           fields: [
+            optionalSection('Section heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+            ]),
             {
               name: 'content',
               type: 'richText',
               editor: macroEditor(),
             },
-            optionalSection('Optional heading', [
-              macroRichText({ name: 'eyebrow' }),
-              macroRichText({ name: 'heading' }),
+            optionalSection('Layout', [
               { name: 'columns', type: 'select', options: ['one', 'two'] },
             ]),
           ],
@@ -107,12 +114,14 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           fields: [
             macroRichText({ name: 'title', required: true }),
-            optionalSection('Optional copy', [
+            optionalSection('Supporting copy', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'text' }),
             ]),
-            linkField({ name: 'primaryLink', label: 'Primary link', optional: true }),
-            linkField({ name: 'secondaryLink', label: 'Secondary link', optional: true }),
+            optionalSection('Links', [
+              linkField({ name: 'primaryLink', label: 'Primary link', optional: true }),
+              linkField({ name: 'secondaryLink', label: 'Secondary link', optional: true }),
+            ]),
           ],
         },
         {
@@ -120,6 +129,11 @@ export const Pages: CollectionConfig = {
           interfaceName: 'CardGridBlock',
           admin: { disableBlockName: true },
           fields: [
+            optionalSection('Section heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+              macroRichText({ name: 'notice' }),
+            ]),
             { name: 'source', type: 'select', required: true, options: ['services', 'projects', { label: 'Posts', value: 'posts' }, 'faqs', 'testimonials', 'process', 'custom'] },
             { name: 'limit', type: 'number' },
             {
@@ -130,8 +144,6 @@ export const Pages: CollectionConfig = {
               label: 'Services to display',
               admin: {
                 condition: (_, siblingData) => siblingData?.source === 'services',
-                description:
-                  'Pick the services to show, in order. Leave empty to show the first services up to the limit.',
               },
             },
             {
@@ -142,8 +154,6 @@ export const Pages: CollectionConfig = {
               label: 'Gallery pieces to display',
               admin: {
                 condition: (_, siblingData) => siblingData?.source === 'projects',
-                description:
-                  'Pick the gallery pieces to show, in order. Leave empty to show the first pieces up to the limit.',
               },
             },
             {
@@ -154,8 +164,6 @@ export const Pages: CollectionConfig = {
               label: 'Posts to display',
               admin: {
                 condition: (_, siblingData) => siblingData?.source === 'posts',
-                description:
-                  'Pick the posts to show, in order. Leave empty to show the newest posts up to the limit.',
               },
             },
             {
@@ -166,8 +174,6 @@ export const Pages: CollectionConfig = {
               label: 'FAQs to display',
               admin: {
                 condition: (_, siblingData) => siblingData?.source === 'faqs',
-                description:
-                  'Pick the questions to show, in order. Leave empty to show every published FAQ.',
               },
             },
             {
@@ -178,39 +184,35 @@ export const Pages: CollectionConfig = {
               label: 'Testimonials to display',
               admin: {
                 condition: (_, siblingData) => siblingData?.source === 'testimonials',
-                description:
-                  'Pick the quotes to show, in order. Only approved testimonials render. Leave empty to show the newest approved quotes up to the limit.',
               },
             },
-            optionalSection('Optional heading', [
-              macroRichText({ name: 'eyebrow' }),
-              macroRichText({ name: 'heading' }),
-              macroRichText({ name: 'notice' }),
-            ]),
-            {
-              name: 'cards',
-              type: 'array',
-              admin: {
-                condition: (_, siblingData) => siblingData?.source === 'custom',
-                initCollapsed: true,
-              },
-              fields: [
-                macroRichText({ name: 'title', required: true }),
-                optionalSection('Optional card details', [
-                  macroRichText({ name: 'eyebrow' }),
-                  macroRichText({ name: 'description' }),
-                  linkField({
-                    name: 'link',
-                    label: 'Link',
-                    withLabel: false,
-                    optional: true,
-                    description:
-                      'Optional whole-card link. A Macro link in the card title or description is shown instead.',
-                  }),
-                  { name: 'number', type: 'text' },
-                ]),
+            optionalSection(
+              'Custom cards',
+              [
+                {
+                  name: 'cards',
+                  type: 'array',
+                  admin: {
+                    initCollapsed: true,
+                  },
+                  fields: [
+                    macroRichText({ name: 'title', required: true }),
+                    optionalSection('Card details', [
+                      macroRichText({ name: 'eyebrow' }),
+                      macroRichText({ name: 'description' }),
+                      linkField({
+                        name: 'link',
+                        label: 'Link',
+                        withLabel: false,
+                        optional: true,
+                      }),
+                      { name: 'number', type: 'text' },
+                    ]),
+                  ],
+                },
               ],
-            },
+              { condition: (_, siblingData) => siblingData?.source === 'custom' },
+            ),
           ],
         },
         {
@@ -232,7 +234,7 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           labels: { singular: 'Sitemap', plural: 'Sitemaps' },
           fields: [
-            optionalSection('Optional heading', [
+            optionalSection('Section heading', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'heading' }),
               macroRichText({ name: 'notice' }),
@@ -250,13 +252,11 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           labels: { singular: 'Map', plural: 'Maps' },
           fields: [
-            macroRichText({
-              name: 'address',
-              admin: {
-                description:
-                  'The address shown beside the map. Insert the address macro so it stays in sync with the rest of the site.',
-              },
-            }),
+            optionalSection('Section heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading' }),
+            ]),
+            macroRichText({ name: 'address' }),
             optionalSection('Map pin', [
               {
                 name: 'latitude',
@@ -277,7 +277,6 @@ export const Pages: CollectionConfig = {
               urlField({
                 name: 'googleMapsUrl',
                 label: 'Google Maps URL',
-                description: 'Full Google Maps link for the button beside the map. Leave blank to hide it.',
                 validate: (value: unknown) => {
                   const url = typeof value === 'string' ? value.trim() : '';
                   return !url || mapLinkUrl(url) ? true : 'Enter a full http:// or https:// URL.';
@@ -291,7 +290,6 @@ export const Pages: CollectionConfig = {
               urlField({
                 name: 'appleMapsUrl',
                 label: 'Apple Maps URL',
-                description: 'Full Apple Maps link for the button beside the map. Leave blank to hide it.',
                 validate: (value: unknown) => {
                   const url = typeof value === 'string' ? value.trim() : '';
                   return !url || mapLinkUrl(url) ? true : 'Enter a full http:// or https:// URL.';
@@ -303,10 +301,6 @@ export const Pages: CollectionConfig = {
                 label: 'Apple Maps button label',
               },
             ]),
-            optionalSection('Map heading', [
-              macroRichText({ name: 'eyebrow' }),
-              macroRichText({ name: 'heading' }),
-            ]),
           ],
         },
         {
@@ -315,14 +309,13 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           labels: { singular: 'Parking', plural: 'Parking areas' },
           fields: [
-            optionalSection('Parking content', [
+            optionalSection('Section heading', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'heading' }),
               {
                 name: 'intro',
                 type: 'textarea',
                 label: 'Intro',
-                admin: { description: 'A short note shown under the heading.' },
               },
             ]),
             {
@@ -332,8 +325,6 @@ export const Pages: CollectionConfig = {
               labels: { singular: 'Parking location', plural: 'Parking locations' },
               admin: {
                 initCollapsed: true,
-                description:
-                  'Add one row per parking area. Each row is numbered in the list and linked to Google and Apple Maps. The map is fixed in place and does not pan or zoom.',
               },
               fields: [
                 {
@@ -344,19 +335,13 @@ export const Pages: CollectionConfig = {
                       type: 'text',
                       label: 'Name',
                       required: true,
-                      admin: {
-                        width: '50%',
-                        description: 'For example, “Rear lot” or “Street parking on Kent Street”.',
-                      },
+                      admin: { width: '50%' },
                     },
                     {
                       name: 'note',
                       type: 'textarea',
                       label: 'Directions or note',
-                      admin: {
-                        width: '50%',
-                        description: 'Shown in the list beside the static map.',
-                      },
+                      admin: { width: '50%' },
                     },
                   ],
                 },
@@ -370,12 +355,7 @@ export const Pages: CollectionConfig = {
                       required: true,
                       min: -90,
                       max: 90,
-                      admin: {
-                        step: 0.00000000000001,
-                        width: '50%',
-                        description:
-                          'Decimal degrees. Right-click the parking spot in Google Maps to copy the coordinates.',
-                      },
+                      admin: { step: 0.00000000000001, width: '50%' },
                     },
                     {
                       name: 'longitude',
@@ -397,11 +377,11 @@ export const Pages: CollectionConfig = {
           interfaceName: 'TestimonialsBlock',
           admin: { disableBlockName: true },
           fields: [
-            { name: 'limit', type: 'number' },
-            optionalSection('Optional heading', [
+            optionalSection('Section heading', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'heading' }),
             ]),
+            { name: 'limit', type: 'number' },
           ],
         },
         {
@@ -410,30 +390,31 @@ export const Pages: CollectionConfig = {
           admin: { disableBlockName: true },
           labels: { singular: 'Review invitation', plural: 'Review invitations' },
           fields: [
-            macroRichText({ name: 'eyebrow' }),
-            macroRichText({ name: 'heading', required: true }),
+            optionalSection('Section heading', [
+              macroRichText({ name: 'eyebrow' }),
+              macroRichText({ name: 'heading', required: true }),
+            ]),
             macroRichText({ name: 'description', required: true }),
-            { name: 'buttonLabel', type: 'text', required: true, defaultValue: 'Leave a review' },
-            { name: 'note', type: 'text' },
             {
               name: 'links',
               type: 'array',
               label: 'Review links',
               labels: { singular: 'Review link', plural: 'Review links' },
               required: true,
-              admin: {
-                initCollapsed: true,
-                description: 'Each link appears as an item in the review dropdown, in this order.',
-              },
+              admin: { initCollapsed: true },
               fields: [linkField({ name: 'link', label: 'Review link' })],
             },
-            linkField({
-              name: 'secondaryLink',
-              label: 'Optional secondary link',
-              optional: true,
-              description:
-                'Choose a page or entry, or add a custom URL. Leave unchecked to hide the second button.',
-            }),
+            optionalSection('Button', [
+              { name: 'buttonLabel', type: 'text', required: true },
+              { name: 'note', type: 'text' },
+            ]),
+            optionalSection('Secondary link', [
+              linkField({
+                name: 'secondaryLink',
+                label: 'Secondary link',
+                optional: true,
+              }),
+            ]),
           ],
         },
         {
@@ -441,12 +422,12 @@ export const Pages: CollectionConfig = {
           interfaceName: 'FormBlock',
           admin: { disableBlockName: true },
           fields: [
-            { name: 'form', type: 'relationship', relationTo: 'forms', required: true },
-            optionalSection('Optional form copy', [
+            optionalSection('Heading & description', [
               macroRichText({ name: 'eyebrow' }),
               macroRichText({ name: 'heading' }),
               { name: 'description', type: 'richText', editor: macroEditor() },
             ]),
+            { name: 'form', type: 'relationship', relationTo: 'forms', required: true },
           ],
         },
       ],

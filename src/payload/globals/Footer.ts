@@ -8,7 +8,10 @@ export const Footer: GlobalConfig = {
   label: 'Footer',
   access: { read: () => true, update: ({ req }) => Boolean(req.user) },
   hooks: cmsGlobalCacheHooks('footer'),
-  admin: { livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'footer', payload: req.payload }), breakpoints: livePreviewBreakpoints } },
+  admin: {
+    group: 'Site',
+    livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'footer', payload: req.payload }), breakpoints: livePreviewBreakpoints },
+  },
   versions: { drafts: { autosave: true } },
   fields: [
     { name: 'tagline', type: 'textarea', required: true },
@@ -28,10 +31,6 @@ export const Footer: GlobalConfig = {
       name: 'bottomLinks',
       type: 'array',
       label: 'Bottom links',
-      admin: {
-        description:
-          'Small links shown below the footer columns, for example Accessibility and Sitemap.',
-      },
       fields: [linkField({ name: 'link', label: 'Link' })],
     },
   ],

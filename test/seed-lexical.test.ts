@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { COMPANY } from '../src/seed/company';
-import { MACROS } from '../src/seed/macros';
-import { PAGE_BLUEPRINTS, seedPages } from '../src/seed/pages';
-import { sectionsToLexical, textToLexical } from '../src/seed/lexical';
+import { COMPANY } from '../src/payload/seed/company';
+import { MACROS } from '../src/payload/seed/macros';
+import { PAGE_BLUEPRINTS, seedPages } from '../src/payload/seed/pages';
+import { sectionsToLexical, textToLexical } from '../src/payload/seed/lexical';
 import { lexicalToPlainText } from '../src/lib/lexical/text';
 import { resolveLink } from '../src/lib/links';
 import { resolveMacrosInValue, type MacroMap } from '../src/lib/macros';

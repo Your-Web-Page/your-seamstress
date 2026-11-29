@@ -1,18 +1,15 @@
 import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { cmsMediaCacheHooks } from '../../lib/cms-cache';
 
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: {
+    group: 'Media',
     useAsTitle: 'alt',
     defaultColumns: ['alt', 'filename', 'mimeType', 'updatedAt'],
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: cmsMediaCacheHooks(),
   upload: {
     adminThumbnail: 'thumbnail',
@@ -38,24 +35,31 @@ export const Media: CollectionConfig = {
       type: 'textarea',
     },
     {
-      name: 'creditText',
-      type: 'text',
-    },
-    {
-      name: 'creator',
-      type: 'text',
-    },
-    {
-      name: 'license',
-      type: 'text',
-    },
-    {
-      name: 'copyrightNotice',
-      type: 'text',
-    },
-    {
-      name: 'acquireLicensePage',
-      type: 'text',
+      type: 'collapsible',
+      label: 'Licensing & attribution',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'creditText',
+          type: 'text',
+        },
+        {
+          name: 'creator',
+          type: 'text',
+        },
+        {
+          name: 'license',
+          type: 'text',
+        },
+        {
+          name: 'copyrightNotice',
+          type: 'text',
+        },
+        {
+          name: 'acquireLicensePage',
+          type: 'text',
+        },
+      ],
     },
   ],
 };

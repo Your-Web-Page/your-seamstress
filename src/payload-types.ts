@@ -99,30 +99,30 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_26DF3526".
+ * via the `definition` "LexicalNodes_E1190D20".
  */
-export type LexicalNodes_26DF3526 =
+export type LexicalNodes_E1190D20 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_26DF3526>
+  | SerializedParagraphNode<LexicalNodes_E1190D20>
   | SerializedInlineBlockNode<MacroInlineBlock>
   | SerializedHorizontalRuleNode
-  | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media'>
-  | SerializedQuoteNode<LexicalNodes_26DF3526>
+  | SerializedUploadNode<'form-uploads'>
+  | SerializedQuoteNode<LexicalNodes_E1190D20>
   | SerializedRelationshipNode<
       | 'pages'
       | 'services'
       | 'projects'
-      | 'project-types'
       | 'posts'
-      | 'post-categories'
-      | 'subscribers'
-      | 'macros'
       | 'faqs'
-      | 'testimonial-sources'
       | 'testimonials'
+      | 'macros'
+      | 'project-types'
+      | 'post-categories'
+      | 'testimonial-sources'
+      | 'subscribers'
       | 'users'
       | 'redirects'
       | 'payload-kv'
@@ -131,31 +131,31 @@ export type LexicalNodes_26DF3526 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_26DF3526, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_26DF3526, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_26DF3526>
-  | SerializedListItemNode<LexicalNodes_26DF3526>
-  | SerializedHeadingNode<LexicalNodes_26DF3526>;
+  | SerializedAutoLinkNode<LexicalNodes_E1190D20, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_E1190D20, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_E1190D20>
+  | SerializedListItemNode<LexicalNodes_E1190D20>
+  | SerializedHeadingNode<LexicalNodes_E1190D20>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_3C74C17E".
+ * via the `definition` "LexicalNodes_A30AD321".
  */
-export type LexicalNodes_3C74C17E =
+export type LexicalNodes_A30AD321 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_3C74C17E>
+  | SerializedParagraphNode<LexicalNodes_A30AD321>
   | SerializedBlockNode<PostMediaBlock | PostLinkBlock>
   | SerializedInlineBlockNode<MacroInlineBlock>
-  | SerializedUploadNode<'form-uploads'>
   | SerializedUploadNode<'media', LexicalUploadFields_EDEBC1E9>
-  | SerializedAutoLinkNode<LexicalNodes_3C74C17E, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_3C74C17E, LexicalLinkFields>
+  | SerializedUploadNode<'form-uploads'>
+  | SerializedAutoLinkNode<LexicalNodes_A30AD321, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_A30AD321, LexicalLinkFields>
   | SerializedHorizontalRuleNode
-  | SerializedQuoteNode<LexicalNodes_3C74C17E>
-  | SerializedListNode<LexicalNodes_3C74C17E>
-  | SerializedListItemNode<LexicalNodes_3C74C17E>
-  | SerializedHeadingNode<LexicalNodes_3C74C17E, 'h2' | 'h3' | 'h4'>;
+  | SerializedQuoteNode<LexicalNodes_A30AD321>
+  | SerializedListNode<LexicalNodes_A30AD321>
+  | SerializedListItemNode<LexicalNodes_A30AD321>
+  | SerializedHeadingNode<LexicalNodes_A30AD321, 'h2' | 'h3' | 'h4'>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -178,16 +178,16 @@ export interface Config {
     pages: Page;
     services: Service;
     projects: Project;
-    'project-types': ProjectType;
     posts: Post;
-    'post-categories': PostCategory;
-    subscribers: Subscriber;
-    macros: Macro;
     faqs: Faq;
-    'testimonial-sources': TestimonialSource;
     testimonials: Testimonial;
-    'form-uploads': FormUpload;
+    macros: Macro;
+    'project-types': ProjectType;
+    'post-categories': PostCategory;
+    'testimonial-sources': TestimonialSource;
     media: Media;
+    'form-uploads': FormUpload;
+    subscribers: Subscriber;
     users: User;
     redirects: Redirect;
     search: Search;
@@ -205,16 +205,16 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
-    'project-types': ProjectTypesSelect<false> | ProjectTypesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
-    'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
-    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
-    macros: MacrosSelect<false> | MacrosSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
-    'testimonial-sources': TestimonialSourcesSelect<false> | TestimonialSourcesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
-    'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
+    macros: MacrosSelect<false> | MacrosSelect<true>;
+    'project-types': ProjectTypesSelect<false> | ProjectTypesSelect<true>;
+    'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
+    'testimonial-sources': TestimonialSourcesSelect<false> | TestimonialSourcesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
@@ -232,16 +232,16 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
-    settings: Setting;
     navigation: Navigation;
     footer: Footer;
+    settings: Setting;
     social: Social;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
-    settings: SettingsSelect<false> | SettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    settings: SettingsSelect<false> | SettingsSelect<true>;
     social: SocialSelect<false> | SocialSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
@@ -329,25 +329,19 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
-  title: LexicalRichText<LexicalNodes_26DF3526>;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  highlight?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  lead?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  title: LexicalRichText<LexicalNodes_E1190D20>;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  highlight?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  lead?: LexicalRichText<LexicalNodes_E1190D20> | null;
   facts?:
     | {
-        text: LexicalRichText<LexicalNodes_26DF3526>;
+        text: LexicalRichText<LexicalNodes_E1190D20>;
         id?: string | null;
       }[]
     | null;
   primaryLink?: {
-    /**
-     * Leave unchecked to hide the link fields and the button on the page.
-     */
     enabled?: boolean | null;
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type?: ('internal' | 'external') | null;
     internal?:
       | ({
@@ -366,21 +360,12 @@ export interface HeroBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
-    /**
-     * Leave unchecked to hide the link fields and the button on the page.
-     */
     enabled?: boolean | null;
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type?: ('internal' | 'external') | null;
     internal?:
       | ({
@@ -399,10 +384,7 @@ export interface HeroBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -415,42 +397,30 @@ export interface HeroBlock {
  */
 export interface Service {
   id: string;
-  slug: string;
-  sortOrder?: number | null;
   title: string;
-  /**
-   * Optional image shown on service cards and its detail page.
-   */
   image?: (string | null) | Media;
-  /**
-   * One or two lines used on service cards.
-   */
-  short: LexicalRichText<LexicalNodes_26DF3526>;
-  /**
-   * Email addresses and phone numbers also become links automatically.
-   */
-  intro: LexicalRichText<LexicalNodes_26DF3526>;
-  /**
-   * Supports links, lists, headings and images from the media library.
-   */
-  content?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  short: LexicalRichText<LexicalNodes_E1190D20>;
+  intro: LexicalRichText<LexicalNodes_E1190D20>;
+  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
   overview: {
-    text: LexicalRichText<LexicalNodes_26DF3526>;
+    text: LexicalRichText<LexicalNodes_E1190D20>;
     id?: string | null;
   }[];
   included: {
-    text: LexicalRichText<LexicalNodes_26DF3526>;
+    text: LexicalRichText<LexicalNodes_E1190D20>;
     id?: string | null;
   }[];
   forWho: {
-    text: LexicalRichText<LexicalNodes_26DF3526>;
+    text: LexicalRichText<LexicalNodes_E1190D20>;
     id?: string | null;
   }[];
   steps: {
-    title: LexicalRichText<LexicalNodes_26DF3526>;
-    description: LexicalRichText<LexicalNodes_26DF3526>;
+    title: LexicalRichText<LexicalNodes_E1190D20>;
+    description: LexicalRichText<LexicalNodes_E1190D20>;
     id?: string | null;
   }[];
+  slug: string;
+  sortOrder?: number | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -655,33 +625,21 @@ export interface User {
  */
 export interface Project {
   id: string;
-  slug: string;
-  sortOrder?: number | null;
   title: string;
-  /**
-   * Optional image shown on project cards and its detail page. Social posts fall back to the SEO image, Settings image, then the default OG image.
-   */
   image?: (string | null) | Media;
-  /**
-   * Add, rename or edit types here. Renaming a type updates every project filed under it.
-   */
   type: string | ProjectType;
   tags: {
     tag: string;
     id?: string | null;
   }[];
-  role: LexicalRichText<LexicalNodes_26DF3526>;
-  summary: LexicalRichText<LexicalNodes_26DF3526>;
-  challenge: LexicalRichText<LexicalNodes_26DF3526>;
-  approach: LexicalRichText<LexicalNodes_26DF3526>;
+  role: LexicalRichText<LexicalNodes_E1190D20>;
+  summary: LexicalRichText<LexicalNodes_E1190D20>;
+  challenge: LexicalRichText<LexicalNodes_E1190D20>;
+  approach: LexicalRichText<LexicalNodes_E1190D20>;
   outcomes: {
-    text: LexicalRichText<LexicalNodes_26DF3526>;
+    text: LexicalRichText<LexicalNodes_E1190D20>;
     id?: string | null;
   }[];
-  facebookPostId?: string | null;
-  facebookPublishedAt?: string | null;
-  instagramPostId?: string | null;
-  instagramPublishedAt?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -690,6 +648,12 @@ export interface Project {
      */
     image?: (string | null) | Media;
   };
+  slug: string;
+  sortOrder?: number | null;
+  facebookPostId?: string | null;
+  facebookPublishedAt?: string | null;
+  instagramPostId?: string | null;
+  instagramPublishedAt?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -703,16 +667,14 @@ export interface Project {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Types projects can be filed under. Rename a type here and every project using it updates; add a row to extend the type filter on the gallery page.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "project-types".
  */
 export interface ProjectType {
   id: string;
+  title: string;
   slug: string;
   sortOrder?: number | null;
-  title: string;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -730,16 +692,10 @@ export interface ProjectType {
  */
 export interface Post {
   id: string;
-  slug: string;
   title: string;
-  /**
-   * Optional image shown on Post cards and its detail page.
-   */
   image?: (string | null) | Media;
-  excerpt: LexicalRichText<LexicalNodes_26DF3526>;
-  /**
-   * Add, rename or edit categories here. Renaming a category updates every post filed under it.
-   */
+  excerpt: LexicalRichText<LexicalNodes_E1190D20>;
+  content: LexicalRichText<LexicalNodes_A30AD321>;
   category: string | PostCategory;
   tags: {
     tag: string;
@@ -748,7 +704,6 @@ export interface Post {
   publishDate: string;
   isoDate: string;
   readTime: number;
-  content: LexicalRichText<LexicalNodes_3C74C17E>;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -757,9 +712,7 @@ export interface Post {
      */
     image?: (string | null) | Media;
   };
-  /**
-   * Defaults to the signed-in user who creates this article.
-   */
+  slug: string;
   author?: (string | null) | User;
   lastSentAt?: string | null;
   facebookPostId?: string | null;
@@ -779,16 +732,14 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Categories posts can be filed under. Rename a category here and every post using it updates; add a row to extend the category filter on the posts page.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "post-categories".
  */
 export interface PostCategory {
   id: string;
+  title: string;
   slug: string;
   sortOrder?: number | null;
-  title: string;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -805,9 +756,9 @@ export interface PostCategory {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
-  content?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -818,18 +769,12 @@ export interface ContentBlock {
  * via the `definition` "CtaBlock".
  */
 export interface CtaBlock {
-  title: LexicalRichText<LexicalNodes_26DF3526>;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  text?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  title: LexicalRichText<LexicalNodes_E1190D20>;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  text?: LexicalRichText<LexicalNodes_E1190D20> | null;
   primaryLink?: {
-    /**
-     * Leave unchecked to hide the link fields and the button on the page.
-     */
     enabled?: boolean | null;
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type?: ('internal' | 'external') | null;
     internal?:
       | ({
@@ -848,21 +793,12 @@ export interface CtaBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
-    /**
-     * Leave unchecked to hide the link fields and the button on the page.
-     */
     enabled?: boolean | null;
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type?: ('internal' | 'external') | null;
     internal?:
       | ({
@@ -881,10 +817,7 @@ export interface CtaBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -898,41 +831,20 @@ export interface CtaBlock {
 export interface CardGridBlock {
   source: 'services' | 'projects' | 'posts' | 'faqs' | 'testimonials' | 'process' | 'custom';
   limit?: number | null;
-  /**
-   * Pick the services to show, in order. Leave empty to show the first services up to the limit.
-   */
   selectedServices?: (string | Service)[] | null;
-  /**
-   * Pick the gallery pieces to show, in order. Leave empty to show the first pieces up to the limit.
-   */
   selectedProjects?: (string | Project)[] | null;
-  /**
-   * Pick the posts to show, in order. Leave empty to show the newest posts up to the limit.
-   */
   selectedPosts?: (string | Post)[] | null;
-  /**
-   * Pick the questions to show, in order. Leave empty to show every published FAQ.
-   */
   selectedFaqs?: (string | Faq)[] | null;
-  /**
-   * Pick the quotes to show, in order. Only approved testimonials render. Leave empty to show the newest approved quotes up to the limit.
-   */
   selectedTestimonials?: (string | Testimonial)[] | null;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  notice?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  notice?: LexicalRichText<LexicalNodes_E1190D20> | null;
   cards?:
     | {
-        title: LexicalRichText<LexicalNodes_26DF3526>;
-        eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-        description?: LexicalRichText<LexicalNodes_26DF3526> | null;
-        /**
-         * Optional whole-card link. A Macro link in the card title or description is shown instead.
-         */
+        title: LexicalRichText<LexicalNodes_E1190D20>;
+        eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+        description?: LexicalRichText<LexicalNodes_E1190D20> | null;
         link?: {
-          /**
-           * Leave unchecked to hide the link fields and the button on the page.
-           */
           enabled?: boolean | null;
           type?: ('internal' | 'external') | null;
           internal?:
@@ -952,10 +864,7 @@ export interface CardGridBlock {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
-          /**
-           * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-           */
-          url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+          url?: LexicalRichText<LexicalNodes_E1190D20> | null;
           newTab?: boolean | null;
         };
         number?: string | null;
@@ -972,15 +881,12 @@ export interface CardGridBlock {
  */
 export interface Faq {
   id: string;
-  keyId: string;
-  sortOrder?: number | null;
   groupTitle: 'General' | 'Tailoring' | 'Embroidery';
   question: string;
-  /**
-   * Email addresses and phone numbers also become links automatically.
-   */
-  answer: LexicalRichText<LexicalNodes_26DF3526>;
+  answer: LexicalRichText<LexicalNodes_E1190D20>;
+  keyId: string;
   featuredOnHome?: boolean | null;
+  sortOrder?: number | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -994,25 +900,17 @@ export interface Faq {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Only client quotes with "approved" checked appear on the public website. Never add invented quotes.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
   id: string;
-  keyId: string;
-  quote: LexicalRichText<LexicalNodes_26DF3526>;
   authorName: string;
-  /**
-   * Where the review was published. Add the source under Testimonial Sources first.
-   */
-  source?: (string | null) | TestimonialSource;
   location: string;
-  /**
-   * Must be checked with written client permission before displaying publicly.
-   */
+  quote: LexicalRichText<LexicalNodes_E1190D20>;
   approved?: boolean | null;
+  source?: (string | null) | TestimonialSource;
+  keyId: string;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -1034,17 +932,12 @@ export interface Testimonial {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Google, Facebook, Instagram, Yelp, and any other review source. A source only gets a tab when at least one approved testimonial uses it.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonial-sources".
  */
 export interface TestimonialSource {
   id: string;
   name: string;
-  /**
-   * Lower numbers appear first in the testimonial tabs.
-   */
   sortOrder?: number | null;
   createdBy?: {
     relationTo: 'users';
@@ -1072,9 +965,9 @@ export interface PostsBlock {
  * via the `definition` "SitemapBlock".
  */
 export interface SitemapBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  notice?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  notice?: LexicalRichText<LexicalNodes_E1190D20> | null;
   showXmlLink?: boolean | null;
   id?: string | null;
   blockName?: string | null;
@@ -1085,24 +978,15 @@ export interface SitemapBlock {
  * via the `definition` "MapBlock".
  */
 export interface MapBlock {
-  /**
-   * The address shown beside the map. Insert the address macro so it stays in sync with the rest of the site.
-   */
-  address?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  address?: LexicalRichText<LexicalNodes_E1190D20> | null;
   latitude?: number | null;
   longitude?: number | null;
-  /**
-   * Full Google Maps link for the button beside the map. Leave blank to hide it.
-   */
   googleMapsUrl?: string | null;
   googleMapsLabel?: string | null;
-  /**
-   * Full Apple Maps link for the button beside the map. Leave blank to hide it.
-   */
   appleMapsUrl?: string | null;
   appleMapsLabel?: string | null;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'map';
@@ -1112,28 +996,13 @@ export interface MapBlock {
  * via the `definition` "ParkingBlock".
  */
 export interface ParkingBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  /**
-   * A short note shown under the heading.
-   */
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   intro?: string | null;
-  /**
-   * Add one row per parking area. Each row is numbered in the list and linked to Google and Apple Maps. The map is fixed in place and does not pan or zoom.
-   */
   locations?:
     | {
-        /**
-         * For example, “Rear lot” or “Street parking on Kent Street”.
-         */
         name: string;
-        /**
-         * Shown in the list beside the static map.
-         */
         note?: string | null;
-        /**
-         * Decimal degrees. Right-click the parking spot in Google Maps to copy the coordinates.
-         */
         latitude: number;
         longitude: number;
         id?: string | null;
@@ -1149,8 +1018,8 @@ export interface ParkingBlock {
  */
 export interface TestimonialsBlock {
   limit?: number | null;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'testimonials';
@@ -1160,20 +1029,12 @@ export interface TestimonialsBlock {
  * via the `definition` "ReviewInviteBlock".
  */
 export interface ReviewInviteBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading: LexicalRichText<LexicalNodes_26DF3526>;
-  description: LexicalRichText<LexicalNodes_26DF3526>;
-  buttonLabel: string;
-  note?: string | null;
-  /**
-   * Each link appears as an item in the review dropdown, in this order.
-   */
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading: LexicalRichText<LexicalNodes_E1190D20>;
+  description: LexicalRichText<LexicalNodes_E1190D20>;
   links: {
     link: {
-      /**
-       * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-       */
-      label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+      label?: LexicalRichText<LexicalNodes_E1190D20> | null;
       type: 'internal' | 'external';
       internal?:
         | ({
@@ -1192,26 +1053,16 @@ export interface ReviewInviteBlock {
             relationTo: 'posts';
             value: string | Post;
           } | null);
-      /**
-       * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-       */
-      url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+      url?: LexicalRichText<LexicalNodes_E1190D20> | null;
       newTab?: boolean | null;
     };
     id?: string | null;
   }[];
-  /**
-   * Choose a page or entry, or add a custom URL. Leave unchecked to hide the second button.
-   */
+  buttonLabel: string;
+  note?: string | null;
   secondaryLink?: {
-    /**
-     * Leave unchecked to hide the link fields and the button on the page.
-     */
     enabled?: boolean | null;
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type?: ('internal' | 'external') | null;
     internal?:
       | ({
@@ -1230,10 +1081,7 @@ export interface ReviewInviteBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1246,9 +1094,9 @@ export interface ReviewInviteBlock {
  */
 export interface FormBlock {
   form: string | Form;
-  eyebrow?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  heading?: LexicalRichText<LexicalNodes_26DF3526> | null;
-  description?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  description?: LexicalRichText<LexicalNodes_E1190D20> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -1263,7 +1111,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date | Time)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_26DF3526>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_E1190D20>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -1284,7 +1132,7 @@ export interface Form {
         emailFrom?: string | null;
         subject: string;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_26DF3526> | null;
+        message?: LexicalRichText<LexicalNodes_E1190D20> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -1345,7 +1193,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_26DF3526> | null;
+  message?: LexicalRichText<LexicalNodes_E1190D20> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1432,13 +1280,7 @@ export interface Upload {
   maxFileSize?: number | null;
   required?: boolean | null;
   multiple?: boolean | null;
-  /**
-   * Text shown inside the upload box.
-   */
   dropzoneTitle?: string | null;
-  /**
-   * Maximum number of files allowed for this field.
-   */
   maxFiles?: number | null;
   id?: string | null;
   blockName?: string | null;
@@ -1474,56 +1316,21 @@ export interface Time {
   blockType: 'time';
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "subscribers".
- */
-export interface Subscriber {
-  id: string;
-  email: string;
-  status: 'subscribed' | 'unsubscribed';
-  unsubscribeToken: string;
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Reusable values for the website and emails. In email templates, use {{macros-key}} — for example {{macros-phone}}. A macro cannot be deleted while content still uses it.
+ * Reusable values for the website and emails. In email templates, use {{macros-key}}.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "macros".
  */
 export interface Macro {
   id: string;
-  /**
-   * Human name shown in this collection, for example “Phone”.
-   */
   title: string;
   /**
-   * Stable identifier for this macro. In emails, use it as {{macros-key}}. Keep it stable after content starts using it.
+   * Use in emails as {{macros-key}}.
    */
   key: string;
-  /**
-   * The text inserted by the macro block, for example the phone number or the shop address.
-   */
   value: string;
-  /**
-   * Leave the URL empty for plain text. With a URL, rich-text uses the value as a link label.
-   */
   link?: {
-    /**
-     * Examples: mailto:info@example.com or tel:+19025551234.
-     */
     url?: string | null;
-    /**
-     * Open the link in a new tab when the macro is used as a link.
-     */
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -1538,8 +1345,6 @@ export interface Macro {
   createdAt: string;
 }
 /**
- * Files uploaded through public forms. These are kept separate from the media library.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-uploads".
  */
@@ -1579,6 +1384,26 @@ export interface FormUpload {
   };
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: string;
+  email: string;
+  status: 'subscribed' | 'unsubscribed';
+  unsubscribeToken: string;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1838,44 +1663,44 @@ export interface PayloadLockedDocument {
         value: string | Project;
       } | null)
     | ({
-        relationTo: 'project-types';
-        value: string | ProjectType;
-      } | null)
-    | ({
         relationTo: 'posts';
         value: string | Post;
-      } | null)
-    | ({
-        relationTo: 'post-categories';
-        value: string | PostCategory;
-      } | null)
-    | ({
-        relationTo: 'subscribers';
-        value: string | Subscriber;
-      } | null)
-    | ({
-        relationTo: 'macros';
-        value: string | Macro;
       } | null)
     | ({
         relationTo: 'faqs';
         value: string | Faq;
       } | null)
     | ({
+        relationTo: 'testimonials';
+        value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'macros';
+        value: string | Macro;
+      } | null)
+    | ({
+        relationTo: 'project-types';
+        value: string | ProjectType;
+      } | null)
+    | ({
+        relationTo: 'post-categories';
+        value: string | PostCategory;
+      } | null)
+    | ({
         relationTo: 'testimonial-sources';
         value: string | TestimonialSource;
       } | null)
     | ({
-        relationTo: 'testimonials';
-        value: string | Testimonial;
+        relationTo: 'media';
+        value: string | Media;
       } | null)
     | ({
         relationTo: 'form-uploads';
         value: string | FormUpload;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'subscribers';
+        value: string | Subscriber;
       } | null)
     | ({
         relationTo: 'users';
@@ -2190,8 +2015,6 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   heading?: T;
   description?: T;
-  buttonLabel?: T;
-  note?: T;
   links?:
     | T
     | {
@@ -2206,6 +2029,8 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  buttonLabel?: T;
+  note?: T;
   secondaryLink?:
     | T
     | {
@@ -2236,8 +2061,6 @@ export interface FormBlockSelect<T extends boolean = true> {
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
-  slug?: T;
-  sortOrder?: T;
   title?: T;
   image?: T;
   short?: T;
@@ -2268,6 +2091,8 @@ export interface ServicesSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
+  slug?: T;
+  sortOrder?: T;
   meta?:
     | T
     | {
@@ -2286,8 +2111,6 @@ export interface ServicesSelect<T extends boolean = true> {
  * via the `definition` "projects_select".
  */
 export interface ProjectsSelect<T extends boolean = true> {
-  slug?: T;
-  sortOrder?: T;
   title?: T;
   image?: T;
   type?: T;
@@ -2307,10 +2130,6 @@ export interface ProjectsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
-  facebookPostId?: T;
-  facebookPublishedAt?: T;
-  instagramPostId?: T;
-  instagramPublishedAt?: T;
   meta?:
     | T
     | {
@@ -2318,6 +2137,12 @@ export interface ProjectsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  slug?: T;
+  sortOrder?: T;
+  facebookPostId?: T;
+  facebookPublishedAt?: T;
+  instagramPostId?: T;
+  instagramPublishedAt?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -2326,26 +2151,13 @@ export interface ProjectsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "project-types_select".
- */
-export interface ProjectTypesSelect<T extends boolean = true> {
-  slug?: T;
-  sortOrder?: T;
-  title?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
-  slug?: T;
   title?: T;
   image?: T;
   excerpt?: T;
+  content?: T;
   category?: T;
   tags?:
     | T
@@ -2356,7 +2168,6 @@ export interface PostsSelect<T extends boolean = true> {
   publishDate?: T;
   isoDate?: T;
   readTime?: T;
-  content?: T;
   meta?:
     | T
     | {
@@ -2364,6 +2175,7 @@ export interface PostsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  slug?: T;
   author?: T;
   lastSentAt?: T;
   facebookPostId?: T;
@@ -2378,29 +2190,44 @@ export interface PostsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "post-categories_select".
+ * via the `definition` "faqs_select".
  */
-export interface PostCategoriesSelect<T extends boolean = true> {
-  slug?: T;
+export interface FaqsSelect<T extends boolean = true> {
+  groupTitle?: T;
+  question?: T;
+  answer?: T;
+  keyId?: T;
+  featuredOnHome?: T;
   sortOrder?: T;
-  title?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "subscribers_select".
+ * via the `definition` "testimonials_select".
  */
-export interface SubscribersSelect<T extends boolean = true> {
-  email?: T;
-  status?: T;
-  unsubscribeToken?: T;
+export interface TestimonialsSelect<T extends boolean = true> {
+  authorName?: T;
+  location?: T;
+  quote?: T;
+  approved?: T;
+  source?: T;
+  keyId?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2423,20 +2250,29 @@ export interface MacrosSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "faqs_select".
+ * via the `definition` "project-types_select".
  */
-export interface FaqsSelect<T extends boolean = true> {
-  keyId?: T;
+export interface ProjectTypesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
   sortOrder?: T;
-  groupTitle?: T;
-  question?: T;
-  answer?: T;
-  featuredOnHome?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "post-categories_select".
+ */
+export interface PostCategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  sortOrder?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2449,66 +2285,6 @@ export interface TestimonialSourcesSelect<T extends boolean = true> {
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials_select".
- */
-export interface TestimonialsSelect<T extends boolean = true> {
-  keyId?: T;
-  quote?: T;
-  authorName?: T;
-  source?: T;
-  location?: T;
-  approved?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "form-uploads_select".
- */
-export interface FormUploadsSelect<T extends boolean = true> {
-  prefix?: T;
-  _objectKey?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  _stored?: T;
-  _transforms?: T;
-  original?:
-    | T
-    | {
-        filename?: T;
-        url?: T;
-        mimeType?: T;
-        filesize?: T;
-        width?: T;
-        height?: T;
-        prefix?: T;
-        _objectKey?: T;
-        _stored?: T;
-      };
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2647,6 +2423,55 @@ export interface MediaSelect<T extends boolean = true> {
               _stored?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-uploads_select".
+ */
+export interface FormUploadsSelect<T extends boolean = true> {
+  prefix?: T;
+  _objectKey?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  _stored?: T;
+  _transforms?: T;
+  original?:
+    | T
+    | {
+        filename?: T;
+        url?: T;
+        mimeType?: T;
+        filesize?: T;
+        width?: T;
+        height?: T;
+        prefix?: T;
+        _objectKey?: T;
+        _stored?: T;
+      };
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  unsubscribeToken?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3010,105 +2835,6 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "settings".
- */
-export interface Setting {
-  id: string;
-  brand: string;
-  domain: string;
-  priceRange?: string | null;
-  location: {
-    streetNumber?: string | null;
-    streetAddress?: string | null;
-    city: string;
-    province: string;
-    provinceCode: string;
-    country: string;
-    countryCode: string;
-    postalCode?: string | null;
-    summary: string;
-  };
-  legal: {
-    entity: string;
-    tradeNameStatement: string;
-    copyrightHolder: string;
-  };
-  /**
-   * Small footer backlink for the website designer.
-   */
-  credit?: {
-    label?: string | null;
-    name?: string | null;
-    url?: string | null;
-  };
-  areaServed?:
-    | {
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Keywords used in page metadata when a page has none of its own.
-   */
-  keywords?:
-    | {
-        keyword: string;
-        id?: string | null;
-      }[]
-    | null;
-  social?: {
-    facebook?: string | null;
-    instagram?: string | null;
-    /**
-     * Shown as the Yelp icon in the footer.
-     */
-    yelp?: string | null;
-    linkedin?: string | null;
-    github?: string | null;
-    x?: string | null;
-  };
-  contentRoutes: {
-    projects: {
-      label: string;
-      singularLabel: string;
-      pluralLabel: string;
-      slug: string;
-    };
-    posts: {
-      label: string;
-      singularLabel: string;
-      pluralLabel: string;
-      slug: string;
-    };
-    services: {
-      label: string;
-      singularLabel: string;
-      pluralLabel: string;
-      slug: string;
-    };
-  };
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Media;
-  };
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
  */
 export interface Navigation {
@@ -3116,10 +2842,7 @@ export interface Navigation {
   items?:
     | {
         link: {
-          /**
-           * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-           */
-          label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+          label?: LexicalRichText<LexicalNodes_E1190D20> | null;
           type: 'internal' | 'external';
           internal?:
             | ({
@@ -3138,22 +2861,13 @@ export interface Navigation {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
-          /**
-           * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-           */
-          url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+          url?: LexicalRichText<LexicalNodes_E1190D20> | null;
           newTab?: boolean | null;
         };
-        /**
-         * Optional links shown in the right side of the dropdown.
-         */
         children?:
           | {
               link: {
-                /**
-                 * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-                 */
-                label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+                label?: LexicalRichText<LexicalNodes_E1190D20> | null;
                 type: 'internal' | 'external';
                 internal?:
                   | ({
@@ -3172,36 +2886,21 @@ export interface Navigation {
                       relationTo: 'posts';
                       value: string | Post;
                     } | null);
-                /**
-                 * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-                 */
-                url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+                url?: LexicalRichText<LexicalNodes_E1190D20> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
             }[]
           | null;
-        /**
-         * Text shown in the left panel when this item has dropdown items.
-         */
         dropdownEyebrow?: string | null;
         dropdownHeading?: string | null;
         dropdownCtaLabel?: string | null;
         id?: string | null;
       }[]
     | null;
-  /**
-   * The button at the end of the header and the final action in the mobile menu. Pick a page or entry, or use a custom URL. Leave it unchecked to hide the button.
-   */
   ctaLink?: {
-    /**
-     * Leave unchecked to hide the link fields and the button on the page.
-     */
     enabled?: boolean | null;
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type?: ('internal' | 'external') | null;
     internal?:
       | ({
@@ -3220,10 +2919,7 @@ export interface Navigation {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -3251,10 +2947,7 @@ export interface Footer {
         items?:
           | {
               link: {
-                /**
-                 * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-                 */
-                label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+                label?: LexicalRichText<LexicalNodes_E1190D20> | null;
                 type: 'internal' | 'external';
                 internal?:
                   | ({
@@ -3273,10 +2966,7 @@ export interface Footer {
                       relationTo: 'posts';
                       value: string | Post;
                     } | null);
-                /**
-                 * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-                 */
-                url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+                url?: LexicalRichText<LexicalNodes_E1190D20> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3285,16 +2975,10 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Small links shown below the footer columns, for example Accessibility and Sitemap.
-   */
   bottomLinks?:
     | {
         link: {
-          /**
-           * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-           */
-          label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+          label?: LexicalRichText<LexicalNodes_E1190D20> | null;
           type: 'internal' | 'external';
           internal?:
             | ({
@@ -3313,10 +2997,7 @@ export interface Footer {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
-          /**
-           * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-           */
-          url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+          url?: LexicalRichText<LexicalNodes_E1190D20> | null;
           newTab?: boolean | null;
         };
         id?: string | null;
@@ -3335,47 +3016,120 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * Choose which social channels can publish, connect the Meta app, and manage the email used for Posts.
- *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings".
+ */
+export interface Setting {
+  id: string;
+  brand: string;
+  domain: string;
+  priceRange?: string | null;
+  location: {
+    streetNumber?: string | null;
+    streetAddress?: string | null;
+    city: string;
+    province: string;
+    provinceCode: string;
+    country: string;
+    countryCode: string;
+    postalCode?: string | null;
+    summary: string;
+  };
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    yelp?: string | null;
+    linkedin?: string | null;
+    github?: string | null;
+    x?: string | null;
+  };
+  contentRoutes: {
+    projects: {
+      label: string;
+      singularLabel: string;
+      pluralLabel: string;
+      slug: string;
+    };
+    posts: {
+      label: string;
+      singularLabel: string;
+      pluralLabel: string;
+      slug: string;
+    };
+    services: {
+      label: string;
+      singularLabel: string;
+      pluralLabel: string;
+      slug: string;
+    };
+  };
+  areaServed?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  keywords?:
+    | {
+        keyword: string;
+        id?: string | null;
+      }[]
+    | null;
+  legal: {
+    entity: string;
+    tradeNameStatement: string;
+    copyrightHolder: string;
+  };
+  credit?: {
+    label?: string | null;
+    name?: string | null;
+    url?: string | null;
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "social".
  */
 export interface Social {
   id: string;
-  /**
-   * Email sends a Post to subscribers. The sender and template below start with the site seed data.
-   */
   email?: {
     enabled?: boolean | null;
     /**
-     * The email title. Use {{title}} to insert the Post title.
+     * Use {{title}} to insert the Post title.
      */
     title?: string | null;
-    /**
-     * The sender name shown in the inbox for Post emails.
-     */
     fromName?: string | null;
-    /**
-     * The verified sender address used for Post emails.
-     */
     fromEmail?: string | null;
     /**
-     * HTML for the Post email. Available tokens: {{articleUrl}}, {{content}}, {{excerpt}}, {{heroAlt}}, {{heroUrl}}, {{publishDate}}, {{title}}, {{unsubscribeUrl}}. Macro tokens use {{macros-key}}, for example {{macros-phone}} or {{macros-email}}; they only expand in emails.
+     * Tokens: {{articleUrl}}, {{content}}, {{excerpt}}, {{heroAlt}}, {{heroUrl}}, {{publishDate}}, {{title}}, {{unsubscribeUrl}}, plus {{macros-key}}.
      */
     template?: string | null;
   };
-  /**
-   * Facebook and Instagram both use this Meta app. Enter the app ID and secret to show the channels below.
-   */
   meta?: {
     enabled?: boolean | null;
     /**
      * Meta for Developers → your app → App settings → Basic.
      */
     appId?: string | null;
-    /**
-     * The Meta app secret. Both the app ID and secret are required before Facebook or Instagram can be enabled.
-     */
     appSecret?: string | null;
     facebook?: {
       enabled?: boolean | null;
@@ -3436,105 +3190,6 @@ export interface PayloadJobsStat {
     | null;
   updatedAt?: string | null;
   createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "settings_select".
- */
-export interface SettingsSelect<T extends boolean = true> {
-  brand?: T;
-  domain?: T;
-  priceRange?: T;
-  location?:
-    | T
-    | {
-        streetNumber?: T;
-        streetAddress?: T;
-        city?: T;
-        province?: T;
-        provinceCode?: T;
-        country?: T;
-        countryCode?: T;
-        postalCode?: T;
-        summary?: T;
-      };
-  legal?:
-    | T
-    | {
-        entity?: T;
-        tradeNameStatement?: T;
-        copyrightHolder?: T;
-      };
-  credit?:
-    | T
-    | {
-        label?: T;
-        name?: T;
-        url?: T;
-      };
-  areaServed?:
-    | T
-    | {
-        label?: T;
-        id?: T;
-      };
-  keywords?:
-    | T
-    | {
-        keyword?: T;
-        id?: T;
-      };
-  social?:
-    | T
-    | {
-        facebook?: T;
-        instagram?: T;
-        yelp?: T;
-        linkedin?: T;
-        github?: T;
-        x?: T;
-      };
-  contentRoutes?:
-    | T
-    | {
-        projects?:
-          | T
-          | {
-              label?: T;
-              singularLabel?: T;
-              pluralLabel?: T;
-              slug?: T;
-            };
-        posts?:
-          | T
-          | {
-              label?: T;
-              singularLabel?: T;
-              pluralLabel?: T;
-              slug?: T;
-            };
-        services?:
-          | T
-          | {
-              label?: T;
-              singularLabel?: T;
-              pluralLabel?: T;
-              slug?: T;
-            };
-      };
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  createdBy?: T;
-  updatedBy?: T;
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3638,6 +3293,105 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "settings_select".
+ */
+export interface SettingsSelect<T extends boolean = true> {
+  brand?: T;
+  domain?: T;
+  priceRange?: T;
+  location?:
+    | T
+    | {
+        streetNumber?: T;
+        streetAddress?: T;
+        city?: T;
+        province?: T;
+        provinceCode?: T;
+        country?: T;
+        countryCode?: T;
+        postalCode?: T;
+        summary?: T;
+      };
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+        yelp?: T;
+        linkedin?: T;
+        github?: T;
+        x?: T;
+      };
+  contentRoutes?:
+    | T
+    | {
+        projects?:
+          | T
+          | {
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+        posts?:
+          | T
+          | {
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+        services?:
+          | T
+          | {
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+      };
+  areaServed?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  keywords?:
+    | T
+    | {
+        keyword?: T;
+        id?: T;
+      };
+  legal?:
+    | T
+    | {
+        entity?: T;
+        tradeNameStatement?: T;
+        copyrightHolder?: T;
+      };
+  credit?:
+    | T
+    | {
+        label?: T;
+        name?: T;
+        url?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "social_select".
  */
 export interface SocialSelect<T extends boolean = true> {
@@ -3722,16 +3476,16 @@ export interface CollectionQueryWidget {
       | 'pages'
       | 'services'
       | 'projects'
-      | 'project-types'
       | 'posts'
-      | 'post-categories'
-      | 'subscribers'
-      | 'macros'
       | 'faqs'
-      | 'testimonial-sources'
       | 'testimonials'
-      | 'form-uploads'
+      | 'macros'
+      | 'project-types'
+      | 'post-categories'
+      | 'testimonial-sources'
       | 'media'
+      | 'form-uploads'
+      | 'subscribers'
       | 'users'
       | 'redirects'
       | 'search'
@@ -3763,16 +3517,16 @@ export interface ActivityWidget {
           | 'pages'
           | 'services'
           | 'projects'
-          | 'project-types'
           | 'posts'
-          | 'post-categories'
-          | 'subscribers'
-          | 'macros'
           | 'faqs'
-          | 'testimonial-sources'
           | 'testimonials'
-          | 'form-uploads'
+          | 'macros'
+          | 'project-types'
+          | 'post-categories'
+          | 'testimonial-sources'
           | 'media'
+          | 'form-uploads'
+          | 'subscribers'
           | 'users'
           | 'redirects'
           | 'search'
@@ -3789,7 +3543,7 @@ export interface ActivityWidget {
  */
 export interface UploadDropzoneWidget {
   data?: {
-    excludedCollections?: ('form-uploads' | 'media')[] | null;
+    excludedCollections?: ('media' | 'form-uploads')[] | null;
   };
   width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
@@ -3820,9 +3574,6 @@ export interface TaskSchedulePublish {
 export interface MacroInlineBlock {
   id: string;
   blockType: 'macro';
-  /**
-   * Choose the macro whose current value should appear here.
-   */
   macro: string | Macro;
 }
 /**
@@ -3845,10 +3596,7 @@ export interface PostLinkBlock {
   id: string;
   blockType: 'linkBlock';
   link: {
-    /**
-     * Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.
-     */
-    label?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
     type: 'internal' | 'external';
     internal?:
       | ({
@@ -3867,10 +3615,7 @@ export interface PostLinkBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    /**
-     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
-     */
-    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   style?: ('button' | 'link') | null;

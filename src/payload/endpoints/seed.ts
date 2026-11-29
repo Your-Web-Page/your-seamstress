@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import type { Endpoint } from 'payload';
 import { CMS_METADATA_REVALIDATE_PATHS } from '@/lib/cms-cache';
-import { getPayloadSeedStatus, seedAllPayloadData } from '@/seed';
+import { getPayloadSeedStatus, seedAllPayloadData } from '../seed';
 
 export const seedEndpoints: Endpoint[] = [
   {

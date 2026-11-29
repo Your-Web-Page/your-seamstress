@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { COMPANY } from '../src/seed/company';
-import { SUBSCRIBER_EMAIL_HTML } from '../src/seed/email';
-import { FORM_COUNT, contactAdminHtml, contactCustomerHtml, seedForms } from '../src/seed/forms';
-import { seedSettings, seedSocial } from '../src/seed/globals';
-import { MACROS, getSeedMacroMap, seedMacros } from '../src/seed/macros';
-import { PAGE_BLUEPRINTS } from '../src/seed/pages';
+import { COMPANY } from '../src/payload/seed/company';
+import { SUBSCRIBER_EMAIL_HTML } from '../src/payload/seed/email';
+import { FORM_COUNT, contactAdminHtml, contactCustomerHtml, seedForms } from '../src/payload/seed/forms';
+import { seedSettings, seedSocial } from '../src/payload/seed/globals';
+import { MACROS, getSeedMacroMap, seedMacros } from '../src/payload/seed/macros';
+import { PAGE_BLUEPRINTS } from '../src/payload/seed/pages';
 
 test('seed macros have unique keys and complete values', () => {
   assert.ok(MACROS.length > 0);

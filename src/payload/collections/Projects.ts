@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
@@ -9,6 +10,7 @@ export const Projects: CollectionConfig = {
   slug: 'projects',
   labels: collectionLabels('projects'),
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'sortOrder'],
     livePreview: {
@@ -16,26 +18,12 @@ export const Projects: CollectionConfig = {
       breakpoints: livePreviewBreakpoints,
     },
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: {
     ...cmsCollectionCacheHooks('projects'),
     beforeValidate: [makeSlugHook('title')],
   },
   fields: [
-    slugField('title'),
-    {
-      name: 'sortOrder',
-      type: 'number',
-      defaultValue: 0,
-      admin: {
-        position: 'sidebar',
-      },
-    },
     {
       type: 'tabs',
       tabs: [
@@ -51,10 +39,6 @@ export const Projects: CollectionConfig = {
               name: 'image',
               type: 'upload',
               relationTo: 'media',
-              admin: {
-                description:
-                  'Optional image shown on project cards and its detail page. Social posts fall back to the SEO image, Settings image, then the default OG image.',
-              },
             },
             {
               name: 'type',
@@ -64,8 +48,6 @@ export const Projects: CollectionConfig = {
               admin: {
                 allowCreate: true,
                 allowEdit: true,
-                description:
-                  'Add, rename or edit types here. Renaming a type updates every project filed under it.',
               },
             },
             {
@@ -123,6 +105,14 @@ export const Projects: CollectionConfig = {
           ],
         },
       ],
+    },
+    slugField('title'),
+    {
+      name: 'sortOrder',
+      type: 'number',
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'facebookPostId',

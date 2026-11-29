@@ -57,6 +57,7 @@ export function createSearchPlugin() {
       slug: originalDoc?.slug,
     }),
     searchOverrides: {
+      admin: { group: 'System' },
       fields: ({ defaultFields }) => [
         ...defaultFields,
         { name: 'category', type: 'text' },

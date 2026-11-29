@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PostMailer } from '../src/lib/posts/PostMailer';
-import { textToLexical } from '../src/seed/lexical';
+import { textToLexical } from '../src/payload/seed/lexical';
 
 function posts() {
   return {

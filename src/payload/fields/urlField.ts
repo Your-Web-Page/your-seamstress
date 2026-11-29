@@ -8,7 +8,6 @@ type UrlFieldOptions = {
   label?: string;
   description?: string;
   required?: boolean;
-  defaultValue?: string;
   validate?: SingleTextField['validate'];
   admin?: SingleTextField['admin'];
 };
@@ -22,7 +21,6 @@ export function urlField({
   label = 'URL',
   description,
   required,
-  defaultValue,
   validate,
   admin,
 }: UrlFieldOptions): SingleTextField {
@@ -30,7 +28,6 @@ export function urlField({
     name,
     type: 'text',
     ...(required ? { required: true } : {}),
-    ...(defaultValue ? { defaultValue } : {}),
     admin: {
       ...admin,
       ...(description ? { description } : {}),

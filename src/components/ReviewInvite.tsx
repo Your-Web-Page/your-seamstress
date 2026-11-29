@@ -66,7 +66,13 @@ export function ReviewInvite({ block, routes }: { block: any; routes: ContentRou
                       <ChevronDown size={15} strokeWidth={2.5} aria-hidden="true" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
+                  {/* Stay below the sticky site header and keep the menu clear of
+                      its strip, so opening the review links never covers the nav. */}
+                  <DropdownMenuContent
+                    align="end"
+                    className="z-40 w-56"
+                    collisionPadding={{ top: 120, bottom: 16 }}
+                  >
                     {reviewLinks.map((link) => (
                       <DropdownMenuItem asChild key={`${link.label}-${link.href}`}>
                         <a

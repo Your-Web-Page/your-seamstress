@@ -1,4 +1,5 @@
 import { APIError, type CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { revalidateCmsMacros } from '../../lib/cms-cache';
 import { findMacroUsages, type MacroUsage } from '../../lib/macro-usage';
 import {
@@ -12,17 +13,13 @@ export const Macros: CollectionConfig = {
   slug: 'macros',
   labels: { singular: 'Macro', plural: 'Macros' },
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'key', 'value', 'updatedAt'],
     description:
-      'Reusable values for the website and emails. In email templates, use {{macros-key}} — for example {{macros-phone}}. A macro cannot be deleted while content still uses it.',
+      'Reusable values for the website and emails. In email templates, use {{macros-key}}.',
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: {
     beforeValidate: [
       ({ data }) => {
@@ -100,9 +97,6 @@ export const Macros: CollectionConfig = {
       name: 'title',
       type: 'text',
       required: true,
-      admin: {
-        description: 'Human name shown in this collection, for example “Phone”.',
-      },
     },
     {
       name: 'key',
@@ -115,27 +109,18 @@ export const Macros: CollectionConfig = {
           ? true
           : 'Use lowercase letters, numbers, hyphens or underscores, starting with a letter or number.',
       admin: {
-        description:
-          'Stable identifier for this macro. In emails, use it as {{macros-key}}. Keep it stable after content starts using it.',
+        description: 'Use in emails as {{macros-key}}.',
       },
     },
     {
       name: 'value',
       type: 'text',
       required: true,
-      admin: {
-        description:
-          'The text inserted by the macro block, for example the phone number or the shop address.',
-      },
     },
     {
       name: 'link',
       type: 'group',
       label: 'Link (optional)',
-      admin: {
-        description:
-          'Leave the URL empty for plain text. With a URL, rich-text uses the value as a link label.',
-      },
       fields: [
         {
           name: 'url',
@@ -144,17 +129,10 @@ export const Macros: CollectionConfig = {
             !value || isSafeMacroHref(value)
               ? true
               : 'Use a URL starting with https://, http://, mailto:, tel: or /.',
-          admin: {
-            description: 'Examples: mailto:info@example.com or tel:+19025551234.',
-          },
         },
         {
           name: 'newTab',
           type: 'checkbox',
-          defaultValue: false,
-          admin: {
-            description: 'Open the link in a new tab when the macro is used as a link.',
-          },
         },
       ],
     },

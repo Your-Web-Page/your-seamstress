@@ -36,7 +36,10 @@ export const Settings: GlobalConfig = {
       },
     ],
   },
-  admin: { livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'settings', payload: req.payload }), breakpoints: livePreviewBreakpoints } },
+  admin: {
+    group: 'Site',
+    livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'settings', payload: req.payload }), breakpoints: livePreviewBreakpoints },
+  },
   versions: { drafts: { autosave: true } },
   fields: [
     {
@@ -74,59 +77,8 @@ export const Settings: GlobalConfig = {
     },
     {
       type: 'collapsible',
-      label: 'Legal and credit',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'legal',
-          type: 'group',
-          label: 'Legal',
-          fields: [
-            { name: 'entity', type: 'text', required: true },
-            { name: 'tradeNameStatement', type: 'textarea', required: true },
-            { name: 'copyrightHolder', type: 'text', required: true },
-          ],
-        },
-        {
-          name: 'credit',
-          type: 'group',
-          label: 'Website credit',
-          admin: { description: 'Small footer backlink for the website designer.' },
-          fields: [
-            { name: 'label', type: 'text' },
-            { name: 'name', type: 'text' },
-            urlField({ name: 'url' }),
-          ],
-        },
-      ],
-    },
-    {
-      type: 'collapsible',
-      label: 'Site coverage',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'areaServed',
-          type: 'array',
-          label: 'Areas served',
-          fields: [{ name: 'label', type: 'text', required: true }],
-        },
-        {
-          name: 'keywords',
-          type: 'array',
-          label: 'Site keywords',
-          admin: { description: 'Keywords used in page metadata when a page has none of its own.' },
-          fields: [{ name: 'keyword', type: 'text', required: true }],
-        },
-      ],
-    },
-    {
-      type: 'collapsible',
       label: 'Social links',
-      admin: {
-        initCollapsed: true,
-        description: 'Profile links used by the footer, social metadata and contact cards.',
-      },
+      admin: { initCollapsed: true },
       fields: [
         {
           name: 'social',
@@ -135,11 +87,7 @@ export const Settings: GlobalConfig = {
           fields: [
             urlField({ name: 'facebook', label: 'Facebook URL' }),
             urlField({ name: 'instagram', label: 'Instagram URL' }),
-            urlField({
-              name: 'yelp',
-              label: 'Yelp URL',
-              description: 'Shown as the Yelp icon in the footer.',
-            }),
+            urlField({ name: 'yelp', label: 'Yelp URL' }),
             urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
             urlField({ name: 'github', label: 'GitHub URL' }),
             urlField({ name: 'x', label: 'X URL' }),
@@ -150,11 +98,7 @@ export const Settings: GlobalConfig = {
     {
       type: 'collapsible',
       label: 'Section routes',
-      admin: {
-        initCollapsed: true,
-        description:
-          'Choose the public URL segment and labels for the Projects, Posts and Services sections. The public label appears in navigation and page headings; the singular and plural labels name the matching admin collection.',
-      },
+      admin: { initCollapsed: true },
       fields: [
         {
           name: 'contentRoutes',
@@ -177,14 +121,12 @@ export const Settings: GlobalConfig = {
                   type: 'text',
                   label: 'Singular label',
                   required: true,
-                  defaultValue: 'Project',
                 },
                 {
                   name: 'pluralLabel',
                   type: 'text',
                   label: 'Plural label',
                   required: true,
-                  defaultValue: 'Projects',
                 },
                 {
                   name: 'slug',
@@ -211,14 +153,12 @@ export const Settings: GlobalConfig = {
                   type: 'text',
                   label: 'Singular label',
                   required: true,
-                  defaultValue: 'Post',
                 },
                 {
                   name: 'pluralLabel',
                   type: 'text',
                   label: 'Plural label',
                   required: true,
-                  defaultValue: 'Posts',
                 },
                 {
                   name: 'slug',
@@ -245,14 +185,12 @@ export const Settings: GlobalConfig = {
                   type: 'text',
                   label: 'Singular label',
                   required: true,
-                  defaultValue: 'Service',
                 },
                 {
                   name: 'pluralLabel',
                   type: 'text',
                   label: 'Plural label',
                   required: true,
-                  defaultValue: 'Services',
                 },
                 {
                   name: 'slug',
@@ -263,6 +201,52 @@ export const Settings: GlobalConfig = {
                 },
               ],
             },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Site coverage',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'areaServed',
+          type: 'array',
+          label: 'Areas served',
+          fields: [{ name: 'label', type: 'text', required: true }],
+        },
+        {
+          name: 'keywords',
+          type: 'array',
+          label: 'Site keywords',
+          fields: [{ name: 'keyword', type: 'text', required: true }],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Legal and credit',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'legal',
+          type: 'group',
+          label: 'Legal',
+          fields: [
+            { name: 'entity', type: 'text', required: true },
+            { name: 'tradeNameStatement', type: 'textarea', required: true },
+            { name: 'copyrightHolder', type: 'text', required: true },
+          ],
+        },
+        {
+          name: 'credit',
+          type: 'group',
+          label: 'Website credit',
+          fields: [
+            { name: 'label', type: 'text' },
+            { name: 'name', type: 'text' },
+            urlField({ name: 'url' }),
           ],
         },
       ],

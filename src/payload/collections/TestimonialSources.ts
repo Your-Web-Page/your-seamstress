@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 
 /**
@@ -9,17 +10,11 @@ import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 export const TestimonialSources: CollectionConfig = {
   slug: 'testimonial-sources',
   admin: {
+    group: 'Taxonomy',
     useAsTitle: 'name',
     defaultColumns: ['name', 'sortOrder', 'updatedAt'],
-    description:
-      'Google, Facebook, Instagram, Yelp, and any other review source. A source only gets a tab when at least one approved testimonial uses it.',
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: cmsCollectionCacheHooks('testimonial-sources'),
   fields: [
     {
@@ -32,10 +27,6 @@ export const TestimonialSources: CollectionConfig = {
     {
       name: 'sortOrder',
       type: 'number',
-      defaultValue: 100,
-      admin: {
-        description: 'Lower numbers appear first in the testimonial tabs.',
-      },
     },
   ],
   timestamps: true,

@@ -76,9 +76,7 @@ function extendUploadField(field: MutableField): MutableField {
             name: 'dropzoneTitle',
             type: 'text',
             label: 'Upload box title',
-            defaultValue: 'Add images, PDFs, embroidery files or any file',
             admin: {
-              description: 'Text shown inside the upload box.',
               width: '50%',
             },
           },
@@ -86,10 +84,8 @@ function extendUploadField(field: MutableField): MutableField {
             name: 'maxFiles',
             type: 'number',
             label: 'Maximum files',
-            defaultValue: 3,
             min: 1,
             admin: {
-              description: 'Maximum number of files allowed for this field.',
               condition: (_: unknown, siblingData: { multiple?: boolean }) =>
                 Boolean(siblingData?.multiple),
               width: '50%',
@@ -114,7 +110,6 @@ function extendEmailsField(field: MutableField): MutableField {
         {
           name: 'messageType',
           type: 'select',
-          defaultValue: 'rich_text',
           required: true,
           options: [
             { label: 'Rich Text', value: 'rich_text' },
@@ -206,6 +201,7 @@ export function createFormBuilderPlugin() {
       upload: true,
     },
     formSubmissionOverrides: {
+      admin: { group: 'Forms & Audience' },
       access: {
         read: ({ req }) => Boolean(req.user),
         create: () => true,
@@ -218,6 +214,7 @@ export function createFormBuilderPlugin() {
     },
     beforeEmail: (emails, params) => formEmailService.build(emails, params),
     formOverrides: {
+      admin: { group: 'Forms & Audience' },
       fields: ({ defaultFields }) =>
         (defaultFields as unknown as MutableField[])
           .map(extendUploadField)

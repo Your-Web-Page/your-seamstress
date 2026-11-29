@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MACROS } from '../src/seed/macros';
-import { SUBSCRIBER_EMAIL_HTML } from '../src/seed/email';
+import { MACROS } from '../src/payload/seed/macros';
+import { SUBSCRIBER_EMAIL_HTML } from '../src/payload/seed/email';
 import {
   renderSubscriberEmailHtml,
   type SubscriberEmailTokens,

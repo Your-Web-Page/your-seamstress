@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { isAuthenticated } from '../access';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { makeSlugHook, slugField } from '../fields/slug';
@@ -11,6 +12,7 @@ export const Post: CollectionConfig = {
   slug: 'posts',
   labels: collectionLabels('posts'),
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishDate', 'readTime'],
     livePreview: {
@@ -20,9 +22,9 @@ export const Post: CollectionConfig = {
   },
   access: {
     read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    create: isAuthenticated,
+    update: isAuthenticated,
+    delete: isAuthenticated,
   },
   hooks: {
     ...cmsCollectionCacheHooks('posts'),
@@ -36,7 +38,6 @@ export const Post: CollectionConfig = {
         {
           label: 'Content',
           fields: [
-            slugField('title'),
             {
               name: 'title',
               type: 'text',
@@ -46,11 +47,14 @@ export const Post: CollectionConfig = {
               name: 'image',
               type: 'upload',
               relationTo: 'media',
-              admin: {
-                description: 'Optional image shown on Post cards and its detail page.',
-              },
             },
             macroRichText({ name: 'excerpt', required: true }),
+            {
+              name: 'content',
+              type: 'richText',
+              required: true,
+              editor: postsEditor(),
+            },
             {
               name: 'category',
               type: 'relationship',
@@ -59,8 +63,6 @@ export const Post: CollectionConfig = {
               admin: {
                 allowCreate: true,
                 allowEdit: true,
-                description:
-                  'Add, rename or edit categories here. Renaming a category updates every post filed under it.',
               },
             },
             {
@@ -76,26 +78,28 @@ export const Post: CollectionConfig = {
               ],
             },
             {
-              name: 'publishDate',
-              type: 'text',
-              required: true,
-            },
-            {
-              name: 'isoDate',
-              type: 'text',
-              required: true,
-            },
-            {
-              name: 'readTime',
-              type: 'number',
-              required: true,
-              min: 1,
-            },
-            {
-              name: 'content',
-              type: 'richText',
-              required: true,
-              editor: postsEditor(),
+              type: 'row',
+              fields: [
+                {
+                  name: 'publishDate',
+                  type: 'text',
+                  required: true,
+                  admin: { width: '40%' },
+                },
+                {
+                  name: 'isoDate',
+                  type: 'text',
+                  required: true,
+                  admin: { width: '35%' },
+                },
+                {
+                  name: 'readTime',
+                  type: 'number',
+                  required: true,
+                  min: 1,
+                  admin: { width: '25%' },
+                },
+              ],
             },
           ],
         },
@@ -115,13 +119,13 @@ export const Post: CollectionConfig = {
         },
       ],
     },
+    slugField('title'),
     {
       name: 'author',
       type: 'relationship',
       relationTo: 'users',
       admin: {
         position: 'sidebar',
-        description: 'Defaults to the signed-in user who creates this article.',
       },
     },
     {

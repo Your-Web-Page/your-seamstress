@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contactAdminHtml, contactCustomerHtml } from '../src/seed/forms';
+import { contactAdminHtml, contactCustomerHtml } from '../src/payload/seed/forms';
 
 test('contact emails show the optional preferred date and time', () => {
   for (const html of [contactAdminHtml, contactCustomerHtml]) {

@@ -29,7 +29,7 @@ import {
   lexicalToPlainText,
   lexicalValue,
 } from '../src/lib/lexical/text';
-import { textToLexical } from '../src/seed/lexical';
+import { textToLexical } from '../src/payload/seed/lexical';
 
 test('email text normalises long dashes and punctuation', () => {
   assert.equal(cleanEmailText('A — B – C'), 'A, B to C');

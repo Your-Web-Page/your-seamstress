@@ -42,9 +42,6 @@ export function linkField({
       name: 'enabled',
       type: 'checkbox',
       label: 'Show this link',
-      admin: {
-        description: 'Leave unchecked to hide the link fields and the button on the page.',
-      },
     });
   }
 
@@ -56,8 +53,6 @@ export function linkField({
       editor: macroEditor(),
       admin: {
         condition: visible(),
-        description:
-          'Leave blank to use the linked document title. Use the Macro block for live contact details; do not type a placeholder.',
       },
     });
   }
@@ -68,7 +63,6 @@ export function linkField({
       type: 'select',
       label: 'Link to',
       required: true,
-      defaultValue: 'internal',
       options: [
         { label: 'A page or entry', value: 'internal' },
         { label: 'A custom URL', value: 'external' },
@@ -91,8 +85,6 @@ export function linkField({
       editor: macroEditor(),
       admin: {
         condition: visible((_, siblingData: any) => siblingData?.type === 'external'),
-        description:
-          'Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.',
       },
       hooks: {
         // Existing links were saved as plain URL strings. Convert them on read
@@ -106,7 +98,6 @@ export function linkField({
       name: 'newTab',
       type: 'checkbox',
       label: 'Open in new tab',
-      defaultValue: false,
       admin: { condition: visible() },
     },
   );

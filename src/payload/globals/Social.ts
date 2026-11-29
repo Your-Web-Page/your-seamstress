@@ -139,8 +139,7 @@ export const Social: GlobalConfig = {
   slug: 'social',
   label: 'Social',
   admin: {
-    description:
-      'Choose which social channels can publish, connect the Meta app, and manage the email used for Posts.',
+    group: 'Site',
   },
   access: {
     read: ({ req }) => Boolean(req.user),
@@ -235,10 +234,6 @@ export const Social: GlobalConfig = {
               name: 'email',
               type: 'group',
               label: 'Email',
-              admin: {
-                description:
-                  'Email sends a Post to subscribers. The sender and template below start with the site seed data.',
-              },
               fields: [
                 {
                   name: 'enabled',
@@ -251,8 +246,7 @@ export const Social: GlobalConfig = {
                   label: 'Title',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description:
-                      'The email title. Use {{title}} to insert the Post title.',
+                    description: 'Use {{title}} to insert the Post title.',
                   },
                 },
                 {
@@ -261,7 +255,6 @@ export const Social: GlobalConfig = {
                   label: 'From name',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description: 'The sender name shown in the inbox for Post emails.',
                   },
                 },
                 {
@@ -270,7 +263,6 @@ export const Social: GlobalConfig = {
                   label: 'From email',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description: 'The verified sender address used for Post emails.',
                   },
                 },
                 {
@@ -279,7 +271,7 @@ export const Social: GlobalConfig = {
                   label: 'Email template',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description: `HTML for the Post email. Available tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}. Macro tokens use {{macros-key}}, for example {{macros-phone}} or {{macros-email}}; they only expand in emails.`,
+                    description: `Tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}, plus {{macros-key}}.`,
                     language: 'html',
                   },
                 },
@@ -294,10 +286,6 @@ export const Social: GlobalConfig = {
               name: 'meta',
               type: 'group',
               label: 'Meta app',
-              admin: {
-                description:
-                  'Facebook and Instagram both use this Meta app. Enter the app ID and secret to show the channels below.',
-              },
               fields: [
                 {
                   name: 'enabled',
@@ -320,8 +308,6 @@ export const Social: GlobalConfig = {
                   label: 'App secret',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description:
-                      'The Meta app secret. Both the app ID and secret are required before Facebook or Instagram can be enabled.',
                   },
                 },
                 {

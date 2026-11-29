@@ -90,26 +90,31 @@ export default buildConfig({
   csrf: allowedOrigins,
   email: await createEmailAdapter(),
   collections: [
+    // Content
     Pages,
     Services,
     Projects,
-    ProjectTypes,
     Post,
-    PostCategories,
-    Subscribers,
-    Macros,
     Faqs,
-    TestimonialSources,
     Testimonials,
-    FormUploads,
+    Macros,
+    // Taxonomy
+    ProjectTypes,
+    PostCategories,
+    TestimonialSources,
+    // Media
     Media,
+    // Forms & Audience
+    FormUploads,
+    Subscribers,
+    // System
     Users,
   ],
   jobs: {
     // Scheduled publishes need a long-running Node process (`next start`).
     autoRun: [{ cron: '* * * * *', queue: 'default', limit: 10 }],
   },
-  globals: [Settings, Navigation, Footer, Social],
+  globals: [Navigation, Footer, Settings, Social],
   editor: macroEditor(),
   secret: requireEnv('PAYLOAD_SECRET'),
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -137,7 +142,10 @@ export default buildConfig({
   },
   plugins: [
     createMediaStoragePlugin(),
-    redirectsPlugin({ collections: ['pages', 'services', 'projects', 'posts'] }),
+    redirectsPlugin({
+      collections: ['pages', 'services', 'projects', 'posts'],
+      overrides: { admin: { group: 'System' } },
+    }),
     createSearchPlugin(),
     createSeoPlugin(),
     createFormBuilderPlugin(),

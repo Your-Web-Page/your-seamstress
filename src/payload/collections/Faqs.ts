@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '../access';
 import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { macroEditor } from '../fields/macroEditor';
@@ -10,6 +11,7 @@ export const Faqs: CollectionConfig = {
     plural: 'FAQs',
   },
   admin: {
+    group: 'Content',
     useAsTitle: 'question',
     defaultColumns: ['question', 'groupTitle', 'featuredOnHome', 'sortOrder'],
     livePreview: {
@@ -17,31 +19,11 @@ export const Faqs: CollectionConfig = {
       breakpoints: livePreviewBreakpoints,
     },
   },
-  access: {
-    read: () => true,
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: publicReadAdminWrite,
   hooks: {
     ...cmsCollectionCacheHooks('faqs'),
   },
   fields: [
-    {
-      name: 'keyId',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      defaultValue: 0,
-      admin: {
-        position: 'sidebar',
-      },
-    },
     {
       name: 'groupTitle',
       type: 'select',
@@ -58,14 +40,27 @@ export const Faqs: CollectionConfig = {
       type: 'richText',
       editor: macroEditor(),
       required: true,
+    },
+    {
+      name: 'keyId',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
       admin: {
-        description: 'Email addresses and phone numbers also become links automatically.',
+        position: 'sidebar',
       },
     },
     {
       name: 'featuredOnHome',
       type: 'checkbox',
-      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'sortOrder',
+      type: 'number',
       admin: {
         position: 'sidebar',
       },

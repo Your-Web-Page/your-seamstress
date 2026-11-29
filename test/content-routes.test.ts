@@ -17,7 +17,7 @@ import {
   validateSectionSlug,
 } from '../src/lib/content-routes';
 import { resolveLink } from '../src/lib/links';
-import { seedSettings } from '../src/seed/globals';
+import { seedSettings } from '../src/payload/seed/globals';
 
 const custom = contentRoutes({
   contentRoutes: {
