@@ -16,6 +16,13 @@ export interface ContentRoutes {
   services: ContentSectionRoute;
 }
 
+/** Safe public routes for a fresh or partially configured site. */
+export const DEFAULT_CONTENT_ROUTES: ContentRoutes = {
+  projects: { label: 'Our Work', slug: 'our-work' },
+  posts: { label: 'Threads', slug: 'threads' },
+  services: { label: 'Services', slug: 'services' },
+};
+
 /** Public page documents that back the configurable sections. */
 export const CONTENT_SECTION_PAGE_SLUGS: Record<ContentSectionKey, string> = {
   projects: 'gallery',
@@ -99,14 +106,11 @@ export function validateSectionSlug(
   return true;
 }
 
-function requiredRoute(
-  configured: any,
+function validateRoute(
   section: ContentSectionKey,
+  slug: string,
+  label: string,
 ): ContentSectionRoute {
-  const value = configured?.[section];
-  const slug = typeof value?.slug === 'string' ? value.slug.trim() : '';
-  const label = typeof value?.label === 'string' ? value.label.trim() : '';
-
   if (!slug) {
     throw new Error(`Settings → Section routes → ${section} → URL segment is required.`);
   }
@@ -122,19 +126,17 @@ function requiredRoute(
   return { label, slug };
 }
 
-/** Read the required section routes from Settings; never invent a fallback. */
-export function contentRoutes(settings: any): ContentRoutes {
-  if (!settings || typeof settings !== 'object' || !settings.contentRoutes) {
-    throw new Error('Settings → Section routes are required.');
-  }
+function requiredRoute(
+  configured: any,
+  section: ContentSectionKey,
+): ContentSectionRoute {
+  const value = configured?.[section];
+  const slug = typeof value?.slug === 'string' ? value.slug.trim() : '';
+  const label = typeof value?.label === 'string' ? value.label.trim() : '';
+  return validateRoute(section, slug, label);
+}
 
-  const configured = settings.contentRoutes;
-  const routes: ContentRoutes = {
-    projects: requiredRoute(configured, 'projects'),
-    posts: requiredRoute(configured, 'posts'),
-    services: requiredRoute(configured, 'services'),
-  };
-
+function assertUniqueRoutes(routes: ContentRoutes): ContentRoutes {
   const slugs = new Set<string>();
   for (const route of Object.values(routes)) {
     if (slugs.has(route.slug)) {
@@ -142,8 +144,51 @@ export function contentRoutes(settings: any): ContentRoutes {
     }
     slugs.add(route.slug);
   }
-
   return routes;
+}
+
+/** Read explicit section routes from Settings; never invent a fallback. */
+export function contentRoutes(settings: any): ContentRoutes {
+  if (!settings || typeof settings !== 'object' || !settings.contentRoutes) {
+    throw new Error('Settings → Section routes are required.');
+  }
+
+  const configured = settings.contentRoutes;
+  return assertUniqueRoutes({
+    projects: requiredRoute(configured, 'projects'),
+    posts: requiredRoute(configured, 'posts'),
+    services: requiredRoute(configured, 'services'),
+  });
+}
+
+/**
+ * Read section routes for the public site. Missing route values use the stable
+ * seeded paths so a build can render while Settings is still being populated;
+ * explicitly configured invalid values still fail validation.
+ */
+export function contentRoutesWithDefaults(settings: any): ContentRoutes {
+  const configured =
+    settings && typeof settings === 'object' ? settings.contentRoutes : undefined;
+
+  const route = (section: ContentSectionKey): ContentSectionRoute => {
+    const fallback = DEFAULT_CONTENT_ROUTES[section];
+    const value = configured?.[section];
+    const slug =
+      typeof value?.slug === 'string' && value.slug.trim()
+        ? value.slug.trim()
+        : fallback.slug;
+    const label =
+      typeof value?.label === 'string' && value.label.trim()
+        ? value.label.trim()
+        : fallback.label;
+    return validateRoute(section, slug, label);
+  };
+
+  return assertUniqueRoutes({
+    projects: route('projects'),
+    posts: route('posts'),
+    services: route('services'),
+  });
 }
 
 export function sectionPath(

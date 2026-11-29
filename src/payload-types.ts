@@ -367,17 +367,9 @@ export interface HeroBlock {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
@@ -408,17 +400,9 @@ export interface HeroBlock {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -817,50 +801,6 @@ export interface PostCategory {
   createdAt: string;
 }
 /**
- * Reusable values for the website and emails. In email templates, use {{macros-key}} — for example {{macros-phone}}. A macro cannot be deleted while content still uses it.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "macros".
- */
-export interface Macro {
-  id: string;
-  /**
-   * Human name shown in this collection, for example “Phone”.
-   */
-  title: string;
-  /**
-   * Stable identifier for this macro. In emails, use it as {{macros-key}}. Keep it stable after content starts using it.
-   */
-  key: string;
-  /**
-   * The text inserted by the macro block, for example the phone number or the shop address.
-   */
-  value: string;
-  /**
-   * Leave the URL empty for plain text. With a URL, rich-text uses the value as a link label.
-   */
-  link?: {
-    /**
-     * Examples: mailto:info@example.com or tel:+19025551234.
-     */
-    url?: string | null;
-    /**
-     * Open the link in a new tab when the macro is used as a link.
-     */
-    newTab?: boolean | null;
-  };
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContentBlock".
  */
@@ -909,17 +849,9 @@ export interface CtaBlock {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
@@ -950,17 +882,9 @@ export interface CtaBlock {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1029,17 +953,9 @@ export interface CardGridBlock {
                 value: string | Post;
               } | null);
           /**
-           * Use a typed URL, or reuse the linked URL from a Macro.
+           * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
            */
-          urlSource?: ('custom' | 'macro') | null;
-          /**
-           * Enter a full URL, a site path, a mailto: address or a tel: number.
-           */
-          url?: string | null;
-          /**
-           * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-           */
-          macro?: (string | null) | Macro;
+          url?: LexicalRichText<LexicalNodes_26DF3526> | null;
           newTab?: boolean | null;
         };
         number?: string | null;
@@ -1277,17 +1193,9 @@ export interface ReviewInviteBlock {
             value: string | Post;
           } | null);
       /**
-       * Use a typed URL, or reuse the linked URL from a Macro.
+       * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
        */
-      urlSource?: ('custom' | 'macro') | null;
-      /**
-       * Enter a full URL, a site path, a mailto: address or a tel: number.
-       */
-      url?: string | null;
-      /**
-       * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-       */
-      macro?: (string | null) | Macro;
+      url?: LexicalRichText<LexicalNodes_26DF3526> | null;
       newTab?: boolean | null;
     };
     id?: string | null;
@@ -1323,17 +1231,9 @@ export interface ReviewInviteBlock {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1582,6 +1482,50 @@ export interface Subscriber {
   email: string;
   status: 'subscribed' | 'unsubscribed';
   unsubscribeToken: string;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Reusable values for the website and emails. In email templates, use {{macros-key}} — for example {{macros-phone}}. A macro cannot be deleted while content still uses it.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "macros".
+ */
+export interface Macro {
+  id: string;
+  /**
+   * Human name shown in this collection, for example “Phone”.
+   */
+  title: string;
+  /**
+   * Stable identifier for this macro. In emails, use it as {{macros-key}}. Keep it stable after content starts using it.
+   */
+  key: string;
+  /**
+   * The text inserted by the macro block, for example the phone number or the shop address.
+   */
+  value: string;
+  /**
+   * Leave the URL empty for plain text. With a URL, rich-text uses the value as a link label.
+   */
+  link?: {
+    /**
+     * Examples: mailto:info@example.com or tel:+19025551234.
+     */
+    url?: string | null;
+    /**
+     * Open the link in a new tab when the macro is used as a link.
+     */
+    newTab?: boolean | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -2074,9 +2018,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
-        urlSource?: T;
         url?: T;
-        macro?: T;
         newTab?: T;
       };
   secondaryLink?:
@@ -2086,9 +2028,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
-        urlSource?: T;
         url?: T;
-        macro?: T;
         newTab?: T;
       };
   id?: T;
@@ -2121,9 +2061,7 @@ export interface CtaBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
-        urlSource?: T;
         url?: T;
-        macro?: T;
         newTab?: T;
       };
   secondaryLink?:
@@ -2133,9 +2071,7 @@ export interface CtaBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
-        urlSource?: T;
         url?: T;
-        macro?: T;
         newTab?: T;
       };
   id?: T;
@@ -2168,9 +2104,7 @@ export interface CardGridBlockSelect<T extends boolean = true> {
               enabled?: T;
               type?: T;
               internal?: T;
-              urlSource?: T;
               url?: T;
-              macro?: T;
               newTab?: T;
             };
         number?: T;
@@ -2267,9 +2201,7 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
               label?: T;
               type?: T;
               internal?: T;
-              urlSource?: T;
               url?: T;
-              macro?: T;
               newTab?: T;
             };
         id?: T;
@@ -2281,9 +2213,7 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
-        urlSource?: T;
         url?: T;
-        macro?: T;
         newTab?: T;
       };
   id?: T;
@@ -3209,17 +3139,9 @@ export interface Navigation {
                 value: string | Post;
               } | null);
           /**
-           * Use a typed URL, or reuse the linked URL from a Macro.
+           * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
            */
-          urlSource?: ('custom' | 'macro') | null;
-          /**
-           * Enter a full URL, a site path, a mailto: address or a tel: number.
-           */
-          url?: string | null;
-          /**
-           * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-           */
-          macro?: (string | null) | Macro;
+          url?: LexicalRichText<LexicalNodes_26DF3526> | null;
           newTab?: boolean | null;
         };
         /**
@@ -3251,17 +3173,9 @@ export interface Navigation {
                       value: string | Post;
                     } | null);
                 /**
-                 * Use a typed URL, or reuse the linked URL from a Macro.
+                 * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
                  */
-                urlSource?: ('custom' | 'macro') | null;
-                /**
-                 * Enter a full URL, a site path, a mailto: address or a tel: number.
-                 */
-                url?: string | null;
-                /**
-                 * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-                 */
-                macro?: (string | null) | Macro;
+                url?: LexicalRichText<LexicalNodes_26DF3526> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3307,17 +3221,9 @@ export interface Navigation {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -3368,17 +3274,9 @@ export interface Footer {
                       value: string | Post;
                     } | null);
                 /**
-                 * Use a typed URL, or reuse the linked URL from a Macro.
+                 * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
                  */
-                urlSource?: ('custom' | 'macro') | null;
-                /**
-                 * Enter a full URL, a site path, a mailto: address or a tel: number.
-                 */
-                url?: string | null;
-                /**
-                 * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-                 */
-                macro?: (string | null) | Macro;
+                url?: LexicalRichText<LexicalNodes_26DF3526> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3416,17 +3314,9 @@ export interface Footer {
                 value: string | Post;
               } | null);
           /**
-           * Use a typed URL, or reuse the linked URL from a Macro.
+           * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
            */
-          urlSource?: ('custom' | 'macro') | null;
-          /**
-           * Enter a full URL, a site path, a mailto: address or a tel: number.
-           */
-          url?: string | null;
-          /**
-           * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-           */
-          macro?: (string | null) | Macro;
+          url?: LexicalRichText<LexicalNodes_26DF3526> | null;
           newTab?: boolean | null;
         };
         id?: string | null;
@@ -3660,9 +3550,7 @@ export interface NavigationSelect<T extends boolean = true> {
               label?: T;
               type?: T;
               internal?: T;
-              urlSource?: T;
               url?: T;
-              macro?: T;
               newTab?: T;
             };
         children?:
@@ -3674,9 +3562,7 @@ export interface NavigationSelect<T extends boolean = true> {
                     label?: T;
                     type?: T;
                     internal?: T;
-                    urlSource?: T;
                     url?: T;
-                    macro?: T;
                     newTab?: T;
                   };
               id?: T;
@@ -3693,9 +3579,7 @@ export interface NavigationSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
-        urlSource?: T;
         url?: T;
-        macro?: T;
         newTab?: T;
       };
   createdBy?: T;
@@ -3724,9 +3608,7 @@ export interface FooterSelect<T extends boolean = true> {
                     label?: T;
                     type?: T;
                     internal?: T;
-                    urlSource?: T;
                     url?: T;
-                    macro?: T;
                     newTab?: T;
                   };
               id?: T;
@@ -3742,9 +3624,7 @@ export interface FooterSelect<T extends boolean = true> {
               label?: T;
               type?: T;
               internal?: T;
-              urlSource?: T;
               url?: T;
-              macro?: T;
               newTab?: T;
             };
         id?: T;
@@ -3988,17 +3868,9 @@ export interface PostLinkBlock {
           value: string | Post;
         } | null);
     /**
-     * Use a typed URL, or reuse the linked URL from a Macro.
+     * Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.
      */
-    urlSource?: ('custom' | 'macro') | null;
-    /**
-     * Enter a full URL, a site path, a mailto: address or a tel: number.
-     */
-    url?: string | null;
-    /**
-     * Choose a Macro with a link URL. The link follows the Macro when its URL changes.
-     */
-    macro?: (string | null) | Macro;
+    url?: LexicalRichText<LexicalNodes_26DF3526> | null;
     newTab?: boolean | null;
   };
   style?: ('button' | 'link') | null;

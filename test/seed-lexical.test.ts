@@ -99,8 +99,9 @@ test('review invitation seed uses macro rich text and navigation links', async (
   assert.ok(review.heading.root);
   assert.ok(review.description.root);
   assert.ok(review.links[0].link.label.root);
-  assert.equal(review.links[0].link.url, COMPANY.reviews.google);
-  assert.equal(review.secondaryLink.url, '/contact');
+  assert.ok(review.links[0].link.url.root);
+  assert.equal(lexicalToPlainText(review.links[0].link.url), COMPANY.reviews.google);
+  assert.equal(lexicalToPlainText(review.secondaryLink.url), '/contact');
 });
 
 test('optional page links hide only when disabled', () => {

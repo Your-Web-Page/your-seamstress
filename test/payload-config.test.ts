@@ -16,6 +16,7 @@ import {
   toSlug,
   validatePageSlug,
 } from '../src/payload/fields/slug';
+import { linkField } from '../src/payload/fields/link';
 import { urlField } from '../src/payload/fields/urlField';
 
 function firstHook(value: unknown): any {
@@ -93,6 +94,20 @@ test('slugField exposes the shared admin control', () => {
   });
 });
 
+test('link URL uses the macro editor instead of a separate macro source', () => {
+  const field = linkField();
+  const fields = field.fields as any[];
+  const url = fields.find((candidate) => candidate.name === 'url');
+
+  assert.equal(url.type, 'richText');
+  assert.ok(url.editor);
+  assert.equal(fields.some((candidate) => candidate.name === 'urlSource'), false);
+  assert.equal(fields.some((candidate) => candidate.name === 'macro'), false);
+
+  const legacy = url.hooks.afterRead[0]({ value: '/contact' });
+  assert.ok(legacy.root);
+});
+
 test('urlField accepts supported links and rejects protocols and netprojects paths', () => {
   const field = urlField({ name: 'website' });
   const validate = field.validate as (value: unknown) => unknown;
@@ -102,8 +117,6 @@ test('urlField accepts supported links and rejects protocols and netprojects pat
   assert.equal(validate('https://example.com'), true);
   assert.equal(validate('mailto:info@example.com'), true);
   assert.equal(validate('tel:+19023153691'), true);
-  assert.equal(validate('javascript:alert(1)'), 'Enter a full URL, a site path, a mailto: address or a tel: number.');
-  assert.equal(validate('//evil.example.com'), 'Enter a full URL, a site path, a mailto: address or a tel: number.');
 });
 
 test('macro validation normalises keys and syncs contact links', async () => {

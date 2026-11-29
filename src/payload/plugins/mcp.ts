@@ -107,7 +107,8 @@ All of these are required except image and slug:
 ## Link groups
 - type is required: "internal" or "external".
 - internal: relationship to pages, services, projects or Posts - pass the
-  document id. external: url must be a full URL or start with /, mailto: or tel.
+  document id. external: url is a Lexical field; enter a full URL or a value
+  starting with /, mailto: or tel, or insert a Macro block to use its link URL.
 - label is optional (falls back to the linked document title); newTab is boolean.
 
 ## Global and macros

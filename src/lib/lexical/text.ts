@@ -42,6 +42,24 @@ export function coerceLexical(value: unknown): unknown {
  * meta descriptions, JSON-LD, search and string-only props. Plain string
  * fields pass straight through.
  */
+/** True when a rich-text value contains a Macro inline block. */
+export function hasLexicalMacro(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false;
+  if (Array.isArray(value)) return value.some(hasLexicalMacro);
+
+  const wrapper = value as { root?: unknown };
+  if (wrapper.root && typeof wrapper.root === 'object') {
+    return hasLexicalMacro(wrapper.root);
+  }
+
+  const node = value as { children?: unknown[]; type?: unknown; fields?: unknown };
+  if (node.type === 'inlineBlock') {
+    const fields = node.fields as { blockType?: unknown } | undefined;
+    if (fields?.blockType === 'macro') return true;
+  }
+  return Array.isArray(node.children) && node.children.some(hasLexicalMacro);
+}
+
 /** True when a rich-text value already contains an inline link node. */
 export function hasLexicalLink(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false;

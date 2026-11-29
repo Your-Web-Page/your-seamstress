@@ -210,7 +210,7 @@ function isLinkObject(value: any): boolean {
 
 /** Keep the seed read easily as strings or explicit macro parts while creating
  * Lexical for every field the CMS edits with the macro-capable rich-text editor.
- * Link labels are the only labels that use that editor; form-field labels stay strings. */
+ * Link labels and custom URLs use that editor; form-field labels stay strings. */
 function withPageRichText(value: any, key?: string, macros?: MacroMap, parentIsLink = false): any {
   // Already-built Lexical documents are left as they are.
   if (value && typeof value === 'object' && !Array.isArray(value) && 'root' in value) {
@@ -227,7 +227,7 @@ function withPageRichText(value: any, key?: string, macros?: MacroMap, parentIsL
     }
   }
 
-  if (key === 'label' && parentIsLink) {
+  if (parentIsLink && (key === 'label' || key === 'url')) {
     if (typeof value === 'string') return textToLexical(value, macros);
     return value;
   }

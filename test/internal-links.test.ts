@@ -6,6 +6,7 @@ import {
   normalizeCmsLinks,
   upgradeInternalLink,
 } from '../src/lib/internal-links';
+import { coerceLexical } from '../src/lib/lexical/text';
 
 function fakePayload({
   footer = {},
@@ -150,6 +151,88 @@ test('getLinkTargets indexes pages, services, projects and Posts', async () => {
     id: '6',
     path: '/posts/spring',
   });
+});
+
+test('normalizeCmsLinks turns the review secondary link into a Page relationship', async () => {
+  const { payload, updates } = fakePayload({
+    pages: [
+      { id: 'page-contact', slug: 'contact' },
+      {
+        id: 'page-home',
+        title: 'Home',
+        layout: [
+          {
+            blockType: 'reviewInvite',
+            links: [
+              { link: { type: 'external', url: 'https://example.com/reviews', label: 'Google' } },
+            ],
+            secondaryLink: {
+              enabled: true,
+              type: 'external',
+              url: '/contact',
+              label: 'Book another appointment',
+            },
+          },
+        ],
+      },
+    ],
+  });
+
+  const report = await normalizeCmsLinks(payload, { apply: true });
+  assert.equal(report.changes.length, 1);
+  assert.deepEqual(report.changes[0], {
+    collection: 'pages',
+    where: 'Home · reviewInvite 1 secondary link',
+    from: '/contact',
+    to: '/contact',
+    relationTo: 'pages',
+    id: 'page-contact',
+  });
+
+  const pageUpdate = updates.find((item) => item.collection === 'pages');
+  const review = pageUpdate.data.layout[0];
+  assert.equal(review.secondaryLink.type, 'internal');
+  assert.deepEqual(review.secondaryLink.internal, {
+    relationTo: 'pages',
+    value: 'page-contact',
+  });
+  assert.equal(review.links[0].link.type, 'external');
+});
+
+test('normalizeCmsLinks reads Lexical URLs and skips Macro-backed URLs', async () => {
+  const { payload } = fakePayload({
+    pages: [
+      { id: 'page-home', slug: 'home' },
+      { id: 'page-contact', slug: 'contact' },
+      {
+        id: 'page-1',
+        title: 'Home',
+        layout: [
+          {
+            blockType: 'hero',
+            primaryLink: { type: 'external', url: coerceLexical('/contact') },
+            secondaryLink: {
+              type: 'external',
+              url: {
+                root: {
+                  type: 'root',
+                  children: [
+                    { type: 'inlineBlock', fields: { blockType: 'macro', macro: 'macro-1' } },
+                  ],
+                },
+              },
+            },
+          },
+        ],
+      },
+    ],
+  });
+
+  const report = await normalizeCmsLinks(payload);
+  assert.deepEqual(
+    report.changes.map(({ from, to }) => ({ from, to })),
+    [{ from: '/contact', to: '/contact' }],
+  );
 });
 
 test('normalizeCmsLinks reports every link location without writing in audit mode', async () => {

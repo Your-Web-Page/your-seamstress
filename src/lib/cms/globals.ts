@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { contentRoutes } from '@/lib/content-routes';
+import { contentRoutesWithDefaults } from '@/lib/content-routes';
 import { resolveContact } from '@/lib/contact';
 import { resolveMacrosInValue } from '@/lib/macros';
 import { getPayloadClient } from './client';
@@ -20,7 +20,7 @@ async function querySettings(draft = false): Promise<any> {
   return {
     ...resolved,
     ...contact,
-    contentRoutes: contentRoutes(resolved),
+    contentRoutes: contentRoutesWithDefaults(resolved),
   };
 }
 

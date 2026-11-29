@@ -1,4 +1,4 @@
-import { lexicalToPlainText } from './lexical/text';
+import { hasLexicalMacro, lexicalToPlainText } from './lexical/text';
 import { pageSectionKey, sectionPath, type ContentRoutes } from './content-routes';
 import { macroHref } from './macros';
 import { canonicalPageSlug } from './routes';
@@ -15,9 +15,11 @@ export interface CmsLink {
     relationTo?: string | null;
     value?: string | { slug?: string | null; title?: string | null } | null;
   } | null;
+  /** Legacy URL source for links saved before the URL field became Lexical. */
   urlSource?: 'custom' | 'macro' | string | null;
-  url?: string | null;
-  /** A populated Macro document or its id; only populated macro links can render. */
+  /** URL text or a Lexical document containing a Macro inline block. */
+  url?: unknown;
+  /** Legacy populated Macro document or its id. */
   macro?: unknown;
   newTab?: boolean | null;
 }
@@ -75,6 +77,103 @@ function macroLink(value: unknown): { href: string; label: string; newTab: boole
   };
 }
 
+interface UrlDetails {
+  href: string;
+  label?: string;
+  newTab?: boolean;
+}
+
+function lexicalNodeText(node: unknown): string {
+  if (!node || typeof node !== 'object') return '';
+  const record = node as Record<string, unknown>;
+  if (typeof record.text === 'string') return record.text;
+  if (!Array.isArray(record.children)) return '';
+  return record.children.map(lexicalNodeText).join('');
+}
+
+/**
+ * Read a URL value stored either as legacy text or as Lexical. A Macro inline
+ * block becomes a link node when macros are resolved, so use that href. A macro
+ * without a link becomes its text value and is accepted when the value is a URL.
+ */
+function urlDetails(value: unknown): UrlDetails | null {
+  if (typeof value === 'string') {
+    const href = safeHref(value);
+    return href ? { href } : null;
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+
+  const wrapper = value as { root?: unknown };
+  if (!wrapper.root) return null;
+
+  let text = '';
+  let linked: UrlDetails | null = null;
+
+  const walk = (node: unknown) => {
+    if (!node || typeof node !== 'object') return;
+    const record = node as Record<string, unknown>;
+
+    if (record.type === 'link' || record.type === 'autolink') {
+      const fields =
+        record.fields && typeof record.fields === 'object' && !Array.isArray(record.fields)
+          ? (record.fields as Record<string, unknown>)
+          : null;
+      const href = safeHref(fields?.url);
+      if (href && !linked) {
+        linked = {
+          href,
+          label: lexicalNodeText(record).trim(),
+          newTab: Boolean(fields?.newTab),
+        };
+      }
+    }
+
+    if (record.type === 'inlineBlock') {
+      const fields =
+        record.fields && typeof record.fields === 'object' && !Array.isArray(record.fields)
+          ? (record.fields as Record<string, unknown>)
+          : null;
+      if (fields?.blockType === 'macro') {
+        const macro = macroLink(fields.macro);
+        if (macro && !linked) {
+          linked = { href: macro.href, label: macro.label, newTab: macro.newTab };
+        }
+      }
+    }
+
+    if (typeof record.text === 'string') text += record.text;
+    if (Array.isArray(record.children)) record.children.forEach(walk);
+  };
+
+  walk(wrapper.root);
+  if (linked) return linked;
+
+  const href = safeHref(text);
+  return href ? { href } : null;
+}
+
+/** Resolve a URL field value, including a Lexical Macro inline block, to its href. */
+export function linkUrl(value: unknown): string | null {
+  return urlDetails(value)?.href ?? null;
+}
+
+/** Validate a custom URL field that may hold typed text or a Macro block. */
+export function validateLinkUrl(value: unknown): true | string {
+  if (value === null || value === undefined) return true;
+  if (typeof value === 'string') {
+    return safeHref(value)
+      ? true
+      : 'Enter a full URL, or an address starting with /, mailto: or tel.';
+  }
+  if (typeof value !== 'object' || Array.isArray(value)) {
+    return 'Enter a full URL, or add a Macro block.';
+  }
+  if (hasLexicalMacro(value)) return true;
+  if (urlDetails(value)) return true;
+  if (!lexicalToPlainText(value).trim()) return true;
+  return 'Enter a full URL, or an address starting with /, mailto: or tel.';
+}
+
 export function resolveLink(
   link?: CmsLink | null,
   fallbackLabel = '',
@@ -83,13 +182,13 @@ export function resolveLink(
   if (!link || link.enabled === false) return null;
 
   if (link.type === 'external') {
-    const macro = link.urlSource === 'macro' ? macroLink(link.macro) : null;
-    const href = macro?.href ?? safeHref(link.url);
-    if (!href) return null;
+    const legacyMacro = link.urlSource === 'macro' ? macroLink(link.macro) : null;
+    const resolved = legacyMacro ?? urlDetails(link.url);
+    if (!resolved?.href) return null;
     return {
-      href,
-      label: linkLabelText(link.label) || macro?.label || fallbackLabel || href,
-      newTab: Boolean(link.newTab || macro?.newTab),
+      href: resolved.href,
+      label: linkLabelText(link.label) || resolved.label || fallbackLabel || resolved.href,
+      newTab: Boolean(link.newTab || resolved.newTab),
     };
   }
 

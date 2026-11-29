@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   CONTENT_SECTION_PAGE_SLUGS,
+  DEFAULT_CONTENT_ROUTES,
   cleanSectionSlug,
   contentRoutes,
+  contentRoutesWithDefaults,
   newsSitemapPath,
   pageLookupSlug,
   pageSectionKey,
@@ -64,6 +66,34 @@ test('content routes require every Settings value and never fall back', () => {
           projects: { label: 'Gallery', slug: 'Gallery' },
           posts: { label: 'Threads', slug: 'threads' },
           services: { label: 'Services', slug: 'services' },
+        },
+      }),
+    /lowercase path segment/,
+  );
+});
+
+test('missing section routes fall back to the seeded public paths', () => {
+  assert.deepEqual(contentRoutesWithDefaults(null), DEFAULT_CONTENT_ROUTES);
+  assert.deepEqual(contentRoutesWithDefaults({}), DEFAULT_CONTENT_ROUTES);
+
+  assert.deepEqual(
+    contentRoutesWithDefaults({
+      contentRoutes: {
+        posts: { label: 'Journal', slug: 'journal' },
+      },
+    }),
+    {
+      projects: DEFAULT_CONTENT_ROUTES.projects,
+      posts: { label: 'Journal', slug: 'journal' },
+      services: DEFAULT_CONTENT_ROUTES.services,
+    },
+  );
+
+  assert.throws(
+    () =>
+      contentRoutesWithDefaults({
+        contentRoutes: {
+          projects: { label: 'Gallery', slug: 'Gallery' },
         },
       }),
     /lowercase path segment/,

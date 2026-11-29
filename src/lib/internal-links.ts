@@ -1,5 +1,7 @@
 import type { Payload } from 'payload';
 import { getServerSideURL } from './get-url';
+import { hasLexicalMacro } from './lexical/text';
+import { linkUrl } from './links';
 import { canonicalPageSlug } from './routes';
 
 export type InternalCollection = 'pages' | 'services' | 'projects' | 'posts';
@@ -115,10 +117,10 @@ export function upgradeInternalLink<T>(
     return { link, target: null };
   }
   const value = link as Record<string, unknown>;
-  if (value.type !== 'external' || value.urlSource === 'macro') {
+  if (value.type !== 'external' || value.urlSource === 'macro' || hasLexicalMacro(value.url)) {
     return { link, target: null };
   }
-  const path = internalPath(value.url);
+  const path = internalPath(linkUrl(value.url));
   if (!path) return { link, target: null };
   const target = targets.get(path);
   if (!target) return { link, target: null };
@@ -138,7 +140,7 @@ export function upgradeInternalLink<T>(
 function linkLabel(link: unknown): string {
   if (!link || typeof link !== 'object') return '';
   const value = link as Record<string, unknown>;
-  return typeof value.url === 'string' ? value.url : '';
+  return linkUrl(value.url) ?? '';
 }
 
 function upgradeLexicalNode(
@@ -245,6 +247,31 @@ export async function normalizeCmsLinks(
         if (cards.some((card: any, cardIndex: number) => card.link !== block.cards[cardIndex].link)) {
           changed = true;
           return { ...block, cards };
+        }
+      }
+
+      if (block.blockType === 'reviewInvite') {
+        let reviewChanged = false;
+        const links = Array.isArray(block.links)
+          ? block.links.map((item: any, itemIndex: number) => {
+              if (!item?.link) return item;
+              const link = upgrade(
+                item.link,
+                `${where} review link ${itemIndex + 1}`,
+                'pages',
+              );
+              if (link !== item.link) reviewChanged = true;
+              return link === item.link ? item : { ...item, link };
+            })
+          : block.links;
+        const secondaryLink = block.secondaryLink
+          ? upgrade(block.secondaryLink, `${where} secondary link`, 'pages')
+          : block.secondaryLink;
+        if (secondaryLink !== block.secondaryLink) reviewChanged = true;
+
+        if (reviewChanged) {
+          changed = true;
+          return { ...block, links, secondaryLink };
         }
       }
 

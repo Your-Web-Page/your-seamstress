@@ -14,8 +14,8 @@ type UrlFieldOptions = {
 };
 
 /**
- * A URL text field that accepts a full URL or a site path. Macros are for the
- * rich-text inline block, never for typed links or plain text fields.
+ * A plain URL text field for values that are not editorial links. Link groups
+ * use the macro-capable rich-text URL field instead.
  */
 export function urlField({
   name,
@@ -40,6 +40,6 @@ export function urlField({
       ((value: unknown) =>
         !value || safeHref(value)
           ? true
-          : 'Enter a full URL, a site path, a mailto: address or a tel: number.'),
+          : 'Enter a full URL.'),
   };
 }

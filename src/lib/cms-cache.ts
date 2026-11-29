@@ -2,7 +2,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { request as httpRequest } from 'node:http';
 import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
 import {
-  contentRoutes,
+  contentRoutesWithDefaults,
   newsSitemapPath,
   publicPagePath,
   sectionPath,
@@ -235,7 +235,7 @@ export async function revalidateCmsCollection(
   const settings = await payload
     .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
     .catch(() => null);
-  const routes = contentRoutes(settings);
+  const routes = contentRoutesWithDefaults(settings);
   const paths = new Set<string>(COLLECTION_LISTING_PATHS[slug] ?? []);
 
   if (slug === 'services') paths.add(sectionPath('services', routes));

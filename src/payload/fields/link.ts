@@ -1,7 +1,7 @@
 import type { CollectionSlug, Field, GroupField } from 'payload';
-import { safeHref } from '../../lib/links';
+import { coerceLexical } from '../../lib/lexical/text';
+import { validateLinkUrl } from '../../lib/links';
 import { macroEditor } from './macroEditor';
-import { urlField } from './urlField';
 
 export const LINK_COLLECTIONS: CollectionSlug[] = ['pages', 'services', 'projects', 'posts'];
 
@@ -85,51 +85,22 @@ export function linkField({
       },
     },
     {
-      name: 'urlSource',
-      type: 'select',
-      label: 'URL source',
-      defaultValue: 'custom',
-      options: [
-        { label: 'Custom URL', value: 'custom' },
-        { label: 'Macro link', value: 'macro' },
-      ],
+      name: 'url',
+      type: 'richText',
+      label: 'URL',
+      editor: macroEditor(),
       admin: {
         condition: visible((_, siblingData: any) => siblingData?.type === 'external'),
-        description: 'Use a typed URL, or reuse the linked URL from a Macro.',
-      },
-    },
-    urlField({
-      name: 'url',
-      label: 'URL',
-      description: 'Enter a full URL, a site path, a mailto: address or a tel: number.',
-      admin: {
-        condition: visible(
-          (_, siblingData: any) =>
-            siblingData?.type === 'external' && siblingData?.urlSource !== 'macro',
-        ),
-        placeholder: 'https://example.com',
-      },
-      validate: (value: unknown) => {
-        const url = typeof value === 'string' ? value.trim() : '';
-        if (!url) return true;
-        return safeHref(url)
-          ? true
-          : 'Enter a full URL, or an address starting with /, mailto: or tel.';
-      },
-    }),
-    {
-      name: 'macro',
-      type: 'relationship',
-      relationTo: 'macros',
-      label: 'Macro link',
-      admin: {
-        condition: visible(
-          (_, siblingData: any) =>
-            siblingData?.type === 'external' && siblingData?.urlSource === 'macro',
-        ),
         description:
-          'Choose a Macro with a link URL. The link follows the Macro when its URL changes.',
+          'Type a full URL or site path, or insert a Macro block to use its link URL. The link follows the Macro when its URL changes.',
       },
+      hooks: {
+        // Existing links were saved as plain URL strings. Convert them on read
+        // and on the next write so the rich-text editor can open them.
+        afterRead: [({ value }) => coerceLexical(value)],
+        beforeChange: [({ value }) => coerceLexical(value)],
+      },
+      validate: validateLinkUrl,
     },
     {
       name: 'newTab',

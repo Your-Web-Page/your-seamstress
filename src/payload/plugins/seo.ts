@@ -4,7 +4,7 @@ import { getServerSideURL } from '@/lib/get-url';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { buildSeoTitle } from '@/lib/seo';
 import {
-  contentRoutes,
+  contentRoutesWithDefaults,
   pageSectionKey,
   publicPagePath,
   sectionPath,
@@ -49,7 +49,7 @@ export function createSeoPlugin() {
       const settings = await req.payload
         .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
         .catch(() => null);
-      const routes = contentRoutes(settings);
+      const routes = contentRoutesWithDefaults(settings);
       const origin = getServerSideURL();
 
       if (collectionSlug === 'pages') {

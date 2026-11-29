@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { resolveLink } from '../src/lib/links';
 import { macroHref, resolveMacrosInValue, type MacroMap } from '../src/lib/macros';
+import { textToLexical } from '../src/seed/lexical';
 
 const macros: MacroMap = {
   phone: {
@@ -134,6 +136,19 @@ test('tel and mailto links follow the current value', () => {
     }),
     'https://www.google.com/maps/search/?api=1&query=44%20Beach%20Grove%20Road%20Unit%203%2C%20Charlottetown%2C%20PE%20C1E%201Y5',
   );
+});
+
+test('a Macro block in a Lexical URL supplies the link href', () => {
+  const url = resolveMacrosInValue(
+    { root: { children: [paragraph(inlineMacroBlock('macro', 'macro-phone'))] } },
+    macros,
+  );
+
+  assert.deepEqual(resolveLink({ type: 'external', url, label: textToLexical('Call the shop') }), {
+    href: 'tel:+19023153691',
+    label: 'Call the shop',
+    newTab: false,
+  });
 });
 
 test('a link macro uses the current value even when the stored URL is old', () => {
