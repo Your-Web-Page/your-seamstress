@@ -39,7 +39,7 @@ function internalMacroPath(internal: unknown, routes: ContentRoutes): string | n
 
   switch (relationTo) {
     case 'pages':
-      return publicPagePath(slug, routes);
+      return publicPagePath(slug);
     case 'services':
       return sectionPath('services', routes, slug);
     case 'projects':
@@ -58,6 +58,13 @@ function internalMacroPath(internal: unknown, routes: ContentRoutes): string | n
  */
 function macroTarget(link: Record<string, unknown>, routes: ContentRoutes): string | null {
   const type = typeof link.type === 'string' ? link.type : '';
+  if (type === 'section') {
+    const section = link.section;
+    if (section === 'projects' || section === 'posts' || section === 'services') {
+      return sectionPath(section, routes);
+    }
+    return null;
+  }
   if (type !== 'external') {
     const internalPath = internalMacroPath(link.internal, routes);
     if (internalPath) return internalPath;

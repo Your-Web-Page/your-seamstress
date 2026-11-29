@@ -291,7 +291,7 @@ export async function loadEntry(
 
   if (!project || project._status !== 'published') {
     throw new SocialPublishError(
-      'Publish the gallery piece before publishing it to social.',
+      'Publish the project before publishing it to social.',
     );
   }
 
@@ -300,9 +300,9 @@ export async function loadEntry(
     excerpt: cleanEmailText(lexicalToPlainText(project.summary)),
     id: project.id,
     image: project.image,
-    imageLabel: 'gallery image',
+    imageLabel: 'project image',
     metaImage: project.meta?.image,
-    noun: 'gallery piece',
+    noun: 'project',
     path: sectionPath('projects', routes, project.slug),
     title: cleanEmailText(project.title),
   };
@@ -351,7 +351,7 @@ async function saveSocialStatus({
   }
 }
 
-/** Publish a post or gallery entry to Facebook or Instagram and record the publish status in Payload. */
+/** Publish a post or project to Facebook or Instagram and record the publish status in Payload. */
 export async function publishSocialEntry({
   base,
   channel,
@@ -663,7 +663,7 @@ export async function publishSocialEntry({
 }
 
 /**
- * Shared request handler for Post and gallery social publishing. The
+ * Shared request handler for Post and Project social publishing. The
  * `/api/posts/publish` route fixes the collection to `posts`; the
  * generic `/api/socials/publish` route accepts `collection` in the body.
  */

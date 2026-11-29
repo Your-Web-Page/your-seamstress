@@ -140,7 +140,7 @@ export const Settings: GlobalConfig = {
                 {
                   name: 'label',
                   type: 'text',
-                  label: 'Public label',
+                  label: 'Public label (alias)',
                   required: true,
                 },
                 {
@@ -172,7 +172,7 @@ export const Settings: GlobalConfig = {
                 {
                   name: 'label',
                   type: 'text',
-                  label: 'Public label',
+                  label: 'Public label (alias)',
                   required: true,
                 },
                 {
@@ -204,7 +204,7 @@ export const Settings: GlobalConfig = {
                 {
                   name: 'label',
                   type: 'text',
-                  label: 'Public label',
+                  label: 'Public label (alias)',
                   required: true,
                 },
                 {

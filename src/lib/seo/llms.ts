@@ -10,7 +10,6 @@ import {
 import {
   contentRoutes,
   newsSitemapPath,
-  pageSectionKey,
   publicPagePath,
   sectionPath,
   sectionSitemapPath,
@@ -137,11 +136,9 @@ export async function buildLlmsTxt(): Promise<string> {
 
   const listed = (pages as any[])
     .filter((page) => typeof page?.slug === 'string' && page.slug !== 'home')
-    // Section landing pages are globals now; ignore any legacy page document.
-    .filter((page) => !pageSectionKey(page.slug))
     .map((page) => ({
       note: oneLine(page.meta?.description),
-      path: publicPagePath(page.slug, routes),
+      path: publicPagePath(page.slug),
       title: clean(page.title) || page.slug,
     }))
     .concat(sectionLinks as any);

@@ -123,7 +123,7 @@ export const pageLayoutField: Field = {
               type: 'relationship',
               relationTo: 'projects',
               hasMany: true,
-              label: 'Gallery pieces to display',
+              label: 'Projects to display',
               admin: {
                 condition: (_, siblingData) => siblingData?.source === 'projects',
               },

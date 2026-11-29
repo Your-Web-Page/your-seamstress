@@ -8,7 +8,6 @@ import { getCmsPages, getCmsProjects, getCmsServices, getCmsSettings, getCmsPost
 import {
   contentRoutes,
   newsSitemapPath,
-  pageSectionKey,
   publicPagePath,
   sectionPath,
   sectionSitemapPath,
@@ -101,14 +100,12 @@ export async function SitemapLinks({
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
     if (!slug || slug === 'home' || slug === 'sitemap' || slug === 'privacy' || slug === 'terms' || slug === 'accessibility') continue;
-    const pageSection = pageSectionKey(slug);
-    if (pageSection && routes[pageSection].enabled === false) continue;
-    const href = publicPagePath(slug, routes);
+    const href = publicPagePath(slug);
     if (seenPages.has(href)) continue;
     seenPages.add(href);
     pageLinks.push({
       href,
-      label: pageSection ? routes[pageSection].label : String(page.title || slug),
+      label: String(page.title || slug),
     });
   }
 
@@ -116,7 +113,7 @@ export async function SitemapLinks({
     href: sectionPath('services', routes, service.slug),
     label: service.title,
   }));
-  const galleryLinks: GroupLink[] = projects.map((project) => ({
+  const projectLinks: GroupLink[] = projects.map((project) => ({
     href: sectionPath('projects', routes, project.slug),
     label: project.title,
   }));
@@ -138,7 +135,7 @@ export async function SitemapLinks({
       <div className="grid gap-5 md:grid-cols-2">
         <LinkGroup index="01" links={pageLinks} title="Pages" />
         <LinkGroup index="02" links={serviceLinks} title={routes.services.label} />
-        <LinkGroup index="03" links={galleryLinks} title={routes.projects.label} />
+        <LinkGroup index="03" links={projectLinks} title={routes.projects.label} />
         {routes.posts.enabled !== false ? (
           <LinkGroup index="04" links={postLinks} title={routes.posts.label} />
         ) : null}

@@ -12,7 +12,6 @@ import {
 } from '@/lib/cms';
 import {
   contentRoutes,
-  pageSectionKey,
   sectionPath,
   type ContentSectionKey,
 } from '@/lib/routing/content-routes';
@@ -99,7 +98,6 @@ export async function buildSitemapEntries(
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
     if (!slug || slug === 'home') continue;
-    if (pageSectionKey(slug)) continue;
     if (section || slug === 'sitemap') continue;
     add(`/${slug}`, page.updatedAt, 'weekly', 0.8);
   }

@@ -102,8 +102,8 @@ test('livePreviewUrl stays on the current origin', async () => {
 test('livePreviewUrl uses the section slugs configured in Settings', async () => {
   const routes = contentRoutes({
     contentRoutes: {
-      projects: { label: 'Our Work', slug: 'our-work' },
-      posts: { label: 'Threads', slug: 'threads' },
+      projects: { label: 'Projects', slug: 'projects' },
+      posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
     },
   });
@@ -111,28 +111,28 @@ test('livePreviewUrl uses the section slugs configured in Settings', async () =>
 
   assert.equal(
     previewPath(await livePreviewUrl({ collectionSlug: 'projects', data: { slug: 'dress' }, routes })),
-    '/preview/our-work/dress',
+    '/preview/projects/dress',
   );
   assert.equal(
     previewPath(await livePreviewUrl({ collectionSlug: 'posts', data: { slug: 'spring' }, routes })),
-    '/preview/threads/spring',
+    '/preview/posts/spring',
   );
   assert.equal(
     previewPath(await livePreviewUrl({ collectionSlug: 'services', data: { slug: 'tailoring' }, routes })),
     '/preview/services/tailoring',
   );
   assert.equal(
-    previewPath(await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'gallery' }, routes })),
-    '/preview/our-work',
+    previewPath(await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'projects' }, routes })),
+    '/preview/projects',
   );
   assert.equal(
     previewPath(await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'posts' }, routes })),
-    '/preview/threads',
+    '/preview/posts',
   );
 });
 
 test('canonical page helpers trim slugs', () => {
-  assert.equal(canonicalPageSlug(' /gallery/ '), 'gallery');
-  assert.equal(canonicalPagePath('gallery'), '/gallery');
+  assert.equal(canonicalPageSlug(' /projects/ '), 'projects');
+  assert.equal(canonicalPagePath('projects'), '/projects');
   assert.equal(canonicalPagePath('home'), '/');
 });

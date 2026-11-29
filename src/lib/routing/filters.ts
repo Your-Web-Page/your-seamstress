@@ -1,14 +1,14 @@
 /**
- * Client-side filtering helpers for gallery projects and blog posts.
+ * Client-side filtering helpers for Projects and Posts.
  */
 import type { Project, ProjectType, PostCategory, PostEntry } from '@/lib/cms';
 
-/** Filter option for gallery projects, allowing all or a specific project type. */
+/** Filter option for Projects, allowing all or a specific project type. */
 export type ProjectFilter = 'All' | ProjectType;
 /** Filter option for blog posts, allowing all or a specific post category. */
 export type PostFilter = 'All' | PostCategory;
 
-/** Filter gallery projects by type, returning all when `type` is `'All'`. */
+/** Filter Projects by type, returning all when `type` is `'All'`. */
 export function filterProjects(projects: Project[], type: ProjectFilter): Project[] {
   if (type === 'All') return projects;
   return projects.filter((project) => project.type === type);

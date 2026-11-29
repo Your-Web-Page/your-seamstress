@@ -12,7 +12,7 @@ import { ProjectCard } from '@/components/projects/ProjectCard';
 
 const PROJECTS_PER_PAGE = 3;
 
-/** Interactive gallery browser with project-type filters and pagination. */
+/** Interactive Projects browser with type filters and pagination. */
 export function ProjectBrowser({
   projects,
   hrefBase,

@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Section and news sitemaps are named after the slugs configured in
-    // Settings, so /threads-sitemap.xml maps to the shared route handler.
+    // Settings, so /posts-sitemap.xml maps to the shared route handler.
     return [
       {
         source: '/:section([a-z0-9-]+)-news-sitemap.xml',

@@ -21,7 +21,7 @@ import {
 } from '@/components/pages/LazyClientBlocks';
 import { PostCard } from '@/components/posts/PostCard';
 import { ProjectCard } from '@/components/projects/ProjectCard';
-import { ProjectGallery } from '@/components/projects/ProjectGallery';
+import { ProjectShowcase } from '@/components/projects/ProjectShowcase';
 import { Reveal } from '@/components/layout/Reveal';
 import { ReviewInvite } from '@/components/content/ReviewInvite';
 import { ServiceCard } from '@/components/services/ServiceCard';
@@ -41,7 +41,6 @@ import {
 } from '@/lib/cms';
 import {
   contentRoutes,
-  pageSectionKey,
   publicPagePath,
   sectionPath,
   type ContentRoutes,
@@ -272,13 +271,13 @@ export async function CmsPageLayout({
 }) {
   const settings = await getCmsSettings(draft);
   const routes = contentRoutes(settings);
-  const pageSection = section ?? pageSectionKey(page.slug);
+  const pageSection = section ?? null;
   const layout = Array.isArray(page.layout) ? page.layout : [];
   const pagePath = isHome
     ? '/'
     : pageSection
       ? sectionPath(pageSection, routes)
-      : publicPagePath(page.slug, routes);
+      : publicPagePath(page.slug);
   const pageTitle = pageSection ? routes[pageSection].label : page.title;
   const pageCrumbs: { label: string; href?: string }[] = isHome
     ? []
@@ -522,7 +521,7 @@ export async function CmsPageLayout({
                 showEmpty={ownCollection === block.source}
                 tone={tone}
                 isHome={isHome}
-                isGallery={pageSection === 'projects'}
+                isProjectsIndex={pageSection === 'projects'}
                 routes={routes}
               />
             );
@@ -612,7 +611,7 @@ async function CardGrid({
   showEmpty,
   tone,
   isHome,
-  isGallery,
+  isProjectsIndex,
   routes,
 }: {
   block: any;
@@ -620,7 +619,7 @@ async function CardGrid({
   showEmpty: boolean;
   tone: string;
   isHome: boolean;
-  isGallery: boolean;
+  isProjectsIndex: boolean;
   routes: ContentRoutes;
 }) {
   const limit = Number(block.limit);
@@ -667,11 +666,11 @@ async function CardGrid({
     const projectsPath = sectionPath('projects', routes);
     const projects = await getCmsProjects(draft);
     const chosenIds = relationshipIds(block.selectedProjects);
-    // The gallery listing tabs and paginates every published piece, so its
+    // The Projects index tabs and paginates every published piece, so its
     // block limit must not hide pieces that belong on a later page.
     const items = chosenIds.length
       ? selectedInOrder(projects, chosenIds, (item) => item.id)
-      : isGallery
+      : isProjectsIndex
         ? projects
         : projects.slice(0, limit);
     const action = isHome ? (
@@ -691,14 +690,14 @@ async function CardGrid({
     return (
       <PageSection tone={tone}>
         {header(action)}
-        {isGallery ? (
+        {isProjectsIndex ? (
           <ProjectBrowser
             projects={items}
             hrefBase={projectsPath}
             projectsLabel={routes.projects.label}
           />
         ) : limit > 3 ? (
-          <ProjectGallery projects={items} hrefBase={projectsPath} />
+          <ProjectShowcase projects={items} hrefBase={projectsPath} />
         ) : (
           <Grid columns={3}>
             {items.map((item) => (

@@ -95,8 +95,8 @@ test('article author and publisher use valid social profiles from Settings', () 
     const settings = {
       brand: 'Example Studio',
       contentRoutes: {
-        projects: { label: 'Gallery', slug: 'gallery' },
-        posts: { label: 'Threads', slug: 'threads' },
+        projects: { label: 'Projects', slug: 'projects' },
+        posts: { label: 'Posts', slug: 'posts' },
         services: { label: 'Services', slug: 'services' },
       },
       social: {

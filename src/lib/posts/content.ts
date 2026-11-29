@@ -7,12 +7,7 @@ import type { Payload } from 'payload';
 import type { Post } from '@/payload-types';
 import { queryMacroMap } from '@/lib/cms/macros';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import {
-  pageSectionKey,
-  publicPagePath,
-  sectionPath,
-  type ContentRoutes,
-} from '@/lib/routing/content-routes';
+import { publicPagePath, sectionPath, type ContentRoutes } from '@/lib/routing/content-routes';
 import { resolveLink, type CmsLink } from '@/lib/routing/links';
 import { EMAIL_THEME } from '@/lib/email/layout';
 import { escapeHtml, safeUrl } from '@/lib/posts/html';
@@ -80,11 +75,7 @@ export async function renderPostContent({
             return safeUrl(sectionPath('projects', routes, slug), base);
           }
           if (ref.relationTo === 'pages') {
-            const pageSection = pageSectionKey(slug);
-            return safeUrl(
-              pageSection ? sectionPath(pageSection, routes) : publicPagePath(slug, routes),
-              base,
-            );
+            return safeUrl(publicPagePath(slug), base);
           }
           if (ref.relationTo === 'services') {
             return safeUrl(sectionPath('services', routes, slug), base);

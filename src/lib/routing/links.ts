@@ -2,7 +2,7 @@
  * Helpers for normalizing, validating, and resolving CMS link fields into safe URLs.
  */
 import { hasLexicalMacro, lexicalToPlainText } from '@/lib/lexical/text';
-import { pageSectionKey, sectionPath, type ContentRoutes } from '@/lib/routing/content-routes';
+import { sectionPath, type ContentRoutes } from '@/lib/routing/content-routes';
 import { macroHref } from '@/lib/macros/macros';
 
 /** Strip leading and trailing slashes from a page slug. */
@@ -262,20 +262,6 @@ export function resolveLink(
 
   const slug = typeof value.slug === 'string' ? value.slug.trim() : '';
   if (!slug) return null;
-
-  if (relationTo === 'pages') {
-    const pageSection = pageSectionKey(slug);
-    if (pageSection) {
-      if (!routes) return null;
-      return {
-        href: sectionPath(pageSection, routes),
-        // The Settings label wins for section links so a page title does not
-        // override the editor's navigation label.
-        label: routes[pageSection].label,
-        newTab: Boolean(link.newTab),
-      };
-    }
-  }
 
   const pagePath = canonicalPageSlug(slug);
   const href = relationTo === 'pages' ? (pagePath === 'home' ? '/' : `/${pagePath}`) : `${prefix}${slug}`;

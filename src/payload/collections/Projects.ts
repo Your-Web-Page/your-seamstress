@@ -100,7 +100,7 @@ export const Projects: CollectionConfig = {
               admin: {
                 components: {
                   Field:
-                    '@/payload/components/admin/PublishingPanel#GalleryPublishingPanel',
+                    '@/payload/components/admin/PublishingPanel#ProjectPublishingPanel',
                 },
               },
             },

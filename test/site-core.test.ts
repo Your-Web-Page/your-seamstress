@@ -31,8 +31,8 @@ function requestWith(headers: Record<string, string>, origin = 'https://yourseam
 
 const seededRoutes = contentRoutes({
   contentRoutes: {
-    projects: { label: 'Gallery', slug: 'gallery' },
-    posts: { label: 'Threads', slug: 'threads' },
+    projects: { label: 'Projects', slug: 'projects' },
+    posts: { label: 'Posts', slug: 'posts' },
     services: { label: 'Services', slug: 'services' },
   },
 });
@@ -45,15 +45,15 @@ test('phone hrefs normalise North American numbers', () => {
 });
 
 test('canonical routes trim page slugs and build home shortcuts', () => {
-  assert.equal(canonicalPageSlug(' /gallery/ '), 'gallery');
-  assert.equal(canonicalPagePath('gallery'), '/gallery');
+  assert.equal(canonicalPageSlug(' /projects/ '), 'projects');
+  assert.equal(canonicalPagePath('projects'), '/projects');
   assert.equal(canonicalPagePath('home'), '/');
   assert.equal(canonicalPagePath('   '), '/');
 });
 
 test('safe hrefs allow site paths, anchors and supported protocols only', () => {
   assert.equal(safeHref(' /contact '), '/contact');
-  assert.equal(safeHref('/gallery?x=1'), '/gallery?x=1');
+  assert.equal(safeHref('/projects?x=1'), '/projects?x=1');
   assert.equal(safeHref('#booking'), '#booking');
   assert.equal(safeHref('https://example.com/a'), 'https://example.com/a');
   assert.equal(safeHref('mailto:info@example.com'), 'mailto:info@example.com');
@@ -68,12 +68,12 @@ test('resolveLink handles page, service, project, Post and external links', () =
     resolveLink(
       {
         type: 'internal',
-        internal: { relationTo: 'pages', value: { slug: 'gallery', title: 'Gallery' } },
+        internal: { relationTo: 'pages', value: { slug: 'projects', title: 'Projects' } },
       },
       '',
       seededRoutes,
     ),
-    { href: '/gallery', label: 'Gallery', newTab: false },
+    { href: '/projects', label: 'Projects', newTab: false },
   );
   assert.deepEqual(
     resolveLink(
@@ -95,7 +95,7 @@ test('resolveLink handles page, service, project, Post and external links', () =
       '',
       seededRoutes,
     ),
-    { href: '/gallery/dress', label: 'Dress', newTab: false },
+    { href: '/projects/dress', label: 'Dress', newTab: false },
   );
   assert.deepEqual(
     resolveLink(
@@ -106,7 +106,7 @@ test('resolveLink handles page, service, project, Post and external links', () =
       '',
       seededRoutes,
     ),
-    { href: '/threads/spring', label: 'Spring', newTab: false },
+    { href: '/posts/spring', label: 'Spring', newTab: false },
   );
   assert.deepEqual(
     resolveLink({ type: 'external', url: 'https://example.com', newTab: true }, 'Example'),
@@ -219,12 +219,12 @@ test('navigation section labels follow the Settings label', () => {
         link: {
           type: 'section',
           section: 'projects',
-          label: textToLexical('Old gallery name'),
+          label: textToLexical('Old projects name'),
         },
       },
       renamed,
     ),
-    { href: '/gallery', label: 'Portfolio', newTab: false },
+    { href: '/projects', label: 'Portfolio', newTab: false },
   );
 });
 

@@ -27,8 +27,8 @@ test('collection labels follow Settings singular and plural labels', () => {
   const singular = collectionLabels('posts').singular;
   syncCollectionLabels({
     contentRoutes: {
-      projects: { label: 'Gallery', singularLabel: 'Piece', pluralLabel: 'Pieces' },
-      posts: { label: 'Threads', singularLabel: 'Article', pluralLabel: 'Articles' },
+      projects: { label: 'Projects', singularLabel: 'Piece', pluralLabel: 'Pieces' },
+      posts: { label: 'Posts', singularLabel: 'Article', pluralLabel: 'Articles' },
       services: { label: 'Offerings', singularLabel: 'Offering', pluralLabel: 'Offerings' },
     },
   });
@@ -43,8 +43,8 @@ test('collection labels follow Settings singular and plural labels', () => {
 test('public section labels do not rename the admin collections', () => {
   syncCollectionLabels({
     contentRoutes: {
-      projects: { label: 'Gallery' },
-      posts: { label: 'Threads' },
+      projects: { label: 'Projects' },
+      posts: { label: 'Posts' },
       services: { label: 'Offerings' },
     },
   });
@@ -57,8 +57,8 @@ test('public section labels do not rename the admin collections', () => {
 test('blank or missing Settings labels fall back per collection', () => {
   syncCollectionLabels({
     contentRoutes: {
-      projects: { label: 'Gallery', singularLabel: '  ', pluralLabel: '' },
-      posts: { label: 'Threads' },
+      projects: { label: 'Projects', singularLabel: '  ', pluralLabel: '' },
+      posts: { label: 'Posts' },
     },
   });
 

@@ -37,21 +37,21 @@ export function validatePageSlug(slug: string, sectionSlugs: string[] = []): tru
     return `/${slug} is reserved for an existing site route. Choose another page slug.`;
   }
 
-  const sectionPageSlugs = new Set(['services', 'gallery', 'posts']);
-  const configuredSlugs = new Set(sectionSlugs.flatMap((value) => {
-    const cleaned = cleanSectionSlug(value);
-    return cleaned ? [cleaned] : [];
-  }));
-  // The stable gallery/posts/services page documents own their root path. A
-  // custom section slug (or any nested page path under a section) does not,
-  // because it would collide with the section landing/detail URLs.
+  const configuredSlugs = new Set(
+    sectionSlugs.flatMap((value) => {
+      const cleaned = cleanSectionSlug(value);
+      return cleaned ? [cleaned] : [];
+    }),
+  );
+  // Section routes and every path beneath them belong to the section landing
+  // page and its detail pages, so ordinary pages cannot claim them.
   if (segments.length === 1) {
-    if (configuredSlugs.has(segments[0]) && !sectionPageSlugs.has(segments[0])) {
+    if (configuredSlugs.has(segments[0])) {
       return `/${slug} is reserved for the configured section route. Choose another page slug.`;
     }
     return true;
   }
-  if (sectionPageSlugs.has(segments[0]) || configuredSlugs.has(segments[0])) {
+  if (configuredSlugs.has(segments[0])) {
     return `/${slug} is reserved for existing site content. Choose another page slug.`;
   }
   return true;

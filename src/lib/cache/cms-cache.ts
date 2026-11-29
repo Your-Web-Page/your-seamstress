@@ -156,7 +156,7 @@ function documentPaths(
   if (typeof value !== 'string' || !value) return [];
   switch (slug) {
     case 'pages':
-      return [publicPagePath(value, routes)];
+      return [publicPagePath(value)];
     case 'services':
       return [sectionPath('services', routes, value)];
     case 'projects':
@@ -208,7 +208,7 @@ async function pagesUsingCollection(
 
     return result.docs.flatMap((doc) => {
       const pageSlug = String((doc as { slug?: unknown }).slug ?? '').trim();
-      return pageSlug ? [publicPagePath(pageSlug, routes)] : [];
+      return pageSlug ? [publicPagePath(pageSlug)] : [];
     });
   } catch (error) {
     console.error(`[cms-cache] could not list pages using ${slug}:`, error);

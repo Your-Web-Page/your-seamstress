@@ -1,4 +1,4 @@
-/** Module for project gallery (components/projects/ProjectGallery.tsx). */
+/** Module for project showcase (components/projects/ProjectShowcase.tsx). */
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { Project } from '@/lib/cms';
@@ -15,8 +15,8 @@ const plateTones = [
   'bg-muted/70',
 ] as const;
 
-/** Editorial portrait gallery grid for showcased projects, with numbered fabric plates when no photo is set. */
-export function ProjectGallery({
+/** Editorial portrait grid for showcased projects, with numbered fabric plates when no photo is set. */
+export function ProjectShowcase({
   projects,
   hrefBase,
 }: {

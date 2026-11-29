@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  CONTENT_SECTION_PAGE_SLUGS,
   DEFAULT_CONTENT_ROUTES,
   cleanSectionSlug,
   contentRoutes,
   contentRoutesWithDefaults,
   disabledSectionForPath,
   newsSitemapPath,
-  pageLookupSlug,
-  pageSectionKey,
   publicPagePath,
   reservedSectionSlugs,
   sectionForSegment,
@@ -32,8 +29,8 @@ const custom = contentRoutes({
 
 const shop = contentRoutes({
   contentRoutes: {
-    projects: { label: 'Gallery', slug: 'gallery' },
-    posts: { label: 'Threads', slug: 'threads' },
+    projects: { label: 'Projects', slug: 'projects' },
+    posts: { label: 'Posts', slug: 'posts' },
     services: { label: 'Services', slug: 'services' },
   },
 });
@@ -45,8 +42,8 @@ test('content routes require every Settings value and never fall back', () => {
     () =>
       contentRoutes({
         contentRoutes: {
-          projects: { label: 'Gallery', slug: 'gallery' },
-          posts: { label: 'Threads', slug: 'threads' },
+          projects: { label: 'Projects', slug: 'projects' },
+          posts: { label: 'Posts', slug: 'posts' },
         },
       }),
     /services.*URL segment is required/,
@@ -55,8 +52,8 @@ test('content routes require every Settings value and never fall back', () => {
     () =>
       contentRoutes({
         contentRoutes: {
-          projects: { label: 'Gallery', slug: 'gallery' },
-          posts: { label: 'Threads', slug: 'threads' },
+          projects: { label: 'Projects', slug: 'projects' },
+          posts: { label: 'Posts', slug: 'posts' },
           services: { label: '', slug: 'services' },
         },
       }),
@@ -66,8 +63,8 @@ test('content routes require every Settings value and never fall back', () => {
     () =>
       contentRoutes({
         contentRoutes: {
-          projects: { label: 'Gallery', slug: 'Gallery' },
-          posts: { label: 'Threads', slug: 'threads' },
+          projects: { label: 'Projects', slug: 'Projects' },
+          posts: { label: 'Posts', slug: 'posts' },
           services: { label: 'Services', slug: 'services' },
         },
       }),
@@ -96,7 +93,7 @@ test('missing section routes fall back to the seeded public paths', () => {
     () =>
       contentRoutesWithDefaults({
         contentRoutes: {
-          projects: { label: 'Gallery', slug: 'Gallery' },
+          projects: { label: 'Projects', slug: 'Projects' },
         },
       }),
     /lowercase path segment/,
@@ -116,8 +113,8 @@ test('content routes read labels and URL segments from Settings', () => {
 
 test('the Posts switch only turns off the Posts section', () => {
   const contentRoutes_ = {
-    projects: { label: 'Gallery', slug: 'gallery' },
-    posts: { label: 'Threads', slug: 'threads' },
+    projects: { label: 'Projects', slug: 'projects' },
+    posts: { label: 'Posts', slug: 'posts' },
     services: { label: 'Services', slug: 'services' },
   };
 
@@ -126,8 +123,8 @@ test('the Posts switch only turns off the Posts section', () => {
   assert.equal(off.projects.enabled, true);
   assert.equal(off.services.enabled, true);
   // The route itself is kept so turning the section back on restores it.
-  assert.equal(off.posts.slug, 'threads');
-  assert.equal(off.posts.label, 'Threads');
+  assert.equal(off.posts.slug, 'posts');
+  assert.equal(off.posts.label, 'Posts');
 
   const on = contentRoutes({ contentRoutes: contentRoutes_, postsEnabled: true });
   assert.equal(on.posts.enabled, true);
@@ -144,31 +141,31 @@ test('the Posts switch only turns off the Posts section', () => {
 test('disabled section paths are matched by path and ignore external URLs', () => {
   const off = contentRoutes({
     contentRoutes: {
-      projects: { label: 'Gallery', slug: 'gallery' },
-      posts: { label: 'Threads', slug: 'threads' },
+      projects: { label: 'Projects', slug: 'projects' },
+      posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
     },
     postsEnabled: false,
   });
 
-  assert.equal(disabledSectionForPath('/threads', off), 'posts');
-  assert.equal(disabledSectionForPath('/threads/', off), 'posts');
-  assert.equal(disabledSectionForPath('/threads/what-to-bring', off), 'posts');
-  assert.equal(disabledSectionForPath('/threads?page=2', off), 'posts');
-  assert.equal(disabledSectionForPath('/threads#top', off), 'posts');
-  assert.equal(disabledSectionForPath('/gallery', off), null);
+  assert.equal(disabledSectionForPath('/posts', off), 'posts');
+  assert.equal(disabledSectionForPath('/posts/', off), 'posts');
+  assert.equal(disabledSectionForPath('/posts/what-to-bring', off), 'posts');
+  assert.equal(disabledSectionForPath('/posts?page=2', off), 'posts');
+  assert.equal(disabledSectionForPath('/posts#top', off), 'posts');
+  assert.equal(disabledSectionForPath('/projects', off), null);
   assert.equal(disabledSectionForPath('/', off), null);
-  assert.equal(disabledSectionForPath('https://yourseamstress.ca/threads', off), null);
-  assert.equal(disabledSectionForPath('//yourseamstress.ca/threads', off), null);
+  assert.equal(disabledSectionForPath('https://yourseamstress.ca/posts', off), null);
+  assert.equal(disabledSectionForPath('//yourseamstress.ca/posts', off), null);
 
   const on = contentRoutes({
     contentRoutes: {
-      projects: { label: 'Gallery', slug: 'gallery' },
-      posts: { label: 'Threads', slug: 'threads' },
+      projects: { label: 'Projects', slug: 'projects' },
+      posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
     },
   });
-  assert.equal(disabledSectionForPath('/threads', on), null);
+  assert.equal(disabledSectionForPath('/posts', on), null);
 });
 
 test('sitemap URLs are named from the configured section slugs', () => {
@@ -177,8 +174,8 @@ test('sitemap URLs are named from the configured section slugs', () => {
   assert.equal(sectionSitemapPath('services', custom), '/offerings-sitemap.xml');
   assert.equal(newsSitemapPath(custom), '/journal-news-sitemap.xml');
 
-  assert.equal(sectionSitemapPath('posts', shop), '/threads-sitemap.xml');
-  assert.equal(newsSitemapPath(shop), '/threads-news-sitemap.xml');
+  assert.equal(sectionSitemapPath('posts', shop), '/posts-sitemap.xml');
+  assert.equal(newsSitemapPath(shop), '/posts-news-sitemap.xml');
 });
 
 test('section slugs are normalised and reserved routes are rejected', () => {
@@ -213,8 +210,8 @@ test('duplicate Settings segments are rejected instead of being auto-renamed', (
     () =>
       contentRoutes({
         contentRoutes: {
-          projects: { label: 'Gallery', slug: 'stories' },
-          posts: { label: 'Threads', slug: 'stories' },
+          projects: { label: 'Projects', slug: 'stories' },
+          posts: { label: 'Posts', slug: 'stories' },
           services: { label: 'Services', slug: 'services' },
         },
       }),
@@ -222,24 +219,14 @@ test('duplicate Settings segments are rejected instead of being auto-renamed', (
   );
 });
 
-test('configured section URLs map to the section page documents', () => {
+test('configured section URLs map to their section keys', () => {
   assert.equal(sectionForSegment('portfolio', custom), 'projects');
   assert.equal(sectionForSegment('journal', custom), 'posts');
-  assert.equal(sectionForSegment('gallery', custom), null);
-  assert.equal(sectionForSegment('threads', custom), null);
+  assert.equal(sectionForSegment('projects', custom), null);
+  assert.equal(sectionForSegment('posts', custom), null);
   assert.equal(sectionForSegment('offerings', custom), 'services');
   assert.equal(sectionForSegment('services', custom), null);
   assert.equal(sectionForSegment('contact', custom), null);
-
-  assert.deepEqual(pageLookupSlug(['portfolio'], custom), ['gallery']);
-  assert.deepEqual(pageLookupSlug(['journal'], custom), ['posts']);
-  assert.deepEqual(pageLookupSlug(['posts'], custom), null);
-  assert.deepEqual(pageLookupSlug(['offerings'], custom), ['services']);
-  assert.deepEqual(pageLookupSlug(['services'], custom), null);
-  assert.deepEqual(pageLookupSlug(['gallery'], custom), null);
-  assert.deepEqual(pageLookupSlug(['portfolio', 'dress'], custom), ['gallery', 'dress']);
-  assert.deepEqual(pageLookupSlug(['offerings', 'tailoring'], custom), ['services', 'tailoring']);
-  assert.deepEqual(pageLookupSlug(['contact'], custom), ['contact']);
 });
 
 test('the seed configures a complete, unique content route for every section', async () => {
@@ -262,42 +249,21 @@ test('the seed configures a complete, unique content route for every section', a
     assert.equal(sectionForSegment(route.slug, routes), section);
     assert.equal(sectionPath(section, routes), `/${route.slug}`);
     assert.equal(sectionSitemapPath(section, routes), `/${route.slug}-sitemap.xml`);
-    assert.deepEqual(pageLookupSlug([route.slug], routes), [CONTENT_SECTION_PAGE_SLUGS[section]]);
-    assert.equal(
-      publicPagePath(CONTENT_SECTION_PAGE_SLUGS[section], routes),
-      sectionPath(section, routes),
-    );    
   }
 
   assert.equal(newsSitemapPath(routes), `/${routes.posts.slug}-news-sitemap.xml`);
 });
 
-test('page documents resolve to configured public paths and labels', () => {
-  assert.equal(pageSectionKey('gallery'), 'projects');
-  assert.equal(pageSectionKey('posts'), 'posts');
-  assert.equal(pageSectionKey('threads'), null);
-  assert.equal(pageSectionKey('services'), 'services');
-  assert.equal(pageSectionKey('about'), null);
-
-  assert.equal(publicPagePath('gallery', custom), '/portfolio');
-  assert.equal(publicPagePath('gallery', shop), '/gallery');
-  assert.equal(publicPagePath('posts', custom), '/journal');
-  assert.equal(publicPagePath('services', custom), '/offerings');
-  assert.equal(publicPagePath('about', custom), '/about');
-  assert.equal(publicPagePath('about/team', custom), '/about/team');
-  assert.equal(publicPagePath('home', custom), '/');
+test('ordinary pages resolve to their own public paths', () => {
+  assert.equal(publicPagePath('about'), '/about');
+  assert.equal(publicPagePath('about/team'), '/about/team');
+  assert.equal(publicPagePath('home'), '/');
+  assert.equal(publicPagePath(''), '/');
 });
 
 test('links use the configured paths and section labels', () => {
   assert.deepEqual(
-    resolveLink(
-      {
-        type: 'internal',
-        internal: { relationTo: 'pages', value: { slug: 'gallery', title: 'Gallery' } },
-      },
-      '',
-      custom,
-    ),
+    resolveLink({ type: 'section', section: 'projects' }, '', custom),
     { href: '/portfolio', label: 'Portfolio', newTab: false },
   );
   assert.deepEqual(
@@ -334,14 +300,7 @@ test('links use the configured paths and section labels', () => {
     { href: '/offerings/tailoring', label: 'Tailoring', newTab: false },
   );
   assert.deepEqual(
-    resolveLink(
-      {
-        type: 'internal',
-        internal: { relationTo: 'pages', value: { slug: 'services', title: 'Services' } },
-      },
-      '',
-      custom,
-    ),
+    resolveLink({ type: 'section', section: 'services' }, '', custom),
     { href: '/offerings', label: 'Offerings', newTab: false },
   );
 });

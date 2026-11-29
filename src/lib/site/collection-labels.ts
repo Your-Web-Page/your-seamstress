@@ -1,7 +1,7 @@
 /**
  * Admin collection labels from the singular and plural labels in Settings.
  * These are separate from the public section label, which can be an alias such
- * as Gallery or Threads.
+ * such as Portfolio or Journal.
  *
  * Payload resolves a collection label before an admin request reaches the
  * database, so the current Settings labels are kept in this small process-local

@@ -40,19 +40,19 @@ test('page slugs reserve existing public routes and invalid segments', () => {
   assert.equal(validatePageSlug('services'), true);
   assert.match(String(validatePageSlug('preview')), /reserved/);
   assert.match(String(validatePageSlug('api/admin')), /reserved/);
-  assert.match(String(validatePageSlug('services/tailoring')), /reserved/);
-  assert.match(String(validatePageSlug('gallery/dress')), /reserved/);
-  assert.match(String(validatePageSlug('posts/spring')), /reserved/);
+  assert.match(String(validatePageSlug('services/tailoring', ['services'])), /reserved/);
+  assert.match(String(validatePageSlug('projects/dress')), /reserved/);
+  assert.match(String(validatePageSlug('posts/spring', ['posts'])), /reserved/);
   assert.match(String(validatePageSlug('about//team')), /non-empty/);
 });
 
 test('page slugs reserve configured section routes and their extended paths', () => {
   assert.match(String(validatePageSlug('portfolio', ['portfolio'])), /configured section route/);
   assert.match(String(validatePageSlug('portfolio/team', ['portfolio'])), /existing site content/);
-  assert.match(String(validatePageSlug('threads/spring', ['threads'])), /existing site content/);
-  assert.equal(validatePageSlug('gallery', ['portfolio']), true);
+  assert.match(String(validatePageSlug('posts/spring', ['posts'])), /existing site content/);
+  assert.match(String(validatePageSlug('projects', ['portfolio'])), /reserved/);
   assert.equal(validatePageSlug('services', ['offerings']), true);
-  assert.equal(validatePageSlug('posts', ['threads']), true);
+  assert.equal(validatePageSlug('about', ['posts']), true);
 });
 
 test('makeSlugHook generates and preserves slugs', async () => {
@@ -246,8 +246,8 @@ test('content collections use natural fallback labels and required subscriber to
 
   syncCollectionLabels({
     contentRoutes: {
-      projects: { label: 'Gallery', singularLabel: 'Piece', pluralLabel: 'Pieces' },
-      posts: { label: 'Threads', singularLabel: 'Article', pluralLabel: 'Articles' },
+      projects: { label: 'Projects', singularLabel: 'Piece', pluralLabel: 'Pieces' },
+      posts: { label: 'Posts', singularLabel: 'Article', pluralLabel: 'Articles' },
       services: { label: 'Offerings', singularLabel: 'Offering', pluralLabel: 'Offerings' },
     },
   });

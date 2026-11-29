@@ -12,15 +12,15 @@ no code changes and no separate CMS deployment.
 
 ## What the site includes
 
-- CMS-composed pages: Home, About, Contact, Gallery, FAQ, Privacy, plus any new
+- CMS-composed pages: Home, About, Contact, Projects, FAQ, Privacy, plus any new
   page an editor adds.
 - Services and projects, each with a detail page, media-library images, and SEO
   metadata.
 - A Posts archive with article pages, an RSS feed, and subscriber signup and
   unsubscribe handled through Payload. The full sitemap lives at
   `/sitemap.xml`; section and news sitemaps are named from the configured URL
-  slugs, so a Threads archive gets `/threads-sitemap.xml` and
-  `/threads-news-sitemap.xml`.
+  slugs, so a Posts archive gets `/posts-sitemap.xml` and
+  `/posts-news-sitemap.xml`.
 - Testimonials, grouped FAQs, and a form-builder contact form.
 - Live preview and draft mode, so editors can review changes before publishing.
 - Incremental static regeneration: public pages revalidate every five minutes,

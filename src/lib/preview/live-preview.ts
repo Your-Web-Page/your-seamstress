@@ -4,7 +4,6 @@ import type { Payload } from 'payload';
 import {
   DEFAULT_CONTENT_ROUTES,
   contentRoutesWithDefaults,
-  pageSectionKey,
   sectionPath,
   type ContentRoutes,
 } from '@/lib/routing/content-routes';
@@ -68,17 +67,9 @@ export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<str
 
   if (colSlug) {
     switch (colSlug) {
-      case 'pages': {
-        const pageSection = pageSectionKey(rawSlug);
-        // Preview URLs use the stable CMS document slug. The preview route maps
-        // it to whichever public URL segment Settings currently uses.
-        route = !rawSlug || rawSlug === 'home'
-          ? '/'
-          : pageSection
-            ? sectionPath(pageSection, routes)
-            : canonicalPagePath(rawSlug);
+      case 'pages':
+        route = !rawSlug || rawSlug === 'home' ? '/' : canonicalPagePath(rawSlug);
         break;
-      }
       case 'services':
         route = sectionPath('services', routes, rawSlug);
         break;

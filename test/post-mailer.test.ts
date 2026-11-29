@@ -26,8 +26,8 @@ function fakePayload({
   settings = {
     meta: {},
     contentRoutes: {
-      projects: { label: 'Gallery', slug: 'gallery' },
-      posts: { label: 'Threads', slug: 'threads' },
+      projects: { label: 'Projects', slug: 'projects' },
+      posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
     },
   },

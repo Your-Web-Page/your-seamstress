@@ -24,7 +24,7 @@ interface PageHeaderProps {
 /**
  * The single header used by every non-home page. It deliberately has no
  * background grid, stitch line or decorative thread artwork so listing pages,
- * details, the gallery and the FAQ all share the same frame.
+ * details, the Projects index and the FAQ all share the same frame.
  */
 export function PageHeader({
   label,

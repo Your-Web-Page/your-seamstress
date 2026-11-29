@@ -4,7 +4,7 @@
  */
 
 import { getCmsPage, getCmsSectionPage, getCmsSettings } from '@/lib/cms';
-import { contentRoutes, pageLookupSlug, sectionForSegment } from '@/lib/routing/content-routes';
+import { contentRoutes, sectionForSegment } from '@/lib/routing/content-routes';
 import type { ContentRoutes, ContentSectionKey } from '@/lib/routing/content-routes';
 
 /** Shape returned by {@link resolvePageContent}. */
@@ -54,7 +54,6 @@ export async function resolvePageContent(slug: string[], draft: boolean): Promis
     }
   }
 
-  const pageSlug = pageLookupSlug(slug, routes);
-  const page = pageSlug ? await getCmsPage(pageSlug.join('/'), draft) : null;
+  const page = await getCmsPage(slug.join('/'), draft);
   return { page, isHome: slug.length === 0, routes, settings };
 }

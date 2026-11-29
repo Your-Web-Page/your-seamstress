@@ -14,9 +14,9 @@ No unreleased changes yet.
 
 - **Form email `includeAttachments` checkbox** — added an `Attach uploaded files` (`includeAttachments`) checkbox to each email entry in Forms (`src/payload/plugins/formBuilder.ts`) and updated `FormEmailService` to attach uploaded files only to emails with `includeAttachments` checked rather than inferring from the recipient address.
 - **Instagram JPEG conversion endpoint** — added `GET /api/socials/instagram-image?id=<mediaId>` using `sharp` to convert non-JPEG uploads (e.g. PNG, WebP) and out-of-range aspect ratios into Instagram-compliant JPEGs automatically when publishing Projects or Posts to Instagram.
-- **MCP `publishToSocial` tool** — agents can now publish a Post (Thread) or Gallery entry to Facebook, Instagram or Google Business Profile directly via MCP, using `loadEntry` + `publishSocialEntry` from `publish-request.ts`. No HTTP round-trip or origin check required.
+- **MCP `publishToSocial` tool** — agents can now publish a post or project to Facebook, Instagram or Google Business Profile directly via MCP, using `loadEntry` + `publishSocialEntry` from `publish-request.ts`. No HTTP round-trip or origin check required.
 - **MCP `socialStatus` resource** — live JSON snapshot of all channel connection states (Facebook, Instagram, Google Business Profile, email) exposed as a `payload://social-status` MCP resource alongside the existing `contentGuide` and `contentIndex`.
-- **MCP `contentIndex` extended** — now includes Gallery entries (`projects`) with per-entry social publish timestamps in addition to pages and posts.
+- **MCP `contentIndex` extended** — now includes projects with per-entry social publish timestamps in addition to pages and posts.
 - **Exported `loadEntry`, `isSocialPublishChannel`** from `src/lib/socials/publish-request.ts` so they can be called from outside the HTTP handler without duplicating validation logic.
 - **Projects collection** — added `googleProfilePostId` and `googleProfilePublishedAt` hidden fields (parity with Posts); were present in `payload-types.ts` but missing from the collection config.
 
@@ -24,7 +24,7 @@ No unreleased changes yet.
 
 - **MCP collection descriptions** updated for all collections and globals to document publishing behaviour, image fallback chain, platform-specific API shapes (Facebook Graph, Instagram two-step container, Google Business Profile `/localPosts` vs `/media`), the `sendPost` email flow, and how status is received from `GET /api/socials/status`.
 - **MCP media upload guidance** — documented all three upload paths (`externalURL`, `uploadMedia` base64, and `getUploadInstructions` staged HTTP PUT) in `contentGuide`, `media`, and `uploadMedia` descriptions for clients like ChatGPT and Claude, and updated `uploadMedia` to strip an optional `data:...;base64,` prefix.
-- **Seed threads** (`src/payload/seed/posts.ts`) replaced entirely with 9 high-quality, original articles across four categories: Alterations (fittings, trying on clothes, letting out/taking in), Embroidery (thread types, thread colours, digitising, workwear orders), and Care (embroidered garments, wool and tailored pieces).
+- **Seed posts** (`src/payload/seed/posts.ts`) replaced entirely with 9 high-quality, original articles across four categories: Alterations (fittings, trying on clothes, letting out/taking in), Embroidery (thread types, thread colours, digitising, workwear orders), and Care (embroidered garments, wool and tailored pieces).
 
 ## [2026.11.29.0] - 2026-11-29
 
@@ -79,7 +79,7 @@ No unreleased changes yet.
 
 ### Added
 
-- Launched the Your Seamstress site on Next.js 16 and Payload 4, with CMS-managed Home, About, Our Process, Visit, Testimonials, Services, Gallery, Posts, FAQ, Contact, Privacy, and Terms pages.
+- Launched the Your Seamstress site on Next.js 16 and Payload 4, with CMS-managed Home, About, Our Process, Visit, Testimonials, Services, Projects, Posts, FAQ, Contact, Privacy, and Terms pages.
 - Added CMS collections for services, projects, Posts posts, FAQs, testimonials, forms, navigation, footer, and site settings.
 - Added the contact form with validation, spam protection, and email notifications.
 - Added the Payload admin with media uploads, live preview, draft mode, and an MCP endpoint for content management.
@@ -97,7 +97,7 @@ No unreleased changes yet.
 - Removed repeated hours, stats, and call-to-action copy from the page seeds.
 - Refreshed page copy and metadata for services, projects, Posts, FAQs, testimonials, and page headers.
 - Widened page headers and removed the Next.js redirect and rewrite table while keeping CMS redirect support.
-- Improved testimonials and gallery pagination, unified card styling, and replaced the contact map.
+- Improved testimonials and project pagination, unified card styling, and replaced the contact map.
 - Updated email sender formatting and normalized punctuation across the site.
 - Refined desktop and mobile navigation styling and animations.
 

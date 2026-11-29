@@ -6,7 +6,6 @@ import { lexicalToPlainText } from '@/lib/lexical/text';
 import { buildSeoTitle } from '@/lib/seo/seo';
 import {
   contentRoutesWithDefaults,
-  pageSectionKey,
   publicPagePath,
   sectionPath,
 } from '@/lib/routing/content-routes';
@@ -58,8 +57,7 @@ export function createSeoPlugin() {
       const origin = getServerSideURL();
 
       if (collectionSlug === 'pages') {
-        const pageSection = pageSectionKey(doc.slug);
-        return `${origin}${pageSection ? sectionPath(pageSection, routes) : publicPagePath(doc.slug, routes)}`;
+        return `${origin}${publicPagePath(doc.slug)}`;
       }
       if (collectionSlug === 'projects') {
         return `${origin}${sectionPath('projects', routes, String(doc.slug))}`;

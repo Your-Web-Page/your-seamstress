@@ -1,7 +1,7 @@
 /**
  * The content sections whose public URL and navigation label are edited in
- * Settings. Each section has one stable page document; this module maps that
- * document to the public path and label the editor chooses.
+ * Settings. Projects, Posts and Services each render a landing page global;
+ * this module resolves the Settings routes used by every public surface.
  */
 export type ContentSectionKey = 'projects' | 'posts' | 'services';
 
@@ -33,13 +33,6 @@ export const DEFAULT_CONTENT_ROUTES: ContentRoutes = {
   services: { enabled: true, label: 'Services', singularLabel: 'Service', slug: 'services' },
 };
 
-/** Public page documents that back the configurable sections. */
-export const CONTENT_SECTION_PAGE_SLUGS: Record<ContentSectionKey, string> = {
-  projects: 'gallery',
-  posts: 'posts',
-  services: 'services',
-};
-
 const RESERVED_SECTION_SLUGS = new Set([
   '_next',
   'about',
@@ -48,7 +41,6 @@ const RESERVED_SECTION_SLUGS = new Set([
   'contact',
   'faq',
   'feed.xml',
-  'gallery',
   'home',
   'llms.txt',
   'preview',
@@ -107,7 +99,7 @@ export function validateSectionSlug(
   configured?: unknown,
 ): true | string {
   const slug = cleanSectionSlug(value);
-  if (!slug) return 'Enter a URL segment, such as gallery, posts or services.';
+  if (!slug) return 'Enter a URL segment, such as projects, posts or services.';
   if (slug !== String(value ?? '').trim().toLowerCase()) {
     return 'Use lowercase letters, numbers and hyphens only.';
   }
@@ -249,7 +241,7 @@ export function sectionPath(
   return `/${routes[section].slug}${clean ? `/${clean}` : ''}`;
 }
 
-/** XML sitemap for one configured section, such as /threads-sitemap.xml. */
+/** XML sitemap for one configured section, such as /posts-sitemap.xml. */
 export function sectionSitemapPath(
   section: ContentSectionKey,
   routes: ContentRoutes,
@@ -277,42 +269,11 @@ export function sectionForSegment(
   return null;
 }
 
-/** Which configurable section does a CMS page document belong to? */
-export function pageSectionKey(pageSlug: unknown): ContentSectionKey | null {
-  const slug = cleanSectionSlug(pageSlug);
-  for (const section of Object.keys(CONTENT_SECTION_PAGE_SLUGS) as ContentSectionKey[]) {
-    if (slug === CONTENT_SECTION_PAGE_SLUGS[section]) return section;
-  }
-  return null;
-}
-
-/** Convert a requested public path into the page slug stored in the CMS.
- * Returns null when a section page's stable document slug is not a public URL
- * under the current Settings (for example `/posts` when the Posts route is
- * configured as `/threads`). */
-export function pageLookupSlug(
-  slug: string[],
-  routes: ContentRoutes,
-): string[] | null {
-  const segment = cleanSectionSlug(slug[0]);
-  const section = sectionForSegment(segment, routes);
-  if (!section) {
-    const isSectionPage = Object.values(CONTENT_SECTION_PAGE_SLUGS).includes(segment);
-    return isSectionPage ? null : slug;
-  }
-  return [CONTENT_SECTION_PAGE_SLUGS[section], ...slug.slice(1)];
-}
-
-/** Canonical public path for a CMS page document. */
-export function publicPagePath(
-  pageSlug: unknown,
-  routes: ContentRoutes,
-): string {
+/** Canonical public path for an ordinary CMS page document. */
+export function publicPagePath(pageSlug: unknown): string {
   const raw = String(pageSlug ?? '')
     .toLowerCase()
     .trim()
     .replace(/^\/+|\/+$/g, '');
-  if (!raw || raw === 'home') return '/';
-  const section = pageSectionKey(raw);
-  return section ? sectionPath(section, routes) : `/${raw}`;
+  return !raw || raw === 'home' ? '/' : `/${raw}`;
 }

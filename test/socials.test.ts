@@ -90,8 +90,8 @@ function fakePayload(overrides: Record<string, unknown> = {}) {
         : {
             meta: {},
             contentRoutes: {
-              projects: { label: 'Gallery', slug: 'gallery' },
-              posts: { label: 'Threads', slug: 'threads' },
+              projects: { label: 'Projects', slug: 'projects' },
+              posts: { label: 'Posts', slug: 'posts' },
               services: { label: 'Services', slug: 'services' },
             },
           },
@@ -493,8 +493,8 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
         }
         return {
           contentRoutes: {
-            projects: { label: 'Gallery', slug: 'gallery' },
-            posts: { label: 'Threads', slug: 'threads' },
+            projects: { label: 'Projects', slug: 'projects' },
+            posts: { label: 'Posts', slug: 'posts' },
             services: { label: 'Services', slug: 'services' },
           },
           meta: {},

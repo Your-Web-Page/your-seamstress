@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from 'react';
 /** PublishChannel type. */
 type PublishChannel = 'email' | 'facebook' | 'instagram' | 'googleProfile' | 'linkedin';
 /** PublishingMode type. */
-type PublishingMode = 'post' | 'gallery';
+type PublishingMode = 'post' | 'project';
 
 /** ChannelStatus type. */
 type ChannelStatus = {
@@ -74,9 +74,9 @@ export function PublishingPanel() {
   return <PublishingPanelFor mode="post" />;
 }
 
-/** GalleryPublishingPanel. */
-export function GalleryPublishingPanel() {
-  return <PublishingPanelFor mode="gallery" />;
+/** ProjectPublishingPanel. */
+export function ProjectPublishingPanel() {
+  return <PublishingPanelFor mode="project" />;
 }
 
 /** PublishingPanelFor. */
@@ -105,10 +105,10 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const [busyChannel, setBusyChannel] = useState<PublishChannel | null>(null);
   const publishingRef = useRef(false);
 
-  const isGallery = mode === 'gallery';
-  const noun = isGallery ? 'gallery piece' : 'post';
-  const sendTarget = isGallery ? 'sharing it to social' : 'sending it to email or social';
-  const endpoint = isGallery ? '/api/socials/publish' : '/api/posts/publish';
+  const isProject = mode === 'project';
+  const noun = isProject ? 'project' : 'post';
+  const sendTarget = isProject ? 'sharing it to social' : 'sending it to email or social';
+  const endpoint = isProject ? '/api/socials/publish' : '/api/posts/publish';
 
   useEffect(() => {
     let cancelled = false;
@@ -139,7 +139,7 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const googleProfileConnected = status?.googleProfile?.connected === true;
   const linkedinConnected = status?.linkedin?.connected === true;
   const availableChannels = [
-    !isGallery && emailConfigured ? 'email subscribers' : '',
+    !isProject && emailConfigured ? 'email subscribers' : '',
     facebookConnected ? 'Facebook' : '',
     instagramConnected ? 'Instagram' : '',
     linkedinConnected ? 'LinkedIn' : '',
@@ -251,7 +251,7 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
       }
 
       const { response, result } = await postJson(endpoint, {
-        ...(isGallery ? { collection: 'projects' } : {}),
+        ...(isProject ? { collection: 'projects' } : {}),
         channel,
         id,
       });
@@ -364,7 +364,7 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
         </div>
       ) : null}
 
-      {!isGallery && emailConfigured ? (
+      {!isProject && emailConfigured ? (
         <section style={{ marginTop: '22px' }}>
           <FieldLabel as="h3" label="Email" />
           <Banner type={lastSentAt ? 'success' : 'default'}>
@@ -391,8 +391,8 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           <FieldLabel as="h3" label="Facebook" />
           <Banner type={facebookPublishedAt ? 'success' : 'default'}>
             {facebookPublishedAt
-              ? `${isGallery ? 'Last published to' : 'Last sent for'} Facebook ${formatWhen(facebookPublishedAt)}.`
-              : `Facebook has not been ${isGallery ? 'published' : 'sent'} yet.`}
+              ? `${isProject ? 'Last published to' : 'Last sent for'} Facebook ${formatWhen(facebookPublishedAt)}.`
+              : `Facebook has not been ${isProject ? 'published' : 'sent'} yet.`}
           </Banner>
           <div style={{ marginTop: '10px' }}>
             <Button
@@ -413,8 +413,8 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           <FieldLabel as="h3" label="Instagram" />
           <Banner type={instagramPublishedAt ? 'success' : 'default'}>
             {instagramPublishedAt
-              ? `${isGallery ? 'Last published to' : 'Last sent for'} Instagram ${formatWhen(instagramPublishedAt)}.`
-              : `Instagram has not been ${isGallery ? 'published' : 'sent'} yet.`}
+              ? `${isProject ? 'Last published to' : 'Last sent for'} Instagram ${formatWhen(instagramPublishedAt)}.`
+              : `Instagram has not been ${isProject ? 'published' : 'sent'} yet.`}
           </Banner>
           <div style={{ marginTop: '10px' }}>
             <Button
@@ -434,8 +434,8 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           <FieldLabel as="h3" label="LinkedIn" />
           <Banner type={linkedinPublishedAt ? 'success' : 'default'}>
             {linkedinPublishedAt
-              ? `${isGallery ? 'Last published to' : 'Last sent for'} LinkedIn ${formatWhen(linkedinPublishedAt)}.`
-              : `LinkedIn has not been ${isGallery ? 'published' : 'sent'} yet.`}
+              ? `${isProject ? 'Last published to' : 'Last sent for'} LinkedIn ${formatWhen(linkedinPublishedAt)}.`
+              : `LinkedIn has not been ${isProject ? 'published' : 'sent'} yet.`}
           </Banner>
           <div style={{ marginTop: '10px' }}>
             <Button
@@ -455,8 +455,8 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           <FieldLabel as="h3" label="Google Profile" />
           <Banner type={googleProfilePublishedAt ? 'success' : 'default'}>
             {googleProfilePublishedAt
-              ? `${isGallery ? 'Last published to' : 'Last sent for'} Google Profile ${formatWhen(googleProfilePublishedAt)}`
-              : `Google Profile has not been ${isGallery ? 'published' : 'sent'} yet.`}
+              ? `${isProject ? 'Last published to' : 'Last sent for'} Google Profile ${formatWhen(googleProfilePublishedAt)}`
+              : `Google Profile has not been ${isProject ? 'published' : 'sent'} yet.`}
           </Banner>
           <div className="publishing-panel__actions">
             <Button
@@ -473,7 +473,7 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
       ) : null}
 
       {status &&
-      (isGallery
+      (isProject
         ? !facebookConnected &&
           !instagramConnected &&
           !linkedinConnected &&
@@ -485,14 +485,14 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           !googleProfileConnected) ? (
         <div style={{ marginTop: '22px' }}>
           <Banner type="default">
-            {isGallery
+            {isProject
               ? 'No publishing channels are available. Connect Facebook or Instagram in the Social settings.'
               : 'No publishing channels are available. Configure email or connect Facebook or Instagram in the Social settings.'}
           </Banner>
         </div>
       ) : null}
 
-      {!isGallery ? (
+      {!isProject ? (
         <ConfirmationModal
           modalSlug="publishing-email"
           heading={lastSentAt ? 'Send this post again?' : 'Send this post?'}

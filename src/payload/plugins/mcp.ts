@@ -74,7 +74,7 @@ hyphens. Pages support nested paths such as about/team; Post slugs are flat.
 - Pages are versioned with drafts: save with _status "draft" and let a human
   publish. Never set _status to "published" unless explicitly asked to publish.
 
-## Posts (collection: posts) — "Threads" in the public UI
+## Posts (collection: posts)
 All of these are required except image and slug:
 - title, excerpt (Lexical rich text), category, tags (array of { tag }), publishDate
   (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
@@ -101,17 +101,17 @@ All of these are required except image and slug:
     STANDARD) with a LEARN_MORE call-to-action pointing to the post URL.
     Records googleProfilePostId and googleProfilePublishedAt.
 
-## Gallery (collection: projects)
-Gallery entries: type (relationship to project-types), tags, role, summary,
+## Projects (collection: projects)
+Projects: type (relationship to project-types), tags, role, summary,
 challenge, approach, outcomes. Each entry has an image field.
 - Social publishing: call publishToSocial with collection "projects".
-  - Facebook and Instagram: the gallery image is uploaded as a photo.
-  - LinkedIn: published as a public member feed post with the gallery image
+  - Facebook and Instagram: the project image is uploaded as a photo.
+  - LinkedIn: published as a public member feed post with the project image
     and link. Records linkedinPostId and linkedinPublishedAt.
   - Google Business Profile: the image is uploaded to the business photo
-    gallery (POST /v4/{location}/media with mediaFormat PHOTO) rather than
+    photos (POST /v4/{location}/media with mediaFormat PHOTO) rather than
     as a Local Post. Records googleProfilePostId and googleProfilePublishedAt.
-- The gallery Publishing tab in the admin panel shows channel status and a
+- The Publishing tab in the admin panel shows channel status and a
   publish button for each connected platform. Clicking it calls
   POST /api/socials/publish with { id, collection: "projects", channel }.
 
@@ -175,11 +175,11 @@ The endpoint:
   "accounts/{id}/locations/{id}" format) + accessToken + refreshToken.
 - Access tokens expire in 1 hour; the publish flow refreshes automatically
   using the refreshToken and clientId/clientSecret stored in the global.
-- Posts (Threads): calls POST /v4/{location}/localPosts with topicType STANDARD,
+- Posts: calls POST /v4/{location}/localPosts with topicType STANDARD,
   an optional media photo, and a LEARN_MORE callToAction pointing to the post URL.
-- Gallery (projects): calls POST /v4/{location}/media with mediaFormat PHOTO
-  and sourceUrl — this adds the image to the business photo gallery rather than
-  creating a Local Post.
+- Projects: calls POST /v4/{location}/media with mediaFormat PHOTO
+  and sourceUrl — this adds the image to the business photos rather than creating
+  a Local Post.
 
 ## Receiving data — Social status API
 GET /api/socials/status (authenticated) returns:
@@ -297,7 +297,7 @@ export function createMcpPlugin() {
       },
       posts: {
         description:
-          'Threads (public label): title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Each post can be emailed to subscribers via sendPost, and published to Facebook, Instagram or Google Business Profile via publishToSocial. Drafts and scheduled publish are supported.',
+          'Posts: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Each post can be emailed to subscribers via sendPost, and published to Facebook, Instagram or Google Business Profile via publishToSocial. Drafts and scheduled publish are supported.',
       },
       services: {
         description:
@@ -305,11 +305,11 @@ export function createMcpPlugin() {
       },
       projects: {
         description:
-          'Gallery entries: type (relationship to project-types), tags, role, summary, challenge, approach and outcomes. Each entry can be published to Facebook, Instagram, or the Google Business photo gallery via publishToSocial. The Publishing tab in the admin shows channel status.',
+          'Projects: type (relationship to project-types), tags, role, summary, challenge, approach and outcomes. Each entry can be published to Facebook, Instagram, or the Google Business photos via publishToSocial. The Publishing tab in the admin shows channel status.',
       },
       'project-types': {
         description:
-          'Project types: title, slug and sortOrder. Projects reference a type; add rows here to extend the type filter on the gallery page.',
+          'Project types: title, slug and sortOrder. Projects reference a type; add rows here to extend the type filter on the Projects page.',
       },
       macros: {
         description:
@@ -339,7 +339,7 @@ export function createMcpPlugin() {
       },
       'post-categories': {
         description:
-          'Post categories: title, slug and sortOrder. Posts reference a category; add rows here to extend the category filter on the Threads page.',
+          'Post categories: title, slug and sortOrder. Posts reference a category; add rows here to extend the category filter on the Posts page.',
       },
       subscribers: {
         description:
@@ -380,9 +380,9 @@ export function createMcpPlugin() {
         }),
       },
       contentIndex: {
-        title: 'Index of pages, Threads, and Gallery entries',
+        title: 'Index of pages, Posts, and Projects',
         description:
-          'Live list of every page, Post (Thread) and Project (Gallery entry) with id, title, slug, status and last-updated timestamp. Use it to find the right document to edit or publish.',
+          'Live list of every page, post and project with id, title, slug, status and last-updated timestamp. Use it to find the right document to edit or publish.',
         uri: 'payload://content-index',
         mimeType: 'application/json',
         handler: async ({ req }: { req: PayloadRequest }) => {
@@ -772,20 +772,20 @@ export function createMcpPlugin() {
 
       publishToSocial: defineTool({
         description:
-          'Publish a Post (Thread) or Gallery entry to Facebook, Instagram, LinkedIn, or Google Business Profile. The entry must already be published (not a draft). The image fallback chain is: entry image → entry SEO image → Settings SEO image → /og-default.jpg. For Gallery entries on Google Business Profile, the image is added to the business photo gallery rather than creating a Local Post. Saves the platform postId and timestamp on the document.',
+          'Publish a post or project to Facebook, Instagram, LinkedIn, or Google Business Profile. The entry must already be published (not a draft). The image fallback chain is: entry image → entry SEO image → Settings SEO image → /og-default.jpg. For projects on Google Business Profile, the image is added to the business photos rather than creating a Local Post. Saves the platform postId and timestamp on the document.',
         annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: true },
         input: {
           type: 'object',
           properties: {
             id: {
               type: 'string',
-              description: 'The document id of the Post or Gallery entry to publish.',
+              description: 'The document id of the post or project to publish.',
             },
             collection: {
               type: 'string',
               enum: ['posts', 'projects'],
               description:
-                '"posts" to publish a Thread (Post); "projects" to publish a Gallery entry.',
+                '"posts" to publish a post; "projects" to publish a project.',
             },
             channel: {
               type: 'string',

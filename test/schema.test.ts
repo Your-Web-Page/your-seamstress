@@ -31,8 +31,8 @@ const settings = {
     image: { url: '/logo.png' },
   },
   contentRoutes: {
-    projects: { label: 'Gallery', slug: 'gallery' },
-    posts: { label: 'Threads', slug: 'threads' },
+    projects: { label: 'Projects', slug: 'projects' },
+    posts: { label: 'Posts', slug: 'posts' },
     services: { label: 'Services', slug: 'services' },
   },
   location: {
@@ -301,14 +301,14 @@ test('project node includes genre, keywords and modification date', () => {
         outcomes: [],
         updatedAt: '2026-03-04T05:06:07.000Z',
       },
-      '/gallery/dress',
+      '/projects/dress',
     );
 
     assert.equal(node['@type'], 'CreativeWork');
     assert.equal(node.genre, 'Tailoring');
     assert.equal(node.keywords, 'Bridal, Custom');
     assert.equal(node.dateModified, '2026-03-04T05:06:07.000Z');
-    assert.equal(node.url, 'https://example.com/gallery/dress');
+    assert.equal(node.url, 'https://example.com/projects/dress');
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
     else process.env.NEXT_PUBLIC_SERVER_URL = previous;

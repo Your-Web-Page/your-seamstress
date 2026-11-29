@@ -76,16 +76,16 @@ export async function seedSocial(payload: Payload): Promise<void> {
 /** The section labels and public segments written by the seed. */
 export const SEED_CONTENT_ROUTES = {
   projects: {
-    label: 'Our Work',
-    singularLabel: 'Our Work',
-    pluralLabel: 'Our Work',
-    slug: 'our-work',
+    label: 'Projects',
+    singularLabel: 'Project',
+    pluralLabel: 'Projects',
+    slug: 'projects',
   },
   posts: {
-    label: 'Threads',
-    singularLabel: 'Thread',
-    pluralLabel: 'Threads',
-    slug: 'threads',
+    label: 'Posts',
+    singularLabel: 'Post',
+    pluralLabel: 'Posts',
+    slug: 'posts',
   },
   services: {
     label: 'Services',

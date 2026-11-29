@@ -9,8 +9,8 @@ import {
 import { coerceLexical } from '../src/lib/lexical/text';
 
 const seededRoutes = {
-  projects: { label: 'Our Work', singularLabel: 'Our Work', pluralLabel: 'Our Work', slug: 'our-work' },
-  posts: { label: 'Threads', singularLabel: 'Thread', pluralLabel: 'Threads', slug: 'threads' },
+  projects: { label: 'Projects', singularLabel: 'Projects', pluralLabel: 'Projects', slug: 'projects' },
+  posts: { label: 'Posts', singularLabel: 'Thread', pluralLabel: 'Posts', slug: 'posts' },
   services: { label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
 };
 
@@ -82,9 +82,9 @@ function withPublicUrl<T>(url: string, run: () => T): T {
 const baseTargets = new Map([
   ['/contact', { relationTo: 'pages' as const, id: 'page-contact', path: '/contact' }],
   ['/about', { relationTo: 'pages' as const, id: 'page-about', path: '/about' }],
-  ['/gallery', { relationTo: 'pages' as const, id: 'page-gallery', path: '/gallery' }],
+  ['/projects', { relationTo: 'pages' as const, id: 'page-projects', path: '/projects' }],
   ['/services/tailoring', { relationTo: 'services' as const, id: 'service-tailoring', path: '/services/tailoring' }],
-  ['/gallery/dress', { relationTo: 'projects' as const, id: 'project-dress', path: '/gallery/dress' }],
+  ['/projects/dress', { relationTo: 'projects' as const, id: 'project-dress', path: '/projects/dress' }],
   ['/posts/spring', { relationTo: 'posts' as const, id: 'post-spring', path: '/posts/spring' }],
 ]);
 
@@ -92,10 +92,10 @@ test('internalPath normalises site links and rejects external or unsafe links', 
   withPublicUrl('https://yourseamstress.ca', () => {
     assert.equal(internalPath('/contact?from=home#form'), '/contact');
     assert.equal(internalPath('https://yourseamstress.ca/about/'), '/about');
-    assert.equal(internalPath('https://www.yourseamstress.ca/gallery/dress'), '/gallery/dress');
-    assert.equal(internalPath('http://yourseamstress.ca/gallery/dress'), '/gallery/dress');
+    assert.equal(internalPath('https://www.yourseamstress.ca/projects/dress'), '/projects/dress');
+    assert.equal(internalPath('http://yourseamstress.ca/projects/dress'), '/projects/dress');
     assert.equal(internalPath('/home'), '/');
-    assert.equal(internalPath('/gallery'), '/gallery');
+    assert.equal(internalPath('/projects'), '/projects');
     assert.equal(internalPath('https://example.com/about'), null);
     assert.equal(internalPath('//evil.example.com/about'), null);
     assert.equal(internalPath('about'), null);
@@ -142,7 +142,7 @@ test('upgradeInternalLink leaves unknown or already-internal links alone', () =>
 
 test('getLinkTargets indexes pages, services, projects and Posts', async () => {
   const { payload } = fakePayload({
-    pages: [{ id: 1, slug: 'home' }, { id: 2, slug: 'gallery' }, { id: 3, slug: 'contact' }],
+    pages: [{ id: 1, slug: 'home' }, { id: 2, slug: 'projects' }, { id: 3, slug: 'contact' }],
     services: [{ id: 4, slug: 'tailoring' }],
     projects: [{ id: 5, slug: 'dress' }],
     posts: [{ id: 6, slug: 'spring' }],
@@ -151,27 +151,27 @@ test('getLinkTargets indexes pages, services, projects and Posts', async () => {
   const targets = await getLinkTargets(payload);
   assert.deepEqual(targets.get('/'), { relationTo: 'pages', id: '1', path: '/' });
   // The page is served at the Settings slug, and its stored slug still resolves.
-  assert.deepEqual(targets.get('/our-work'), { relationTo: 'pages', id: '2', path: '/our-work' });
-  assert.deepEqual(targets.get('/gallery'), { relationTo: 'pages', id: '2', path: '/gallery' });
+  assert.deepEqual(targets.get('/projects'), { relationTo: 'pages', id: '2', path: '/projects' });
+  assert.deepEqual(targets.get('/projects'), { relationTo: 'pages', id: '2', path: '/projects' });
   assert.deepEqual(targets.get('/services/tailoring'), {
     relationTo: 'services',
     id: '4',
     path: '/services/tailoring',
   });
-  assert.deepEqual(targets.get('/our-work/dress'), {
+  assert.deepEqual(targets.get('/projects/dress'), {
     relationTo: 'projects',
     id: '5',
-    path: '/our-work/dress',
+    path: '/projects/dress',
   });
-  assert.deepEqual(targets.get('/gallery/dress'), {
+  assert.deepEqual(targets.get('/projects/dress'), {
     relationTo: 'projects',
     id: '5',
-    path: '/gallery/dress',
+    path: '/projects/dress',
   });
-  assert.deepEqual(targets.get('/threads/spring'), {
+  assert.deepEqual(targets.get('/posts/spring'), {
     relationTo: 'posts',
     id: '6',
-    path: '/threads/spring',
+    path: '/posts/spring',
   });
   assert.deepEqual(targets.get('/posts/spring'), {
     relationTo: 'posts',
@@ -268,7 +268,7 @@ test('normalizeCmsLinks reports every link location without writing in audit mod
       { id: 'page-home', slug: 'home' },
       { id: 'page-contact', slug: 'contact' },
       { id: 'page-about', slug: 'about' },
-      { id: 'page-gallery', slug: 'gallery' },
+      { id: 'page-projects', slug: 'projects' },
       {
         id: 'page-1',
         title: 'Home',
@@ -284,7 +284,7 @@ test('normalizeCmsLinks reports every link location without writing in audit mod
           },
           {
             blockType: 'cardGrid',
-            cards: [{ link: { type: 'external', url: '/gallery/dress' } }],
+            cards: [{ link: { type: 'external', url: '/projects/dress' } }],
           },
         ],
       },
@@ -293,7 +293,7 @@ test('normalizeCmsLinks reports every link location without writing in audit mod
       items: [
         { link: { type: 'external', url: '/about' }, children: [{ link: { type: 'external', url: '/contact' } }] },
       ],
-      ctaLink: { type: 'external', url: '/gallery' },
+      ctaLink: { type: 'external', url: '/projects' },
     },
     footer: {
       tagline: 'Footer',
@@ -331,10 +331,10 @@ test('normalizeCmsLinks reports every link location without writing in audit mod
     [
       { collection: 'pages', from: '/contact', to: '/contact' },
       { collection: 'pages', from: '/services/tailoring', to: '/services/tailoring' },
-      { collection: 'pages', from: '/gallery/dress', to: '/gallery/dress' },
+      { collection: 'pages', from: '/projects/dress', to: '/projects/dress' },
       { collection: 'navigation', from: '/about', to: '/about' },
       { collection: 'navigation', from: '/contact', to: '/contact' },
-      { collection: 'navigation', from: '/gallery', to: '/gallery' },
+      { collection: 'navigation', from: '/projects', to: '/projects' },
       { collection: 'footer', from: '/posts/spring', to: '/posts/spring' },
       { collection: 'footer', from: '/posts/spring', to: '/posts/spring' },
       { collection: 'posts', from: '/contact', to: '/contact' },

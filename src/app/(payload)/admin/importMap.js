@@ -29,7 +29,7 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
-import { GalleryPublishingPanel as GalleryPublishingPanel_cd083d2d359734ae2487e6f8dc45d93f } from '@/payload/components/admin/PublishingPanel'
+import { ProjectPublishingPanel as ProjectPublishingPanel_cd083d2d359734ae2487e6f8dc45d93f } from '@/payload/components/admin/PublishingPanel'
 import { PublishingPanel as PublishingPanel_cd083d2d359734ae2487e6f8dc45d93f } from '@/payload/components/admin/PublishingPanel'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
@@ -95,7 +95,7 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/ui#LLMInstructionsMenuItem": LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de,
-  "@/payload/components/admin/PublishingPanel#GalleryPublishingPanel": GalleryPublishingPanel_cd083d2d359734ae2487e6f8dc45d93f,
+  "@/payload/components/admin/PublishingPanel#ProjectPublishingPanel": ProjectPublishingPanel_cd083d2d359734ae2487e6f8dc45d93f,
   "@/payload/components/admin/PublishingPanel#PublishingPanel": PublishingPanel_cd083d2d359734ae2487e6f8dc45d93f,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,

@@ -110,8 +110,8 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
       services: [routes.services.singularLabel, routes.services.pluralLabel],
     },
     {
-      posts: ['Thread', 'Threads'],
-      projects: ['Our Work', 'Our Work'],
+      posts: ['Post', 'Posts'],
+      projects: ['Project', 'Projects'],
       services: ['Service', 'Services'],
     },
   );

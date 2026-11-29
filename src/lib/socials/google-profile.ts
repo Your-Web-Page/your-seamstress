@@ -130,7 +130,7 @@ export async function publishGoogleProfilePost({
 }
 
 /**
- * Upload a photo to a Google Business Profile location's media gallery.
+ * Upload a photo to a Google Business Profile location's media collection.
  * @param params - Access token, location resource name, image URL, and optional description.
  */
 export async function uploadGoogleProfileMedia({

@@ -6,7 +6,7 @@ import type { Project } from '@/lib/cms';
 import { Reveal } from '@/components/layout/Reveal';
 import { MediaFigure } from '@/components/content/MediaFigure';
 
-/** Summary card for a gallery project in grid listings. */
+/** Summary card for a project in grid listings. */
 export function ProjectCard({
   project,
   hrefBase,

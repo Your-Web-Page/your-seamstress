@@ -184,14 +184,14 @@ test('a macro link to a page or entry resolves to the full site URL', () => {
         },
       ],
       {
-        projects: { label: 'Our Work', singularLabel: 'Piece', slug: 'our-work' },
-        posts: { label: 'Threads', singularLabel: 'Thread', slug: 'threads' },
+        projects: { label: 'Projects', singularLabel: 'Piece', slug: 'projects' },
+        posts: { label: 'Posts', singularLabel: 'Thread', slug: 'posts' },
         services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
       },
     );
 
     assert.equal(resolved['contact-page'].url, 'https://yourseamstress.ca/contact');
-    assert.equal(resolved.thread.url, 'https://yourseamstress.ca/threads/hem-guide');
+    assert.equal(resolved.thread.url, 'https://yourseamstress.ca/posts/hem-guide');
     assert.equal(resolved.custom.url, 'https://yourseamstress.ca/shop');
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
@@ -224,23 +224,23 @@ test('a macro pointing at a section page uses the configured route', () => {
     const resolved = macrosFromDocs(
       [
         {
-          id: 'macro-gallery',
-          key: 'gallery',
-          value: 'our work',
+          id: 'macro-projects',
+          key: 'projects',
+          value: 'the portfolio',
           link: {
             type: 'internal',
-            internal: { relationTo: 'pages', value: { slug: 'gallery' } },
+            internal: { relationTo: 'pages', value: { slug: 'projects' } },
           },
         },
       ],
       {
-        projects: { label: 'Our Work', singularLabel: 'Piece', slug: 'our-work' },
-        posts: { label: 'Threads', singularLabel: 'Thread', slug: 'threads' },
+        projects: { label: 'Projects', singularLabel: 'Piece', slug: 'projects' },
+        posts: { label: 'Posts', singularLabel: 'Thread', slug: 'posts' },
         services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
       },
     );
 
-    assert.equal(resolved.gallery.url, 'https://yourseamstress.ca/our-work');
+    assert.equal(resolved.projects.url, 'https://yourseamstress.ca/projects');
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
     else process.env.NEXT_PUBLIC_SERVER_URL = previous;

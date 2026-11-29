@@ -14,7 +14,6 @@ import { requireEnv } from '@/lib/http/env';
 import { getAllowedOrigins, getServerSideURL } from '@/lib/http/get-url';
 import { syncCollectionLabels } from '@/lib/site/collection-labels';
 import { syncSectionFlags } from '@/lib/site/section-flags';
-import { migrateSectionPages } from '@/lib/site/migrate-section-pages';
 import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
 import { seedEndpoints } from '@/payload/endpoints/seed';
 import { createEmailAdapter } from '@/payload/plugins/email';
@@ -168,9 +167,6 @@ export default buildConfig({
       .catch(() => null);
     syncCollectionLabels(settings);
     syncSectionFlags(settings);
-    // Move legacy Gallery/Threads/Services page documents into their new
-    // section globals. No-op once the pages are gone.
-    await migrateSectionPages(payload).catch(() => undefined);
   },
   endpoints: seedEndpoints,
 });

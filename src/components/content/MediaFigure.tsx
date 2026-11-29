@@ -39,7 +39,7 @@ interface MediaFigureProps {
    * 'wide'     → wide banner          → picks `large` (1400w)
    * 'card'     → grid cards           → picks `medium` (900w)
    * 'thumb'    → thumbnails           → picks `thumbnail` (300w)
-   * 'portrait' → editorial gallery    → picks `medium` (900w)
+   * 'portrait' → editorial portrait   → picks `medium` (900w)
    * 'full'     → whole photo, no crop → picks `large` (1400w)
    */
   aspect?: 'card' | 'wide' | 'thumb' | 'portrait' | 'full';

@@ -37,12 +37,12 @@ test('RSS feed uses the configured Posts path and label', () => {
     'https://example.com',
     'Example & Co',
     'Reading & ideas',
-    '/threads',
-    'Threads',
+    '/posts',
+    'Posts',
   );
 
-  assert.match(xml, /<title>[^<]*Threads[^<]*<\/title>/);
-  assert.match(xml, /https:\/\/example\.com\/threads\/xml-news/);
+  assert.match(xml, /<title>[^<]*Posts[^<]*<\/title>/);
+  assert.match(xml, /https:\/\/example\.com\/posts\/xml-news/);
 });
 
 test('RSS items fall back to the publication when the article has no author', () => {
@@ -85,9 +85,9 @@ test('news sitemap generation includes news and image extensions, with a plain f
     'https://example.com',
     'Example & Co',
     Date.parse('2026-11-23T12:00:00Z'),
-    '/threads',
+    '/posts',
   );
-  assert.match(configuredXml, /https:\/\/example\.com\/threads\/xml-news/);
+  assert.match(configuredXml, /https:\/\/example\.com\/posts\/xml-news/);
 });
 
 test('feed date conversion rejects invalid publication dates', () => {
