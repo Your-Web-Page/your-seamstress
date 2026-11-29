@@ -1,0 +1,36 @@
+import { getCmsSettings } from '@/lib/cms';
+import {
+  contentRoutes,
+  sectionForSegment,
+} from '@/lib/content-routes';
+import { buildSitemapEntries, renderSitemapXml } from '@/lib/sitemap';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ section: string }> },
+): Promise<Response> {
+  const { section: segment } = await params;
+  const settings = await getCmsSettings();
+  const routes = contentRoutes(settings);
+  const section = sectionForSegment(segment, routes);
+
+  if (!section) {
+    return new Response('Sitemap not found', { status: 404 });
+  }
+
+  const entries = await buildSitemapEntries(section);
+  if (!entries.length) {
+    return new Response('Sitemap not found', { status: 404 });
+  }
+
+  const xml = await renderSitemapXml(entries);
+
+  return new Response(xml, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+    },
+  });
+}

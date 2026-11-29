@@ -1,0 +1,291 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  getLinkTargets,
+  internalPath,
+  normalizeCmsLinks,
+  upgradeInternalLink,
+} from '../src/lib/internal-links';
+
+function fakePayload({
+  footer = {},
+  navigation = {},
+  posts = [],
+  pages = [],
+  projects = [],
+  services = [],
+}: any = {}) {
+  const updates: any[] = [];
+  const globals: any[] = [];
+  let pageDocs = pages;
+  let postDocs = posts;
+
+  const payload: any = {
+    find: async ({ collection }: { collection: string }) => {
+      switch (collection) {
+        case 'pages':
+          return { docs: pageDocs };
+        case 'services':
+          return { docs: services };
+        case 'projects':
+          return { docs: projects };
+        case 'posts':
+          return { docs: postDocs };
+        default:
+          return { docs: [] };
+      }
+    },
+    findGlobal: async ({ slug }: { slug: string }) =>
+      slug === 'navigation' ? navigation : footer,
+    update: async (args: any) => {
+      updates.push(args);
+      if (args.collection === 'pages') pageDocs = pageDocs.map((page: any) => (page.id === args.id ? { ...page, ...args.data } : page));
+      if (args.collection === 'posts') postDocs = postDocs.map((post: any) => (post.id === args.id ? { ...post, ...args.data } : post));
+      return args.data;
+    },
+    updateGlobal: async (args: any) => {
+      globals.push(args);
+      return args.data;
+    },
+  };
+
+  return { payload, updates, globals };
+}
+
+function withPublicUrl<T>(url: string, run: () => T): T {
+  const previous = process.env.NEXT_PUBLIC_SERVER_URL;
+  process.env.NEXT_PUBLIC_SERVER_URL = url;
+  try {
+    return run();
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
+    else process.env.NEXT_PUBLIC_SERVER_URL = previous;
+  }
+}
+
+const baseTargets = new Map([
+  ['/contact', { relationTo: 'pages' as const, id: 'page-contact', path: '/contact' }],
+  ['/about', { relationTo: 'pages' as const, id: 'page-about', path: '/about' }],
+  ['/gallery', { relationTo: 'pages' as const, id: 'page-gallery', path: '/gallery' }],
+  ['/services/tailoring', { relationTo: 'services' as const, id: 'service-tailoring', path: '/services/tailoring' }],
+  ['/gallery/dress', { relationTo: 'projects' as const, id: 'project-dress', path: '/gallery/dress' }],
+  ['/posts/spring', { relationTo: 'posts' as const, id: 'post-spring', path: '/posts/spring' }],
+]);
+
+test('internalPath normalises site links and rejects external or unsafe links', () => {
+  withPublicUrl('https://yourseamstress.ca', () => {
+    assert.equal(internalPath('/contact?from=home#form'), '/contact');
+    assert.equal(internalPath('https://yourseamstress.ca/about/'), '/about');
+    assert.equal(internalPath('https://www.yourseamstress.ca/gallery/dress'), '/gallery/dress');
+    assert.equal(internalPath('http://yourseamstress.ca/gallery/dress'), '/gallery/dress');
+    assert.equal(internalPath('/home'), '/');
+    assert.equal(internalPath('/gallery'), '/gallery');
+    assert.equal(internalPath('https://example.com/about'), null);
+    assert.equal(internalPath('//evil.example.com/about'), null);
+    assert.equal(internalPath('about'), null);
+    assert.equal(internalPath(null), null);
+  });
+});
+
+test('internalPath follows the configured public URL instead of a hardcoded host', () => {
+  withPublicUrl('https://example.com', () => {
+    assert.equal(internalPath('https://example.com/about'), '/about');
+    assert.equal(internalPath('https://yourseamstress.ca/about'), null);
+  });
+});
+
+test('upgradeInternalLink rewrites known external paths into relationships', () => {
+  withPublicUrl('https://yourseamstress.ca', () => {
+    const result = upgradeInternalLink(
+      { type: 'external', url: 'https://yourseamstress.ca/contact?x=1', newTab: true },
+      baseTargets,
+    );
+    assert.deepEqual(result.target, {
+      relationTo: 'pages',
+      id: 'page-contact',
+      path: '/contact',
+    });
+    assert.deepEqual(result.link, {
+      type: 'internal',
+      internal: { relationTo: 'pages', value: 'page-contact' },
+      url: null,
+      enabled: true,
+      newTab: true,
+    });
+  });
+});
+
+test('upgradeInternalLink leaves unknown or already-internal links alone', () => {
+  const unknown = { type: 'external', url: 'https://example.com/contact' };
+  assert.equal(upgradeInternalLink(unknown, baseTargets).link, unknown);
+
+  const internal = { type: 'internal', internal: { relationTo: 'pages', value: 'page-contact' } };
+  assert.equal(upgradeInternalLink(internal, baseTargets).link, internal);
+  assert.equal(upgradeInternalLink(null, baseTargets).link, null);
+});
+
+test('getLinkTargets indexes pages, services, projects and Posts', async () => {
+  const { payload } = fakePayload({
+    pages: [{ id: 1, slug: 'home' }, { id: 2, slug: 'gallery' }, { id: 3, slug: 'contact' }],
+    services: [{ id: 4, slug: 'tailoring' }],
+    projects: [{ id: 5, slug: 'dress' }],
+    posts: [{ id: 6, slug: 'spring' }],
+  });
+
+  const targets = await getLinkTargets(payload);
+  assert.deepEqual(targets.get('/'), { relationTo: 'pages', id: '1', path: '/' });
+  assert.deepEqual(targets.get('/gallery'), { relationTo: 'pages', id: '2', path: '/gallery' });
+  assert.deepEqual(targets.get('/services/tailoring'), {
+    relationTo: 'services',
+    id: '4',
+    path: '/services/tailoring',
+  });
+  assert.deepEqual(targets.get('/gallery/dress'), {
+    relationTo: 'projects',
+    id: '5',
+    path: '/gallery/dress',
+  });
+  assert.deepEqual(targets.get('/posts/spring'), {
+    relationTo: 'posts',
+    id: '6',
+    path: '/posts/spring',
+  });
+});
+
+test('normalizeCmsLinks reports every link location without writing in audit mode', async () => {
+  const { payload, updates, globals } = fakePayload({
+    pages: [
+      { id: 'page-home', slug: 'home' },
+      { id: 'page-contact', slug: 'contact' },
+      { id: 'page-about', slug: 'about' },
+      { id: 'page-gallery', slug: 'gallery' },
+      {
+        id: 'page-1',
+        title: 'Home',
+        layout: [
+          {
+            blockType: 'hero',
+            primaryLink: { type: 'external', url: '/contact' },
+            secondaryLink: { type: 'external', url: '/faqs' },
+          },
+          {
+            blockType: 'cta',
+            primaryLink: { type: 'external', url: '/services/tailoring' },
+          },
+          {
+            blockType: 'cardGrid',
+            cards: [{ link: { type: 'external', url: '/gallery/dress' } }],
+          },
+        ],
+      },
+    ],
+    navigation: {
+      items: [
+        { link: { type: 'external', url: '/about' }, children: [{ link: { type: 'external', url: '/contact' } }] },
+      ],
+      ctaLink: { type: 'external', url: '/gallery' },
+    },
+    footer: {
+      tagline: 'Footer',
+      columns: [{ label: 'Explore', items: [{ link: { type: 'external', url: '/posts/spring' } }] }],
+      bottomLinks: [{ link: { type: 'external', url: '/posts/spring' } }],
+    },
+    services: [{ id: 'service-tailoring', slug: 'tailoring' }],
+    projects: [{ id: 'project-dress', slug: 'dress' }],
+    posts: [
+      {
+        id: 'post-1',
+        slug: 'spring',
+        title: 'Spring',
+        content: {
+          root: {
+            children: [
+              {
+                type: 'block',
+                fields: {
+                  blockType: 'linkBlock',
+                  link: { type: 'external', url: '/contact' },
+                },
+              },
+            ],
+          },
+        },
+      },
+    ],
+  });
+
+  const report = await normalizeCmsLinks(payload);
+  assert.ok(report.scanned >= 9);
+  assert.deepEqual(
+    report.changes.map(({ collection, from, to }) => ({ collection, from, to })),
+    [
+      { collection: 'pages', from: '/contact', to: '/contact' },
+      { collection: 'pages', from: '/services/tailoring', to: '/services/tailoring' },
+      { collection: 'pages', from: '/gallery/dress', to: '/gallery/dress' },
+      { collection: 'navigation', from: '/about', to: '/about' },
+      { collection: 'navigation', from: '/contact', to: '/contact' },
+      { collection: 'navigation', from: '/gallery', to: '/gallery' },
+      { collection: 'footer', from: '/posts/spring', to: '/posts/spring' },
+      { collection: 'footer', from: '/posts/spring', to: '/posts/spring' },
+      { collection: 'posts', from: '/contact', to: '/contact' },
+    ],
+  );
+  assert.equal(updates.length, 0);
+  assert.equal(globals.length, 0);
+});
+
+test('normalizeCmsLinks applies page, global and Post updates when requested', async () => {
+  const { payload, updates, globals } = fakePayload({
+    pages: [
+      { id: 'page-home', slug: 'home' },
+      { id: 'page-contact', slug: 'contact' },
+      { id: 'page-about', slug: 'about' },
+      {
+        id: 'page-1',
+        title: 'Home',
+        layout: [{ blockType: 'hero', primaryLink: { type: 'external', url: '/contact' } }],
+      },
+    ],
+    navigation: {
+      items: [{ link: { type: 'external', url: '/about' } }],
+    },
+    footer: {
+      tagline: 'Footer',
+      columns: [{ label: 'Explore', items: [{ link: { type: 'external', url: '/posts/spring' } }] }],
+      bottomLinks: [],
+    },
+    services: [{ id: 'service-tailoring', slug: 'tailoring' }],
+    posts: [
+      {
+        id: 'post-1',
+        slug: 'spring',
+        title: 'Spring',
+        content: {
+          root: {
+            children: [
+              {
+                type: 'block',
+                fields: { blockType: 'linkBlock', link: { type: 'external', url: '/services/tailoring' } },
+              },
+            ],
+          },
+        },
+      },
+    ],
+  });
+
+  const report = await normalizeCmsLinks(payload, { apply: true });
+  assert.equal(report.changes.length, 4);
+  assert.equal(updates.length, 2);
+  assert.equal(globals.length, 2);
+
+  const pageUpdate = updates.find((item) => item.collection === 'pages');
+  assert.equal(pageUpdate.id, 'page-1');
+  assert.equal(pageUpdate.data.layout[0].primaryLink.type, 'internal');
+
+  const postUpdate = updates.find((item) => item.collection === 'posts');
+  assert.equal(postUpdate.data.content.root.children[0].fields.link.type, 'internal');
+
+  assert.equal(globals[0].slug, 'navigation');
+  assert.equal(globals[1].slug, 'footer');
+});

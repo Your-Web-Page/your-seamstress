@@ -1,0 +1,24 @@
+{
+  "name": "Your Seamstress",
+  "short_name": "Your Seamstress",
+  "description": "Tailoring and custom embroidery in Charlottetown, PEI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fce6ef",
+  "theme_color": "#fce6ef",
+  "icons": [
+    {
+      "src": "/icons/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

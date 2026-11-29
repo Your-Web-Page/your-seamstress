@@ -1,0 +1,113 @@
+import type { Payload } from 'payload';
+import type { Post, Setting } from '@/payload-types';
+import type { MacroMap } from '@/lib/macros';
+import { contentRoutes, sectionPath } from '@/lib/content-routes';
+import { resolvePostImage } from '@/lib/post-image';
+import { cleanEmailHtml, cleanEmailText } from '@/lib/email/text';
+import { lexicalToPlainText } from '@/lib/lexical/text';
+import { escapeHtml, safeUrl } from './html';
+import { renderPostContent } from './content';
+import {
+  renderSubscriberEmailHtml,
+  type SubscriberEmailTokens,
+} from './template';
+
+type CreatePostEmailArgs = {
+  base: string;
+  macros: MacroMap;
+  posts: Post;
+  payload: Payload;
+  settings: Setting;
+  template: string;
+};
+
+type PostEmailParts = {
+  articleUrl: string;
+  contentHtml: string;
+  excerpt: string;
+  heroAlt: string;
+  heroUrl: string;
+  macros: MacroMap;
+  publishDate: string;
+  template: string;
+  title: string;
+};
+
+export class PostEmail {
+  private constructor(private readonly parts: PostEmailParts) {}
+
+  static async create({
+    base,
+    macros,
+    posts,
+    payload,
+    settings,
+    template: rawTemplate,
+  }: CreatePostEmailArgs): Promise<PostEmail> {
+    const routes = contentRoutes(settings);
+    const articleUrl = `${base}${sectionPath('posts', routes, posts.slug)}`;
+    const contentHtml = cleanEmailHtml(
+      await renderPostContent({
+        articleUrl,
+        base,
+        posts,
+        payload,
+        routes,
+      }),
+    );
+    const heroImage = resolvePostImage({ base, posts, settings });
+    const resolvedHeroUrl = safeUrl(heroImage.url, base);
+    const heroUrl =
+      resolvedHeroUrl && resolvedHeroUrl !== base
+        ? resolvedHeroUrl
+        : `${base}/og-default.jpg`;
+    const heroAlt = escapeHtml(heroImage.alt || cleanEmailText(posts.title));
+    const template = rawTemplate.trim();
+
+    if (!template) {
+      throw new Error(
+        'The subscriber email HTML is missing. Re-seed the site or add the email template in Social → Email.',
+      );
+    }
+
+    return new PostEmail({
+      articleUrl,
+      contentHtml,
+      excerpt: escapeHtml(cleanEmailText(lexicalToPlainText(posts.excerpt))),
+      heroAlt,
+      heroUrl: escapeHtml(heroUrl),
+      macros,
+      publishDate: escapeHtml(cleanEmailText(posts.publishDate)),
+      template,
+      title: escapeHtml(cleanEmailText(posts.title)),
+    });
+  }
+
+  render(unsubscribeUrl: string): string {
+    const {
+      articleUrl,
+      contentHtml,
+      excerpt,
+      heroAlt,
+      heroUrl,
+      macros,
+      publishDate,
+      template,
+      title,
+    } = this.parts;
+    const href = escapeHtml(articleUrl);
+    const optOut = escapeHtml(unsubscribeUrl);
+    const tokens: SubscriberEmailTokens = {
+      articleUrl: href,
+      content: contentHtml,
+      excerpt,
+      heroAlt,
+      heroUrl,
+      publishDate,
+      title,
+      unsubscribeUrl: optOut,
+    };
+
+    return renderSubscriberEmailHtml(template, tokens, macros);
+  }
+}

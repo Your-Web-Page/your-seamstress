@@ -1,0 +1,102 @@
+import type { Payload } from 'payload';
+import type { Post } from '@/payload-types';
+import { queryMacroMap } from '@/lib/cms/macros';
+import { PostEmail } from './PostEmail';
+import { normalizeEmailAddress } from '@/lib/email-address';
+
+export interface PostDelivery {
+  failed: number;
+  sent: number;
+}
+
+export class PostMailer {
+  constructor(
+    private readonly payload: Payload,
+    private readonly base: string,
+  ) {}
+
+  async send(posts: Post): Promise<PostDelivery> {
+    const [settings, social] = await Promise.all([
+      this.payload.findGlobal({
+        slug: 'settings',
+        depth: 2,
+        overrideAccess: false,
+      }),
+      this.payload.findGlobal({
+        slug: 'social',
+        depth: 0,
+        overrideAccess: true,
+      }),
+    ]);
+    // Replies go to the site's contact address, which lives in Macros.
+    const macros = await queryMacroMap(this.payload);
+    const replyTo = normalizeEmailAddress(
+      macros.email?.value || process.env.EMAIL_TO || '',
+    );
+    const email = await PostEmail.create({
+      base: this.base,
+      macros,
+      posts,
+      payload: this.payload,
+      settings,
+      template: social.email?.template || '',
+    });
+
+    let sent = 0;
+    let failed = 0;
+    let lastId: string | undefined;
+    let hasNextPage = true;
+
+    while (hasNextPage) {
+      const subscribers = await this.payload.find({
+        collection: 'subscribers',
+        where: {
+          and: [
+            { status: { equals: 'subscribed' } },
+            ...(lastId ? [{ id: { greater_than: lastId } }] : []),
+          ],
+        },
+        limit: 100,
+        sort: 'id',
+        overrideAccess: true,
+        showHiddenFields: true,
+      });
+
+      for (const subscriber of subscribers.docs) {
+        const current = await this.payload.findByID({
+          collection: 'subscribers',
+          id: subscriber.id,
+          overrideAccess: true,
+          showHiddenFields: true,
+        });
+        if (current.status !== 'subscribed') continue;
+
+        const unsubscribeUrl = `${this.base}/unsubscribe?token=${encodeURIComponent(current.unsubscribeToken)}`;
+        const oneClickUrl = `${this.base}/api/posts/unsubscribe?token=${encodeURIComponent(current.unsubscribeToken)}`;
+
+        try {
+          await this.payload.sendEmail({
+            to: current.email,
+            ...(replyTo ? { replyTo } : {}),
+            subject: posts.title,
+            html: email.render(unsubscribeUrl),
+            headers: {
+              'List-Unsubscribe': `<${oneClickUrl}>`,
+              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+            },
+          });
+          sent += 1;
+        } catch (error) {
+          failed += 1;
+          this.payload.logger.error({ err: error, msg: 'Post email delivery failed.' });
+        }
+
+      }
+
+      hasNextPage = subscribers.hasNextPage;
+      lastId = subscribers.docs.at(-1)?.id;
+    }
+
+    return { failed, sent };
+  }
+}

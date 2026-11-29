@@ -1,0 +1,45 @@
+import type { MetadataRoute } from 'next';
+import { getCmsSettings } from '@/lib/cms';
+import {
+  contentRoutes,
+  newsSitemapPath,
+  sectionSitemapPath,
+} from '@/lib/content-routes';
+import { getBaseUrl } from '@/lib/seo';
+
+export const dynamic = 'force-static';
+export const revalidate = false;
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const base = getBaseUrl();
+  const settings = await getCmsSettings();
+  const routes = contentRoutes(settings);
+
+  return {
+    rules: [
+      {
+        userAgent: '*',
+        // Longest match wins, so the media allow rule below overrides /api/
+        // and lets Google crawl uploaded images served from /api/media/file/.
+        allow: ['/', '/api/media/'],
+        disallow: [
+          '/admin',
+          '/api/',
+          '/api/graphql',
+          '/api/form-submissions',
+          '/api/posts/',
+          '/api/seed',
+          '/api/draft/',
+          '/unsubscribe',
+        ],
+      },
+    ],
+    sitemap: [
+      `${base}/sitemap.xml`,
+      `${base}${sectionSitemapPath('projects', routes)}`,
+      `${base}${sectionSitemapPath('posts', routes)}`,
+      `${base}${sectionSitemapPath('services', routes)}`,
+      `${base}${newsSitemapPath(routes)}`,
+    ],
+  };
+}

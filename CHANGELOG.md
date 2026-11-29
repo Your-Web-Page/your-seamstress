@@ -46,8 +46,8 @@ No unreleased changes yet.
 
 ### Added
 
-- Launched the Your Seamstress site on Next.js 16 and Payload 4, with CMS-managed Home, About, Our Process, Visit, Testimonials, Services, Gallery, Threads, FAQ, Contact, Privacy, and Terms pages.
-- Added CMS collections for services, projects, Threads posts, FAQs, testimonials, forms, navigation, footer, and site settings.
+- Launched the Your Seamstress site on Next.js 16 and Payload 4, with CMS-managed Home, About, Our Process, Visit, Testimonials, Services, Gallery, Posts, FAQ, Contact, Privacy, and Terms pages.
+- Added CMS collections for services, projects, Posts posts, FAQs, testimonials, forms, navigation, footer, and site settings.
 - Added the contact form with validation, spam protection, and email notifications.
 - Added the Payload admin with media uploads, live preview, draft mode, and an MCP endpoint for content management.
 - Added SEO foundations: page metadata, canonical URLs, structured data, Open Graph images, sitemap, robots, RSS, and a news sitemap.
@@ -62,7 +62,7 @@ No unreleased changes yet.
 - Replaced “workroom” with the simpler “shop” throughout the site copy and CMS seed.
 - Renamed the “Craftsmanship” process step to “Sewing”.
 - Removed repeated hours, stats, and call-to-action copy from the page seeds.
-- Refreshed page copy and metadata for services, projects, Threads, FAQs, testimonials, and page headers.
+- Refreshed page copy and metadata for services, projects, Posts, FAQs, testimonials, and page headers.
 - Widened page headers and removed the Next.js redirect and rewrite table while keeping CMS redirect support.
 - Improved testimonials and gallery pagination, unified card styling, and replaced the contact map.
 - Updated email sender formatting and normalized punctuation across the site.

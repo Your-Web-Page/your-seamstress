@@ -1,0 +1,223 @@
+/**
+ * The content sections whose public URL and navigation label are edited in
+ * Settings. Each section has one stable page document; this module maps that
+ * document to the public path and label the editor chooses.
+ */
+export type ContentSectionKey = 'projects' | 'posts' | 'services';
+
+export interface ContentSectionRoute {
+  label: string;
+  slug: string;
+}
+
+export interface ContentRoutes {
+  projects: ContentSectionRoute;
+  posts: ContentSectionRoute;
+  services: ContentSectionRoute;
+}
+
+/** Public page documents that back the configurable sections. */
+export const CONTENT_SECTION_PAGE_SLUGS: Record<ContentSectionKey, string> = {
+  projects: 'gallery',
+  posts: 'posts',
+  services: 'services',
+};
+
+const RESERVED_SECTION_SLUGS = new Set([
+  '_next',
+  'about',
+  'admin',
+  'api',
+  'contact',
+  'faq',
+  'feed.xml',
+  'gallery',
+  'home',
+  'llms.txt',
+  'preview',
+  'posts',
+  'privacy',
+  'projects',
+  'robots.txt',
+  'services',
+  'sitemap',
+  'sitemap.xml',
+  'sitemaps',
+  'unsubscribe',
+]);
+
+/** Read the public section slugs currently configured in Settings. */
+export function configuredSectionSlugs(configured?: unknown): string[] {
+  if (!configured || typeof configured !== 'object') return [];
+
+  return Object.values(configured as Record<string, unknown>).flatMap((value) => {
+    if (!value || typeof value !== 'object') return [];
+    const slug = cleanSectionSlug((value as { slug?: unknown }).slug);
+    return slug ? [slug] : [];
+  });
+}
+
+/**
+ * Reserved path segments include the static site routes plus every section
+ * route currently configured in Settings. Sitemap routes derived from those
+ * slugs are reserved too, so a future section cannot take a generated path.
+ */
+export function reservedSectionSlugs(configured?: unknown): Set<string> {
+  const reserved = new Set(RESERVED_SECTION_SLUGS);
+  for (const slug of configuredSectionSlugs(configured)) {
+    reserved.add(slug);
+    reserved.add(`${slug}-sitemap.xml`);
+    reserved.add(`${slug}-news-sitemap.xml`);
+  }
+  return reserved;
+}
+
+/** Convert an editor value into one URL segment. */
+export function cleanSectionSlug(value: unknown): string {
+  return String(value ?? '')
+    .toLowerCase()
+    .trim()
+    .replace(/^\/+|\/+$/g, '')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function validateSectionSlug(
+  value: unknown,
+  allowedReserved: string[] = [],
+  configured?: unknown,
+): true | string {
+  const slug = cleanSectionSlug(value);
+  if (!slug) return 'Enter a URL segment, such as gallery, posts or services.';
+  if (slug !== String(value ?? '').trim().toLowerCase()) {
+    return 'Use lowercase letters, numbers and hyphens only.';
+  }
+  if (reservedSectionSlugs(configured).has(slug) && !allowedReserved.includes(slug)) {
+    return `/${slug} is already used by the site. Choose another URL segment.`;
+  }
+  return true;
+}
+
+function requiredRoute(
+  configured: any,
+  section: ContentSectionKey,
+): ContentSectionRoute {
+  const value = configured?.[section];
+  const slug = typeof value?.slug === 'string' ? value.slug.trim() : '';
+  const label = typeof value?.label === 'string' ? value.label.trim() : '';
+
+  if (!slug) {
+    throw new Error(`Settings → Section routes → ${section} → URL segment is required.`);
+  }
+  if (slug !== cleanSectionSlug(slug)) {
+    throw new Error(
+      `Settings → Section routes → ${section} → URL segment must be one lowercase path segment.`,
+    );
+  }
+  if (!label) {
+    throw new Error(`Settings → Section routes → ${section} → Label is required.`);
+  }
+
+  return { label, slug };
+}
+
+/** Read the required section routes from Settings; never invent a fallback. */
+export function contentRoutes(settings: any): ContentRoutes {
+  if (!settings || typeof settings !== 'object' || !settings.contentRoutes) {
+    throw new Error('Settings → Section routes are required.');
+  }
+
+  const configured = settings.contentRoutes;
+  const routes: ContentRoutes = {
+    projects: requiredRoute(configured, 'projects'),
+    posts: requiredRoute(configured, 'posts'),
+    services: requiredRoute(configured, 'services'),
+  };
+
+  const slugs = new Set<string>();
+  for (const route of Object.values(routes)) {
+    if (slugs.has(route.slug)) {
+      throw new Error('Settings → Section routes → URL segments must be unique.');
+    }
+    slugs.add(route.slug);
+  }
+
+  return routes;
+}
+
+export function sectionPath(
+  section: ContentSectionKey,
+  routes: ContentRoutes,
+  suffix = '',
+): string {
+  const clean = String(suffix).trim().replace(/^\/+|\/+$/g, '');
+  return `/${routes[section].slug}${clean ? `/${clean}` : ''}`;
+}
+
+/** XML sitemap for one configured section, such as /threads-sitemap.xml. */
+export function sectionSitemapPath(
+  section: ContentSectionKey,
+  routes: ContentRoutes,
+): string {
+  return `/${routes[section].slug}-sitemap.xml`;
+}
+
+/** News sitemap named after the configured Posts route. */
+export function newsSitemapPath(
+  routes: ContentRoutes,
+): string {
+  return `/${routes.posts.slug}-news-sitemap.xml`;
+}
+
+export function sectionForSegment(
+  value: unknown,
+  routes: ContentRoutes,
+): ContentSectionKey | null {
+  const segment = cleanSectionSlug(value);
+  if (!segment) return null;
+  if (segment === routes.projects.slug) return 'projects';
+  if (segment === routes.posts.slug) return 'posts';
+  if (segment === routes.services.slug) return 'services';
+  return null;
+}
+
+/** Which configurable section does a CMS page document belong to? */
+export function pageSectionKey(pageSlug: unknown): ContentSectionKey | null {
+  const slug = cleanSectionSlug(pageSlug);
+  for (const section of Object.keys(CONTENT_SECTION_PAGE_SLUGS) as ContentSectionKey[]) {
+    if (slug === CONTENT_SECTION_PAGE_SLUGS[section]) return section;
+  }
+  return null;
+}
+
+/** Convert a requested public path into the page slug stored in the CMS.
+ * Returns null when a section page's stable document slug is not a public URL
+ * under the current Settings (for example `/posts` when the Posts route is
+ * configured as `/threads`). */
+export function pageLookupSlug(
+  slug: string[],
+  routes: ContentRoutes,
+): string[] | null {
+  const segment = cleanSectionSlug(slug[0]);
+  const section = sectionForSegment(segment, routes);
+  if (!section) {
+    const isSectionPage = Object.values(CONTENT_SECTION_PAGE_SLUGS).includes(segment);
+    return isSectionPage ? null : slug;
+  }
+  return [CONTENT_SECTION_PAGE_SLUGS[section], ...slug.slice(1)];
+}
+
+/** Canonical public path for a CMS page document. */
+export function publicPagePath(
+  pageSlug: unknown,
+  routes: ContentRoutes,
+): string {
+  const raw = String(pageSlug ?? '')
+    .toLowerCase()
+    .trim()
+    .replace(/^\/+|\/+$/g, '');
+  if (!raw || raw === 'home') return '/';
+  const section = pageSectionKey(raw);
+  return section ? sectionPath(section, routes) : `/${raw}`;
+}

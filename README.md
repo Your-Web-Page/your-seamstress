@@ -5,7 +5,7 @@ embroidery shop in Charlottetown, Prince Edward Island. It is one Next.js 16
 application: the public marketing site and the Payload 4 CMS that powers it are
 served from the same origin.
 
-Visitors can browse services and past projects, read Threads, see
+Visitors can browse services and past projects, read Posts, see
 testimonials, and get answers from the FAQ before sending the contact form. The
 studio edits every one of those pages from a branded admin panel at `/admin` -
 no code changes and no separate CMS deployment.
@@ -16,8 +16,11 @@ no code changes and no separate CMS deployment.
   page an editor adds.
 - Services and projects, each with a detail page, media-library images, and SEO
   metadata.
-- A Threads archive with article pages, an RSS feed, a news sitemap, and
-  subscriber signup and unsubscribe handled through Payload.
+- A Posts archive with article pages, an RSS feed, and subscriber signup and
+  unsubscribe handled through Payload. The full sitemap lives at
+  `/sitemap.xml`; section and news sitemaps are named from the configured URL
+  slugs, so a Threads archive gets `/threads-sitemap.xml` and
+  `/threads-news-sitemap.xml`.
 - Testimonials, grouped FAQs, and a form-builder contact form.
 - Live preview and draft mode, so editors can review changes before publishing.
 - Incremental static regeneration: public pages revalidate every five minutes,
@@ -39,15 +42,16 @@ no code changes and no separate CMS deployment.
 
 ## CMS data and preview
 
-The public site reads its content and branding from Payload. The `data/` and company
-configuration files are used only by the seed routine; they are not runtime content
-fallbacks. Published Payload reads use tagged Next.js caching, and Payload writes
-invalidate the related cache tags and routes.
+The public site reads its content and branding from Payload. Application code lives
+in `src/` and tests live in `test/`. The `src/seed/` directory contains the seed
+content, company configuration, and seed routine; it is used only by the seed
+endpoint and is not a runtime content fallback. Published Payload reads use tagged
+Next.js caching, and Payload writes invalidate the related cache tags and routes.
 
 Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an authenticated Payload
 session on the same origin. Preview links enable Next.js Draft Mode through
 `/api/draft/enable`; use `/api/draft/disable` to leave preview. Pages, services,
-projects, Threads, FAQs, and testimonials support draft versions, so apply the
+projects, Posts, FAQs, and testimonials support draft versions, so apply the
 corresponding Payload database schema changes before deploying.
 Authenticated editors see a site toolbar with links to Payload Admin and controls
 to enable or exit preview mode.
@@ -80,7 +84,7 @@ API. Local development uses Silo at `http://localhost:9002`; its console is
 available at `http://localhost:9003`.
 
 The Payload admin includes a shared Media collection. Upload an image there,
-then select it in the Image field on a service, project, or thread. Those
+then select it in the Image field on a service, project, or post. Those
 images are used on listing cards and detail pages; no generated card patterns
 are used as substitutes.
 

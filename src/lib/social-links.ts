@@ -1,0 +1,34 @@
+export interface SocialLinks {
+  facebook: string;
+  instagram: string;
+  yelp: string;
+  linkedin: string;
+  github: string;
+  x: string;
+}
+
+export function getSocialLinks(
+  social?: Partial<{ [K in keyof SocialLinks]: string | null }> | null,
+) {
+  const platforms: { key: keyof SocialLinks; label: string }[] = [
+    { key: 'facebook', label: 'Facebook' },
+    { key: 'instagram', label: 'Instagram' },
+    { key: 'yelp', label: 'Yelp' },
+    { key: 'linkedin', label: 'LinkedIn' },
+    { key: 'github', label: 'GitHub' },
+    { key: 'x', label: 'X' },
+  ];
+
+  return platforms.flatMap(({ key, label }) => {
+    const value = social?.[key]?.trim();
+    if (!value) return [];
+    try {
+      const url = new URL(value);
+      return url.protocol === 'http:' || url.protocol === 'https:'
+        ? [{ key, label, href: url.href }]
+        : [];
+    } catch {
+      return [];
+    }
+  });
+}

@@ -8,14 +8,30 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  async rewrites() {
+    // Section and news sitemaps are named after the slugs configured in
+    // Settings, so /threads-sitemap.xml maps to the shared route handler.
+    return [
+      {
+        source: '/:section([a-z0-9-]+)-news-sitemap.xml',
+        destination: '/sitemaps/:section/news',
+      },
+      {
+        source: '/:section([a-z0-9-]+)-sitemap.xml',
+        destination: '/sitemaps/:section',
+      },
+    ];
+  },
   async headers() {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
     return [
       { source: '/brand/:path*', headers: immutable },
+      { source: '/icons/:path*', headers: immutable },
       { source: '/og-default.jpg', headers: immutable },
-      { source: '/icon.png', headers: immutable },
-      { source: '/apple-icon.png', headers: immutable },
-      { source: '/favicon.ico', headers: immutable },
+      {
+        source: '/site.webmanifest',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
+      },
     ];
   },
   images: {

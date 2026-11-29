@@ -1,6 +1,6 @@
 import { getPayload } from 'payload';
-import config from '../payload.config';
-import { normalizeCmsLinks } from '../lib/internal-links';
+import config from '../src/payload.config';
+import { normalizeCmsLinks } from '../src/lib/internal-links';
 
 const apply = process.argv.includes('--apply');
 const payload = await getPayload({ config });

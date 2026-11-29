@@ -15,7 +15,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test lib/*.test.ts",
+    "test": "tsx --test test/*.test.ts",
+    "backfill:project-types": "tsx scripts/backfill-project-types.ts",
     "clean": "next clean"
   },
   "dependencies": {
