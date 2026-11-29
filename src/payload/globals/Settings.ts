@@ -267,7 +267,7 @@ export const Settings: GlobalConfig = {
       type: 'ui',
       admin: {
         components: {
-          Field: '@/payload/globals/components/payload/SeedBanner#SeedBanner',
+          Field: '@/components/payload/SeedBanner#SeedBanner',
         },
       },
     },
