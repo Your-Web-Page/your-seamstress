@@ -26,6 +26,7 @@ const getCachedPosts = unstable_cache(queryPosts, ['cms-posts'], {
   revalidate: false,
 });
 
+/** Returns all published posts, newest first, with macro values resolved. */
 export function getCmsPosts(draft = false): Promise<PostEntry[]> {
   return draft ? queryPosts(true) : getCachedPosts();
 }
@@ -52,6 +53,7 @@ const getCachedPostBySlug = unstable_cache(
   { tags: ['collection-posts'], revalidate: false },
 );
 
+/** Finds a single published post by its URL slug, returning undefined if not found. */
 export function getCmsPostBySlug(slug: string, draft = false): Promise<PostEntry | undefined> {
   return draft ? queryPostBySlug(slug, true) : getCachedPostBySlug(slug);
 }

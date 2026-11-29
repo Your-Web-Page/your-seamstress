@@ -24,6 +24,7 @@ function toMacro(value: unknown): MacroDefinition | null {
   };
 }
 
+/** Converts an array of raw CMS macro documents into a keyed MacroMap. */
 export function macrosFromDocs(docs: unknown[]): MacroMap {
   const macros: MacroMap = {};
   for (const doc of docs) {
@@ -57,6 +58,10 @@ const getCachedMacroMap = unstable_cache(
   { tags: ['collection-macros'], revalidate: false },
 );
 
+/**
+ * Returns all published macros as a keyed map, served from the Next.js cache.
+ * Draft mode and email jobs bypass the cache via `queryMacroMap`.
+ */
 export function getCmsMacros(): Promise<MacroMap> {
   return getCachedMacroMap();
 }

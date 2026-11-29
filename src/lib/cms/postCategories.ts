@@ -33,6 +33,7 @@ const getCachedPostCategories = unstable_cache(
   },
 );
 
+/** Returns all post categories, sorted by `sortOrder`. Always served from cache; categories have no draft mode. */
 export function getCmsPostCategories(): Promise<PostCategoryEntry[]> {
   return getCachedPostCategories();
 }

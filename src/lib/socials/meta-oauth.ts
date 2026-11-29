@@ -54,26 +54,32 @@ export type MetaConnection = {
   accounts: MetaAccount[];
 };
 
+/** Return true when a string is one of the supported Meta OAuth platforms (`facebook` or `instagram`). */
 export function isMetaPlatform(value: string): value is MetaPlatform {
   return META_PLATFORMS.includes(value as MetaPlatform);
 }
 
+/** Generate a cryptographically random URL-safe OAuth state token. */
 export function createMetaOAuthState(): string {
   return randomBytes(32).toString('base64url');
 }
 
+/** Build the OAuth callback URL for a Meta platform under the given site base URL. */
 export function metaCallbackUrl(baseUrl: string, platform: MetaPlatform): string {
   return `${baseUrl.replace(/\/+$/, '')}/api/socials/meta/${platform}/callback`;
 }
 
+/** Return the HTTP cookie name used to store the OAuth state token for a platform. */
 export function metaStateCookieName(platform: MetaPlatform): string {
   return `meta_oauth_state_${platform}`;
 }
 
+/** Return the HTTP cookie path scope for a platform's OAuth state cookie. */
 export function metaStateCookiePath(platform: MetaPlatform): string {
   return `/api/socials/meta/${platform}`;
 }
 
+/** Build the Facebook Login OAuth authorization URL with the required scopes for the platform. */
 export function buildMetaAuthorizationUrl({
   appId,
   callbackUrl,
@@ -98,6 +104,7 @@ export function buildMetaAuthorizationUrl({
   return url.toString();
 }
 
+/** Fetch the currently connected Facebook Page or Instagram Business account using an access token. */
 export async function fetchCurrentMetaAccount({
   platform,
   token,
@@ -144,6 +151,7 @@ export async function fetchCurrentMetaAccount({
   };
 }
 
+/** Exchange an OAuth authorization code for a long-lived token and list connected Meta accounts. */
 export async function completeMetaOAuth({
   appId,
   appSecret,

@@ -10,6 +10,7 @@ interface ContentFiltersProps<T extends string> {
   getLabel?: (option: T) => string;
 }
 
+/** Filter button bar for selecting a single active category or tag option. */
 export function ContentFilters<T extends string>({
   options,
   value,

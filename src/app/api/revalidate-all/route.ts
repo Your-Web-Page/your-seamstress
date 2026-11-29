@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPayload } from 'payload';
 import config from '@payload-config';
-import { revalidateTag, revalidatePath } from 'next/cache';
-import { CMS_METADATA_REVALIDATE_PATHS } from '@/lib/cms-cache';
+import { revalidateAllCmsCaches } from '@/lib/cms-cache';
 
 /**
  * POST /api/revalidate-all
@@ -31,30 +30,14 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const collectionSlugs = payload.config.collections.map((c) => c.slug);
-    for (const slug of collectionSlugs) {
-      revalidateTag(`collection-${slug}`, { expire: 0 });
-    }
-
-    const globalSlugs = payload.config.globals.map((g) => g.slug);
-    for (const slug of globalSlugs) {
-      revalidateTag(`global-${slug}`, { expire: 0 });
-    }
-
-    revalidateTag('site-sitemap', { expire: 0 });
-    revalidateTag('redirects', { expire: 0 });
-
-    revalidatePath('/', 'layout');
-    for (const path of CMS_METADATA_REVALIDATE_PATHS) {
-      revalidatePath(path);
-    }
+    const { collections, globals } = revalidateAllCmsCaches(payload);
 
     return NextResponse.json({
       ok: true,
       revalidated: true,
       message: 'All cache tags busted successfully.',
-      collections: collectionSlugs,
-      globals: globalSlugs,
+      collections,
+      globals,
       timestamp: new Date().toISOString(),
     });
   } catch (err) {

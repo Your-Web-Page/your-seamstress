@@ -20,6 +20,7 @@ type MobileNavProps = {
   pathname: string;
 };
 
+/** Slide-over mobile navigation drawer with accordion sub-menus. */
 export function MobileNav({
   brand,
   ctaLink,

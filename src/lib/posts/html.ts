@@ -6,10 +6,12 @@ const entities: Record<string, string> = {
   "'": '&#39;',
 };
 
+/** Escape HTML special characters in a value for safe attribute or text interpolation. */
 export function escapeHtml(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, (character) => entities[character] || character);
 }
 
+/** Resolve a URL against `base`, allowing only http(s), mailto, and tel schemes. */
 export function safeUrl(value: unknown, base: string): string {
   const raw = String(value || '');
   if (!raw.trim()) return base;

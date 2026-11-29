@@ -97,10 +97,12 @@ export function emailSocialLinks(links: { label: string; href: string }[]): stri
     .join('');
 }
 
+/** Render an uppercase monospace section eyebrow label with a leading horizontal rule for emails. */
 export function emailLabel(text: string): string {
   return `<p style="margin:0 0 18px;color:${EMAIL_THEME.primary};font-family:${EMAIL_THEME.mono};font-size:10px;font-weight:700;letter-spacing:0.22em;line-height:1.5;text-transform:uppercase;"><span style="display:inline-block;width:22px;height:1px;background:${EMAIL_THEME.primary};vertical-align:middle;margin-right:10px;"></span>${text}</p>`;
 }
 
+/** Render a wine-coloured CTA button table for HTML emails. */
 export function emailButton(href: string, label: string): string {
   return `<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:30px 0 0;"><tr><td style="background:${EMAIL_THEME.wine};border-radius:2px;"><a href="${href}" style="display:inline-block;color:${EMAIL_THEME.card};font-family:${EMAIL_THEME.mono};font-size:11px;font-weight:700;letter-spacing:0.16em;line-height:1.2;text-decoration:none;text-transform:uppercase;padding:17px 28px;">${label}</a></td></tr></table>`;
 }

@@ -24,12 +24,14 @@ function postalAddress(settings: any): JsonLdNode | undefined {
   };
 }
 
+/** Build the JSON-LD Organization / ProfessionalService node from CMS settings. */
 export function organizationNode(
   settings: any,
   { services = [] }: { services?: Service[] } = {},
 ): JsonLdNode {
   const base = getBaseUrl();
   const routes = contentRoutes(settings);
+  const seoName = settings?.seoName || settings?.brand;
   // Google requires a publisher logo for article rich results, so fall back to the site icon.
   const logo =
     resolveOgImageUrl(settings?.meta?.image as SeoImage | undefined) ||
@@ -44,7 +46,7 @@ export function organizationNode(
   const offerCatalog = services.length
     ? {
         '@type': 'OfferCatalog',
-        ...(settings?.brand ? { name: `${settings.brand} services` } : {}),
+        ...(seoName ? { name: `${seoName} services` } : {}),
         itemListElement: services.map((service) => ({
           '@type': 'Offer',
           itemOffered: {
@@ -60,7 +62,7 @@ export function organizationNode(
   return {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': organizationId(),
-    name: settings?.brand,
+    name: seoName,
     ...(settings?.legal?.entity ? { legalName: settings.legal.entity } : {}),
     url: base,
     ...(settings?.meta?.description ? { description: settings.meta.description } : {}),
@@ -84,7 +86,7 @@ export function organizationNode(
           logo: {
             '@type': 'ImageObject',
             url: logo,
-            ...(settings?.brand ? { caption: settings.brand } : {}),
+            ...(seoName ? { caption: seoName } : {}),
           },
         }
       : {}),
@@ -101,13 +103,15 @@ export function organizationNode(
   };
 }
 
+/** Build the JSON-LD WebSite node from CMS settings. */
 export function websiteNode(settings: any): JsonLdNode {
   const base = getBaseUrl();
+  const seoName = settings?.seoName || settings?.brand;
   return {
     '@type': 'WebSite',
     '@id': websiteId(),
     url: base,
-    name: settings?.brand,
+    name: seoName,
     ...(settings?.meta?.description ? { description: settings.meta.description } : {}),
     publisher: { '@id': organizationId() },
     copyrightHolder: { '@id': organizationId() },

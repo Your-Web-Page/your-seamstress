@@ -47,6 +47,7 @@ const ASPECT_CLASS: Record<NonNullable<MediaFigureProps['aspect']>, string> = {
   portrait: 'aspect-[4/5]',
 };
 
+/** Responsive image wrapper that resolves Payload media sizes and falls back to flat asset URLs. */
 export function MediaFigure({
   image,
   alt,

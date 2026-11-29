@@ -1,3 +1,4 @@
+/** Cursive font stack used for the script wordmark in HTML emails. */
 export const EMAIL_ALEX_BRUSH_STACK =
   "'Alex Brush', 'Brush Script MT', 'Segoe Script', 'Comic Sans MS', cursive";
 

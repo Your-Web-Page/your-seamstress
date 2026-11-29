@@ -3,6 +3,7 @@ import type { JsonLdNode } from './types';
 import { organizationId } from './ids';
 import { absoluteUrl, resolveOgImageUrl, type SeoImage } from '../seo';
 
+/** Build a JSON-LD Service node for a service detail page. */
 export function serviceNode(service: Service, path: string): JsonLdNode {
   const url = absoluteUrl(path);
   const image = resolveOgImageUrl(service.image as SeoImage | undefined);
@@ -32,6 +33,7 @@ export function serviceNode(service: Service, path: string): JsonLdNode {
   };
 }
 
+/** Build a JSON-LD CreativeWork node for a project detail page. */
 export function projectNode(project: Project, path: string): JsonLdNode {
   const url = absoluteUrl(path);
   const image = resolveOgImageUrl(project.image as SeoImage | undefined);
@@ -51,6 +53,7 @@ export function projectNode(project: Project, path: string): JsonLdNode {
   };
 }
 
+/** Convert FAQ items into JSON-LD Question nodes. */
 export function faqQuestions(items: FaqItem[]): JsonLdNode[] {
   return items.map((item) => ({
     '@type': 'Question',
@@ -59,6 +62,7 @@ export function faqQuestions(items: FaqItem[]): JsonLdNode[] {
   }));
 }
 
+/** Build a JSON-LD FAQPage node from a list of FAQ items. */
 export function faqNode(items: FaqItem[], path?: string): JsonLdNode {
   const url = path ? absoluteUrl(path) : undefined;
   return {
@@ -75,6 +79,7 @@ export function faqNode(items: FaqItem[], path?: string): JsonLdNode {
   };
 }
 
+/** Build a JSON-LD ItemList node for a collection listing page. */
 export function itemListNode({
   name,
   items,

@@ -22,12 +22,14 @@ export function buildSeoTitle(title: string, brand?: null | string): string {
   return `${clean} | ${company}`;
 }
 
+/** Return the configured canonical base URL for the site, throwing if unset. */
 export function getBaseUrl(): string {
   const url = getServerSideURL();
   if (!url) throw new Error('NEXT_PUBLIC_SERVER_URL is required');
   return url;
 }
 
+/** Build an absolute canonical URL from a site-relative path. */
 export function buildCanonicalUrl(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
   return `${getBaseUrl()}${clean === '/' ? '' : clean}`;
@@ -46,6 +48,7 @@ export function resolveOgImageUrl(mediaObj: SeoImage | null | undefined): string
   return undefined;
 }
 
+/** Collect unique absolute image URLs (square, large, og, original) for JSON-LD structured data. */
 export function resolveStructuredImageUrls(mediaObj: SeoImage | null | undefined): string[] {
   if (!mediaObj) return [];
   const base = getBaseUrl();
@@ -65,6 +68,7 @@ export function resolveStructuredImageUrls(mediaObj: SeoImage | null | undefined
   return [...urls];
 }
 
+/** Build Next.js Metadata (title, description, OpenGraph, Twitter, robots, canonical) for a page or article. */
 export function buildPageMetadata({
   title,
   brand,
@@ -162,6 +166,7 @@ export function buildPageMetadata({
   };
 }
 
+/** Alias for `buildCanonicalUrl` to convert a relative path into an absolute URL. */
 export function absoluteUrl(path: string): string {
   return buildCanonicalUrl(path);
 }

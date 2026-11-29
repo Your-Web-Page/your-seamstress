@@ -5,6 +5,7 @@ import type { Service } from '@/lib/cms';
 import { MediaFigure } from './MediaFigure';
 import { Reveal } from './Reveal';
 
+/** Summary card for a tailoring or embroidery service in archive grids. */
 export function ServiceCard({
   service,
   hrefBase = '/services',

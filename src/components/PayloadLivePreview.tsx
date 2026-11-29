@@ -8,6 +8,7 @@ const subscribeToOrigin = () => () => {};
 const getBrowserOrigin = () => window.location.origin;
 const getServerOrigin = () => '';
 
+/** Subscribes to Payload live-preview postMessage events and triggers `router.refresh()` on save. */
 export function PayloadLivePreview({ serverURL }: { serverURL?: string }) {
   const router = useRouter();
   const browserOrigin = useSyncExternalStore(subscribeToOrigin, getBrowserOrigin, getServerOrigin);

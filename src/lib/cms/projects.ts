@@ -25,6 +25,7 @@ const getCachedProjects = unstable_cache(queryProjects, ['cms-projects'], {
   revalidate: false,
 });
 
+/** Returns all published projects, sorted by `sortOrder`, with macro values resolved. */
 export function getCmsProjects(draft = false): Promise<Project[]> {
   return draft ? queryProjects(true) : getCachedProjects();
 }
@@ -53,6 +54,7 @@ const getCachedProjectBySlug = unstable_cache(
   { tags: ['collection-projects'], revalidate: false },
 );
 
+/** Finds a single published project by its URL slug, returning undefined if not found. */
 export function getCmsProjectBySlug(slug: string, draft = false): Promise<Project | undefined> {
   return draft ? queryProjectBySlug(slug, true) : getCachedProjectBySlug(slug);
 }

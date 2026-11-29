@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
+/** Progressive typewriter animation for hero display titles, respecting `prefers-reduced-motion`. */
 export function TypingTitle({ text }: { text: string }) {
   const typedRef = useRef<HTMLSpanElement>(null);
 

@@ -18,6 +18,7 @@ export const SUBSCRIBER_EMAIL_TOKENS = [
   'unsubscribeUrl',
 ] as const;
 
+/** Comma-separated placeholder help string shown in the CMS subscriber email template field. */
 export const SUBSCRIBER_EMAIL_TOKEN_HELP = SUBSCRIBER_EMAIL_TOKENS.map(
   (token) => `{{${token}}}`,
 ).join(', ');

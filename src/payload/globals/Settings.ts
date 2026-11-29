@@ -48,6 +48,14 @@ export const Settings: GlobalConfig = {
       admin: { initCollapsed: true },
       fields: [
         { name: 'brand', type: 'text', required: true },
+        {
+          name: 'seoName',
+          type: 'text',
+          admin: {
+            description:
+              'Business name used in meta titles, social cards and structured data. Leave empty to use the brand above.',
+          },
+        },
         { name: 'domain', type: 'text', required: true },
         { name: 'priceRange', type: 'text' },
       ],

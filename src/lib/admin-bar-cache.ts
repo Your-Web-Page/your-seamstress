@@ -6,6 +6,7 @@
  */
 const ANONYMOUS_KEY = 'ywp:admin-bar:anonymous';
 
+/** Returns true when a previous probe confirmed there is no active Payload session in this browser. */
 export function hasAnonymousAdminSession(): boolean {
   if (typeof window === 'undefined') return false;
 
@@ -16,6 +17,7 @@ export function hasAnonymousAdminSession(): boolean {
   }
 }
 
+/** Writes the anonymous flag to localStorage so future navigations skip the session probe. */
 export function rememberAnonymousAdminSession(): void {
   if (typeof window === 'undefined') return;
 
@@ -26,6 +28,7 @@ export function rememberAnonymousAdminSession(): void {
   }
 }
 
+/** Clears the anonymous flag; called when an authenticated user loads the CMS admin. */
 export function forgetAnonymousAdminSession(): void {
   if (typeof window === 'undefined') return;
 

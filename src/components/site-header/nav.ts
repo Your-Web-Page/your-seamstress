@@ -28,6 +28,7 @@ type SourceNavItem = {
   [key: string]: unknown;
 };
 
+/** Transform CMS navigation items into resolved `NavItem` objects with child links. */
 export function buildNavItems(
   navigation: { items?: SourceNavItem[] | null },
   routes: ContentRoutes,
@@ -56,6 +57,7 @@ export function buildNavItems(
   });
 }
 
+/** Return true if `pathname` matches `prefix` or is a nested route under it. */
 export function isSectionActive(pathname: string, prefix: string): boolean {
   return pathname === prefix || (prefix !== '/' && pathname.startsWith(`${prefix}/`));
 }

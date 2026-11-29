@@ -36,7 +36,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'how-to-prepare-for-a-fitting',
     title: 'How to prepare for a fitting',
-    metaTitle: 'How to Prepare for a Fitting | Your Seamstress PEI',
+    metaTitle: 'How to Prepare for a Fitting | Your Seamstress and Embroidery PEI',
     metaDescription:
       'A practical fitting checklist: the shoes, undergarments and references that decide hem length, plus when to book a second fitting.',
     excerpt:
@@ -88,7 +88,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'choosing-embroidery-thread-colours',
     title: 'Choosing embroidery thread colours',
-    metaTitle: 'Choosing Embroidery Thread Colours | Your Seamstress',
+    metaTitle: 'Choosing Embroidery Thread Colours | Your Seamstress and Embroidery',
     metaDescription:
       'Why thread colour changes between the screen, the fabric and the shop lights, and how to choose a shade that reads at a distance.',
     excerpt:
@@ -140,7 +140,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'alteration-timelines-for-weddings-and-prom',
     title: 'Alteration timelines for weddings and prom',
-    metaTitle: 'Wedding and Prom Alteration Timelines | Your Seamstress',
+    metaTitle: 'Wedding and Prom Alteration Timelines | Your Seamstress and Embroidery',
     metaDescription:
       'A week-by-week alteration schedule for wedding and prom dresses, from the first consultation to the final pickup.',
     excerpt:
@@ -192,7 +192,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'caring-for-embroidered-pieces',
     title: 'Caring for embroidered pieces',
-    metaTitle: 'Caring for Embroidered Pieces | Your Seamstress PEI',
+    metaTitle: 'Caring for Embroidered Pieces | Your Seamstress and Embroidery PEI',
     metaDescription:
       'How to wash, dry, press and store embroidered garments so the threads stay smooth and the backing stays comfortable.',
     excerpt:
@@ -243,7 +243,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'studio-note-embroidery-orders-only',
     title: 'An update: embroidery orders only, for now',
-    metaTitle: 'Embroidery Orders Only for Now | Your Seamstress PEI',
+    metaTitle: 'Embroidery Orders Only for Now | Your Seamstress and Embroidery PEI',
     metaDescription:
       'Why tailoring is paused, what embroidery orders are still available, and how existing appointments are being handled.',
     excerpt:
@@ -287,7 +287,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'how-to-hem-trousers',
     title: 'How to hem trousers without losing the finish',
-    metaTitle: 'How to Hem Trousers Without Losing the Finish | Your Seamstress',
+    metaTitle: 'How to Hem Trousers Without Losing the Finish | Your Seamstress and Embroidery',
     metaDescription:
       'Choosing a hem length, keeping an original hem and handling linings, cuffs and tapered legs when you shorten trousers.',
     excerpt:
@@ -339,7 +339,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'studio-note-holiday-embroidery-dates',
     title: 'Holiday embroidery: dates to know',
-    metaTitle: 'Holiday Embroidery Dates and Shipping | Your Seamstress',
+    metaTitle: 'Holiday Embroidery Dates and Shipping | Your Seamstress and Embroidery',
     metaDescription:
       'Cut-off dates for holiday embroidery orders, how shipping time affects the schedule, and what to send with your artwork.',
     excerpt:
@@ -393,7 +393,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'storing-a-wedding-dress',
     title: 'Storing a wedding dress after the wedding',
-    metaTitle: 'How to Store a Wedding Dress After the Wedding | Your Seamstress',
+    metaTitle: 'How to Store a Wedding Dress After the Wedding | Your Seamstress and Embroidery',
     metaDescription:
       'Clean before storage, choose the right box, avoid plastic and check the dress periodically so it stays ready for the next generation.',
     excerpt:
@@ -444,7 +444,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'monogram-styles-and-placement',
     title: 'Monogram styles and where to place them',
-    metaTitle: 'Monogram Styles and Placement Guide | Your Seamstress',
+    metaTitle: 'Monogram Styles and Placement Guide | Your Seamstress and Embroidery',
     metaDescription:
       'Block or script, two or three letters, cuffs or chest: a practical guide to choosing a monogram that suits the piece.',
     excerpt:
@@ -497,7 +497,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'choosing-a-wedding-dress-bustle',
     title: 'Choosing a bustle for your wedding dress',
-    metaTitle: 'Choosing a Wedding Dress Bustle | Your Seamstress',
+    metaTitle: 'Choosing a Wedding Dress Bustle | Your Seamstress and Embroidery',
     metaDescription:
       'Bustle styles, train weight and the dance-floor test: how to plan a bustle that holds through the reception.',
     excerpt:
@@ -547,7 +547,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'pressing-tailored-clothes',
     title: 'Pressing vs ironing tailored clothes',
-    metaTitle: 'Pressing vs Ironing Tailored Clothes | Your Seamstress',
+    metaTitle: 'Pressing vs Ironing Tailored Clothes | Your Seamstress and Embroidery',
     metaDescription:
       'Why pressing is slower than ironing, how to use steam and a pressing cloth, and which pieces should go to a professional.',
     excerpt:
@@ -593,7 +593,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'suit-alterations-in-order',
     title: 'Suit alterations: what to change, and in what order',
-    metaTitle: 'Suit Alterations: What to Change and in What Order | Your Seamstress',
+    metaTitle: 'Suit Alterations: What to Change and in What Order | Your Seamstress and Embroidery',
     metaDescription:
       'Shoulders first, then sleeves, waist and length. The order that keeps a suit balanced through alterations.',
     excerpt:
@@ -644,7 +644,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'what-is-embroidery-digitizing',
     title: 'What digitizing means for an embroidery order',
-    metaTitle: 'What Embroidery Digitizing Means | Your Seamstress',
+    metaTitle: 'What Embroidery Digitizing Means | Your Seamstress and Embroidery',
     metaDescription:
       'How artwork becomes a stitch file: pathing, stitch types, fabric choice and why a one-time digitizing fee is normal.',
     excerpt:
@@ -705,7 +705,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'altering-through-pregnancy',
     title: 'Altering clothes through pregnancy and after',
-    metaTitle: 'Altering Clothes Through Pregnancy and After | Your Seamstress',
+    metaTitle: 'Altering Clothes Through Pregnancy and After | Your Seamstress and Embroidery',
     metaDescription:
       'Practical alterations for maternity and postpartum wardrobes, from waistband extenders to taking a garment back in.',
     excerpt:
@@ -756,7 +756,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'embroidering-knitwear',
     title: 'Stitching on knits without puckering',
-    metaTitle: 'Embroidery on Knitwear Without Puckering | Your Seamstress',
+    metaTitle: 'Embroidery on Knitwear Without Puckering | Your Seamstress and Embroidery',
     metaDescription:
       'Backing, stitch density and hooping tension: how to embroider sweaters, polos and baby knits so the fabric stays flat.',
     excerpt:
@@ -807,7 +807,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'zipper-repair-or-replace',
     title: 'When a zipper can be repaired, and when it needs replacing',
-    metaTitle: 'Zipper Repair or Replacement | Your Seamstress',
+    metaTitle: 'Zipper Repair or Replacement | Your Seamstress and Embroidery',
     metaDescription:
       'Stuck sliders, missing teeth and split tape: a quick guide to zipper repairs and when a full replacement is the better fix.',
     excerpt:
@@ -857,7 +857,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'embroidering-caps',
     title: 'Embroidering caps: what changes at the front',
-    metaTitle: 'Embroidering Caps: What Changes at the Front | Your Seamstress',
+    metaTitle: 'Embroidering Caps: What Changes at the Front | Your Seamstress and Embroidery',
     metaDescription:
       'Curved frames, smaller designs and tighter detail: how cap embroidery differs from stitching on flat fabric.',
     excerpt:
@@ -901,7 +901,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'what-can-and-cannot-be-altered',
     title: 'What can and cannot be altered',
-    metaTitle: 'What Can and Cannot Be Altered | Your Seamstress',
+    metaTitle: 'What Can and Cannot Be Altered | Your Seamstress and Embroidery',
     metaDescription:
       'Shoulders, waists, sleeves and hems: an honest guide to which changes are straightforward and which can change a garment.',
     excerpt:
@@ -955,7 +955,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'building-a-uniform-embroidery-order',
     title: 'Building a uniform embroidery order',
-    metaTitle: 'Building a Uniform Embroidery Order | Your Seamstress',
+    metaTitle: 'Building a Uniform Embroidery Order | Your Seamstress and Embroidery',
     metaDescription:
       'Placement, sizing, garment choice and approval: how to plan a uniform embroidery order that stays consistent across a team.',
     excerpt:
@@ -1006,7 +1006,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'embroidery-on-towels-and-linen',
     title: 'Choosing embroidery for towels and linen',
-    metaTitle: 'Embroidery for Towels and Linen | Your Seamstress',
+    metaTitle: 'Embroidery for Towels and Linen | Your Seamstress and Embroidery',
     metaDescription:
       'Pile, thread and stitch coverage: how to choose a design that sits well on towels, napkins, robes and table linen.',
     excerpt:
@@ -1050,7 +1050,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'protecting-wool-from-moths',
     title: 'Protecting wool from moths',
-    metaTitle: 'Protecting Wool From Moths | Your Seamstress',
+    metaTitle: 'Protecting Wool From Moths | Your Seamstress and Embroidery',
     metaDescription:
       'Clean before storage, use cedar and airflow, and check wool coats and knitwear through the season to stop moth damage early.',
     excerpt:
@@ -1101,7 +1101,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'embroidery-for-baby-clothes',
     title: 'Embroidery for baby clothes and gifts',
-    metaTitle: 'Embroidery for Baby Clothes and Gifts | Your Seamstress',
+    metaTitle: 'Embroidery for Baby Clothes and Gifts | Your Seamstress and Embroidery',
     metaDescription:
       'Soft backing, small designs and gentle placement: how to personalise baby clothes and blankets without making them uncomfortable.',
     excerpt:
@@ -1154,7 +1154,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'washing-linen-and-cotton',
     title: 'Washing and pressing linen and cotton',
-    metaTitle: 'Washing and Pressing Linen and Cotton | Your Seamstress',
+    metaTitle: 'Washing and Pressing Linen and Cotton | Your Seamstress and Embroidery',
     metaDescription:
       'Water temperature, shrinkage and steam: simple habits for keeping linen and cotton garments crisp and true to size.',
     excerpt:
@@ -1204,7 +1204,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'packing-tailored-clothes',
     title: 'Packing tailored clothes for travel',
-    metaTitle: 'Packing Tailored Clothes for Travel | Your Seamstress',
+    metaTitle: 'Packing Tailored Clothes for Travel | Your Seamstress and Embroidery',
     metaDescription:
       'Fold jackets, roll trousers and leave room for steam: how to pack tailored clothes so they arrive looking presentable.',
     excerpt:
@@ -1257,7 +1257,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'studio-note-threads-archive',
     title: 'A new home for Threads',
-    metaTitle: 'A New Home for Threads | Your Seamstress',
+    metaTitle: 'A New Home for Threads | Your Seamstress and Embroidery',
     metaDescription:
       'Threads now lives on the site, with fitting notes, embroidery guides and care advice in one searchable archive.',
     excerpt:

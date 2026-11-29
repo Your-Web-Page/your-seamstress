@@ -10,6 +10,7 @@ import {
 import { toPreviewPath } from './preview-paths';
 import { canonicalPagePath } from './routes';
 
+/** Derive the deterministic HMAC secret used to sign and verify live-preview enable requests. */
 export function getPreviewSecret(): string {
   const payloadSecret = process.env.PAYLOAD_SECRET?.trim() || 'default-secret-fallback';
   return createHmac('sha256', payloadSecret).update('payload-live-preview').digest('hex');
@@ -49,6 +50,7 @@ async function sectionRoutes(payload?: Payload): Promise<ContentRoutes> {
   return routes;
 }
 
+/** Build the admin live-preview URL for a Payload collection document or global. */
 export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<string> => {
   const { data, collectionSlug, globalSlug, collectionConfig, globalConfig, payload } = args;
   const colSlug = collectionSlug || collectionConfig?.slug;
@@ -121,6 +123,7 @@ export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<str
   return `/api/draft/enable?${params.toString()}`;
 };
 
+/** Responsive viewport breakpoints shown in Payload's live-preview toolbar. */
 export const livePreviewBreakpoints = [
   { label: 'Mobile', name: 'mobile', width: 375, height: 667 },
   { label: 'Tablet', name: 'tablet', width: 768, height: 1024 },

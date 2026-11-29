@@ -25,6 +25,7 @@ const getCachedServices = unstable_cache(queryServices, ['cms-services'], {
   revalidate: false,
 });
 
+/** Returns all published services, sorted by `sortOrder`, with macro values resolved. */
 export function getCmsServices(draft = false): Promise<Service[]> {
   return draft ? queryServices(true) : getCachedServices();
 }
@@ -54,6 +55,7 @@ const getCachedServiceBySlug = unstable_cache(
   { tags: ['collection-services'], revalidate: false },
 );
 
+/** Finds a single published service by its URL slug, returning undefined if not found. */
 export function getCmsServiceBySlug(slug: string, draft = false): Promise<Service | undefined> {
   return draft ? queryServiceBySlug(slug, true) : getCachedServiceBySlug(slug);
 }

@@ -7,6 +7,7 @@ const PayloadLivePreview = dynamic(
   { ssr: false },
 );
 
+/** Client-only wrapper that dynamically loads `PayloadLivePreview` for draft preview routes. */
 export function PreviewLivePreview() {
   return <PayloadLivePreview />;
 }

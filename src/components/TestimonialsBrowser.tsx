@@ -10,6 +10,7 @@ import { TestimonialCard } from './TestimonialCard';
 
 const TESTIMONIALS_PER_PAGE = 12;
 
+/** Interactive testimonials browser with source-platform filter tabs and pagination. */
 export function TestimonialsBrowser({ testimonials }: { testimonials: Testimonial[] }) {
   const resultsRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(1);

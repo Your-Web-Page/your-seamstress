@@ -24,6 +24,7 @@ export function telHref(value: string): string {
   return national.length === 10 ? `tel:+1${national}` : `tel:${digits}`;
 }
 
+/** Split plain text into text, email (`mailto:`), and phone (`tel:`) segments. */
 export function autoLinkSegments(text: string): AutoLinkSegment[] {
   if (!text) return [];
 
@@ -55,6 +56,7 @@ export function autoLinkSegments(text: string): AutoLinkSegment[] {
   return segments.length ? segments : [{ type: 'text', value: text }];
 }
 
+/** Return true when `text` contains at least one auto-linkable email or phone number. */
 export function hasAutoLink(text: string): boolean {
   return autoLinkSegments(text).some((segment) => Boolean(segment.href));
 }

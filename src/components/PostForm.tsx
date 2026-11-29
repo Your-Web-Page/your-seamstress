@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/c
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
+/** Newsletter subscription form for receiving new posts via email. */
 export function PostForm({ label = 'Posts' }: { label?: string }) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');

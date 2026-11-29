@@ -31,10 +31,12 @@ export interface ValidationResult<T> {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Check whether a string is a syntactically valid email address. */
 export function isValidEmail(value: string): boolean {
   return EMAIL_RE.test(value.trim());
 }
 
+/** Check whether an optional URL is either empty or a valid http(s) URL. */
 export function isValidOptionalUrl(value: string): boolean {
   const trimmed = value.trim();
   if (!trimmed) return true;
@@ -46,6 +48,7 @@ export function isValidOptionalUrl(value: string): boolean {
   }
 }
 
+/** Validate and sanitize a contact form submission payload, checking the honeypot field. */
 export function validateContactPayload(
   raw: Partial<ContactInput>
 ): ValidationResult<ContactInput> {
@@ -93,6 +96,7 @@ export function validateContactPayload(
   };
 }
 
+/** Validate and sanitize a start-project inquiry payload, checking the honeypot field. */
 export function validateStartProjectPayload(
   raw: Partial<StartProjectInput>
 ): ValidationResult<StartProjectInput> {

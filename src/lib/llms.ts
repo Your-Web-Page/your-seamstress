@@ -46,7 +46,7 @@ export async function buildLlmsTxt(): Promise<string> {
   ]);
 
   const routes = contentRoutes(settings);
-  const brand = clean(settings?.brand);
+  const brand = clean(settings?.seoName) || clean(settings?.brand);
   const description = clean(settings?.meta?.description);
   const city = clean(settings?.location?.city);
   const province = clean(settings?.location?.province);

@@ -2,6 +2,9 @@ import type { SocialLinks } from '@/lib/social-links';
 
 export const COMPANY = {
   brand: 'Your Seamstress',
+  // Full business name for meta titles, social cards and structured data. The
+  // visible wordmark and the legal name below stay "Your Seamstress".
+  seoName: 'Your Seamstress and Embroidery',
   tagline: 'Tailoring and embroidery in Charlottetown.',
   domain: 'yourseamstress.ca',
   url: 'https://yourseamstress.ca',

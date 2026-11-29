@@ -14,6 +14,7 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
+/** Render a hierarchical breadcrumb trail with links for ancestor segments. */
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <Breadcrumb suppressHydrationWarning>

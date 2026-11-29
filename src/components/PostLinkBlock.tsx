@@ -9,6 +9,7 @@ interface PostLinkBlockProps {
   newTab?: boolean | null;
 }
 
+/** Renders a CMS-authored Lexical link block as either a button or inline text link. */
 export function PostLinkBlock({ label, href, style, newTab }: PostLinkBlockProps) {
   const target = newTab ? '_blank' : undefined;
   const rel = newTab ? 'noopener noreferrer' : undefined;

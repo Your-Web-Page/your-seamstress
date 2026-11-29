@@ -1,8 +1,8 @@
 import type { Payload } from 'payload';
-import { getServerSideURL } from './get-url';
-import { hasLexicalMacro } from './lexical/text';
-import { linkUrl } from './links';
-import { canonicalPageSlug } from './routes';
+import { getServerSideURL } from '@/lib/get-url';
+import { hasLexicalMacro } from '@/lib/lexical/text';
+import { linkUrl } from '@/lib/links';
+import { canonicalPageSlug } from '@/lib/routes';
 
 export type InternalCollection = 'pages' | 'services' | 'projects' | 'posts';
 
@@ -29,12 +29,13 @@ export interface NormalizeLinksReport {
   changes: LinkChange[];
 }
 
-/** Hostname and port, ignoring a leading www, so the public URL defines the site. */
+/** Normalize a URL's hostname and port, stripping a leading `www.`. */
 function hostKey(url: URL): string {
   const hostname = url.hostname.toLowerCase().replace(/^www\./, '');
   return `${hostname}${url.port ? `:${url.port}` : ''}`;
 }
 
+/** Return the normalized host key for the configured public site URL, or null. */
 function configuredHostKey(): string | null {
   const publicUrl = getServerSideURL();
   if (!publicUrl) return null;
@@ -69,40 +70,43 @@ export function internalPath(value: unknown): string | null {
   return href === '/home' ? '/' : href;
 }
 
+/** Build a lookup map of public paths to their Payload collection and document ID. */
 export async function getLinkTargets(payload: Payload): Promise<LinkTargets> {
+  const query = (collection: InternalCollection) =>
+    payload.find({ collection, limit: 1000, pagination: false, depth: 0, overrideAccess: true });
+
   const [pages, services, projects, posts] = await Promise.all([
-    payload.find({ collection: 'pages', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
-    payload.find({ collection: 'services', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
-    payload.find({ collection: 'projects', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
-    payload.find({ collection: 'posts', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
+    query('pages'),
+    query('services'),
+    query('projects'),
+    query('posts'),
   ]);
 
   const targets: LinkTargets = new Map();
-  const add = (
-    path: string,
-    relationTo: InternalCollection,
-    id: string,
-    canonicalPath = path,
-  ) => {
-    if (!targets.has(path)) targets.set(path, { relationTo, id, path: canonicalPath });
+  const add = (path: string, relationTo: InternalCollection, id: string) => {
+    if (!targets.has(path)) targets.set(path, { relationTo, id, path });
   };
 
   for (const page of pages.docs) {
     const slug = canonicalPageSlug(String(page.slug ?? ''));
     if (slug) add(slug === 'home' ? '/' : `/${slug}`, 'pages', String(page.id));
   }
-  for (const service of services.docs) {
-    const slug = String(service.slug ?? '').replace(/^\/+|\/+$/g, '');
-    if (slug) add(`/services/${slug}`, 'services', String(service.id));
-  }
-  for (const project of projects.docs) {
-    const slug = String(project.slug ?? '').replace(/^\/+|\/+$/g, '');
-    if (slug) add(`/gallery/${slug}`, 'projects', String(project.id));
-  }
-  for (const post of posts.docs) {
-    const slug = String(post.slug ?? '').replace(/^\/+|\/+$/g, '');
-    if (!slug) continue;
-    add(`/posts/${slug}`, 'posts', String(post.id));
+
+  const sectionCollections: Array<{
+    prefix: string;
+    relationTo: InternalCollection;
+    docs: Array<{ id: string | number; slug?: unknown }>;
+  }> = [
+    { prefix: '/services', relationTo: 'services', docs: services.docs },
+    { prefix: '/gallery', relationTo: 'projects', docs: projects.docs },
+    { prefix: '/posts', relationTo: 'posts', docs: posts.docs },
+  ];
+
+  for (const { prefix, relationTo, docs } of sectionCollections) {
+    for (const doc of docs) {
+      const slug = String(doc.slug ?? '').replace(/^\/+|\/+$/g, '');
+      if (slug) add(`${prefix}/${slug}`, relationTo, String(doc.id));
+    }
   }
 
   return targets;
@@ -137,20 +141,19 @@ export function upgradeInternalLink<T>(
   };
 }
 
-function linkLabel(link: unknown): string {
+/** Read the raw custom URL string from a link object for change-report logging. */
+function linkCustomUrl(link: unknown): string {
   if (!link || typeof link !== 'object') return '';
-  const value = link as Record<string, unknown>;
-  return linkUrl(value.url) ?? '';
+  return linkUrl((link as Record<string, unknown>).url) ?? '';
 }
 
+/** Recursively upgrade any `linkBlock` nodes inside a Lexical document tree. */
 function upgradeLexicalNode(
   node: any,
   onLink: (link: any) => any,
 ): { node: any; changed: boolean } {
   if (!node || typeof node !== 'object') return { node, changed: false };
 
-  // Stored rich text is a `{ root }` document; start inside the wrapper so
-  // link blocks in the root's children are audited too.
   if (node.root && typeof node.root === 'object') {
     const root = upgradeLexicalNode(node.root, onLink);
     return root.changed
@@ -161,11 +164,7 @@ function upgradeLexicalNode(
   let next = node;
   let changed = false;
 
-  if (
-    node.type === 'block' &&
-    node.fields?.blockType === 'linkBlock' &&
-    node.fields?.link
-  ) {
+  if (node.type === 'block' && node.fields?.blockType === 'linkBlock' && node.fields?.link) {
     const upgraded = onLink(node.fields.link);
     if (upgraded !== node.fields.link) {
       next = { ...next, fields: { ...node.fields, link: upgraded } };
@@ -189,6 +188,43 @@ function upgradeLexicalNode(
   return { node: next, changed };
 }
 
+/** Upgrade an array of `{ link }` wrapper items, returning whether any item changed. */
+function upgradeLinkWrappers<T extends { link?: any }>(
+  items: T[] | undefined,
+  upgrade: (link: any, label: string) => any,
+  labelAt: (item: T, index: number) => string,
+): { items: T[] | undefined; changed: boolean } {
+  if (!Array.isArray(items)) return { items, changed: false };
+  let changed = false;
+  const next = items.map((item, index) => {
+    if (!item?.link) return item;
+    const link = upgrade(item.link, labelAt(item, index));
+    if (link === item.link) return item;
+    changed = true;
+    return { ...item, link };
+  });
+  return { items: next, changed };
+}
+
+/** Upgrade named link fields on an object (e.g. `primaryLink`, `secondaryLink`). */
+function upgradeNamedLinks<T extends Record<string, any>>(
+  obj: T,
+  keys: string[],
+  upgrade: (link: any, key: string) => any,
+): { value: T; changed: boolean } {
+  let changed = false;
+  const patch: Record<string, any> = {};
+  for (const key of keys) {
+    if (!obj[key]) continue;
+    const next = upgrade(obj[key], key);
+    if (next !== obj[key]) {
+      patch[key] = next;
+      changed = true;
+    }
+  }
+  return { value: changed ? { ...obj, ...patch } : obj, changed };
+}
+
 /**
  * Audit every structured CMS link and, when `apply` is set, rewrite custom
  * site URLs that point at a published page, service, project or Post into
@@ -208,7 +244,7 @@ export async function normalizeCmsLinks(
     report.changes.push({
       collection,
       where,
-      from: linkLabel(link),
+      from: linkCustomUrl(link),
       to: target.path,
       relationTo: target.relationTo,
       id: target.id,
@@ -225,60 +261,48 @@ export async function normalizeCmsLinks(
 
   for (const page of pageResult.docs) {
     if (!Array.isArray(page.layout)) continue;
-    let changed = false;
+    let pageChanged = false;
     const layout = (page.layout as any[]).map((block: any, index: number) => {
       if (!block || typeof block !== 'object') return block;
       const where = `${page.title} · ${block.blockType} ${index + 1}`;
 
       if (block.blockType === 'hero' || block.blockType === 'cta') {
-        const primaryLink = upgrade(block.primaryLink, `${where} primary link`, 'pages');
-        const secondaryLink = upgrade(block.secondaryLink, `${where} secondary link`, 'pages');
-        if (primaryLink !== block.primaryLink || secondaryLink !== block.secondaryLink) {
-          changed = true;
-          return { ...block, primaryLink, secondaryLink };
-        }
+        const res = upgradeNamedLinks(block, ['primaryLink', 'secondaryLink'], (link, key) =>
+          upgrade(link, `${where} ${key === 'primaryLink' ? 'primary link' : 'secondary link'}`, 'pages'),
+        );
+        if (res.changed) pageChanged = true;
+        return res.value;
       }
 
       if (block.blockType === 'cardGrid' && Array.isArray(block.cards)) {
-        const cards = block.cards.map((card: any, cardIndex: number) => {
-          if (!card?.link) return card;
-          return { ...card, link: upgrade(card.link, `${where} card ${cardIndex + 1}`, 'pages') };
-        });
-        if (cards.some((card: any, cardIndex: number) => card.link !== block.cards[cardIndex].link)) {
-          changed = true;
-          return { ...block, cards };
-        }
+        const res = upgradeLinkWrappers(
+          block.cards,
+          (link, label) => upgrade(link, label, 'pages'),
+          (_card, cardIndex) => `${where} card ${cardIndex + 1}`,
+        );
+        if (!res.changed) return block;
+        pageChanged = true;
+        return { ...block, cards: res.items };
       }
 
       if (block.blockType === 'reviewInvite') {
-        let reviewChanged = false;
-        const links = Array.isArray(block.links)
-          ? block.links.map((item: any, itemIndex: number) => {
-              if (!item?.link) return item;
-              const link = upgrade(
-                item.link,
-                `${where} review link ${itemIndex + 1}`,
-                'pages',
-              );
-              if (link !== item.link) reviewChanged = true;
-              return link === item.link ? item : { ...item, link };
-            })
-          : block.links;
-        const secondaryLink = block.secondaryLink
-          ? upgrade(block.secondaryLink, `${where} secondary link`, 'pages')
-          : block.secondaryLink;
-        if (secondaryLink !== block.secondaryLink) reviewChanged = true;
-
-        if (reviewChanged) {
-          changed = true;
-          return { ...block, links, secondaryLink };
-        }
+        const linksRes = upgradeLinkWrappers(
+          block.links,
+          (link, label) => upgrade(link, label, 'pages'),
+          (_item, itemIndex) => `${where} review link ${itemIndex + 1}`,
+        );
+        const secRes = upgradeNamedLinks(block, ['secondaryLink'], (link) =>
+          upgrade(link, `${where} secondary link`, 'pages'),
+        );
+        if (!linksRes.changed && !secRes.changed) return block;
+        pageChanged = true;
+        return { ...secRes.value, links: linksRes.items };
       }
 
       return block;
     });
 
-    if (changed && apply) {
+    if (pageChanged && apply) {
       await payload.update({
         collection: 'pages',
         id: page.id,
@@ -289,74 +313,53 @@ export async function normalizeCmsLinks(
     }
   }
 
-  const navigationItems = Array.isArray(navigation?.items) ? navigation.items : [];
   let navigationChanged = false;
-  const items = navigationItems.map((item: any, index: number) => {
+  const items = (Array.isArray(navigation?.items) ? navigation.items : []).map((item: any, index: number) => {
     const link = upgrade(item.link, `Navigation · item ${index + 1}`, 'navigation');
-    let children = item.children;
-    let childrenChanged = false;
-    if (Array.isArray(item.children)) {
-      children = item.children.map((child: any, childIndex: number) => {
-        const upgraded = upgrade(
-          child.link,
-          `Navigation · item ${index + 1} dropdown ${childIndex + 1}`,
-          'navigation',
-        );
-        if (upgraded !== child.link) childrenChanged = true;
-        return upgraded === child.link ? child : { ...child, link: upgraded };
-      });
-    }
-    if (link !== item.link || childrenChanged) {
-      navigationChanged = true;
-      return { ...item, link, children };
-    }
-    return item;
+    const childrenRes = upgradeLinkWrappers(
+      item.children,
+      (childLink, label) => upgrade(childLink, label, 'navigation'),
+      (_child, childIndex) => `Navigation · item ${index + 1} dropdown ${childIndex + 1}`,
+    );
+    if (link === item.link && !childrenRes.changed) return item;
+    navigationChanged = true;
+    return { ...item, link, children: childrenRes.items };
   });
 
   const headerCta = navigation?.ctaLink;
-  const ctaLink = headerCta
-    ? upgrade(headerCta, 'Navigation · header button', 'navigation')
-    : headerCta;
+  const ctaLink = headerCta ? upgrade(headerCta, 'Navigation · header button', 'navigation') : headerCta;
   if (ctaLink !== headerCta) navigationChanged = true;
 
   if (navigationChanged && apply) {
     await payload.updateGlobal({
       slug: 'navigation',
-      data: {
-        items,
-        ...(ctaLink !== undefined ? { ctaLink } : {}),
-      },
+      data: { items, ...(ctaLink !== undefined ? { ctaLink } : {}) },
       depth: 0,
       overrideAccess: true,
     });
   }
 
-  const columns = Array.isArray(footer?.columns) ? footer.columns : [];
   let footerChanged = false;
-  const nextColumns = columns.map((column: any, columnIndex: number) => {
-    if (!Array.isArray(column.items)) return column;
-    let columnChanged = false;
-    const columnItems = column.items.map((item: any, itemIndex: number) => {
-      const link = upgrade(
-        item.link,
-        `Footer · ${column.label || `column ${columnIndex + 1}`} item ${itemIndex + 1}`,
-        'footer',
+  const nextColumns = (Array.isArray(footer?.columns) ? footer.columns : []).map(
+    (column: any, columnIndex: number) => {
+      const res = upgradeLinkWrappers(
+        column.items,
+        (link, label) => upgrade(link, label, 'footer'),
+        (_item, itemIndex) =>
+          `Footer · ${column.label || `column ${columnIndex + 1}`} item ${itemIndex + 1}`,
       );
-      if (link !== item.link) columnChanged = true;
-      return link === item.link ? item : { ...item, link };
-    });
-    if (columnChanged) footerChanged = true;
-    return columnChanged ? { ...column, items: columnItems } : column;
-  });
+      if (!res.changed) return column;
+      footerChanged = true;
+      return { ...column, items: res.items };
+    },
+  );
 
-  const bottomLinks = Array.isArray(footer?.bottomLinks) ? footer.bottomLinks : [];
-  let bottomChanged = false;
-  const nextBottomLinks = bottomLinks.map((item: any, index: number) => {
-    const link = upgrade(item.link, `Footer · bottom link ${index + 1}`, 'footer');
-    if (link !== item.link) bottomChanged = true;
-    return link === item.link ? item : { ...item, link };
-  });
-  if (bottomChanged) footerChanged = true;
+  const bottomRes = upgradeLinkWrappers(
+    Array.isArray(footer?.bottomLinks) ? footer.bottomLinks : [],
+    (link, label) => upgrade(link, label, 'footer'),
+    (_item, index) => `Footer · bottom link ${index + 1}`,
+  );
+  if (bottomRes.changed) footerChanged = true;
 
   if (footerChanged && apply) {
     await payload.updateGlobal({
@@ -364,7 +367,7 @@ export async function normalizeCmsLinks(
       data: {
         tagline: footer.tagline,
         columns: nextColumns,
-        bottomLinks: nextBottomLinks,
+        bottomLinks: bottomRes.items,
       },
       depth: 0,
       overrideAccess: true,

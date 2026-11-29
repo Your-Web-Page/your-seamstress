@@ -9,6 +9,7 @@ export interface PostDelivery {
   sent: number;
 }
 
+/** Sends a published post announcement email to all active subscribers. */
 export class PostMailer {
   constructor(
     private readonly payload: Payload,

@@ -40,10 +40,12 @@ const getCachedFaqGroups = unstable_cache(queryFaqGroups, ['cms-faq-groups'], {
   revalidate: false,
 });
 
+/** Returns all published FAQ groups (or draft if `draft` is true), with macro values resolved. */
 export function getCmsFaqGroups(draft = false): Promise<FaqGroup[]> {
   return draft ? queryFaqGroups(true) : getCachedFaqGroups();
 }
 
+/** Returns only the FAQ items marked `featuredOnHome`, suitable for the home page block. */
 export async function getCmsFeaturedFaqs(draft = false): Promise<FaqItem[]> {
   return (await getCmsFaqGroups(draft))
     .flatMap((group) => group.items)

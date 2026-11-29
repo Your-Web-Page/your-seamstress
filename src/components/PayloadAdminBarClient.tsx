@@ -40,6 +40,7 @@ function formatCollectionLabel(collection: string | null): string {
   }
 }
 
+/** Client-side floating admin bar for authenticated editors to toggle preview or jump to Payload edit screens. */
 export function PayloadAdminBarClient({
   adminUrl,
   draftEnabled,

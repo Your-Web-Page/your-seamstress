@@ -7,6 +7,7 @@ export type VirusScanResult =
   | { clean: true }
   | { clean: false; signature: string };
 
+/** Error thrown when the ClamAV scanner is misconfigured, unreachable, or times out. */
 export class VirusScanUnavailableError extends Error {
   constructor(message: string, options?: ErrorOptions) {
     super(message, options);

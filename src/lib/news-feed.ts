@@ -7,6 +7,7 @@ const DC_NAMESPACE = 'http://purl.org/dc/elements/1.1/';
 const DCTERMS_NAMESPACE = 'http://purl.org/dc/terms/';
 const MEDIA_NAMESPACE = 'http://search.yahoo.com/mrss/';
 
+/** Parse an ISO date string into an Atlantic-timezone publication Date, or undefined if invalid. */
 export function getPostPublishedDate(isoDate: string): Date | undefined {
   const date = new Date(`${isoDate}T09:00:00-04:00`);
   return Number.isFinite(date.getTime()) ? date : undefined;
@@ -16,6 +17,7 @@ function getImageUrl(entry: PostEntry, base: string): string | undefined {
   return entry.image?.url ? new URL(entry.image.url, base).toString() : undefined;
 }
 
+/** Build the RSS 2.0 XML feed string for published posts. */
 export function buildRssFeed(
   entries: PostEntry[],
   base: string,
@@ -90,6 +92,7 @@ export function buildRssFeed(
   return feed.rss2();
 }
 
+/** Build the Google News XML sitemap for posts published within the last 48 hours. */
 export async function buildNewsSitemap(
   entries: PostEntry[],
   base: string,

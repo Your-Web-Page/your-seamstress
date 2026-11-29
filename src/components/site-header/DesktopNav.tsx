@@ -16,6 +16,7 @@ type DesktopNavProps = {
   pathname: string;
 };
 
+/** Desktop navigation bar with hover/click dropdown panels for sub-links. */
 export function DesktopNav({ items, pathname }: DesktopNavProps) {
   return (
           <NavigationMenu

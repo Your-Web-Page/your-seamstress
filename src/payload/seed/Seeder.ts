@@ -10,7 +10,7 @@ import {
   seedTestimonials,
 } from './collections';
 import { seedForms } from './forms';
-import { normalizeCmsLinks } from '@/lib/internal-links';
+import { normalizeCmsLinks } from './internal-links';
 import { seedNavigationAndFooter, seedSettings, seedSocial } from './globals';
 import { getSeedMacroMap, seedMacros } from './macros';
 import { seedPages } from './pages';

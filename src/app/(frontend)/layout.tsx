@@ -48,8 +48,11 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCmsSettings();
   const brand = settings?.brand?.trim() ?? '';
+  // Search and social metadata carry the full business name; the visible
+  // wordmark keeps using `brand`.
+  const seoName = settings?.seoName?.trim() || brand;
   const description = settings?.meta?.description || '';
-  const title = settings?.meta?.title || brand;
+  const title = settings?.meta?.title || seoName;
   const keywords = Array.isArray(settings?.keywords)
     ? settings.keywords.flatMap((entry: { keyword?: unknown }) => {
         const keyword = typeof entry?.keyword === 'string' ? entry.keyword.trim() : '';
@@ -59,16 +62,16 @@ export async function generateMetadata(): Promise<Metadata> {
   const image = resolveOgImageUrl(settings?.meta?.image) ?? buildCanonicalUrl(DEFAULT_OG_IMAGE_PATH);
   return {
     metadataBase: new URL(getBaseUrl()),
-    applicationName: brand,
+    applicationName: seoName,
     category: 'shopping',
     title: {
       default: title,
-      template: brand ? `%s | ${brand}` : '%s',
+      template: seoName ? `%s | ${seoName}` : '%s',
     },
     keywords,
-    authors: brand ? [{ name: brand, url: buildCanonicalUrl('/') }] : undefined,
-    creator: brand || undefined,
-    publisher: brand || undefined,
+    authors: seoName ? [{ name: seoName, url: buildCanonicalUrl('/') }] : undefined,
+    creator: seoName || undefined,
+    publisher: seoName || undefined,
     referrer: 'origin-when-cross-origin',
     alternates: {
       canonical: buildCanonicalUrl('/'),
@@ -92,7 +95,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       type: 'website',
       locale: 'en_CA',
-      siteName: brand,
+      siteName: seoName,
       url: buildCanonicalUrl('/'),
       ...(image ? { images: [{ url: image, width: 1200, height: 630 }] } : {}),
     },

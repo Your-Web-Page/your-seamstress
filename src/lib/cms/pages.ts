@@ -34,6 +34,7 @@ const getCachedPage = unstable_cache(
   { tags: ['collection-pages'], revalidate: false },
 );
 
+/** Fetch a single published (or draft) page by slug with macros resolved. */
 export function getCmsPage(slug: string, draft = false): Promise<any | null> {
   const normalized = canonicalPageSlug(slug || 'home');
   return draft ? queryPage(normalized, true) : getCachedPage(normalized);
@@ -62,6 +63,7 @@ const getCachedPages = unstable_cache(queryPages, ['cms-pages'], {
   revalidate: false,
 });
 
+/** Fetch all published (or draft) pages sorted by slug with macros resolved. */
 export function getCmsPages(draft = false): Promise<any[]> {
   return draft ? queryPages(true) : getCachedPages();
 }

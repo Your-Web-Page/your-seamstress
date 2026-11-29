@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 
+/** Confirmation form allowing a subscriber to opt out of post emails via a signed token. */
 export function UnsubscribeForm({ token }: { token: string }) {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);

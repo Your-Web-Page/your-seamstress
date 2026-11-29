@@ -14,6 +14,7 @@ const sizeToAspect: Record<string, 'wide' | 'card'> = {
   medium: 'card',
 };
 
+/** Renders an embedded Lexical media block with configurable width and optional caption. */
 export function PostMediaBlock({ image, caption, size }: PostMediaBlockProps) {
   const aspect = sizeToAspect[size ?? 'wide'] ?? 'wide';
   const wrapClass =

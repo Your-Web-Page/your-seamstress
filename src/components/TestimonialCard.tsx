@@ -2,6 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import type { Testimonial } from '@/lib/cms/types';
 
+/** Card displaying a client testimonial quote, author name, location, and optional source badge. */
 export function TestimonialCard({ item }: { item: Testimonial }) {
   return (
     <Card className="h-full">

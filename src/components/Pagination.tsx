@@ -42,6 +42,7 @@ interface PaginationProps {
   totalItems: number;
 }
 
+/** Paginated navigation controls with item count summary and ellipsis truncation. */
 export function Pagination({
   currentPage,
   itemLabel,

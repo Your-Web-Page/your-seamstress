@@ -756,9 +756,9 @@ export interface PostCategory {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
-  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
   eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
   heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -829,6 +829,9 @@ export interface CtaBlock {
  * via the `definition` "CardGridBlock".
  */
 export interface CardGridBlock {
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  notice?: LexicalRichText<LexicalNodes_E1190D20> | null;
   source: 'services' | 'projects' | 'posts' | 'faqs' | 'testimonials' | 'process' | 'custom';
   limit?: number | null;
   selectedServices?: (string | Service)[] | null;
@@ -836,9 +839,6 @@ export interface CardGridBlock {
   selectedPosts?: (string | Post)[] | null;
   selectedFaqs?: (string | Faq)[] | null;
   selectedTestimonials?: (string | Testimonial)[] | null;
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  notice?: LexicalRichText<LexicalNodes_E1190D20> | null;
   cards?:
     | {
         title: LexicalRichText<LexicalNodes_E1190D20>;
@@ -978,6 +978,8 @@ export interface SitemapBlock {
  * via the `definition` "MapBlock".
  */
 export interface MapBlock {
+  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   address?: LexicalRichText<LexicalNodes_E1190D20> | null;
   latitude?: number | null;
   longitude?: number | null;
@@ -985,8 +987,6 @@ export interface MapBlock {
   googleMapsLabel?: string | null;
   appleMapsUrl?: string | null;
   appleMapsLabel?: string | null;
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'map';
@@ -1017,9 +1017,9 @@ export interface ParkingBlock {
  * via the `definition` "TestimonialsBlock".
  */
 export interface TestimonialsBlock {
-  limit?: number | null;
   eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
   heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  limit?: number | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'testimonials';
@@ -1093,10 +1093,10 @@ export interface ReviewInviteBlock {
  * via the `definition` "FormBlock".
  */
 export interface FormBlock {
-  form: string | Form;
   eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
   heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
   description?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  form: string | Form;
   id?: string | null;
   blockName?: string | null;
   blockType: 'form';
@@ -1864,9 +1864,9 @@ export interface HeroBlockSelect<T extends boolean = true> {
  * via the `definition` "ContentBlock_select".
  */
 export interface ContentBlockSelect<T extends boolean = true> {
-  content?: T;
   eyebrow?: T;
   heading?: T;
+  content?: T;
   columns?: T;
   id?: T;
   blockName?: T;
@@ -1907,6 +1907,9 @@ export interface CtaBlockSelect<T extends boolean = true> {
  * via the `definition` "CardGridBlock_select".
  */
 export interface CardGridBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  notice?: T;
   source?: T;
   limit?: T;
   selectedServices?: T;
@@ -1914,9 +1917,6 @@ export interface CardGridBlockSelect<T extends boolean = true> {
   selectedPosts?: T;
   selectedFaqs?: T;
   selectedTestimonials?: T;
-  eyebrow?: T;
-  heading?: T;
-  notice?: T;
   cards?:
     | T
     | {
@@ -1964,6 +1964,8 @@ export interface SitemapBlockSelect<T extends boolean = true> {
  * via the `definition` "MapBlock_select".
  */
 export interface MapBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
   address?: T;
   latitude?: T;
   longitude?: T;
@@ -1971,8 +1973,6 @@ export interface MapBlockSelect<T extends boolean = true> {
   googleMapsLabel?: T;
   appleMapsUrl?: T;
   appleMapsLabel?: T;
-  eyebrow?: T;
-  heading?: T;
   id?: T;
   blockName?: T;
 }
@@ -2001,9 +2001,9 @@ export interface ParkingBlockSelect<T extends boolean = true> {
  * via the `definition` "TestimonialsBlock_select".
  */
 export interface TestimonialsBlockSelect<T extends boolean = true> {
-  limit?: T;
   eyebrow?: T;
   heading?: T;
+  limit?: T;
   id?: T;
   blockName?: T;
 }
@@ -2049,10 +2049,10 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
  * via the `definition` "FormBlock_select".
  */
 export interface FormBlockSelect<T extends boolean = true> {
-  form?: T;
   eyebrow?: T;
   heading?: T;
   description?: T;
+  form?: T;
   id?: T;
   blockName?: T;
 }
@@ -3022,6 +3022,10 @@ export interface Footer {
 export interface Setting {
   id: string;
   brand: string;
+  /**
+   * Business name used in meta titles, social cards and structured data. Leave empty to use the brand above.
+   */
+  seoName?: string | null;
   domain: string;
   priceRange?: string | null;
   location: {
@@ -3297,6 +3301,7 @@ export interface FooterSelect<T extends boolean = true> {
  */
 export interface SettingsSelect<T extends boolean = true> {
   brand?: T;
+  seoName?: T;
   domain?: T;
   priceRange?: T;
   location?:

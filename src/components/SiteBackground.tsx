@@ -13,6 +13,7 @@ interface Particle {
   baseAlpha: number;
 }
 
+/** Ambient canvas background rendering subtle drifting stitch particles across the viewport. */
 export function SiteBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

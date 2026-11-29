@@ -174,6 +174,7 @@ export function validateLinkUrl(value: unknown): true | string {
   return 'Enter a full URL, or an address starting with /, mailto: or tel.';
 }
 
+/** Resolve a structured CMS link (internal relation, external URL, or macro) into `{ href, label, newTab }`. */
 export function resolveLink(
   link?: CmsLink | null,
   fallbackLabel = '',

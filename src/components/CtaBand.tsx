@@ -16,6 +16,7 @@ interface CtaBandProps {
   secondaryLink?: CmsLink | null;
 }
 
+/** Full-width call-to-action band with primary and optional secondary action links. */
 export async function CtaBand({
   title = 'Ready for your perfect fit?',
   text = 'Book an appointment to talk through alterations, a custom piece or an embroidery order.',

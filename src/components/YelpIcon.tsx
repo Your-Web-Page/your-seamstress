@@ -1,5 +1,6 @@
 import type { SVGProps } from 'react';
 
+/** Inline SVG brand icon for Yelp links in the footer and social sections. */
 export function YelpIcon({ className = 'size-5', ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg aria-hidden="true" className={className} fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>

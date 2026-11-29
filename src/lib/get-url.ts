@@ -1,8 +1,11 @@
+/** Trim whitespace and trailing slashes from a URL string. */
 const cleanUrl = (value?: string): string => value?.trim().replace(/\/+$/, '') || '';
 
+/** Return the configured public server URL without a trailing slash. */
 export const getServerSideURL = (): string =>
   cleanUrl(process.env.NEXT_PUBLIC_SERVER_URL);
 
+/** Return the allowed CORS/CSRF origins for Payload admin and API requests. */
 export const getAllowedOrigins = (): string[] => {
   const origins = new Set<string>();
   const serverURL = getServerSideURL();

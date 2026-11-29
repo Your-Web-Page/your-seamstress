@@ -266,6 +266,7 @@ export async function revalidateCmsCollection(
   }
 }
 
+/** Invalidate caches for a global document and its dependent site chrome/metadata. */
 export function revalidateCmsGlobal(slug: string): void {
   safelyRevalidate(() => revalidateTag(`global-${slug}`, { expire: 0 }));
   safelyRevalidate(() => revalidatePath('/', 'layout'));
@@ -274,6 +275,36 @@ export function revalidateCmsGlobal(slug: string): void {
   }
 }
 
+/**
+ * Bust every Next.js cache tag and layout path used by the CMS.
+ * Shared by `/api/revalidate-all` and the `/api/seed` endpoint.
+ */
+export function revalidateAllCmsCaches(payload: Payload): {
+  collections: string[];
+  globals: string[];
+} {
+  const collections = payload.config.collections.map((collection) => collection.slug);
+  for (const slug of collections) {
+    safelyRevalidate(() => revalidateTag(`collection-${slug}`, { expire: 0 }));
+  }
+
+  const globals = payload.config.globals.map((globalConfig) => globalConfig.slug);
+  for (const slug of globals) {
+    safelyRevalidate(() => revalidateTag(`global-${slug}`, { expire: 0 }));
+  }
+
+  safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
+  safelyRevalidate(() => revalidateTag('redirects', { expire: 0 }));
+  safelyRevalidate(() => revalidatePath('/', 'layout'));
+
+  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
+    safelyRevalidate(() => revalidatePath(path));
+  }
+
+  return { collections, globals };
+}
+
+/** Build `afterChange` and `afterDelete` cache-invalidation hooks for a collection. */
 export function cmsCollectionCacheHooks(
   slug: string,
 ): NonNullable<CollectionConfig['hooks']> {
@@ -301,6 +332,7 @@ export function cmsCollectionCacheHooks(
   };
 }
 
+/** Build cache-invalidation hooks for media uploads, crops, and deletions. */
 export function cmsMediaCacheHooks(): NonNullable<CollectionConfig['hooks']> {
   return {
     afterChange: [
@@ -360,6 +392,7 @@ export function revalidateCmsMacros(): void {
   }
 }
 
+/** Build an `afterChange` cache-invalidation hook for a Payload global. */
 export function cmsGlobalCacheHooks(
   slug: string,
 ): NonNullable<GlobalConfig['hooks']> {

@@ -11,6 +11,7 @@ interface ParkingSectionProps {
   draft?: boolean;
 }
 
+/** Contact page section displaying nearby parking locations alongside a static map. */
 export function ParkingSection({
   eyebrow,
   heading,

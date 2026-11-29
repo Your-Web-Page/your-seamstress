@@ -14,6 +14,7 @@ import { PostCard } from './PostCard';
 
 const POSTS_PER_PAGE = 6;
 
+/** Interactive posts archive with category filters, live search, and pagination. */
 export function PostBrowser({
   posts,
   categoryOptions,

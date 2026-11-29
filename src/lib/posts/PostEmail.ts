@@ -33,6 +33,7 @@ type PostEmailParts = {
   title: string;
 };
 
+/** Builds and formats subscriber announcement emails for a published post. */
 export class PostEmail {
   private constructor(private readonly parts: PostEmailParts) {}
 

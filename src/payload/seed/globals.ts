@@ -5,7 +5,7 @@ import { SUBSCRIBER_EMAIL_HTML } from './email';
 import { textToLexical } from './lexical';
 
 export const SETTINGS_SEO = {
-  title: 'Tailoring and Custom Embroidery | Your Seamstress PEI',
+  title: 'Tailoring and Custom Embroidery | Your Seamstress and Embroidery',
   description:
     `Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open ${COMPANY.hours}.`,
 };
@@ -72,6 +72,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
     slug: 'settings',
     data: {
       brand: COMPANY.brand,
+      seoName: COMPANY.seoName,
       domain: COMPANY.domain,
       meta: SETTINGS_SEO,
       priceRange: COMPANY.priceRange,

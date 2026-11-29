@@ -75,6 +75,7 @@ export function hasLexicalLink(value: unknown): boolean {
   return Array.isArray(node.children) && node.children.some(hasLexicalLink);
 }
 
+/** Extract plain text from a Lexical rich-text document, preserving block newlines. */
 export function lexicalToPlainText(value: unknown): string {
   if (typeof value === 'string') return value;
   if (!value || typeof value !== 'object') return '';

@@ -277,6 +277,7 @@ function TimePickerField({ field, id, label, className }: {
   );
 }
 
+/** Client-side renderer and submission handler for Payload Form Builder forms. */
 export function PayloadForm({ form }: PayloadFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');

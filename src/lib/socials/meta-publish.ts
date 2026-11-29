@@ -48,6 +48,7 @@ function readId(result: GraphResponse): string {
   return id;
 }
 
+/** Upload a photo with a caption directly to a connected Facebook Page via the Graph API. */
 export async function publishFacebookPagePhoto({
   accessToken,
   bytes,
@@ -120,6 +121,7 @@ async function waitForInstagramContainer({
   throw new Error('Instagram is still processing the image. Try publishing again in a minute.');
 }
 
+/** Create an Instagram media container, wait for processing, and publish it to the feed. */
 export async function publishInstagramImage({
   accessToken,
   caption,

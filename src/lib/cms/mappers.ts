@@ -64,6 +64,7 @@ function mediaAsset(value: unknown): MediaAsset | null {
   };
 }
 
+/** Map a Payload `services` document into the frontend `Service` shape. */
 export function toService(value: unknown): Service {
   const doc = value as Record<string, unknown>;
   return {
@@ -92,6 +93,7 @@ export function toService(value: unknown): Service {
   };
 }
 
+/** Map a Payload `projects` document into the frontend `Project` shape. */
 export function toProject(value: unknown): Project {
   const doc = value as Record<string, unknown>;
   return {
@@ -123,6 +125,7 @@ export function categoryTitle(value: unknown): string {
   return '';
 }
 
+/** Map a Payload `posts` document into the frontend `PostEntry` shape. */
 export function toPost(value: unknown): PostEntry {
   const doc = value as Record<string, unknown>;
   const author =

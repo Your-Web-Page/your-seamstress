@@ -10,7 +10,7 @@ export const revalidate = false;
 export async function GET() {
   const base = getBaseUrl();
   const [posts, settings] = await Promise.all([getCmsPosts(), getCmsSettings()]);
-  const brand = settings?.brand ?? '';
+  const brand = settings?.seoName || settings?.brand || '';
   const description = settings?.meta?.description ?? '';
 
   const routes = contentRoutes(settings);

@@ -11,6 +11,7 @@ import {
   type SeoImage,
 } from '../seo';
 
+/** Build a JSON-LD WebPage (or subtype) node for a public route. */
 export function webPageNode({
   path,
   title,
@@ -54,6 +55,7 @@ export function webPageNode({
   };
 }
 
+/** Build a JSON-LD BreadcrumbList node from breadcrumb trail items. */
 export function breadcrumbNode(
   items: { label: string; href?: string }[],
   path: string,
@@ -74,6 +76,7 @@ export function breadcrumbNode(
   };
 }
 
+/** Build a JSON-LD NewsArticle node for a published post page. */
 export function articleNode({
   entry,
   settings,
@@ -92,7 +95,7 @@ export function articleNode({
     `${base}/icons/android-chrome-512x512.png`;
   const published = entry.isoDate ? new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString() : undefined;
   const modified = entry.updatedAt ? new Date(entry.updatedAt).toISOString() : published;
-  const publisherName = settings?.brand ?? '';
+  const publisherName = settings?.seoName || settings?.brand || '';
   const sameAs = getSocialLinks(settings?.social).map(({ href }) => href);
 
   return {

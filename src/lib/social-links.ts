@@ -7,6 +7,7 @@ export interface SocialLinks {
   x: string;
 }
 
+/** Extract valid http(s) social profile links with display labels from CMS social settings. */
 export function getSocialLinks(
   social?: Partial<{ [K in keyof SocialLinks]: string | null }> | null,
 ) {

@@ -78,6 +78,7 @@ function paintCloth(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): v
   ctx.fillRect(0, 0, w, h);
 }
 
+/** Animated canvas background that renders a subtle woven-cloth texture behind cards. */
 export function ClothCardBackground({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 

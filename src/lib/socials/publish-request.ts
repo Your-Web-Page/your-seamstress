@@ -49,6 +49,7 @@ const FACEBOOK_IMAGE_TYPES = new Set([
   'image/tiff',
 ]);
 
+/** Error thrown with an HTTP status code when social publishing validation or API calls fail. */
 export class SocialPublishError extends Error {
   constructor(
     message: string,
@@ -59,6 +60,7 @@ export class SocialPublishError extends Error {
   }
 }
 
+/** Return true when a URL points to localhost, a private IP range, or an unparseable host. */
 export function isPrivateUrl(url: string): boolean {
   try {
     const hostname = new URL(url).hostname
@@ -309,6 +311,7 @@ async function saveSocialStatus({
   }
 }
 
+/** Publish a post or gallery entry to Facebook or Instagram and record the publish status in Payload. */
 export async function publishSocialEntry({
   base,
   channel,

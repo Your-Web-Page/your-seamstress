@@ -11,12 +11,15 @@ export interface MacroDefinition {
 
 export type MacroMap = Record<string, MacroDefinition>;
 
+/** Allowed pattern for CMS macro keys: lowercase alphanumeric with hyphens or underscores. */
 export const MACRO_KEY_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
 
+/** Normalize a raw macro key string by trimming and lowercasing it. */
 export function normalizeMacroKey(value: unknown): string {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
 }
 
+/** Return true if the given value is a safe relative, http(s), mailto, or tel URL. */
 export function isSafeMacroHref(value: unknown): value is string {
   if (typeof value !== 'string') return false;
   const url = value.trim();

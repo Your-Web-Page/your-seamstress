@@ -7,6 +7,7 @@ interface GridProps {
   className?: string;
 }
 
+/** Responsive 2-, 3-, or 4-column card grid container. */
 export function Grid({ columns, children, className = '' }: GridProps) {
   const columnClasses =
     columns === 2

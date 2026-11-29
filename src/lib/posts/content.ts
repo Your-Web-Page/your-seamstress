@@ -24,6 +24,7 @@ type RenderContentArgs = {
   routes: ContentRoutes;
 };
 
+/** Convert a post's Lexical rich-text content into email-safe inline-styled HTML. */
 export async function renderPostContent({
   articleUrl,
   base,

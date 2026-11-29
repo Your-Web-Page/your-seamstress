@@ -1,3 +1,4 @@
+/** Base URL path prefix for draft preview routes. */
 export const PREVIEW_PATH = '/preview';
 
 function asPath(pathname: string): string {

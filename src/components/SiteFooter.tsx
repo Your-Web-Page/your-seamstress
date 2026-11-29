@@ -25,6 +25,7 @@ const socialIcons = {
   x: X,
 };
 
+/** Site-wide footer with brand wordmark, contact details, navigation columns, and social links. */
 export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = getSocialLinks(settings.social);

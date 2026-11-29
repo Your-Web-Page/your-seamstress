@@ -16,6 +16,7 @@ const stars = [0, 1, 2, 3, 4];
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
 
+/** Callout card inviting satisfied clients to leave a review on external platforms. */
 export function ReviewInvite({ block, routes }: { block: any; routes: ContentRoutes }) {
   const reviewLinks: ResolvedLink[] = (
     Array.isArray(block?.links) ? block.links : []

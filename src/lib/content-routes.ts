@@ -16,6 +16,7 @@ export interface ContentRoutes {
   services: ContentSectionRoute;
 }
 
+/** Default public URLs and labels for the configurable content sections. */
 export const DEFAULT_CONTENT_ROUTES: ContentRoutes = {
   projects: { label: 'Projects', slug: 'projects' },
   posts: { label: 'Posts', slug: 'posts' },
@@ -89,6 +90,7 @@ export function cleanSectionSlug(value: unknown): string {
     .replace(/^-+|-+$/g, '');
 }
 
+/** Validate that a section slug is a lowercase URL segment and does not collide with reserved routes. */
 export function validateSectionSlug(
   value: unknown,
   allowedReserved: string[] = [],
@@ -190,6 +192,7 @@ export function contentRoutesWithDefaults(settings: any): ContentRoutes {
   });
 }
 
+/** Build the public path for a configurable section or one of its items. */
 export function sectionPath(
   section: ContentSectionKey,
   routes: ContentRoutes,
@@ -214,6 +217,7 @@ export function newsSitemapPath(
   return `/${routes.posts.slug}-news-sitemap.xml`;
 }
 
+/** Return the content section key matching a URL path segment, or null if none matches. */
 export function sectionForSegment(
   value: unknown,
   routes: ContentRoutes,

@@ -14,11 +14,17 @@ async function querySettings(draft = false): Promise<any> {
 
   const resolved = resolveMacrosInValue(settings, macros);
   const contact = resolveContact(macros, resolved?.location);
+  // The wordmark stays short on the site; SEO surfaces (meta titles, Open Graph
+  // site name, JSON-LD name) use the fuller business name when one is set.
+  const seoName =
+    (typeof resolved?.seoName === 'string' ? resolved.seoName.trim() : '') ||
+    (typeof resolved?.brand === 'string' ? resolved.brand.trim() : '');
 
   // Contact details live in Macros. They are merged back onto Settings so the
   // header, footer, JSON-LD, feeds and emails keep one stable shape.
   return {
     ...resolved,
+    seoName,
     ...contact,
     contentRoutes: contentRoutesWithDefaults(resolved),
   };
@@ -29,42 +35,39 @@ const getCachedSettings = unstable_cache(() => querySettings(false), ['cms-globa
   revalidate: false,
 });
 
+/** Fetch Settings (with macros and contact details resolved) from the CMS or cache. */
 export function getCmsSettings(draft = false): Promise<any> {
   return draft ? querySettings(true) : getCachedSettings();
 }
 
-async function queryNavigation(draft = false): Promise<any> {
+/** Query a Payload global at depth 2 and resolve any inline macros. */
+async function queryGlobalWithMacros(slug: 'navigation' | 'footer', draft = false): Promise<any> {
   const payload = await getPayloadClient();
-  const [navigation, macros] = await Promise.all([
-    payload.findGlobal({ slug: 'navigation', draft, depth: 2, overrideAccess: draft }),
+  const [doc, macros] = await Promise.all([
+    payload.findGlobal({ slug, draft, depth: 2, overrideAccess: draft }),
     getCmsMacros(),
   ]);
-  return resolveMacrosInValue(navigation, macros);
+  return resolveMacrosInValue(doc, macros);
 }
 
-const getCachedNavigation = unstable_cache(() => queryNavigation(false), ['cms-global-navigation'], {
-  tags: ['global-navigation'],
-  revalidate: false,
-});
+const getCachedNavigation = unstable_cache(
+  () => queryGlobalWithMacros('navigation', false),
+  ['cms-global-navigation'],
+  { tags: ['global-navigation'], revalidate: false },
+);
 
+/** Fetch the site Navigation global (with macros resolved) from the CMS or cache. */
 export function getCmsNavigation(draft = false): Promise<any> {
-  return draft ? queryNavigation(true) : getCachedNavigation();
+  return draft ? queryGlobalWithMacros('navigation', true) : getCachedNavigation();
 }
 
-async function queryFooter(draft = false): Promise<any> {
-  const payload = await getPayloadClient();
-  const [footer, macros] = await Promise.all([
-    payload.findGlobal({ slug: 'footer', draft, depth: 2, overrideAccess: draft }),
-    getCmsMacros(),
-  ]);
-  return resolveMacrosInValue(footer, macros);
-}
+const getCachedFooter = unstable_cache(
+  () => queryGlobalWithMacros('footer', false),
+  ['cms-global-footer'],
+  { tags: ['global-footer'], revalidate: false },
+);
 
-const getCachedFooter = unstable_cache(() => queryFooter(false), ['cms-global-footer'], {
-  tags: ['global-footer'],
-  revalidate: false,
-});
-
+/** Fetch the site Footer global (with macros resolved) from the CMS or cache. */
 export function getCmsFooter(draft = false): Promise<any> {
-  return draft ? queryFooter(true) : getCachedFooter();
+  return draft ? queryGlobalWithMacros('footer', true) : getCachedFooter();
 }

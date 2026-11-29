@@ -24,7 +24,7 @@ export async function GET(
   const xml = await buildNewsSitemap(
     posts,
     getBaseUrl(),
-    settings?.brand ?? '',
+    settings?.seoName || settings?.brand || '',
     Date.now(),
     sectionPath('posts', routes),
   );

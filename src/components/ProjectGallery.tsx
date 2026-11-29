@@ -14,6 +14,7 @@ const plateTones = [
   'bg-muted/70',
 ] as const;
 
+/** Editorial portrait gallery grid for showcased projects, with numbered fabric plates when no photo is set. */
 export function ProjectGallery({
   projects,
   hrefBase,

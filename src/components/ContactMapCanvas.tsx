@@ -1,12 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useTheme } from 'next-themes';
-import type { Map as MapLibreMap } from 'maplibre-gl';
 import { collapseMapAttribution } from '@/lib/map-attribution';
-import { MAP_STYLE_URLS } from '@/lib/map';
-
-type MapStatus = 'loading' | 'ready' | 'error';
+import { MapStatusOverlay, useMapLibre } from '@/components/useMapLibre';
 
 interface ContactMapCanvasProps {
   address: string;
@@ -15,86 +10,45 @@ interface ContactMapCanvasProps {
   longitude: number;
 }
 
+/** Interactive MapLibre GL canvas showing the shop pin and navigation controls. */
 export function ContactMapCanvas({ address, brand, latitude, longitude }: ContactMapCanvasProps) {
   const place = brand?.trim() || 'Location';
-  const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<MapLibreMap | null>(null);
-  const { resolvedTheme } = useTheme();
-  const [status, setStatus] = useState<MapStatus>('loading');
 
-  useEffect(() => {
-    let disposed = false;
-    let map: MapLibreMap | undefined;
+  const { containerRef, status } = useMapLibre({
+    logPrefix: '[contact-map]',
+    deps: [address, place, latitude, longitude],
+    createMap: (maplibregl, container, style) => {
+      const map = new maplibregl.Map({
+        container,
+        // Positron and dark both keep roads and labels legible; CSS tints them rose.
+        style,
+        center: [longitude, latitude],
+        zoom: 15.8,
+        minZoom: 12,
+        maxZoom: 18,
+        cooperativeGestures: true,
+        attributionControl: { compact: true },
+      });
 
-    async function initMap() {
-      try {
-        const maplibregl = await import('maplibre-gl');
-        if (disposed || !containerRef.current) return;
+      map.addControl(
+        new maplibregl.NavigationControl({ showCompass: false }),
+        'top-right',
+      );
+      collapseMapAttribution(map);
 
-        maplibregl.setWorkerUrl(
-          new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).toString(),
-        );
+      const markerElement = document.createElement('div');
+      markerElement.className = 'contact-map-marker';
+      markerElement.setAttribute('role', 'img');
+      markerElement.setAttribute('aria-label', `${place} at ${address}`);
 
-        const initialTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      new maplibregl.Marker({ element: markerElement, anchor: 'center' })
+        .setLngLat([longitude, latitude])
+        .addTo(map);
 
-        map = new maplibregl.Map({
-          container: containerRef.current,
-          // Positron and dark both keep roads and labels legible; CSS tints them rose.
-          style: MAP_STYLE_URLS[initialTheme],
-          center: [longitude, latitude],
-          zoom: 15.8,
-          minZoom: 12,
-          maxZoom: 18,
-          cooperativeGestures: true,
-          attributionControl: { compact: true },
-        });
-
-        map.addControl(
-          new maplibregl.NavigationControl({ showCompass: false }),
-          'top-right',
-        );
-        collapseMapAttribution(map);
-
-        const markerElement = document.createElement('div');
-        markerElement.className = 'contact-map-marker';
-        markerElement.setAttribute('role', 'img');
-        markerElement.setAttribute('aria-label', `${place} at ${address}`);
-
-        new maplibregl.Marker({ element: markerElement, anchor: 'center' })
-          .setLngLat([longitude, latitude])
-          .addTo(map);
-
-        map.on('style.load', () => {
-          if (!disposed) setStatus('ready');
-          if (map) collapseMapAttribution(map);
-        });
-
-        map.on('error', (event) => {
-          console.error('[contact-map]', event.error);
-        });
-
-        mapRef.current = map;
-      } catch (error) {
-        console.error('[contact-map] unable to load the map', error);
-        if (!disposed) setStatus('error');
-      }
-    }
-
-    initMap();
-
-    return () => {
-      disposed = true;
-      mapRef.current = null;
-      map?.remove();
-    };
-  }, [address, place, latitude, longitude]);
-
-  useEffect(() => {
-    if (!mapRef.current || !resolvedTheme) return;
-    mapRef.current.setStyle(
-      resolvedTheme === 'dark' ? MAP_STYLE_URLS.dark : MAP_STYLE_URLS.light,
-    );
-  }, [resolvedTheme]);
+      return map;
+    },
+    onStyleLoad: collapseMapAttribution,
+  });
 
   return (
     <div
@@ -104,15 +58,11 @@ export function ContactMapCanvas({ address, brand, latitude, longitude }: Contac
       aria-label={`Interactive map showing ${place} at ${address}`}
       aria-busy={status === 'loading'}
     >
-      {status !== 'ready' ? (
-        <div className="pointer-events-none absolute inset-0 z-10 grid place-items-center bg-muted/80 px-6 text-center backdrop-blur-sm">
-          <p className="font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
-            {status === 'error'
-              ? 'The map could not load. Use the OpenStreetMap link above.'
-              : 'Loading map…'}
-          </p>
-        </div>
-      ) : null}
+      <MapStatusOverlay
+        status={status}
+        loadingText="Loading map…"
+        errorText="The map could not load. Use the OpenStreetMap link above."
+      />
     </div>
   );
 }

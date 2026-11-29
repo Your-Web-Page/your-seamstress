@@ -10,6 +10,7 @@ import { AutoLinkText } from './AutoLinkText';
 import { LexicalContent } from './LexicalContent';
 import { Reveal } from './Reveal';
 
+/** Expandable accordion list of FAQ items with Lexical rich-text answers. */
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   return (
     <Card className="w-full gap-0 overflow-hidden py-0">

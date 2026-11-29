@@ -21,6 +21,7 @@ interface SiteHeaderProps {
   };
 }
 
+/** Sticky top navigation header with skip link, brand logo, desktop/mobile nav, and theme switcher. */
 export function SiteHeader({ settings, navigation, routes }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);

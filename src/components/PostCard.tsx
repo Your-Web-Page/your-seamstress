@@ -5,6 +5,7 @@ import type { PostEntry } from '@/lib/cms';
 import { Reveal } from './Reveal';
 import { MediaFigure } from './MediaFigure';
 
+/** Summary card for a published post in archive grids. */
 export function PostCard({
   post,
   hrefBase = '/posts',

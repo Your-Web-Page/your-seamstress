@@ -100,6 +100,7 @@ function renderTemplate(template: string, fields: SubmissionField[]): string {
   }
 }
 
+/** Formats Payload Form Builder notification emails with Handlebars fields, macros, and file attachments. */
 export class FormEmailService {
   async build(emailsToSend: FormattedEmail[], params: unknown): Promise<FormattedEmail[]> {
     const { data, doc, req } = (params ?? {}) as FormEmailHookArgs;
@@ -323,4 +324,5 @@ export class FormEmailService {
   }
 }
 
+/** Singleton `FormEmailService` instance used by the Form Builder plugin hooks. */
 export const formEmailService = new FormEmailService();

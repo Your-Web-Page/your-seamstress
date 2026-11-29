@@ -9,6 +9,7 @@ const subscribeToHydration = () => () => {};
 const getClientHydrationSnapshot = () => true;
 const getServerHydrationSnapshot = () => false;
 
+/** Button cycling through light, dark, and system colour themes and syncing the meta theme-color. */
 export function ThemeSwitcher() {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(

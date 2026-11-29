@@ -63,6 +63,7 @@ const getCachedApprovedTestimonials = unstable_cache(queryApprovedTestimonials, 
   revalidate: false,
 });
 
+/** Returns all approved and published testimonials, newest first, with macro values resolved. */
 export function getCmsApprovedTestimonials(draft = false): Promise<Testimonial[]> {
   return draft ? queryApprovedTestimonials(true) : getCachedApprovedTestimonials();
 }

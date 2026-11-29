@@ -17,8 +17,10 @@ const collectionPrefixes: Record<string, string> = {
 
 async function getBrandName(req: PayloadRequest): Promise<string> {
   try {
-    const settings = await req.payload.findGlobal({ slug: 'settings', depth: 0 });
-    return String((settings as { brand?: null | string })?.brand ?? '').trim();
+    const settings = (await req.payload.findGlobal({ slug: 'settings', depth: 0 })) as
+      | { brand?: null | string; seoName?: null | string }
+      | null;
+    return String(settings?.seoName || settings?.brand || '').trim();
   } catch {
     return '';
   }

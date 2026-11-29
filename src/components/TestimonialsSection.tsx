@@ -9,6 +9,7 @@ import { TestimonialCard } from './TestimonialCard';
 import { TestimonialsBrowser } from './TestimonialsBrowser';
 import { ThreadRule } from './ThreadRule';
 
+/** Server section rendering approved testimonials as either a curated grid or a paginated browser. */
 export async function TestimonialsSection({
   draft = false,
   showEmpty = false,

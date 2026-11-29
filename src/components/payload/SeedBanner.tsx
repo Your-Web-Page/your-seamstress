@@ -9,6 +9,7 @@ interface SeedPostResponse {
   error?: string;
 }
 
+/** Admin dashboard button that triggers `POST /api/seed` to populate or refresh CMS data. */
 export const SeedBanner: React.FC = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
