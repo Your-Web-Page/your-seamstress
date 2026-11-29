@@ -4,7 +4,7 @@
 /** Props for the `BrandLogo` component. */
 interface BrandLogoProps {
   className?: string;
-  /** Load the light variant immediately. Use only for the header instance. */
+  /** Fetch the wordmark at high priority. Use only for the header instance. */
   priority?: boolean;
 }
 
@@ -17,6 +17,10 @@ const LOGO_SIZES = '(min-width: 640px) 134px, 109px';
  * backgrounds and set 1 (pale pink) on dark ones. Both files are the
  * transparent versions, cropped to the artwork, so no plate or box is drawn
  * behind them. The link wrapping the logo supplies the accessible name.
+ *
+ * The wordmark always loads eagerly: it sits in the header and in the mobile
+ * drawer, and native lazy loading left the drawer showing a placeholder until
+ * the image arrived (the browser's "images loaded lazily" intervention).
  */
 export function BrandLogo({ className = '', priority = false }: BrandLogoProps) {
   return (
@@ -38,7 +42,7 @@ export function BrandLogo({ className = '', priority = false }: BrandLogoProps) 
           aria-hidden="true"
           width={480}
           height={158}
-          loading={priority ? 'eager' : 'lazy'}
+          loading="eager"
           fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           className={`w-auto dark:hidden ${className}`.trim()}
@@ -61,8 +65,8 @@ export function BrandLogo({ className = '', priority = false }: BrandLogoProps) 
           aria-hidden="true"
           width={480}
           height={158}
-          loading="lazy"
-          fetchPriority="auto"
+          loading="eager"
+          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           className={`hidden w-auto dark:block ${className}`.trim()}
         />
