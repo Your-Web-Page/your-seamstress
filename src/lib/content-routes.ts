@@ -16,10 +16,9 @@ export interface ContentRoutes {
   services: ContentSectionRoute;
 }
 
-/** Safe public routes for a fresh or partially configured site. */
 export const DEFAULT_CONTENT_ROUTES: ContentRoutes = {
-  projects: { label: 'Our Work', slug: 'our-work' },
-  posts: { label: 'Threads', slug: 'threads' },
+  projects: { label: 'Projects', slug: 'projects' },
+  posts: { label: 'Posts', slug: 'posts' },
   services: { label: 'Services', slug: 'services' },
 };
 

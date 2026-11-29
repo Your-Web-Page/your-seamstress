@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "payload-cms": {
-      "command": "npx",
-      "args": ["payload-mcp"]
-    }
-  }
-}
