@@ -2,7 +2,7 @@
 
 /** Module for HTML renderer (payload/components/admin/HtmlRenderer.tsx). */
 
-import { useFormFields } from '@payloadcms/ui';
+import { Collapsible, FieldLabel, useFormFields } from '@payloadcms/ui';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** HtmlRendererProps type. */
@@ -47,7 +47,7 @@ export function HtmlRenderer({
     return typeof raw === 'string' ? raw : '';
   });
 
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const fitHeight = useCallback(() => {
@@ -104,42 +104,13 @@ export function HtmlRenderer({
   if (!html) return null;
 
   return (
-    <div
-      style={{
-        border: '1px solid var(--theme-elevation-150)',
-        borderRadius: '4px',
-        marginBlock: '8px',
-        overflow: 'hidden',
-        width: '100%',
-      }}
-    >
-      <button
-        aria-expanded={!collapsed}
-        onClick={() => setCollapsed((prev) => !prev)}
-        style={{
-          alignItems: 'center',
-          background: 'var(--theme-elevation-50)',
-          border: 'none',
-          borderBottom: collapsed ? 'none' : '1px solid var(--theme-elevation-150)',
-          color: 'var(--theme-elevation-500)',
-          cursor: 'pointer',
-          display: 'flex',
-          fontSize: '11px',
-          fontWeight: 600,
-          justifyContent: 'space-between',
-          letterSpacing: '0.05em',
-          padding: '6px 10px',
-          textTransform: 'uppercase',
-          width: '100%',
-        }}
-        type="button"
+    <div className="field-type" style={{ marginBlock: '8px' }}>
+      <Collapsible
+        header={<FieldLabel as="span" label="Preview" />}
+        initCollapsed
+        isCollapsed={collapsed}
+        onToggle={(nextCollapsed) => setCollapsed(nextCollapsed)}
       >
-        <span>Preview</span>
-        <span style={{ fontSize: '10px', opacity: 0.8 }}>
-          {collapsed ? 'Show ▸' : 'Hide ▾'}
-        </span>
-      </button>
-      {!collapsed ? (
         <iframe
           aria-hidden="true"
           ref={iframeRef}
@@ -155,7 +126,7 @@ export function HtmlRenderer({
           tabIndex={-1}
           title="HTML preview"
         />
-      ) : null}
+      </Collapsible>
     </div>
   );
 }
