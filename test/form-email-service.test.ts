@@ -44,6 +44,7 @@ const emails = [
     emailFrom: 'Studio <hello@example.ca>',
     replyTo: '"{{name}}" <{{email}}>',
     subject: 'New enquiry from {{name}}',
+    includeAttachments: true,
     messageType: 'html',
     htmlMessage: '<p>{{name}} asked: {{message}}</p><p>Call {{macros-phone}}</p>',
   },
@@ -51,6 +52,7 @@ const emails = [
     emailTo: '"{{name}}" <{{email}}>',
     emailFrom: 'Studio <hello@example.ca>',
     subject: 'Thanks, {{name}}',
+    includeAttachments: false,
     messageType: 'html',
     htmlMessage: '<p>We received your message.</p>',
   },
@@ -70,9 +72,26 @@ test('form email service renders fields, macros and sender/reply-to values', asy
   assert.equal(result[1].subject, 'Thanks, Ada');
 });
 
-test('form email service attaches request files to staff but not the submitter', async () => {
+test('form email service attaches request files only to emails with includeAttachments enabled', async () => {
   const service = new FormEmailService();
-  const payload = fakePayload(emails);
+  const payload = fakePayload([
+    {
+      emailTo: '"{{name}}" <{{email}}>',
+      emailFrom: 'Studio <hello@example.ca>',
+      subject: 'Thanks, {{name}}',
+      includeAttachments: false,
+      messageType: 'html',
+      htmlMessage: '<p>We received your message.</p>',
+    },
+    {
+      emailTo: 'owner@example.ca',
+      emailFrom: 'Studio <hello@example.ca>',
+      subject: 'New enquiry from {{name}}',
+      includeAttachments: true,
+      messageType: 'html',
+      htmlMessage: '<p>{{name}} asked: {{message}}</p>',
+    },
+  ]);
   const result = await service.build(
     [],
     params(payload, {
@@ -89,10 +108,10 @@ test('form email service attaches request files to staff but not the submitter',
     }),
   );
 
-  assert.equal((result[0] as any).attachments.length, 1);
-  assert.equal((result[0] as any).attachments[0].filename, 'reference.jpg');
-  assert.equal((result[0] as any).attachments[0].contentType, 'image/jpeg');
-  assert.equal((result[1] as any).attachments, undefined);
+  assert.equal((result[0] as any).attachments, undefined);
+  assert.equal((result[1] as any).attachments.length, 1);
+  assert.equal((result[1] as any).attachments[0].filename, 'reference.jpg');
+  assert.equal((result[1] as any).attachments[0].contentType, 'image/jpeg');
 });
 
 test('form email service falls back to the original emails when the form is unavailable', async () => {

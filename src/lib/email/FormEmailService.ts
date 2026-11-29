@@ -20,6 +20,7 @@ type FormEmailConfig = {
   emailFrom?: string | null;
   emailTo?: string | null;
   htmlMessage?: string | null;
+  includeAttachments?: boolean | null;
   message?: unknown;
   messageType?: 'html' | 'rich_text' | null;
   replyTo?: string | null;
@@ -140,20 +141,14 @@ export class FormEmailService {
     const attachments = requestAttachments.length
       ? requestAttachments
       : await this.attachmentsFromSubmission({ doc, req, submissionId: doc?.id });
-    const submitterEmail = String(
-      fields.find(({ field }) => field === 'email')?.value ?? '',
-    ).trim().toLowerCase();
     const macros = await queryMacroMap(req.payload).catch(() => ({}));
     const emails = (form.emails ?? []).map((config) => {
       const rendered = this.render(config, fields, macros);
       const email: EmailWithAttachments = {
         ...rendered,
       };
-      const isSubmitter = submitterEmail
-        ? email.to.toLowerCase().includes(submitterEmail)
-        : false;
 
-      return attachments.length && !isSubmitter
+      return attachments.length && config.includeAttachments === true
         ? { ...email, attachments }
         : email;
     });

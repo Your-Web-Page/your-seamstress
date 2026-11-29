@@ -114,6 +114,16 @@ function extendEmailsField(field: MutableField): MutableField {
 
       return [
         {
+  name: 'includeAttachments',
+  type: 'checkbox',
+  label: 'Attach uploaded files',
+  defaultValue: false,
+  admin: {
+    description:
+      'Include files uploaded with the submission as attachments on this email.',
+  },
+},
+{
           name: 'messageType',
           type: 'select',
           required: true,

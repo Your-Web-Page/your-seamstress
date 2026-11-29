@@ -50,11 +50,6 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
             </td>
           </tr>
           <tr>
-            <td style="padding:34px 0 0;">
-              <img src="{{heroUrl}}" alt="{{heroAlt}}" width="640" style="display:block;width:100%;max-width:640px;height:auto;border:0;">
-            </td>
-          </tr>
-          <tr>
             <td class="email-pad" style="padding:38px 36px 0;">
               <div style="border-top:1px solid rgba(111,13,49,0.16);font-size:0;line-height:0;">&nbsp;</div>
             </td>

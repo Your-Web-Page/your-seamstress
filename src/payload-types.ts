@@ -1133,6 +1133,10 @@ export interface Form {
         replyTo?: string | null;
         emailFrom?: string | null;
         subject: string;
+        /**
+         * Include files uploaded with the submission as attachments on this email.
+         */
+        includeAttachments?: boolean | null;
         messageType: 'rich_text' | 'html';
         message?: LexicalRichText<LexicalNodes_E1190D20> | null;
         htmlMessage?: string | null;
@@ -2706,6 +2710,7 @@ export interface FormsSelect<T extends boolean = true> {
         replyTo?: T;
         emailFrom?: T;
         subject?: T;
+        includeAttachments?: T;
         messageType?: T;
         message?: T;
         htmlMessage?: T;

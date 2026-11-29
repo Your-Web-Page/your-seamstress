@@ -6,6 +6,7 @@ export type SocialImage = {
   alt?: string | null;
   filesize?: number | null;
   height?: number | null;
+  id?: number | string | null;
   mimeType?: string | null;
   url: string;
   width?: number | null;
@@ -35,6 +36,9 @@ function mediaImage(value: unknown): SocialImage | null {
     alt: typeof media.alt === 'string' ? media.alt : null,
     filesize: typeof media.filesize === 'number' ? media.filesize : null,
     height: typeof media.height === 'number' ? media.height : null,
+    ...(typeof media.id === 'string' || typeof media.id === 'number'
+      ? { id: media.id }
+      : {}),
     mimeType: typeof media.mimeType === 'string' ? media.mimeType : null,
     url,
     width: typeof media.width === 'number' ? media.width : null,

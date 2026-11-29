@@ -515,37 +515,57 @@ export async function publishSocialEntry({
     };
   }
 
-  if (image.mimeType && image.mimeType !== 'image/jpeg') {
-    throw new SocialPublishError(
-      `Instagram accepts JPEG images. Use a JPEG ${entry.imageLabel}, SEO, or Settings image.`,
-    );
-  }
-
-  if (image.filesize && image.filesize > INSTAGRAM_IMAGE_MAX_BYTES) {
-    throw new SocialPublishError(
-      `Instagram accepts images up to 8 MB. Use a smaller ${entry.imageLabel}, SEO, or Settings image.`,
-    );
-  }
-
-  if (image.width && image.height) {
-    const aspectRatio = image.width / image.height;
-    if (aspectRatio < 0.8 || aspectRatio > 1.91) {
-      throw new SocialPublishError(
-        `Instagram needs an image between 4:5 and 1.91:1. Use a different ${entry.imageLabel}, SEO, or Settings image.`,
-      );
-    }
-  }
-
   if (isPrivateUrl(imageUrl)) {
     throw new SocialPublishError(
       'Instagram needs a publicly accessible image URL. Set NEXT_PUBLIC_SERVER_URL to the public site URL.',
     );
   }
 
+  const isJpeg =
+    !image.mimeType ||
+    image.mimeType === 'image/jpeg' ||
+    image.mimeType === 'image/jpg';
+  const aspectRatio =
+    image.width && image.height ? image.width / image.height : null;
+  const aspectOk =
+    aspectRatio === null || (aspectRatio >= 0.8 && aspectRatio <= 1.91);
+  const sizeOk =
+    !image.filesize || image.filesize <= INSTAGRAM_IMAGE_MAX_BYTES;
+  const needsConversion =
+    (Boolean(image.mimeType) && image.mimeType !== 'image/jpeg') ||
+    !aspectOk ||
+    !sizeOk;
+
+  let instagramImageUrl = imageUrl;
+
+  if (needsConversion) {
+    if (image.id !== undefined && image.id !== null && !isPrivateUrl(base)) {
+      instagramImageUrl = `${base.replace(/\/+$/, '')}/api/socials/instagram-image?id=${encodeURIComponent(String(image.id))}`;
+    } else {
+      if (!isJpeg) {
+        throw new SocialPublishError(
+          `Instagram accepts JPEG images. Use a JPEG ${entry.imageLabel}, SEO, or Settings image.`,
+        );
+      }
+
+      if (!sizeOk) {
+        throw new SocialPublishError(
+          `Instagram accepts images up to 8 MB. Use a smaller ${entry.imageLabel}, SEO, or Settings image.`,
+        );
+      }
+
+      if (!aspectOk) {
+        throw new SocialPublishError(
+          `Instagram needs an image between 4:5 and 1.91:1. Use a different ${entry.imageLabel}, SEO, or Settings image.`,
+        );
+      }
+    }
+  }
+
   const postId = await publishInstagramImage({
     accessToken: socialChannel.accessToken,
     caption,
-    imageUrl,
+    imageUrl: instagramImageUrl,
     instagramUserId: socialChannel.accountId,
   });
   const statusSaved = await saveSocialStatus({

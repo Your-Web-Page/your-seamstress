@@ -12,6 +12,8 @@ No unreleased changes yet.
 
 ### Added
 
+- **Form email `includeAttachments` checkbox** — added an `Attach uploaded files` (`includeAttachments`) checkbox to each email entry in Forms (`src/payload/plugins/formBuilder.ts`) and updated `FormEmailService` to attach uploaded files only to emails with `includeAttachments` checked rather than inferring from the recipient address.
+- **Instagram JPEG conversion endpoint** — added `GET /api/socials/instagram-image?id=<mediaId>` using `sharp` to convert non-JPEG uploads (e.g. PNG, WebP) and out-of-range aspect ratios into Instagram-compliant JPEGs automatically when publishing Projects or Posts to Instagram.
 - **MCP `publishToSocial` tool** — agents can now publish a Post (Thread) or Gallery entry to Facebook, Instagram or Google Business Profile directly via MCP, using `loadEntry` + `publishSocialEntry` from `publish-request.ts`. No HTTP round-trip or origin check required.
 - **MCP `socialStatus` resource** — live JSON snapshot of all channel connection states (Facebook, Instagram, Google Business Profile, email) exposed as a `payload://social-status` MCP resource alongside the existing `contentGuide` and `contentIndex`.
 - **MCP `contentIndex` extended** — now includes Gallery entries (`projects`) with per-entry social publish timestamps in addition to pages and posts.

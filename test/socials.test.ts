@@ -457,3 +457,89 @@ test('social publishing errors keep their status', () => {
   assert.equal(error.name, 'SocialPublishError');
   assert.equal(error.status, 422);
 });
+
+test('Instagram publishing routes non-JPEG project images through the JPEG converter when media id is present', async () => {
+  const previous = process.env.NEXT_PUBLIC_SERVER_URL;
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca';
+  const requestedUrls: string[] = [];
+
+  try {
+    const payload = fakePayload({
+      findGlobal: async ({ slug }: { slug: string }) => {
+        if (slug === 'social') {
+          return {
+            meta: {
+              enabled: true,
+              instagram: {
+                enabled: true,
+                accessToken: 'ig-token',
+                accountId: 'ig-one',
+              },
+            },
+          };
+        }
+        return {
+          contentRoutes: {
+            projects: { label: 'Gallery', slug: 'gallery' },
+            posts: { label: 'Threads', slug: 'threads' },
+            services: { label: 'Services', slug: 'services' },
+          },
+          meta: {},
+        };
+      },
+      findByID: async () => ({
+        id: 'proj-1',
+        slug: 'tailored-coat',
+        title: 'Tailored Coat',
+        summary: 'Custom wool coat tailoring.',
+        _status: 'published',
+        image: {
+          id: 'media-png-1',
+          url: '/media/coat.png',
+          mimeType: 'image/png',
+          width: 1200,
+          height: 800,
+          filesize: 500_000,
+        },
+        meta: null,
+      }),
+      update: async () => ({}),
+    });
+
+    const response = await withFetch(
+      (url) => {
+        requestedUrls.push(url.toString());
+        if (url.pathname.endsWith('/media')) {
+          assert.equal(
+            url.searchParams.get('image_url'),
+            'https://yourseamstress.ca/api/socials/instagram-image?id=media-png-1',
+          );
+          return jsonResponse({ id: 'container-1' });
+        }
+        if (url.pathname.endsWith('/container-1')) {
+          return jsonResponse({ status_code: 'FINISHED' });
+        }
+        if (url.pathname.endsWith('/media_publish')) {
+          return jsonResponse({ id: 'ig-post-1' });
+        }
+        throw new Error(`Unexpected URL: ${url}`);
+      },
+      () =>
+        handleSocialPublishRequest({
+          payload,
+          request: requestWithOrigin({
+            channel: 'instagram',
+            collection: 'projects',
+            id: 'proj-1',
+          }),
+        }),
+    );
+
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).postId, 'ig-post-1');
+    assert.equal(requestedUrls.length, 3);
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
+    else process.env.NEXT_PUBLIC_SERVER_URL = previous;
+  }
+});
