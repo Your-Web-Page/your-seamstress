@@ -20,7 +20,7 @@ export type LinkTargets = Map<string, InternalLinkTarget>;
 
 /** LinkChange interface. */
 export interface LinkChange {
-  collection: 'pages' | 'navigation' | 'footer' | 'posts';
+  collection: 'pages' | 'navigation' | 'footer' | 'posts' | 'macros';
   where: string;
   from: string;
   to: string;
@@ -257,11 +257,12 @@ export async function normalizeCmsLinks(
     return next;
   };
 
-  const [pageResult, navigation, footer, postResult] = await Promise.all([
+  const [pageResult, navigation, footer, postResult, macroResult] = await Promise.all([
     payload.find({ collection: 'pages', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
     payload.findGlobal({ slug: 'navigation', depth: 0, overrideAccess: true }),
     payload.findGlobal({ slug: 'footer', depth: 0, overrideAccess: true }),
     payload.find({ collection: 'posts', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
+    payload.find({ collection: 'macros', limit: 1000, pagination: false, depth: 0, overrideAccess: true }),
   ]);
 
   for (const page of pageResult.docs) {
@@ -374,6 +375,22 @@ export async function normalizeCmsLinks(
         columns: nextColumns,
         bottomLinks: bottomRes.items,
       },
+      depth: 0,
+      overrideAccess: true,
+    });
+  }
+
+  // Seeded macros are created before the pages they point at exist, so their
+  // links start as custom paths and are upgraded here, like every other link.
+  for (const macro of macroResult.docs as any[]) {
+    if (!macro?.link) continue;
+    const link = upgrade(macro.link, `Macro · ${macro.title ?? macro.key}`, 'macros');
+    if (link === macro.link || !apply) continue;
+
+    await payload.update({
+      collection: 'macros',
+      id: macro.id,
+      data: { link },
       depth: 0,
       overrideAccess: true,
     });

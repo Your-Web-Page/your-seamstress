@@ -67,6 +67,8 @@ export const MACROS: SeedMacro[] = [
     title: 'Contact Page',
     key: 'contact-page',
     value: "contact page",
+    // The pages do not exist yet, so this starts as a site path and the seed's
+    // link normalisation publishes it as an internal Page relationship.
     link: { url: "/contact", newTab: false },
   }
 ];

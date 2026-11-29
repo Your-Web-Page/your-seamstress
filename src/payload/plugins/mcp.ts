@@ -87,12 +87,16 @@ All of these are required except image and slug:
 - Sending (email): call sendPost; only for a published Post; refuses a second
   send unless resend is true. Never call it unless the user explicitly asks.
 - Social publishing: call publishToSocial. This pushes the post to Facebook,
-  Instagram or Google Business Profile. The post must be published first.
+  Instagram, LinkedIn, or Google Business Profile. The post must be published
+  first.
   - Facebook and Instagram: the post image (or SEO image, then Settings SEO
     image, then /og-default.jpg) is uploaded as a photo with a caption built
     from the title and excerpt. Each platform records its own postId and
     publishedAt on the document (facebookPostId, facebookPublishedAt,
     instagramPostId, instagramPublishedAt).
+  - LinkedIn: published as a public member feed post (with uploaded image when
+    available, or article link share) and records linkedinPostId and
+    linkedinPublishedAt.
   - Google Business Profile: published as a Local Post update (topicType:
     STANDARD) with a LEARN_MORE call-to-action pointing to the post URL.
     Records googleProfilePostId and googleProfilePublishedAt.
@@ -102,6 +106,8 @@ Gallery entries: type (relationship to project-types), tags, role, summary,
 challenge, approach, outcomes. Each entry has an image field.
 - Social publishing: call publishToSocial with collection "projects".
   - Facebook and Instagram: the gallery image is uploaded as a photo.
+  - LinkedIn: published as a public member feed post with the gallery image
+    and link. Records linkedinPostId and linkedinPublishedAt.
   - Google Business Profile: the image is uploaded to the business photo
     gallery (POST /v4/{location}/media with mediaFormat PHOTO) rather than
     as a Local Post. Records googleProfilePostId and googleProfilePublishedAt.
@@ -128,7 +134,7 @@ challenge, approach, outcomes. Each entry has an image field.
 
 ## Social publishing — how it works
 The endpoint is POST /api/socials/publish with a JSON body:
-  { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "googleProfile" }
+  { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "linkedin" | "googleProfile" }
 
 The endpoint:
 1. Authenticates the caller (session cookie or Authorization header).
@@ -156,6 +162,14 @@ The endpoint:
   /api/socials/instagram-image?id=<mediaId> when NEXT_PUBLIC_SERVER_URL is public.
 - Returns { id } stored as instagramPostId.
 
+### LinkedIn
+- Requires Social › LinkedIn: enabled + accessToken + accountId (member ID).
+- If an image is resolved, registers and uploads the image via the LinkedIn Assets
+  API (POST /v2/assets?action=registerUpload) and publishes a public ugcPosts
+  feed update (POST /v2/ugcPosts); otherwise falls back to an ARTICLE or text
+  share.
+- Returns the post URN/ID stored as linkedinPostId.
+
 ### Google Business Profile
 - Requires Social › Google Profile: enabled + accountId (location name in
   "accounts/{id}/locations/{id}" format) + accessToken + refreshToken.
@@ -173,6 +187,7 @@ GET /api/socials/status (authenticated) returns:
     email: { configured: boolean },
     facebook: { connected, enabled, accountName },
     instagram: { connected, enabled, accountName },
+    linkedin: { connected, enabled, accountName },
     googleProfile: { connected, enabled, accountName }
   }
 The PublishingPanel in the admin panel calls this on mount and shows a
@@ -183,6 +198,9 @@ valid accessToken and accountId set.
 Meta (Facebook and Instagram) uses an OAuth 2.0 flow:
   GET /api/socials/meta/{facebook|instagram}/connect  → redirects to Facebook
   GET /api/socials/meta/{facebook|instagram}/callback → exchanges code, saves tokens
+LinkedIn uses an OAuth 2.0 flow:
+  GET /api/socials/linkedin/connect  → redirects to LinkedIn
+  GET /api/socials/linkedin/callback → exchanges code, saves member token & profile
 Do not attempt to connect social channels through MCP or the publishToSocial tool;
 direct the user to the Social global in the admin panel instead.
 Google Business Profile tokens must be pasted manually into the Social global.
@@ -754,7 +772,7 @@ export function createMcpPlugin() {
 
       publishToSocial: defineTool({
         description:
-          'Publish a Post (Thread) or Gallery entry to Facebook, Instagram, or Google Business Profile. The entry must already be published (not a draft). The image fallback chain is: entry image → entry SEO image → Settings SEO image → /og-default.jpg. For Gallery entries on Google Business Profile, the image is added to the business photo gallery rather than creating a Local Post. Saves the platform postId and timestamp on the document.',
+          'Publish a Post (Thread) or Gallery entry to Facebook, Instagram, LinkedIn, or Google Business Profile. The entry must already be published (not a draft). The image fallback chain is: entry image → entry SEO image → Settings SEO image → /og-default.jpg. For Gallery entries on Google Business Profile, the image is added to the business photo gallery rather than creating a Local Post. Saves the platform postId and timestamp on the document.',
         annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: true },
         input: {
           type: 'object',
@@ -771,9 +789,9 @@ export function createMcpPlugin() {
             },
             channel: {
               type: 'string',
-              enum: ['facebook', 'instagram', 'googleProfile'],
+              enum: ['facebook', 'instagram', 'linkedin', 'googleProfile'],
               description:
-                '"facebook" or "instagram" for Meta platforms; "googleProfile" for Google Business Profile.',
+                '"facebook" or "instagram" for Meta platforms; "linkedin" for LinkedIn; "googleProfile" for Google Business Profile.',
             },
           },
           required: ['id', 'collection', 'channel'],
@@ -791,7 +809,7 @@ export function createMcpPlugin() {
           return fail('collection must be "posts" or "projects".');
         }
         if (!isSocialPublishChannel(channel)) {
-          return fail('channel must be "facebook", "instagram", or "googleProfile".');
+          return fail('channel must be "facebook", "instagram", "linkedin", or "googleProfile".');
         }
 
         const base = getServerSideURL();

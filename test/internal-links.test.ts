@@ -15,11 +15,13 @@ function fakePayload({
   pages = [],
   projects = [],
   services = [],
+  macros = [],
 }: any = {}) {
   const updates: any[] = [];
   const globals: any[] = [];
   let pageDocs = pages;
   let postDocs = posts;
+  let macroDocs = macros;
 
   const payload: any = {
     find: async ({ collection }: { collection: string }) => {
@@ -32,6 +34,8 @@ function fakePayload({
           return { docs: projects };
         case 'posts':
           return { docs: postDocs };
+        case 'macros':
+          return { docs: macroDocs };
         default:
           return { docs: [] };
       }
@@ -42,6 +46,7 @@ function fakePayload({
       updates.push(args);
       if (args.collection === 'pages') pageDocs = pageDocs.map((page: any) => (page.id === args.id ? { ...page, ...args.data } : page));
       if (args.collection === 'posts') postDocs = postDocs.map((post: any) => (post.id === args.id ? { ...post, ...args.data } : post));
+      if (args.collection === 'macros') macroDocs = macroDocs.map((macro: any) => (macro.id === args.id ? { ...macro, ...args.data } : macro));
       return args.data;
     },
     updateGlobal: async (args: any) => {
@@ -371,4 +376,43 @@ test('normalizeCmsLinks applies page, global and Post updates when requested', a
 
   assert.equal(globals[0].slug, 'navigation');
   assert.equal(globals[1].slug, 'footer');
+});
+
+test('normalizeCmsLinks publishes a seeded macro link as a Page relationship', async () => {
+  const { payload, updates } = fakePayload({
+    pages: [{ id: 'page-contact', slug: 'contact' }],
+    macros: [
+      {
+        id: 'macro-contact',
+        key: 'contact-page',
+        title: 'Contact Page',
+        value: 'contact page',
+        link: { type: 'external', url: '/contact', newTab: false },
+      },
+    ],
+  });
+
+  const report = await normalizeCmsLinks(payload, { apply: true });
+
+  const update = updates.find((entry) => entry.collection === 'macros');
+  assert.ok(update, 'the macro should be updated');
+  assert.equal(update.id, 'macro-contact');
+  assert.deepEqual(update.data.link, {
+    type: 'internal',
+    internal: { relationTo: 'pages', value: 'page-contact' },
+    url: null,
+    enabled: true,
+    newTab: false,
+  });
+  assert.deepEqual(
+    report.changes.find((change) => change.collection === 'macros'),
+    {
+      collection: 'macros',
+      where: 'Macro · Contact Page',
+      from: '/contact',
+      to: '/contact',
+      relationTo: 'pages',
+      id: 'page-contact',
+    },
+  );
 });
