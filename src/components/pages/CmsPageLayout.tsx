@@ -1,8 +1,8 @@
 /** Module for cms page layout (components/pages/CmsPageLayout.tsx). */
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { ClothCardBackground } from '@/components/layout/ClothCardBackground';
+import type { CSSProperties, ReactNode } from 'react';
 import { ContactMap } from '@/components/maps/ContactMap';
 import { CtaBand } from '@/components/content/CtaBand';
 import { EmptyState } from '@/components/layout/EmptyState';
@@ -26,7 +26,6 @@ import { ServiceCard } from '@/components/services/ServiceCard';
 import { SitemapLinks } from '@/components/content/SitemapLinks';
 import { TestimonialsSection } from '@/components/testimonials/TestimonialsSection';
 import { ThreadRule } from '@/components/layout/ThreadRule';
-import { TypingTitle } from '@/components/layout/TypingTitle';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -47,6 +46,7 @@ import {
 } from '@/lib/routing/content-routes';
 import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
 import { resolveLink, type ResolvedLink } from '@/lib/routing/links';
+import { resolveMediaForDisplay, type PayloadMediaObject } from '@/lib/media/media';
 import { resolveParkingLocations } from '@/lib/maps/map';
 import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@/lib/schema';
 
@@ -332,6 +332,9 @@ export async function CmsPageLayout({
             const primary = resolveLink(block.primaryLink, '', routes);
             const secondary = resolveLink(block.secondaryLink, '', routes);
             const heroTitle = plain(block.title);
+            const heroImage = isHome
+              ? resolveMediaForDisplay(block.image as PayloadMediaObject | null | undefined, 'wide')
+              : { src: null, alt: '' };
 
             if (isHome) {
               return (
@@ -375,7 +378,26 @@ export async function CmsPageLayout({
                   </svg>
                   <div className="relative mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 sm:py-12 lg:px-11 lg:py-16">
                     <div className="home-hero-panel relative mx-auto max-w-5xl overflow-hidden border border-border/70 px-5 py-10 text-center sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-                      <ClothCardBackground />
+                      <div
+                        aria-hidden="true"
+                        className="hero-cloth-texture pointer-events-none absolute inset-0"
+                      />
+                      {heroImage.src ? (
+                        <>
+                          <Image
+                            src={heroImage.src}
+                            alt=""
+                            fill
+                            priority
+                            sizes="(min-width: 1024px) 1024px, 100vw"
+                            className="pointer-events-none object-cover opacity-30 mix-blend-multiply dark:opacity-25 dark:mix-blend-soft-light"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklch,var(--hero-cloth)_78%,transparent)_0%,color-mix(in_oklch,var(--hero-cloth)_45%,transparent)_100%)]"
+                          />
+                        </>
+                      ) : null}
                       <div
                         className="home-hero-panel-inset pointer-events-none absolute inset-2 border border-dashed border-primary/25"
                         aria-hidden="true"
@@ -390,7 +412,12 @@ export async function CmsPageLayout({
                           aria-label={heroTitle}
                           className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"
                         >
-                          <TypingTitle text={heroTitle} />
+                          <span
+                            className="hero-typewriter"
+                            style={{ '--hero-typewriter-steps': Math.max(heroTitle.length, 1) } as CSSProperties}
+                          >
+                            {heroTitle}
+                          </span>
                         </h1>
                         {block.highlight ? (
                           <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">

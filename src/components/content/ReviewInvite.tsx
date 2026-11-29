@@ -68,13 +68,15 @@ export function ReviewInvite({ block, routes }: { block: any; routes: ContentRou
                 </p>
               )}
             </Reveal>
-            <Reveal className="relative flex min-w-0 flex-col items-start gap-3 lg:items-end">
-              <div className="flex flex-wrap gap-3">
-                <DropdownMenu>
+            <Reveal className="relative flex w-full min-w-0 flex-col items-stretch gap-3 sm:items-start lg:w-auto lg:items-end">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+                <DropdownMenu modal={false}>
                   <DropdownMenuTrigger asChild>
-                    <Button size="lg">
-                      <Star aria-hidden="true" className="size-4" fill="currentColor" strokeWidth={0} />
-                      <span>{buttonLabel}</span>
+                    <Button size="lg" className="w-full justify-between sm:w-auto sm:justify-center">
+                      <span className="flex items-center gap-1.5">
+                        <Star aria-hidden="true" className="size-4" fill="currentColor" strokeWidth={0} />
+                        <span>{buttonLabel}</span>
+                      </span>
                       <ChevronDown size={15} strokeWidth={2.5} aria-hidden="true" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -82,7 +84,7 @@ export function ReviewInvite({ block, routes }: { block: any; routes: ContentRou
                       its strip, so opening the review links never covers the nav. */}
                   <DropdownMenuContent
                     align="end"
-                    className="z-40 w-56"
+                    className="z-40 w-[var(--radix-dropdown-menu-trigger-width)] min-w-[var(--radix-dropdown-menu-trigger-width)]"
                     collisionPadding={{ top: 120, bottom: 16 }}
                   >
                     {reviewLinks.map((link) => (
@@ -101,7 +103,7 @@ export function ReviewInvite({ block, routes }: { block: any; routes: ContentRou
                   </DropdownMenuContent>
                 </DropdownMenu>
                 {secondary ? (
-                  <Button asChild variant="outline" size="lg">
+                  <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
                     <Link
                       href={secondary.href}
                       target={secondary.newTab ? '_blank' : undefined}

@@ -146,7 +146,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
     brand: settings?.seoName,
     description: meta?.description || settingsMeta?.description || lexicalToPlainText(hero?.lead),
     path,
-    image: meta?.image,
+    image: meta?.image || (hero?.image && typeof hero.image === 'object' ? (hero.image as { url?: string | null; sizes?: { og?: { url?: string | null } } }) : undefined),
     fallbackImage,
     keywords: isPosts
       ? [...configuredKeywords(settings), ...locationKeywords(settings)]

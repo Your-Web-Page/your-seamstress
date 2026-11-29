@@ -80,6 +80,18 @@ export const Pages: CollectionConfig = {
               macroRichText({ name: 'highlight' }),
               macroRichText({ name: 'lead' }),
             ]),
+            optionalSection('Background image', [
+              {
+                name: 'image',
+                label: 'Hero background image',
+                type: 'upload',
+                relationTo: 'media',
+                admin: {
+                  description:
+                    'Optional photo shown softly behind the homepage hero title and used as the page metadata image if none is set in the SEO tab.',
+                },
+              },
+            ]),
             optionalSection('Stats / facts', [
               {
                 name: 'facts',
