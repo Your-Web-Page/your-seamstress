@@ -3,7 +3,7 @@
 /** Module for HTML renderer (payload/components/admin/HtmlRenderer.tsx). */
 
 import { useFormFields } from '@payloadcms/ui';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** HtmlRendererProps type. */
 type HtmlRendererProps = {
@@ -47,35 +47,47 @@ export function HtmlRenderer({
     return typeof raw === 'string' ? raw : '';
   });
 
+  const [collapsed, setCollapsed] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const writeHtml = useCallback((content: string) => {
+  const fitHeight = useCallback(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
-    const doc = iframe.contentDocument ?? iframe.contentWindow?.document;
-    if (!doc) return;
-    doc.open();
-    doc.write(content || '<p style="color:var(--theme-elevation-400,#888);font-family:sans-serif;padding:16px">No HTML yet.</p>');
-    doc.close();
+    const body = iframe.contentDocument?.body;
+    if (!body) return;
+    const height = body.scrollHeight;
+    if (height > 0) iframe.style.height = `${height}px`;
   }, []);
 
-  // Write on every html change.
+  const writeHtml = useCallback(
+    (content: string) => {
+      const iframe = iframeRef.current;
+      if (!iframe) return;
+      const doc = iframe.contentDocument ?? iframe.contentWindow?.document;
+      if (!doc) return;
+      doc.open();
+      doc.write(
+        content ||
+          '<p style="color:var(--theme-elevation-400,#888);font-family:sans-serif;padding:16px">No HTML yet.</p>',
+      );
+      doc.close();
+      fitHeight();
+    },
+    [fitHeight],
+  );
+
+  // Write on every html change or when expanded.
   useEffect(() => {
-    writeHtml(html);
-  }, [html, writeHtml]);
+    if (!collapsed) {
+      writeHtml(html);
+    }
+  }, [collapsed, html, writeHtml]);
 
   // Auto-fit the iframe to its content.
   useEffect(() => {
+    if (collapsed) return;
     const iframe = iframeRef.current;
     if (!iframe) return;
-
-    function fitHeight() {
-      if (!iframe) return;
-      const body = iframe.contentDocument?.body;
-      if (!body) return;
-      const height = body.scrollHeight;
-      if (height > 0) iframe.style.height = `${height}px`;
-    }
 
     iframe.addEventListener('load', fitHeight);
     const observer = new ResizeObserver(fitHeight);
@@ -87,7 +99,7 @@ export function HtmlRenderer({
       iframe.removeEventListener('load', fitHeight);
       observer.disconnect();
     };
-  }, []);
+  }, [collapsed, fitHeight]);
 
   if (!html) return null;
 
@@ -101,31 +113,49 @@ export function HtmlRenderer({
         width: '100%',
       }}
     >
-      <div
+      <button
+        aria-expanded={!collapsed}
+        onClick={() => setCollapsed((prev) => !prev)}
         style={{
+          alignItems: 'center',
           background: 'var(--theme-elevation-50)',
-          borderBottom: '1px solid var(--theme-elevation-150)',
+          border: 'none',
+          borderBottom: collapsed ? 'none' : '1px solid var(--theme-elevation-150)',
+          color: 'var(--theme-elevation-500)',
+          cursor: 'pointer',
+          display: 'flex',
           fontSize: '11px',
           fontWeight: 600,
+          justifyContent: 'space-between',
           letterSpacing: '0.05em',
           padding: '6px 10px',
           textTransform: 'uppercase',
-          color: 'var(--theme-elevation-500)',
-        }}
-      >
-        Preview
-      </div>
-      <iframe
-        ref={iframeRef}
-        sandbox="allow-same-origin"
-        style={{
-          border: 'none',
-          display: 'block',
-          minHeight: '120px',
           width: '100%',
         }}
-        title="HTML preview"
-      />
+        type="button"
+      >
+        <span>Preview</span>
+        <span style={{ fontSize: '10px', opacity: 0.8 }}>
+          {collapsed ? 'Show ▸' : 'Hide ▾'}
+        </span>
+      </button>
+      {!collapsed ? (
+        <iframe
+          aria-hidden="true"
+          ref={iframeRef}
+          sandbox="allow-same-origin"
+          style={{
+            border: 'none',
+            display: 'block',
+            minHeight: '120px',
+            pointerEvents: 'none',
+            userSelect: 'none',
+            width: '100%',
+          }}
+          tabIndex={-1}
+          title="HTML preview"
+        />
+      ) : null}
     </div>
   );
 }
