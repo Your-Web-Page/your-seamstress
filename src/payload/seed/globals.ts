@@ -8,7 +8,7 @@ import type { MacroMap } from '@/lib/macros/macros';
 
 /** SETTINGS_SEO. */
 export const SETTINGS_SEO = {
-  title: 'Tailoring and Custom Embroidery | Your Seamstress and Embroidery',
+  title: 'Seamstress in Charlottetown | Your Seamstress and Embroidery',
   description:
     `Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open ${COMPANY.hours}.`,
 };
