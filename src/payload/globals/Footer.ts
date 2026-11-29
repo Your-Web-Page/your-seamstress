@@ -8,7 +8,7 @@ export const Footer: GlobalConfig = {
   label: 'Footer',
   access: { read: () => true, update: ({ req }) => Boolean(req.user) },
   hooks: cmsGlobalCacheHooks('footer'),
-  admin: { livePreview: { url: () => livePreviewUrl({ data: {}, globalSlug: 'footer' }), breakpoints: livePreviewBreakpoints } },
+  admin: { livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'footer', payload: req.payload }), breakpoints: livePreviewBreakpoints } },
   versions: { drafts: { autosave: true } },
   fields: [
     { name: 'tagline', type: 'textarea', required: true },

@@ -13,7 +13,7 @@ export const Faqs: CollectionConfig = {
     useAsTitle: 'question',
     defaultColumns: ['question', 'groupTitle', 'featuredOnHome', 'sortOrder'],
     livePreview: {
-      url: () => livePreviewUrl({ data: {}, collectionSlug: 'faqs' }),
+      url: ({ req }) => livePreviewUrl({ data: {}, collectionSlug: 'faqs', payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
     },
   },

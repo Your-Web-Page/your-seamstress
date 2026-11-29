@@ -8,7 +8,7 @@ export const Navigation: GlobalConfig = {
   label: 'Navigation',
   access: { read: () => true, update: ({ req }) => Boolean(req.user) },
   hooks: cmsGlobalCacheHooks('navigation'),
-  admin: { livePreview: { url: () => livePreviewUrl({ data: {}, globalSlug: 'navigation' }), breakpoints: livePreviewBreakpoints } },
+  admin: { livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'navigation', payload: req.payload }), breakpoints: livePreviewBreakpoints } },
   versions: { drafts: { autosave: true } },
   fields: [
     {

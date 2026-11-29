@@ -14,7 +14,7 @@ export const Post: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishDate', 'readTime'],
     livePreview: {
-      url: ({ data }) => livePreviewUrl({ data, collectionSlug: 'posts' }),
+      url: ({ data, req }) => livePreviewUrl({ data, collectionSlug: 'posts', payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
     },
   },

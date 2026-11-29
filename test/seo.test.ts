@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { livePreviewUrl } from '../src/lib/live-preview';
+import { contentRoutes } from '../src/lib/content-routes';
 import { canonicalPagePath, canonicalPageSlug } from '../src/lib/routes';
 import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getBaseUrl } from '../src/lib/seo';
 import { getServerSideURL } from '../src/lib/get-url';
@@ -91,11 +92,43 @@ test('social metadata appends the company name to the page title', () => {
   }
 });
 
-test('livePreviewUrl stays on the current origin', () => {
-  const previewUrl = livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'contact' } });
+test('livePreviewUrl stays on the current origin', async () => {
+  const previewUrl = await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'contact' } });
   assert.ok(previewUrl.startsWith('/api/draft/enable?'));
   assert.ok(previewUrl.includes('path=%2Fpreview%2Fcontact'));
-  assert.ok(livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'home' } }).includes('path=%2Fpreview'));
+  assert.ok((await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'home' } })).includes('path=%2Fpreview'));
+});
+
+test('livePreviewUrl uses the section slugs configured in Settings', async () => {
+  const routes = contentRoutes({
+    contentRoutes: {
+      projects: { label: 'Our Work', slug: 'our-work' },
+      posts: { label: 'Threads', slug: 'threads' },
+      services: { label: 'Services', slug: 'services' },
+    },
+  });
+  const previewPath = (url: string) => new URL(url, 'https://example.com').searchParams.get('path');
+
+  assert.equal(
+    previewPath(await livePreviewUrl({ collectionSlug: 'projects', data: { slug: 'dress' }, routes })),
+    '/preview/our-work/dress',
+  );
+  assert.equal(
+    previewPath(await livePreviewUrl({ collectionSlug: 'posts', data: { slug: 'spring' }, routes })),
+    '/preview/threads/spring',
+  );
+  assert.equal(
+    previewPath(await livePreviewUrl({ collectionSlug: 'services', data: { slug: 'tailoring' }, routes })),
+    '/preview/services/tailoring',
+  );
+  assert.equal(
+    previewPath(await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'gallery' }, routes })),
+    '/preview/our-work',
+  );
+  assert.equal(
+    previewPath(await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'posts' }, routes })),
+    '/preview/threads',
+  );
 });
 
 test('canonical page helpers trim slugs', () => {

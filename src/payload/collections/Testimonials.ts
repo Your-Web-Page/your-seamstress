@@ -9,7 +9,7 @@ export const Testimonials: CollectionConfig = {
     useAsTitle: 'authorName',
     defaultColumns: ['authorName', 'source', 'location', 'approved'],
     livePreview: {
-      url: () => livePreviewUrl({ data: {}, collectionSlug: 'testimonials' }),
+      url: ({ req }) => livePreviewUrl({ data: {}, collectionSlug: 'testimonials', payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
     },
     description:

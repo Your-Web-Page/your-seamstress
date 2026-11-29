@@ -22,7 +22,7 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     livePreview: {
-      url: ({ data }) => livePreviewUrl({ data, collectionSlug: 'pages' }),
+      url: ({ data, req }) => livePreviewUrl({ data, collectionSlug: 'pages', payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
       openByDefault: false,
     },

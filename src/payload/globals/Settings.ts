@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload';
 import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
 import { validateSectionSlug } from '../../lib/content-routes';
 import { syncCollectionLabels } from '../../lib/collection-labels';
 import { urlField } from '../fields/urlField';
@@ -31,11 +31,12 @@ export const Settings: GlobalConfig = {
       ...(settingsCacheHooks.afterChange ?? []),
       ({ doc }) => {
         syncCollectionLabels(doc);
+        clearPreviewRouteCache();
         return doc;
       },
     ],
   },
-  admin: { livePreview: { url: () => livePreviewUrl({ data: {}, globalSlug: 'settings' }), breakpoints: livePreviewBreakpoints } },
+  admin: { livePreview: { url: ({ req }) => livePreviewUrl({ data: {}, globalSlug: 'settings', payload: req.payload }), breakpoints: livePreviewBreakpoints } },
   versions: { drafts: { autosave: true } },
   fields: [
     {

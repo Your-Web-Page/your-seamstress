@@ -1,5 +1,12 @@
 import { createHmac } from 'node:crypto';
-import { CONTENT_SECTION_PAGE_SLUGS, pageSectionKey } from './content-routes';
+import type { Payload } from 'payload';
+import {
+  DEFAULT_CONTENT_ROUTES,
+  contentRoutesWithDefaults,
+  pageSectionKey,
+  sectionPath,
+  type ContentRoutes,
+} from './content-routes';
 import { toPreviewPath } from './preview-paths';
 import { canonicalPagePath } from './routes';
 
@@ -14,14 +21,43 @@ export interface LivePreviewUrlArgs {
   globalSlug?: string;
   collectionConfig?: { slug?: string };
   globalConfig?: { slug?: string };
+  /** Payload instance used to read the section routes from Settings. */
+  payload?: Payload;
+  /** Explicit routes, mainly for tests; Settings wins in the admin. */
+  routes?: ContentRoutes;
 }
 
-export const livePreviewUrl = (args: LivePreviewUrlArgs = {}) => {
-  const { data, collectionSlug, globalSlug, collectionConfig, globalConfig } = args;
+const ROUTES_CACHE_MS = 10_000;
+let cachedRoutes: { routes: ContentRoutes; expiresAt: number } | null = null;
+
+/** Drop the cached Settings routes after the Settings global is saved. */
+export function clearPreviewRouteCache(): void {
+  cachedRoutes = null;
+}
+
+async function sectionRoutes(payload?: Payload): Promise<ContentRoutes> {
+  if (!payload) return DEFAULT_CONTENT_ROUTES;
+
+  const now = Date.now();
+  if (cachedRoutes && cachedRoutes.expiresAt > now) return cachedRoutes.routes;
+
+  const settings = await payload
+    .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
+    .catch(() => null);
+  const routes = contentRoutesWithDefaults(settings);
+  cachedRoutes = { routes, expiresAt: now + ROUTES_CACHE_MS };
+  return routes;
+}
+
+export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<string> => {
+  const { data, collectionSlug, globalSlug, collectionConfig, globalConfig, payload } = args;
   const colSlug = collectionSlug || collectionConfig?.slug;
   const globSlug = globalSlug || globalConfig?.slug;
 
   const rawSlug = typeof data?.slug === 'string' ? data.slug.trim().replace(/^\/+/, '') : '';
+  // Section URLs come from Settings → Section routes, so previews follow the
+  // same URLs the public site uses instead of hard-coded section slugs.
+  const routes = args.routes ?? (await sectionRoutes(payload));
 
   let route = '/';
 
@@ -34,22 +70,18 @@ export const livePreviewUrl = (args: LivePreviewUrlArgs = {}) => {
         route = !rawSlug || rawSlug === 'home'
           ? '/'
           : pageSection
-            ? `/${CONTENT_SECTION_PAGE_SLUGS[pageSection]}`
+            ? sectionPath(pageSection, routes)
             : canonicalPagePath(rawSlug);
         break;
       }
       case 'services':
-        route = rawSlug ? `/services/${rawSlug}` : '/services';
+        route = sectionPath('services', routes, rawSlug);
         break;
       case 'projects':
-        route = rawSlug
-          ? `/${CONTENT_SECTION_PAGE_SLUGS.projects}/${rawSlug}`
-          : `/${CONTENT_SECTION_PAGE_SLUGS.projects}`;
+        route = sectionPath('projects', routes, rawSlug);
         break;
       case 'posts':
-        route = rawSlug
-          ? `/${CONTENT_SECTION_PAGE_SLUGS.posts}/${rawSlug}`
-          : `/${CONTENT_SECTION_PAGE_SLUGS.posts}`;
+        route = sectionPath('posts', routes, rawSlug);
         break;
       case 'faqs':
         route = '/faq';

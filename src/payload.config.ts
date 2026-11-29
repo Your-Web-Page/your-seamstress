@@ -68,8 +68,8 @@ export default buildConfig({
       ],
     },
     livePreview: {
-      url: ({ data, collectionConfig, globalConfig }) =>
-        livePreviewUrl({ data, collectionConfig, globalConfig }),
+      url: ({ data, collectionConfig, globalConfig, req }) =>
+        livePreviewUrl({ data, collectionConfig, globalConfig, payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
       openByDefault: true,
     },

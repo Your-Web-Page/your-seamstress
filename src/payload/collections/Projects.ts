@@ -12,7 +12,7 @@ export const Projects: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'sortOrder'],
     livePreview: {
-      url: ({ data }) => livePreviewUrl({ data, collectionSlug: 'projects' }),
+      url: ({ data, req }) => livePreviewUrl({ data, collectionSlug: 'projects', payload: req.payload }),
       breakpoints: livePreviewBreakpoints,
     },
   },
