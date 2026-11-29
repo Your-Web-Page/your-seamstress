@@ -6,6 +6,7 @@ import {
   cleanSectionSlug,
   contentRoutes,
   contentRoutesWithDefaults,
+  disabledSectionForPath,
   newsSitemapPath,
   pageLookupSlug,
   pageSectionKey,
@@ -109,6 +110,63 @@ test('content routes read labels and URL segments from Settings', () => {
   assert.equal(sectionPath('projects', custom), '/portfolio');
   assert.equal(sectionPath('posts', custom, '/spring-notes/'), '/journal/spring-notes');
   assert.equal(sectionPath('services', custom, '/tailoring/'), '/offerings/tailoring');
+});
+
+test('the Posts switch only turns off the Posts section', () => {
+  const contentRoutes_ = {
+    projects: { label: 'Gallery', slug: 'gallery' },
+    posts: { label: 'Threads', slug: 'threads' },
+    services: { label: 'Services', slug: 'services' },
+  };
+
+  const off = contentRoutes({ contentRoutes: contentRoutes_, postsEnabled: false });
+  assert.equal(off.posts.enabled, false);
+  assert.equal(off.projects.enabled, true);
+  assert.equal(off.services.enabled, true);
+  // The route itself is kept so turning the section back on restores it.
+  assert.equal(off.posts.slug, 'threads');
+  assert.equal(off.posts.label, 'Threads');
+
+  const on = contentRoutes({ contentRoutes: contentRoutes_, postsEnabled: true });
+  assert.equal(on.posts.enabled, true);
+
+  const missing = contentRoutes({ contentRoutes: contentRoutes_ });
+  assert.equal(missing.posts.enabled, true, 'missing switch counts as on');
+
+  const defaultsOff = contentRoutesWithDefaults({ postsEnabled: false });
+  assert.equal(defaultsOff.posts.enabled, false);
+  assert.equal(defaultsOff.posts.slug, DEFAULT_CONTENT_ROUTES.posts.slug);
+  assert.equal(defaultsOff.projects.enabled, true);
+});
+
+test('disabled section paths are matched by path and ignore external URLs', () => {
+  const off = contentRoutes({
+    contentRoutes: {
+      projects: { label: 'Gallery', slug: 'gallery' },
+      posts: { label: 'Threads', slug: 'threads' },
+      services: { label: 'Services', slug: 'services' },
+    },
+    postsEnabled: false,
+  });
+
+  assert.equal(disabledSectionForPath('/threads', off), 'posts');
+  assert.equal(disabledSectionForPath('/threads/', off), 'posts');
+  assert.equal(disabledSectionForPath('/threads/what-to-bring', off), 'posts');
+  assert.equal(disabledSectionForPath('/threads?page=2', off), 'posts');
+  assert.equal(disabledSectionForPath('/threads#top', off), 'posts');
+  assert.equal(disabledSectionForPath('/gallery', off), null);
+  assert.equal(disabledSectionForPath('/', off), null);
+  assert.equal(disabledSectionForPath('https://yourseamstress.ca/threads', off), null);
+  assert.equal(disabledSectionForPath('//yourseamstress.ca/threads', off), null);
+
+  const on = contentRoutes({
+    contentRoutes: {
+      projects: { label: 'Gallery', slug: 'gallery' },
+      posts: { label: 'Threads', slug: 'threads' },
+      services: { label: 'Services', slug: 'services' },
+    },
+  });
+  assert.equal(disabledSectionForPath('/threads', on), null);
 });
 
 test('sitemap URLs are named from the configured section slugs', () => {

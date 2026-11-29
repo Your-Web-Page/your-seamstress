@@ -93,6 +93,8 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
   assert.equal(settings.data.domain, COMPANY.domain);
   assert.equal(settings.data.location.city, COMPANY.location.city);
   assert.deepEqual(settings.data.social, COMPANY.social);
+  // Seeding must leave the Posts section switched on.
+  assert.equal(settings.data.postsEnabled, true);
 
   const routes = settings.data.contentRoutes;
   for (const key of ['projects', 'posts', 'services'] as const) {

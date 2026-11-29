@@ -12,7 +12,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
-/** Admin collection links that belong to the Posts section. */
+/** Admin collection paths that belong to the Posts section. */
 const POSTS_COLLECTION_HREFS = [
   '/admin/collections/posts',
   '/admin/collections/post-categories',
@@ -28,13 +28,16 @@ export function PostsNavVisibility() {
 
     /** Apply the current switch to whatever the admin has rendered. */
     const apply = () => {
-      for (const href of POSTS_COLLECTION_HREFS) {
-        document.querySelectorAll<HTMLAnchorElement>(`a[href="${href}"]`).forEach((link) => {
-          const card = link.closest<HTMLElement>('.card');
-          const target = link.closest<HTMLElement>('.nav__link-wrapper') ?? card ?? link;
-          target.style.display = disabled.current ? 'none' : '';
-        });
-      }
+      const links = document.querySelectorAll<HTMLAnchorElement>(
+        POSTS_COLLECTION_HREFS.map((href) => `a[href^="${href}"]`).join(', '),
+      );
+      links.forEach((link) => {
+        // Sidebar entries and dashboard/recently-viewed cards each need their
+        // own wrapper hidden; a bare document link is hidden directly.
+        const card = link.closest<HTMLElement>('.card');
+        const target = link.closest<HTMLElement>('.nav__link-wrapper') ?? card ?? link;
+        target.style.display = disabled.current ? 'none' : '';
+      });
     };
 
     const load = async () => {
