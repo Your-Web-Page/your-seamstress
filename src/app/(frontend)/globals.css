@@ -632,48 +632,6 @@ main > section:last-of-type {
   height: 2.75rem;
 }
 
-[data-slot="button"][data-social="facebook"]:hover {
-  border-color: #0866ff;
-  background: #0866ff;
-  color: #fff;
-  box-shadow: 0 0 16px #0866ff;
-}
-
-[data-slot="button"][data-social="instagram"]:hover {
-  border-color: #e4405f;
-  background: #e4405f;
-  color: #fff;
-  box-shadow: 0 0 16px #e4405f;
-}
-
-[data-slot="button"][data-social="googleBusiness"]:hover {
-  border-color: #4285f4;
-  background: #4285f4;
-  color: #fff;
-  box-shadow: 0 0 16px #4285f4;
-}
-
-[data-slot="button"][data-social="yelp"]:hover {
-  border-color: #d32323;
-  background: #d32323;
-  color: #fff;
-  box-shadow: 0 0 16px #d32323;
-}
-
-[data-slot="button"][data-social="linkedin"]:hover {
-  border-color: #0a66c2;
-  background: #0a66c2;
-  color: #fff;
-  box-shadow: 0 0 16px #0a66c2;
-}
-
-[data-slot="button"][data-social="github"]:hover,
-[data-slot="button"][data-social="x"]:hover {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
-}
-
 .mobile-nav-button {
   width: 100%;
   min-height: 3rem;
