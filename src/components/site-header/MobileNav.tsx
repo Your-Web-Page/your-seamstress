@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { BrandLogo } from '@/components/site-footer/BrandLogo';
 import { ThreadRule } from '@/components/layout/ThreadRule';
 import { cn } from '@/lib/utils';
 import type { ResolvedLink } from '@/lib/routing/links';
@@ -114,8 +115,9 @@ export function MobileNav({
             <p className="font-mono text-label font-semibold uppercase tracking-[0.16em] text-primary-strong">
               Menu
             </p>
-            <h2 id="mobile-navigation-title" className="mt-1 break-words font-heading text-base font-medium text-foreground [overflow-wrap:anywhere]">
-              {brand}
+            <h2 id="mobile-navigation-title" className="mt-1 flex items-center">
+              <BrandLogo className="h-9" />
+              <span className="sr-only">{brand}</span>
             </h2>
             <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
           </div>
