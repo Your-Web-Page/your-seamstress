@@ -526,8 +526,12 @@ export const Social: GlobalConfig = {
                 {
                   name: 'connection',
                   type: 'ui',
+                  // Same rule as Meta: nothing is shown until the channel is
+                  // enabled with a Client ID and Secret saved.
                   admin: {
-                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                    condition: (_data, siblingData) =>
+                      siblingData?.enabled === true &&
+                      Boolean(siblingData?.clientId?.trim() && siblingData?.clientSecret?.trim()),
                     components: {
                       Field: '@/payload/components/admin/LinkedInConnection#LinkedInConnection',
                     },
@@ -602,8 +606,12 @@ export const Social: GlobalConfig = {
                 {
                   name: 'connection',
                   type: 'ui',
+                  // Same rule as Meta: nothing is shown until the channel is
+                  // enabled with a Client ID and Secret saved.
                   admin: {
-                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                    condition: (_data, siblingData) =>
+                      siblingData?.enabled === true &&
+                      Boolean(siblingData?.clientId?.trim() && siblingData?.clientSecret?.trim()),
                     components: {
                       Field: '@/payload/components/admin/GoogleConnection#GoogleConnection',
                     },
