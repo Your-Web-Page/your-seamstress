@@ -22,6 +22,9 @@ export interface PayloadMediaObject {
   alt?: string | null;
   width?: number | null;
   height?: number | null;
+  /** Payload focal point percentages, used for `object-position` on crops. */
+  focalX?: number | null;
+  focalY?: number | null;
   updatedAt?: string | null;
   sizes?: Partial<Record<PayloadImageSize, { url?: string | null; width?: number | null; height?: number | null } | null>>;
 }

@@ -65,9 +65,15 @@ function mediaAsset(value: unknown): MediaAsset | null {
     }
   }
 
+  const number = (value: unknown) => (typeof value === 'number' ? value : null);
+
   return {
     url: media.url,
     alt: typeof media.alt === 'string' ? media.alt : '',
+    width: number(media.width),
+    height: number(media.height),
+    focalX: number(media.focalX),
+    focalY: number(media.focalY),
     ...(Object.keys(sizes).length ? { sizes } : {}),
   };
 }

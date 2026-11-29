@@ -20,6 +20,9 @@ export const Media: CollectionConfig = {
   upload: {
     adminThumbnail: 'thumbnail',
     mimeTypes: ['image/*'],
+    // Lets an editor pick the part of the photo that stays visible when a card
+    // crops it; the transformers below use the same point for cropped variants.
+    focalPoint: true,
   },
   fields: [
     {

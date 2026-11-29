@@ -24,6 +24,12 @@ export interface MediaImageVariant {
 export interface MediaAsset {
   url: string;
   alt: string;
+  /** Intrinsic pixel size of the uploaded file, when the CMS reports it. */
+  width?: number | null;
+  height?: number | null;
+  /** Payload focal point as percentages, used for `object-position` on crops. */
+  focalX?: number | null;
+  focalY?: number | null;
   sizes?: Partial<Record<MediaImageSize, MediaImageVariant>>;
 }
 

@@ -11,15 +11,11 @@ interface PostMediaBlockProps {
   size?: BlockSize | string | null;
 }
 
-const sizeToAspect: Record<string, 'wide' | 'card'> = {
-  full: 'wide',
-  wide: 'wide',
-  medium: 'card',
-};
-
-/** Renders an embedded Lexical media block with configurable width and optional caption. */
+/**
+ * Renders an embedded Lexical media block with configurable width and optional
+ * caption. Embedded photos keep their own ratio, so a thread never crops them.
+ */
 export function PostMediaBlock({ image, caption, size }: PostMediaBlockProps) {
-  const aspect = sizeToAspect[size ?? 'wide'] ?? 'wide';
   const wrapClass =
     size === 'medium'
       ? 'my-6 max-w-[520px]'
@@ -30,7 +26,7 @@ export function PostMediaBlock({ image, caption, size }: PostMediaBlockProps) {
       <MediaFigure
         image={image as any}
         alt={caption ?? ''}
-        aspect={aspect}
+        aspect="full"
         sizes={
           size === 'full'
             ? '(min-width: 1360px) 1280px, calc(100vw - 2rem)'

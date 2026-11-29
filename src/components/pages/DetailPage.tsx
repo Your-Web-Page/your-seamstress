@@ -55,7 +55,10 @@ function DetailSection({ children }: { children: ReactNode }) {
   );
 }
 
-/** Wide hero media section shared by service, project, and post detail pages. */
+/**
+ * Hero media section shared by service, project, and post detail pages. It uses
+ * the full image at its own ratio, so opening a piece never crops the photo.
+ */
 function DetailHeroMedia({ image, alt }: { image: unknown; alt: string }) {
   if (!image) return null;
   return (
@@ -63,7 +66,7 @@ function DetailHeroMedia({ image, alt }: { image: unknown; alt: string }) {
       <MediaFigure
         image={image as never}
         alt={alt}
-        aspect="wide"
+        aspect="full"
         priority
         sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)"
       />
