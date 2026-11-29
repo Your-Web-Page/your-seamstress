@@ -3,6 +3,11 @@ import { defineTool, mcpPlugin } from '@payloadcms/plugin-mcp';
 import type { PayloadRequest } from 'payload';
 import { getServerSideURL } from '@/lib/http/get-url';
 import { PostMailer } from '@/lib/posts/PostMailer';
+import {
+  isSocialPublishChannel,
+  loadEntry,
+  publishSocialEntry,
+} from '@/lib/socials/publish-request';
 
 /**
  * Instructions MCP clients read before writing content. Kept in one place so the
@@ -69,7 +74,7 @@ hyphens. Pages support nested paths such as about/team; Post slugs are flat.
 - Pages are versioned with drafts: save with _status "draft" and let a human
   publish. Never set _status to "published" unless explicitly asked to publish.
 
-## Posts (collection: posts)
+## Posts (collection: posts) — "Threads" in the public UI
 All of these are required except image and slug:
 - title, excerpt (Lexical rich text), category, tags (array of { tag }), publishDate
   (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
@@ -79,20 +84,36 @@ All of these are required except image and slug:
   To add a new category, create it there (title is required, slug is generated)
   and then use its id.
 - image is an optional upload relationship to media.
-- Sending happens through the sendPost tool, only for a published Post,
-  and it refuses a second send unless resend is true. Never call it unless the user
-  explicitly asks to send this Post: it emails every subscriber and cannot be
-  recalled.
+- Sending (email): call sendPost; only for a published Post; refuses a second
+  send unless resend is true. Never call it unless the user explicitly asks.
+- Social publishing: call publishToSocial. This pushes the post to Facebook,
+  Instagram or Google Business Profile. The post must be published first.
+  - Facebook and Instagram: the post image (or SEO image, then Settings SEO
+    image, then /og-default.jpg) is uploaded as a photo with a caption built
+    from the title and excerpt. Each platform records its own postId and
+    publishedAt on the document (facebookPostId, facebookPublishedAt,
+    instagramPostId, instagramPublishedAt).
+  - Google Business Profile: published as a Local Post update (topicType:
+    STANDARD) with a LEARN_MORE call-to-action pointing to the post URL.
+    Records googleProfilePostId and googleProfilePublishedAt.
 
-## Services, projects, FAQs, testimonials
+## Gallery (collection: projects)
+Gallery entries: type (relationship to project-types), tags, role, summary,
+challenge, approach, outcomes. Each entry has an image field.
+- Social publishing: call publishToSocial with collection "projects".
+  - Facebook and Instagram: the gallery image is uploaded as a photo.
+  - Google Business Profile: the image is uploaded to the business photo
+    gallery (POST /v4/{location}/media with mediaFormat PHOTO) rather than
+    as a Local Post. Records googleProfilePostId and googleProfilePublishedAt.
+- The gallery Publishing tab in the admin panel shows channel status and a
+  publish button for each connected platform. Clicking it calls
+  POST /api/socials/publish with { id, collection: "projects", channel }.
+
+## Services, FAQs, testimonials
 - services: title, short, intro, overview[], included[], forWho[],
   steps[{ title, description }] are all required. short, overview,
-  included, forWho and step copy are Lexical rich text.
-- projects: title, type, tags[{ tag }], role, summary, challenge, approach,
-  outcomes[] are required. role and outcomes are Lexical rich text. type is a
-  required relationship to the project-types collection: look the type id up
-  with findDocuments on project-types first. The seeded types are Tailoring and
-  Embroidery; add rows there to extend the gallery filter.
+  included, forWho and step copy are Lexical rich text. Services do not have
+  a Publishing tab; they are not posted to social media directly.
 - faqs: keyId (unique string), groupTitle, question, answer required. groupTitle
   must be one of: General, Tailoring, Embroidery.
 - testimonials: keyId (unique), quote (Lexical rich text), authorName, source,
@@ -104,6 +125,64 @@ All of these are required except image and slug:
 - testimonial-sources: name (unique) and sortOrder. Add Google, Facebook,
   Instagram, Yelp, or another review source here. Only sources used by at least
   one approved testimonial appear as public tabs.
+
+## Social publishing — how it works
+The endpoint is POST /api/socials/publish with a JSON body:
+  { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "googleProfile" }
+
+The endpoint:
+1. Authenticates the caller (session cookie or Authorization header).
+2. Loads the Social global to read credentials for the requested channel.
+3. Resolves the entry image using this fallback chain:
+   entry.image → entry meta.image → Settings meta.image → /og-default.jpg
+4. Fetches that image, checks its size and MIME type.
+5. Calls the appropriate platform API.
+6. Saves the returned postId and timestamp on the document.
+
+### Facebook
+- Requires Social › Meta › Facebook: enabled + accessToken + accountId.
+- Calls POST https://graph.facebook.com/v18.0/{pageId}/photos with
+  url (the image URL) and message (title + excerpt + site URL).
+- Returns { id } which is stored as facebookPostId.
+
+### Instagram
+- Requires Social › Meta › Instagram: enabled + accessToken + accountId.
+- Two-step: POST .../media to create a container, then POST .../media_publish
+  to publish it. Polls until the container status is FINISHED.
+- The image URL must be publicly reachable (not localhost). In development,
+  use a tunnel (e.g. ngrok) so Instagram can fetch the image.
+- Returns { id } stored as instagramPostId.
+
+### Google Business Profile
+- Requires Social › Google Profile: enabled + accountId (location name in
+  "accounts/{id}/locations/{id}" format) + accessToken + refreshToken.
+- Access tokens expire in 1 hour; the publish flow refreshes automatically
+  using the refreshToken and clientId/clientSecret stored in the global.
+- Posts (Threads): calls POST /v4/{location}/localPosts with topicType STANDARD,
+  an optional media photo, and a LEARN_MORE callToAction pointing to the post URL.
+- Gallery (projects): calls POST /v4/{location}/media with mediaFormat PHOTO
+  and sourceUrl — this adds the image to the business photo gallery rather than
+  creating a Local Post.
+
+## Receiving data — Social status API
+GET /api/socials/status (authenticated) returns:
+  {
+    email: { configured: boolean },
+    facebook: { connected, enabled, accountName },
+    instagram: { connected, enabled, accountName },
+    googleProfile: { connected, enabled, accountName }
+  }
+The PublishingPanel in the admin panel calls this on mount and shows a
+per-channel indicator. "connected" means the channel is enabled and has a
+valid accessToken and accountId set.
+
+## Connecting channels (not via MCP)
+Meta (Facebook and Instagram) uses an OAuth 2.0 flow:
+  GET /api/socials/meta/{facebook|instagram}/connect  → redirects to Facebook
+  GET /api/socials/meta/{facebook|instagram}/callback → exchanges code, saves tokens
+Do not attempt to connect social channels through MCP or the publishToSocial tool;
+direct the user to the Social global in the admin panel instead.
+Google Business Profile tokens must be pasted manually into the Social global.
 
 ## Link groups
 - type is required: "internal" or "external".
@@ -135,6 +214,9 @@ the SEO plugin: { title, description, image }. image is an upload relationship t
 media and becomes the OpenGraph and Twitter image (1200x630). Most documents have
 an empty meta today, so their social tags fall back to the visible title and a
 default image. Fill title (~50-60 characters) and description (~140-160).
+The same meta.image is used as the social-publish image when no content image
+is attached. The fallback chain is: entry image → entry meta.image →
+Settings meta.image → /og-default.jpg.
 
 ## URLs
 - pages: /{slug}, nested slugs allowed
@@ -145,15 +227,37 @@ default image. Fill title (~50-60 characters) and description (~140-160).
 Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
 
 ## Media uploads
-Use uploadMedia with filename, mimeType, alt and the raw base64 bytes for local
-images. This completes the upload in one tool call and does not require an HTTP
-PUT action or getUploadInstructions. For images already hosted online, use
-createDocuments with file { source: "externalURL", url }. If using the staged
-upload flow, call getUploadInstructions, send bytes to its returned request, then
-create the media document with file { source: "uploadReference", file:
-instructions.file }. Staged upload targets use NEXT_PUBLIC_SERVER_URL, which may
-be a localhost URL in development.
-alt is required and must be real alt text, not the filename.
+Chat clients (such as ChatGPT and Claude) vary in how they handle images:
+some cannot read raw bytes from an attached image, and some reject or truncate
+large base64 strings in tool calls. Choose the method that fits what the client
+can access, and never invent or re-draw image bytes from vision alone.
+
+1. **Hosted image URL (easiest when base64 is unavailable or too large):**
+   Call \`createDocuments\` on \`media\` with:
+   \`{ slug: "media", documents: [{ data: { alt }, file: { source: "externalURL", url } }] }\`.
+   Use this whenever the image is already online at an \`https://\` URL.
+
+2. **Direct base64 upload (\`uploadMedia\`):**
+   Use when the client has the file bytes (for example via a local file tool or
+   code interpreter) and cannot send an HTTP \`PUT\` request. Pass
+   \`{ filename, mimeType, data, alt }\`. Raw base64 bytes are preferred (a
+   \`data:...;base64,\` prefix is also stripped automatically if included).
+   If the client cannot extract base64 from a chat attachment or the base64
+   string exceeds the client's tool-call size limit, do not retry with broken
+   base64 — ask the user to provide a public URL or upload the image in the
+   Payload admin panel (\`Media\`) and give you the document id.
+
+3. **Staged HTTP upload (\`getUploadInstructions\`):**
+   Use only when the client can send an HTTP \`PUT\` request directly to
+   \`NEXT_PUBLIC_SERVER_URL\` (which may be localhost in development). Call
+   \`getUploadInstructions\`, \`PUT\` the binary bytes to the returned target, then
+   call \`createDocuments\` on \`media\` with
+   \`file: { source: "uploadReference", file: instructions.file }\`.
+
+Rules for all uploads:
+- \`alt\` is required and must be real, descriptive alt text, not the filename.
+- Once uploaded, link the returned \`media.id\` to \`image\` or \`meta.image\` on the
+  Post, Project, Page, or Settings global.
 
 ## House style
 Canadian spelling (colour, centre, organisation), plain language, no exclamation
@@ -170,23 +274,19 @@ export function createMcpPlugin() {
     collections: {
       pages: {
         description:
-          'Website pages: title, slug, SEO, and a layout array of hero/content/cta/cardGrid/testimonials/form blocks. Drafts are versioned.',
-
+          'Website pages: title, slug, SEO, and a layout array of hero/content/cta/cardGrid/testimonials/map/parking/form blocks. Drafts are versioned with autosave.',
       },
       posts: {
         description:
-          'Posts: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Drafts and scheduled publish are supported.',
-
+          'Threads (public label): title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Each post can be emailed to subscribers via sendPost, and published to Facebook, Instagram or Google Business Profile via publishToSocial. Drafts and scheduled publish are supported.',
       },
       services: {
         description:
-          'Service detail pages: short summary, meta description, intro, overview, what is included, who it is for, and numbered steps.',
-
+          'Service detail pages: short summary, meta description, intro, overview, what is included, who it is for, and numbered steps. Services do not have a social publishing tab.',
       },
       projects: {
         description:
-          'Gallery entries: type (relationship to project-types), tags, role, summary, challenge, approach and outcomes.',
-
+          'Gallery entries: type (relationship to project-types), tags, role, summary, challenge, approach and outcomes. Each entry can be published to Facebook, Instagram, or the Google Business photo gallery via publishToSocial. The Publishing tab in the admin shows channel status.',
       },
       'project-types': {
         description:
@@ -198,13 +298,11 @@ export function createMcpPlugin() {
       },
       faqs: {
         description:
-          'FAQ entries with a unique keyId, a groupTitle, question, answer and a featuredOnHome flag. Feeds the FAQ page and FAQPage JSON-LD.',
-
+          'FAQ entries with a unique keyId, a groupTitle (General | Tailoring | Embroidery), question, answer and a featuredOnHome flag. Feeds the FAQ page and FAQPage JSON-LD.',
       },
       testimonials: {
         description:
-          'Client quotes. Only entries with approved checked appear publicly; never invent quotes.',
-
+          'Client quotes. Only entries with approved checked appear publicly; never invent quotes. source is a relationship to testimonial-sources.',
       },
       'testimonial-sources': {
         description:
@@ -212,16 +310,15 @@ export function createMcpPlugin() {
       },
       media: {
         description:
-          'Image library with required alt text and optional licence metadata. Use uploadMedia with base64 image bytes for a direct upload without HTTP PUT; use getUploadInstructions only when you can send its HTTP request.',
-
+          'Image library with required alt text and optional licence metadata. Three upload paths: (1) createDocuments with file { source: "externalURL", url } for hosted images; (2) uploadMedia with base64 bytes when the client has raw bytes and cannot HTTP PUT; (3) getUploadInstructions + HTTP PUT + createDocuments with uploadReference. If a chat client cannot access raw bytes or base64 fails size limits, ask the user for a URL or an admin upload. Social publishing reads images from this collection via the entry image → SEO image → Settings SEO image → /og-default.jpg fallback chain.',
       },
       'post-categories': {
         description:
-          'Post categories: title, slug and sortOrder. Posts reference a category; add rows here to extend the category filter on the posts page.',
+          'Post categories: title, slug and sortOrder. Posts reference a category; add rows here to extend the category filter on the Threads page.',
       },
       subscribers: {
         description:
-          'Post subscribers: email, status (subscribed or unsubscribed) and a hidden unsubscribe token. Only add an email address the user has given you.',
+          'Post subscribers: email, status (subscribed or unsubscribed) and a hidden unsubscribe token. Only add an email address the user has given you. The sendPost tool emails every subscriber with status "subscribed".',
       },
       users: {
         description:
@@ -230,27 +327,27 @@ export function createMcpPlugin() {
       forms: {
         description:
           'Form definitions used by the form block on pages: title, fields, notification emails and confirmation behaviour. Create or edit a form here, then reference its id from a page block.',
-
       },
     },
     globals: {
       settings: {
         description:
-          'Site-wide settings: brand, structured location, price range, legal entity and social profiles. Contact details and the displayed postal address live in Macros; the map address, pin and Google/Apple links live on each page\'s map block. These values feed the Organization JSON-LD.',
+          'Site-wide settings: brand, structured location, price range, legal entity and social profiles. Contact details and the displayed postal address live in Macros; the map address, pin and Google/Apple links live on each page\'s map block. The SEO meta image here is the last-resort fallback for social publishing when neither the entry image nor its SEO image is set. These values feed the Organization JSON-LD.',
       },
       navigation: {
-        description: 'Header navigation: items with links, optional dropdown children and dropdown copy.',
+        description:
+          'Header navigation: items with links, optional dropdown children and dropdown copy. ctaLink is the header call-to-action button shown on every page.',
       },
       footer: {
         description:
-          'Footer tagline, link columns and the small bottom links (Accessibility, Sitemap) shown on every page.',
+          'Footer tagline, contact rich text, link columns and the small bottom links (Accessibility, Sitemap) shown on every page.',
       },
     },
     resources: {
       contentGuide: {
-        title: 'Content model and house rules',
+        title: 'Content model, social publishing, and house rules',
         description:
-          'Read before creating or editing anything: required fields per collection, allowed select values, draft rules and tone.',
+          'Read before creating or editing anything: required fields per collection, allowed select values, draft rules, how Facebook/Instagram/Google Business Profile publishing works, how the email send flow works, and tone.',
         uri: 'payload://content-guide',
         mimeType: 'text/markdown',
         handler: () => ({
@@ -258,13 +355,13 @@ export function createMcpPlugin() {
         }),
       },
       contentIndex: {
-        title: 'Index of pages and Posts',
+        title: 'Index of pages, Threads, and Gallery entries',
         description:
-          'Live list of every page and Post (id, title, slug, status, last updated) so you can pick the right document to edit.',
+          'Live list of every page, Post (Thread) and Project (Gallery entry) with id, title, slug, status and last-updated timestamp. Use it to find the right document to edit or publish.',
         uri: 'payload://content-index',
         mimeType: 'application/json',
         handler: async ({ req }: { req: PayloadRequest }) => {
-          const [pages, posts] = await Promise.all([
+          const [pages, posts, projects] = await Promise.all([
             req.payload.find({
               collection: 'pages',
               limit: 200,
@@ -281,7 +378,34 @@ export function createMcpPlugin() {
               depth: 0,
               draft: true,
               sort: '-updatedAt',
-              select: { title: true, slug: true, _status: true, updatedAt: true },
+              select: {
+                title: true,
+                slug: true,
+                _status: true,
+                updatedAt: true,
+                lastSentAt: true,
+                facebookPublishedAt: true,
+                instagramPublishedAt: true,
+                googleProfilePublishedAt: true,
+              },
+              overrideAccess: false,
+              req,
+            }),
+            req.payload.find({
+              collection: 'projects',
+              limit: 200,
+              depth: 0,
+              draft: true,
+              sort: '-updatedAt',
+              select: {
+                title: true,
+                slug: true,
+                _status: true,
+                updatedAt: true,
+                facebookPublishedAt: true,
+                instagramPublishedAt: true,
+                googleProfilePublishedAt: true,
+              },
               overrideAccess: false,
               req,
             }),
@@ -293,7 +417,57 @@ export function createMcpPlugin() {
                 uri: 'payload://content-index',
                 mimeType: 'application/json',
                 text: JSON.stringify(
-                  { pages: pages.docs, posts: posts.docs },
+                  { pages: pages.docs, posts: posts.docs, projects: projects.docs },
+                  null,
+                  2,
+                ),
+              },
+            ],
+          };
+        },
+      },
+      socialStatus: {
+        title: 'Social channel connection status',
+        description:
+          'Live status of every social publishing channel: Facebook, Instagram, Google Business Profile and email. Shows whether each channel is connected and which account is active.',
+        uri: 'payload://social-status',
+        mimeType: 'application/json',
+        handler: async ({ req }: { req: PayloadRequest }) => {
+          const social = await req.payload
+            .findGlobal({ slug: 'social', depth: 0, overrideAccess: true, showHiddenFields: true })
+            .catch(() => null);
+
+          const meta = (social as any)?.meta;
+          const googleProfile = (social as any)?.googleProfile;
+
+          const channelStatus = (ch: {
+            accessToken?: string | null;
+            accountId?: string | null;
+            accountName?: string | null;
+            enabled?: boolean | null;
+          } | null | undefined) => ({
+            enabled: ch?.enabled === true,
+            connected: Boolean(ch?.enabled && ch?.accessToken && ch?.accountId),
+            accountName: typeof ch?.accountName === 'string' ? ch.accountName : '',
+          });
+
+          return {
+            contents: [
+              {
+                uri: 'payload://social-status',
+                mimeType: 'application/json',
+                text: JSON.stringify(
+                  {
+                    email: { configured: Boolean(process.env.SMTP_HOST) },
+                    facebook: channelStatus(meta?.facebook),
+                    instagram: channelStatus(meta?.instagram),
+                    googleProfile: channelStatus({
+                      accessToken: googleProfile?.accessToken || googleProfile?.refreshToken,
+                      accountId: googleProfile?.accountId,
+                      accountName: googleProfile?.accountName,
+                      enabled: googleProfile?.enabled,
+                    }),
+                  },
                   null,
                   2,
                 ),
@@ -306,7 +480,7 @@ export function createMcpPlugin() {
     tools: {
       uploadMedia: defineTool({
         description:
-          'Upload an image directly to the media collection from base64-encoded bytes. Use this when the client cannot send an HTTP PUT request; no upload instructions or separate binary-transfer action is needed.',
+          'Upload an image directly to the media collection from base64-encoded bytes. Use this when the client has raw file bytes and cannot send an HTTP PUT request. If the client cannot read raw bytes from a chat attachment or the base64 string is too large for a tool call, use createDocuments with file { source: "externalURL", url } instead, or ask the user to upload in the admin panel.',
         annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: false },
         input: {
           type: 'object',
@@ -315,7 +489,8 @@ export function createMcpPlugin() {
             mimeType: { type: 'string', description: 'The image MIME type, for example image/png.' },
             data: {
               type: 'string',
-              description: 'The raw base64-encoded image bytes, without a data URL prefix.',
+              description:
+                'Base64-encoded image bytes. Raw base64 is preferred; a data:image/...;base64, prefix is stripped if present.',
             },
             alt: { type: 'string', description: 'Accurate, concise alt text describing the image.' },
           },
@@ -330,7 +505,9 @@ export function createMcpPlugin() {
         const filename = typeof input.filename === 'string' ? input.filename.trim() : '';
         const mimeType = typeof input.mimeType === 'string' ? input.mimeType.trim() : '';
         const alt = typeof input.alt === 'string' ? input.alt.trim() : '';
-        const encodedData = typeof input.data === 'string' ? input.data.replace(/\s/g, '') : '';
+        const rawData = typeof input.data === 'string' ? input.data.trim() : '';
+        const withoutPrefix = rawData.replace(/^data:[^;,]+;base64,/i, '');
+        const encodedData = withoutPrefix.replace(/\s/g, '');
 
         if (!filename) return fail('An image filename is required.');
         if (!alt) return fail('Alt text is required.');
@@ -381,9 +558,10 @@ export function createMcpPlugin() {
           structuredContent: { id: media.id, filename: media.filename, alt: media.alt },
         };
       }),
+
       sendPost: defineTool({
         description:
-          'Email one published Post to every subscriber with status "subscribed". This sends real email that cannot be recalled: call it only when the user explicitly asks to send this specific Post. It refuses drafts, refuses a second send unless resend is true, and stamps lastSentAt on success.',
+          'Email one published Post (Thread) to every subscriber with status "subscribed". This sends real email that cannot be recalled: call it only when the user explicitly asks to send this specific Post. It refuses drafts, refuses a second send unless resend is true, and stamps lastSentAt on success.',
         annotations: { destructiveHint: true, idempotentHint: false, openWorldHint: false },
         input: {
           type: 'object',
@@ -456,6 +634,65 @@ export function createMcpPlugin() {
           ],
           isError: result.failed > 0,
         };
+      }),
+
+      publishToSocial: defineTool({
+        description:
+          'Publish a Post (Thread) or Gallery entry to Facebook, Instagram, or Google Business Profile. The entry must already be published (not a draft). The image fallback chain is: entry image → entry SEO image → Settings SEO image → /og-default.jpg. For Gallery entries on Google Business Profile, the image is added to the business photo gallery rather than creating a Local Post. Saves the platform postId and timestamp on the document.',
+        annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: true },
+        input: {
+          type: 'object',
+          properties: {
+            id: {
+              type: 'string',
+              description: 'The document id of the Post or Gallery entry to publish.',
+            },
+            collection: {
+              type: 'string',
+              enum: ['posts', 'projects'],
+              description:
+                '"posts" to publish a Thread (Post); "projects" to publish a Gallery entry.',
+            },
+            channel: {
+              type: 'string',
+              enum: ['facebook', 'instagram', 'googleProfile'],
+              description:
+                '"facebook" or "instagram" for Meta platforms; "googleProfile" for Google Business Profile.',
+            },
+          },
+          required: ['id', 'collection', 'channel'],
+          additionalProperties: false,
+        },
+      }).handler(async ({ input, req }) => {
+        const fail = (text: string) => ({ content: [{ type: 'text' as const, text }], isError: true });
+
+        const id = typeof input.id === 'string' ? input.id.trim() : '';
+        const collection = input.collection as string;
+        const channel = input.channel as string;
+
+        if (!id) return fail('A document id is required.');
+        if (collection !== 'posts' && collection !== 'projects') {
+          return fail('collection must be "posts" or "projects".');
+        }
+        if (!isSocialPublishChannel(channel)) {
+          return fail('channel must be "facebook", "instagram", or "googleProfile".');
+        }
+
+        const base = getServerSideURL();
+        if (!base) return fail('NEXT_PUBLIC_SERVER_URL is not configured.');
+
+        try {
+          const entry = await loadEntry(req.payload, collection as 'posts' | 'projects', id);
+          const result = await publishSocialEntry({ base, channel, entry, payload: req.payload });
+          return {
+            content: [{ type: 'text' as const, text: result.message }],
+            structuredContent: result,
+          };
+        } catch (err: unknown) {
+          const message =
+            err instanceof Error ? err.message : 'An unexpected error occurred during publishing.';
+          return fail(message);
+        }
       }),
     },
   });

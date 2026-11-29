@@ -121,7 +121,7 @@ export function isPrivateUrl(url: string): boolean {
 }
 
 /** isSocialPublishChannel. */
-function isSocialPublishChannel(value: unknown): value is SocialPublishChannel {
+export function isSocialPublishChannel(value: unknown): value is SocialPublishChannel {
   return value === 'facebook' || value === 'instagram' || value === 'googleProfile';
 }
 
@@ -227,13 +227,8 @@ async function fetchImage(
   return { bytes, contentType, filename };
 }
 
-/**
- * loadEntry.
- * @param payload - The payload parameter.
- * @param collection - The collection parameter.
- * @param id - The id parameter.
- */
-async function loadEntry(
+/** loadEntry — load and validate a social entry by id. */
+export async function loadEntry(
   payload: Payload,
   collection: SocialCollection,
   id: string | number,
