@@ -489,7 +489,6 @@ export const Social: GlobalConfig = {
         },
         {
           label: 'LinkedIn',
-          description: 'Connect a LinkedIn company page to share posts as page updates.',
           fields: [
             {
               name: 'linkedin',
@@ -579,8 +578,6 @@ export const Social: GlobalConfig = {
         },
         {
           label: 'Google Profile',
-          description:
-            'Connect your Google Business Profile to share posts and gallery pieces as Google updates.',
           fields: [
             {
               name: 'googleProfile',
