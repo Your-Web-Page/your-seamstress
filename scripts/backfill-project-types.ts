@@ -18,9 +18,6 @@ const config = (await import('../src/payload.config')).default;
  *
  *   pnpm backfill:project-types          # dry run
  *   pnpm backfill:project-types --apply  # write the changes
- *
- * `pnpm build` runs this with --apply before Next.js prerenders, so a legacy
- * title cannot break a production build that reads the relationship.
  */
 const apply = process.argv.includes('--apply');
 const payload = await getPayload({ config });
