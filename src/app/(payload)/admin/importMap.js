@@ -48,7 +48,6 @@ import { GoogleConnection as GoogleConnection_53f3e2a2d8da8c2535c81781a9bcd52e }
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
 import { ClearAdminBarCache as ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718 } from '@/payload/components/admin/ClearAdminBarCache'
-import { CacheBustButton as CacheBustButton_f1af811fa539ea582a9ac3cb4dcf0be5 } from '@/payload/components/admin/CacheBustButton'
 import { BrandNav as BrandNav_b50e6353c9084be0bf766d05e1f6c4bd } from '@/payload/components/admin/BrandNav'
 import { ViewSiteLink as ViewSiteLink_d160f9dc77c815b05491c9ea3e8b7735 } from '@/payload/components/admin/ViewSiteLink'
 import { MCPAuthorizeView as MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2 } from '@payloadcms/plugin-mcp/rsc'
@@ -114,7 +113,6 @@ export const importMap = {
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
   "@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718,
-  "@/payload/components/admin/CacheBustButton#CacheBustButton": CacheBustButton_f1af811fa539ea582a9ac3cb4dcf0be5,
   "@/payload/components/admin/BrandNav#BrandNav": BrandNav_b50e6353c9084be0bf766d05e1f6c4bd,
   "@/payload/components/admin/ViewSiteLink#ViewSiteLink": ViewSiteLink_d160f9dc77c815b05491c9ea3e8b7735,
   "@payloadcms/plugin-mcp/rsc#MCPAuthorizeView": MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2,

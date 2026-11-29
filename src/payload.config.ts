@@ -87,10 +87,7 @@ export default buildConfig({
         '@/payload/components/admin/BrandNav#BrandNav',
         '@/payload/components/admin/ViewSiteLink#ViewSiteLink',
       ],
-      afterNavLinks: [
-        '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
-        '@/payload/components/admin/CacheBustButton#CacheBustButton',
-      ],
+      afterNavLinks: ['@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache'],
     },
   },
   serverURL: getServerSideURL(),

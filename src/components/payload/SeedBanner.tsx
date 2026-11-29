@@ -1,71 +1,124 @@
 'use client';
 
-/** Module for seed banner (components/payload/SeedBanner.tsx). */
+/** Settings tools for seeding CMS data and clearing the site cache. */
 
 import { Button } from '@payloadcms/ui';
 import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-/** SeedPostResponse interface. */
-interface SeedPostResponse {
-  ok: boolean;
+/** Payload endpoint replies (`/api/seed`, `/api/revalidate-all`). */
+interface ActionResponse {
   error?: string;
+  message?: string;
+  ok?: boolean;
 }
 
-/** Admin dashboard button that triggers `POST /api/seed` to populate or refresh CMS data. */
-export const SeedBanner: React.FC = () => {
+/** Status line shared by both actions. */
+type Status = {
+  text: string;
+  type: 'error' | 'success';
+};
+
+/**
+ * Settings tools: seed the CMS with the site content, and clear every Next.js
+ * cache tag so the public pages pick up the latest content.
+ */
+export const SeedBanner = () => {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [seeding, setSeeding] = useState(false);
+  const [busting, setBusting] = useState(false);
+  const [status, setStatus] = useState<Status | null>(null);
+
+  const busy = seeding || busting;
 
   async function handleSeed() {
-    setLoading(true);
-    setError('');
+    setSeeding(true);
+    setStatus(null);
     try {
       const response = await fetch('/api/seed', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
       });
-      const data = (await response.json()) as SeedPostResponse;
+      const data = (await response.json()) as ActionResponse;
 
       if (!response.ok || !data.ok) {
-        setError(data.error || 'Could not seed Payload CMS data.');
+        setStatus({ text: data.error || 'Could not seed Payload CMS data.', type: 'error' });
         return;
       }
 
+      setStatus({ text: data.message || 'Site content seeded.', type: 'success' });
       router.refresh();
     } catch {
-      setError('Network error while running seed.');
+      setStatus({ text: 'Network error while running seed.', type: 'error' });
     } finally {
-      setLoading(false);
+      setSeeding(false);
+    }
+  }
+
+  async function handleBust() {
+    setBusting(true);
+    setStatus(null);
+    try {
+      const response = await fetch('/api/revalidate-all', {
+        method: 'POST',
+        credentials: 'include',
+      });
+      const data = (await response.json()) as ActionResponse;
+
+      if (!response.ok || !data.ok) {
+        setStatus({ text: data.error || 'Cache clear failed.', type: 'error' });
+        return;
+      }
+
+      setStatus({
+        text: data.message || 'All cache tags cleared successfully!',
+        type: 'success',
+      });
+      router.refresh();
+    } catch {
+      setStatus({ text: 'Network error. Could not reach /api/revalidate-all.', type: 'error' });
+    } finally {
+      setBusting(false);
     }
   }
 
   return (
-    <div style={{ marginBottom: '28px' }}>
-      <Button
-        onClick={handleSeed}
-        disabled={loading}
-        buttonStyle="primary"
-        size="medium"
-      >
-        {loading ? 'Seeding…' : 'Seed site content'}
-      </Button>
+    <div style={{ display: 'grid', gap: '12px', marginBottom: '28px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+        <Button
+          onClick={handleSeed}
+          disabled={busy}
+          buttonStyle="primary"
+          size="medium"
+        >
+          {seeding ? 'Seeding…' : 'Seed site content'}
+        </Button>
+        <Button
+          onClick={handleBust}
+          disabled={busy}
+          buttonStyle="secondary"
+          size="medium"
+        >
+          {busting ? 'Clearing cache…' : 'Clear all cache'}
+        </Button>
+      </div>
 
-      {error ? (
+      {status ? (
         <p
-          role="alert"
+          role={status.type === 'error' ? 'alert' : 'status'}
           style={{
-            marginTop: '12px',
-            marginBottom: 0,
+            margin: 0,
             padding: '10px 12px',
-            borderLeft: '4px solid #cc0000',
-            background: 'var(--theme-elevation-100)',
+            borderLeft: `4px solid ${
+              status.type === 'error' ? 'var(--color-text-danger)' : 'var(--color-text-success)'
+            }`,
+            background: 'var(--color-bg-secondary)',
+            color: 'var(--color-text)',
             fontSize: '13px',
           }}
         >
-          {error}
+          {status.text}
         </p>
       ) : null}
     </div>
