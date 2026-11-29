@@ -5,6 +5,7 @@ import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts';
 import type { ServerFunctionClient } from 'payload';
 import React from 'react';
 import { importMap } from '@/app/(payload)/admin/importMap.js';
+import './custom.css';
 
 /** Args type. */
 type Args = {

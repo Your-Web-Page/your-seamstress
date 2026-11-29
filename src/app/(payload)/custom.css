@@ -1,0 +1,133 @@
+/*
+ * Payload admin palette.
+ *
+ * The CMS mirrors the public site: pale pink paper and magenta ink in light
+ * mode, deep burgundy and pale pink in dark mode. Payload ships its colours in
+ * `@layer payload-default`, so these unlayered overrides win without needing
+ * `!important`. Both blocks are declared for the theme switch in the admin
+ * account menu (`data-theme` on <html>).
+ */
+
+:root,
+[data-theme='light'] {
+  --color-bg: #fce6ef;
+  --color-bg-elevated: #fff3f8;
+  --color-bg-menu: #fff3f8;
+  --color-bg-tooltip: #8a1240;
+  --color-bg-secondary: #f9d6e4;
+  --color-bg-secondary-hover: #f5c8db;
+  --color-bg-secondary-pressed: #f0b9d0;
+  --color-bg-tertiary: #f5c8db;
+  --color-bg-hover: #f7d3e2;
+  --color-bg-pressed: #f2c2d6;
+  --color-bg-inverse: #8a1240;
+  --color-bg-inverse-hover: #7c1039;
+  --color-bg-inverse-pressed: #6b0d31;
+  --color-bg-selected: #f9c9dd;
+  --color-bg-selected-hover: #f5b7d1;
+  --color-bg-selected-pressed: #efa6c6;
+  --color-bg-selected-strong: #b11852;
+  --color-bg-selected-strong-hover: #8a1240;
+  --color-bg-selected-strong-pressed: #7c1039;
+  --color-bg-brand: #b11852;
+  --color-bg-brand-hover: #8a1240;
+  --color-bg-brand-pressed: #7c1039;
+  --color-bg-brand-secondary: #8a1240;
+  --color-bg-brand-tertiary: #f9c9dd;
+  --color-bg-transparent-hover: rgba(177, 24, 82, 0.06);
+  --color-bg-transparent-pressed: rgba(177, 24, 82, 0.12);
+
+  --color-border: #e7b6ca;
+  --color-border-strong: #b11852;
+  --color-border-control: #d98cab;
+  --color-border-brand: #b11852;
+  --color-border-brand-strong: #8a1240;
+  --color-border-selected: #b11852;
+  --color-border-selected-strong: #8a1240;
+
+  --color-text: #4a0a22;
+  --color-text-secondary: #8a1240;
+  --color-text-tertiary: #a8547a;
+  --color-text-brand: #b11852;
+  --color-text-brand-secondary: #d16a95;
+  --color-text-onbrand: #fce6ef;
+  --color-text-onbrand-secondary: #f9c9dd;
+  --color-text-selected: #8a1240;
+  --color-text-onselected-strong: #fce6ef;
+  --color-text-oninverse: #fce6ef;
+  --color-text-oninverse-secondary: #f9c9dd;
+  --color-text-ontooltip: #fce6ef;
+
+  --color-icon: #4a0a22;
+  --color-icon-hover: #b11852;
+  --color-icon-secondary: #8a1240;
+  --color-icon-tertiary: #a8547a;
+  --color-icon-brand: #b11852;
+  --color-icon-selected: #b11852;
+  --color-icon-onbrand: #fce6ef;
+  --color-icon-oninverse: #fce6ef;
+
+  --scrollbar-color: var(--color-bg-secondary-pressed);
+}
+
+:host([data-theme='dark']),
+[data-theme='dark'] {
+  --color-bg: #2e0d1c;
+  --color-bg-elevated: #46152a;
+  --color-bg-menu: #46152a;
+  --color-bg-tooltip: #fce6ef;
+  --color-bg-secondary: #3b1023;
+  --color-bg-secondary-hover: #4b152c;
+  --color-bg-secondary-pressed: #561a33;
+  --color-bg-tertiary: #4b152c;
+  --color-bg-hover: #3f1126;
+  --color-bg-pressed: #4b152c;
+  --color-bg-inverse: #fce6ef;
+  --color-bg-inverse-hover: #f9c9dd;
+  --color-bg-inverse-pressed: #f3bfd3;
+  --color-bg-selected: #6f1f3c;
+  --color-bg-selected-hover: #7d2544;
+  --color-bg-selected-pressed: #8a2b4c;
+  --color-bg-selected-strong: #fce6ef;
+  --color-bg-selected-strong-hover: #f9c9dd;
+  --color-bg-selected-strong-pressed: #f3bfd3;
+  --color-bg-brand: #fce6ef;
+  --color-bg-brand-hover: #f9c9dd;
+  --color-bg-brand-pressed: #f3bfd3;
+  --color-bg-brand-secondary: #f9c9dd;
+  --color-bg-brand-tertiary: #6f1f3c;
+  --color-bg-transparent-hover: rgba(252, 230, 239, 0.06);
+  --color-bg-transparent-pressed: rgba(252, 230, 239, 0.12);
+
+  --color-border: #5f2139;
+  --color-border-strong: #e6b4c7;
+  --color-border-control: #7f3a54;
+  --color-border-brand: #e6b4c7;
+  --color-border-brand-strong: #fce6ef;
+  --color-border-selected: #fce6ef;
+  --color-border-selected-strong: #f9c9dd;
+
+  --color-text: #fce6ef;
+  --color-text-secondary: #f6c9da;
+  --color-text-tertiary: #dda9bf;
+  --color-text-brand: #fce6ef;
+  --color-text-brand-secondary: #f9c9dd;
+  --color-text-onbrand: #1c040e;
+  --color-text-onbrand-secondary: #6b2c44;
+  --color-text-selected: #fce6ef;
+  --color-text-onselected-strong: #1c040e;
+  --color-text-oninverse: #1c040e;
+  --color-text-oninverse-secondary: #6b2c44;
+  --color-text-ontooltip: #2e0d1c;
+
+  --color-icon: #fce6ef;
+  --color-icon-hover: #f9c9dd;
+  --color-icon-secondary: #f6c9da;
+  --color-icon-tertiary: #dda9bf;
+  --color-icon-brand: #fce6ef;
+  --color-icon-selected: #fce6ef;
+  --color-icon-onbrand: #1c040e;
+  --color-icon-oninverse: #1c040e;
+
+  --scrollbar-color: var(--color-bg-secondary-pressed);
+}
