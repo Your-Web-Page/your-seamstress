@@ -59,11 +59,6 @@ export function HtmlRenderer({
     doc.close();
   }, []);
 
-  // Keep a ref so the resize observer can read the latest html without being
-  // recreated every time html changes.
-  const htmlRef = useRef(html);
-  htmlRef.current = html;
-
   // Write on every html change.
   useEffect(() => {
     writeHtml(html);
