@@ -2,6 +2,7 @@
 
 import { TextLink } from '@/components/content/TextLink';
 import { macroHref, type MacroDefinition } from '@/lib/macros/macros';
+import { linkUrl } from '@/lib/routing/links';
 
 /** Macro definition or partial macro-like object accepted by {@link MacroText}. */
 export type MacroLike =
@@ -11,7 +12,7 @@ export type MacroLike =
       value?: string | null;
       url?: string | null;
       newTab?: boolean | null;
-      link?: { url?: string | null; newTab?: boolean | null } | null;
+      link?: { url?: unknown; newTab?: boolean | null } | null;
     };
 
 /** Props for the {@link MacroText} component. */
@@ -30,9 +31,11 @@ export function MacroText({ macro, className, linkClassName }: MacroTextProps) {
   if (!value) return null;
 
   const nestedLink = macro && 'link' in macro ? macro.link : undefined;
+  // A normalized macro carries the resolved href in `url`; a raw macro doc
+  // carries the link field, whose URL may be rich text.
   const url =
     (typeof macro?.url === 'string' ? macro.url : undefined) ??
-    (typeof nestedLink?.url === 'string' ? nestedLink.url : undefined) ??
+    (nestedLink?.url === undefined ? undefined : linkUrl(nestedLink.url)) ??
     null;
   const newTab = Boolean(macro?.newTab ?? nestedLink?.newTab);
   const href = macroHref({

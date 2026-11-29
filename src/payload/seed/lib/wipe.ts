@@ -42,7 +42,15 @@ export async function wipeSeedCollections(payload: Payload): Promise<void> {
       overrideAccess: true,
     });
     for (const doc of existing.docs as { id: string | number }[]) {
-      await payload.delete({ collection, id: doc.id, overrideAccess: true });
+      await payload.delete({
+        collection,
+        id: doc.id,
+        overrideAccess: true,
+        // The run rebuilds every seeded document and global after this wipe,
+        // so the macro usage check would block removing the macros that the
+        // still-existing globals reference.
+        context: { skipMacroUsageCheck: true },
+      });
     }
   }
 }

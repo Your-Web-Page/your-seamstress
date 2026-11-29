@@ -1,4 +1,4 @@
-/** Module for projects (payload/collections/Projects.ts). */
+﻿/** Module for projects (payload/collections/Projects.ts). */
 import type { CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '@/payload/access';
 import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
@@ -136,6 +136,18 @@ export const Projects: CollectionConfig = {
     },
     {
       name: 'instagramPublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
+    },
+    {
+      name: 'linkedinPostId',
+      type: 'text',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
+    },
+    {
+      name: 'linkedinPublishedAt',
       type: 'date',
       access: { read: ({ req }) => Boolean(req.user) },
       admin: { hidden: true, readOnly: true },

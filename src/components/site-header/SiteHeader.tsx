@@ -57,7 +57,7 @@ export function SiteHeader({ settings, navigation, routes }: SiteHeaderProps) {
             onClick={() => setMobileOpen(false)}
           >
             <span className="grid min-w-0 max-w-[48vw] gap-0.5 break-words sm:max-w-48 [overflow-wrap:anywhere]">
-              <BrandLogo className="h-9 sm:h-11" />
+              <BrandLogo className="h-9 sm:h-11" priority />
             </span>
           </Link>
 

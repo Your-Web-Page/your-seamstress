@@ -1,15 +1,17 @@
 'use client';
 
 /**
- * Slide-over mobile navigation drawer component with accordion sub-menus
- * and optional call-to-action button.
+ * Slide-over mobile navigation drawer with native exclusive sub-menus.
+ *
+ * The drawer uses the native `<dialog>` element (top layer, focus trap,
+ * Escape handling) instead of a Radix dialog, and `<details>` for the Services
+ * sub-menu. Both keep the header's initial JavaScript small.
  */
 
 import Link from 'next/link';
-import { Menu } from 'lucide-react';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { ThreadRule } from '@/components/layout/ThreadRule';
 import { cn } from '@/lib/utils';
 import type { ResolvedLink } from '@/lib/routing/links';
@@ -26,7 +28,7 @@ type MobileNavProps = {
   pathname: string;
 };
 
-/** Slide-over mobile navigation drawer with accordion sub-menus. */
+/** Slide-over mobile navigation drawer with native sub-menus. */
 export function MobileNav({
   brand,
   ctaLink,
@@ -36,141 +38,196 @@ export function MobileNav({
   open,
   pathname,
 }: MobileNavProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (open && !dialog.open) {
+      dialog.showModal();
+    } else if (!open && dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
   return (
-            <Sheet open={open} onOpenChange={onOpenChange}>
-              <Button
-                asChild
-                variant="outline"
-                size="icon"
-                className="lg:hidden"
-                aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-              >
-                <SheetTrigger>
-                  <Menu aria-hidden="true" />
-                </SheetTrigger>
-              </Button>
-              <SheetContent
-                side="bottom"
-                className="mobile-nav-sheet"
-                style={{
-                  left: 'max(0.75rem, calc((100vw - 34rem) / 2))',
-                  right: 'max(0.75rem, calc((100vw - 34rem) / 2))',
-                  bottom: 'max(0.75rem, env(safe-area-inset-bottom))',
-                }}
-              >
-                <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
-                <SheetHeader className="mobile-nav-sheet-header">
-                  <p className="font-mono text-label font-semibold uppercase tracking-[0.16em] text-primary-strong">
-                    Menu
-                  </p>
-                  <SheetTitle className="mt-1 break-words [overflow-wrap:anywhere]">{brand}</SheetTitle>
-                  <SheetDescription className="sr-only">Explore our gallery and services.</SheetDescription>
-                  <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
-                </SheetHeader>
-                <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto px-3 py-3">
-                  <ul className="m-0 grid list-none gap-2 p-0">
-                    {items.map(({ id, link, children, dropdown }) => {
-                      const active = isSectionActive(pathname, link.href);
-                      const ctaLabel = dropdown.ctaLabel?.trim() || link.label;
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        className="lg:hidden"
+        aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-controls="mobile-navigation"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        onClick={() => onOpenChange(true)}
+      >
+        <Menu aria-hidden="true" />
+      </Button>
 
-                      if (children.length > 0) {
-                        return (
-                          <li key={id || link.href}>
-                            <Accordion type="single" collapsible className="mobile-nav-accordion w-full">
-                              <AccordionItem value={id || link.href}>
-                                <AccordionTrigger
-                                  aria-current={active ? 'page' : undefined}
-                                  className={cn(buttonVariants({ variant: 'outline' }), 'mobile-nav-button justify-between')}
-                                >
-                                  {link.label}
-                                </AccordionTrigger>
-                                <AccordionContent>
-                                  <ul className="grid list-none gap-1 p-0 pt-3">
-                                    <li>
-                                      <Button
-                                        asChild
-                                        variant="outline"
-                                        className="mobile-nav-button"
-                                        aria-current={pathname === link.href ? 'page' : undefined}
-                                      >
-                                        <Link
-                                          href={link.href}
-                                          target={link.newTab ? '_blank' : undefined}
-                                          rel={link.newTab ? 'noopener noreferrer' : undefined}
-                                          onClick={() => onNavigate()}
-                                        >
-                                          {ctaLabel}
-                                        </Link>
-                                      </Button>
-                                    </li>
-                                    {children.map(({ id: childId, link: child }) => {
-                                      const childIsActive = pathname === child.href;
-                                      return (
-                                        <li key={childId || child.href}>
-                                          <Button
-                                            asChild
-                                            variant="outline"
-                                            className="mobile-nav-button"
-                                            aria-current={childIsActive ? 'page' : undefined}
-                                          >
-                                            <Link
-                                              href={child.href}
-                                              target={child.newTab ? '_blank' : undefined}
-                                              rel={child.newTab ? 'noopener noreferrer' : undefined}
-                                              onClick={() => onNavigate()}
-                                            >
-                                              {child.label}
-                                            </Link>
-                                          </Button>
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                </AccordionContent>
-                              </AccordionItem>
-                            </Accordion>
-                          </li>
-                        );
-                      }
+      <dialog
+        id="mobile-navigation"
+        ref={dialogRef}
+        aria-labelledby="mobile-navigation-title"
+        className="mobile-nav-dialog fixed inset-0 z-[100] m-0 h-full max-h-none w-full max-w-none border-0 bg-transparent p-0 text-foreground"
+        onCancel={(event) => {
+          event.preventDefault();
+          onOpenChange(false);
+        }}
+        onClose={() => onOpenChange(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onOpenChange(false);
+        }}
+      >
+        <div
+          className="mobile-nav-sheet absolute flex flex-col"
+          style={{
+            left: 'max(0.75rem, calc((100vw - 34rem) / 2))',
+            right: 'max(0.75rem, calc((100vw - 34rem) / 2))',
+            bottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+          }}
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className="absolute top-3 right-3"
+            onClick={() => onOpenChange(false)}
+          >
+            <X aria-hidden="true" />
+            <span className="sr-only">Close</span>
+          </Button>
 
-                      return (
-                        <li key={id || link.href}>
-                          <Button
-                            asChild
-                            variant="outline"
-                            className="mobile-nav-button"
-                            aria-current={active ? 'page' : undefined}
-                          >
-                            <Link
-                              href={link.href}
-                              target={link.newTab ? '_blank' : undefined}
-                              rel={link.newTab ? 'noopener noreferrer' : undefined}
-                              onClick={() => onNavigate()}
+          <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
+          <div className="mobile-nav-sheet-header">
+            <p className="font-mono text-label font-semibold uppercase tracking-[0.16em] text-primary-strong">
+              Menu
+            </p>
+            <h2 id="mobile-navigation-title" className="mt-1 break-words font-heading text-base font-medium text-foreground [overflow-wrap:anywhere]">
+              {brand}
+            </h2>
+            <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
+          </div>
+
+          <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto px-3 py-3">
+            <ul className="m-0 grid list-none gap-2 p-0">
+              {items.map(({ id, link, children, dropdown }) => {
+                const active = isSectionActive(pathname, link.href);
+                const ctaLabel = dropdown.ctaLabel?.trim() || link.label;
+
+                if (children.length > 0) {
+                  return (
+                    <li key={id || link.href}>
+                      <details className="mobile-nav-details group/mobile-sub w-full">
+                        <summary
+                          aria-current={active ? 'page' : undefined}
+                          className={cn(
+                            buttonVariants({ variant: 'outline' }),
+                            'mobile-nav-button flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden',
+                          )}
+                        >
+                          {link.label}
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="size-4 shrink-0 transition-transform group-open/mobile-sub:rotate-180"
+                          />
+                        </summary>
+                        <ul className="grid list-none gap-1 p-0 pt-3">
+                          <li>
+                            <Button
+                              asChild
+                              variant="outline"
+                              className="mobile-nav-button"
+                              aria-current={pathname === link.href ? 'page' : undefined}
                             >
-                              {link.label}
-                            </Link>
-                          </Button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-                {ctaLink ? (
-                  <div className="mt-auto grid gap-2 border-t border-border/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-                    <Button asChild>
+                              <Link
+                                href={link.href}
+                                target={link.newTab ? '_blank' : undefined}
+                                rel={link.newTab ? 'noopener noreferrer' : undefined}
+                                onClick={() => onNavigate()}
+                              >
+                                {ctaLabel}
+                              </Link>
+                            </Button>
+                          </li>
+                          {children.map(({ id: childId, link: child }) => {
+                            const childIsActive = pathname === child.href;
+                            return (
+                              <li key={childId || child.href}>
+                                <Button
+                                  asChild
+                                  variant="outline"
+                                  className="mobile-nav-button"
+                                  aria-current={childIsActive ? 'page' : undefined}
+                                >
+                                  <Link
+                                    href={child.href}
+                                    target={child.newTab ? '_blank' : undefined}
+                                    rel={child.newTab ? 'noopener noreferrer' : undefined}
+                                    onClick={() => onNavigate()}
+                                  >
+                                    {child.label}
+                                  </Link>
+                                </Button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </details>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={id || link.href}>
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="mobile-nav-button"
+                      aria-current={active ? 'page' : undefined}
+                    >
                       <Link
-                        href={ctaLink.href}
-                        target={ctaLink.newTab ? '_blank' : undefined}
-                        rel={ctaLink.newTab ? 'noopener noreferrer' : undefined}
+                        href={link.href}
+                        target={link.newTab ? '_blank' : undefined}
+                        rel={link.newTab ? 'noopener noreferrer' : undefined}
                         onClick={() => onNavigate()}
                       >
-                        {ctaLink.label}
+                        {link.label}
                       </Link>
                     </Button>
-                  </div>
-                ) : null}
-              </SheetContent>
-            </Sheet>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
+          {ctaLink ? (
+            <div className="mt-auto grid gap-2 border-t border-border/70 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <Button asChild>
+                <Link
+                  href={ctaLink.href}
+                  target={ctaLink.newTab ? '_blank' : undefined}
+                  rel={ctaLink.newTab ? 'noopener noreferrer' : undefined}
+                  onClick={() => onNavigate()}
+                >
+                  {ctaLink.label}
+                </Link>
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      </dialog>
+    </>
   );
 }

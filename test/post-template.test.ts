@@ -42,7 +42,10 @@ test('the seeded subscriber email is a complete document with Post tokens', () =
   assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /\{\{socialLinks\}\}/);
 
   const macros = Object.fromEntries(
-    MACROS.map((macro) => [macro.key, { key: macro.key, value: macro.value }]),
+    MACROS.map((macro) => [
+      macro.key,
+      { key: macro.key, value: macro.value, url: macro.link?.url ?? null },
+    ]),
   );
   const html = renderSubscriberEmailHtml(SUBSCRIBER_EMAIL_HTML, tokens, macros);
   assert.match(html, /A new issue/);
@@ -50,6 +53,11 @@ test('the seeded subscriber email is a complete document with Post tokens', () =
   for (const macro of MACROS) {
     assert.ok(html.includes(macro.value), `the rendered email should include ${macro.key}`);
   }
+  // Footer social profiles are macros: the label is the value, the link is the URL.
+  assert.match(html, /href="https:\/\/www\.facebook\.com\/people\/Your-Seamstress\/61575495053065"[^>]*>Facebook<\/a>/);
+  assert.match(html, /href="https:\/\/www\.instagram\.com\/your\.seamstress\/"[^>]*>Instagram<\/a>/);
+  assert.match(html, />Yelp<\/a>/);
+  assert.match(html, />Google<\/a>/);
   assert.doesNotMatch(html, /\{\{/);
 });
 

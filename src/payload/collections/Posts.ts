@@ -177,6 +177,18 @@ export const Post: CollectionConfig = {
       access: { read: ({ req }) => Boolean(req.user) },
       admin: { hidden: true, readOnly: true },
     },
+    {
+      name: 'linkedinPostId',
+      type: 'text',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
+    },
+    {
+      name: 'linkedinPublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
+    },
   ],
   versions: {
     drafts: {

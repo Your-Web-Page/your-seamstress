@@ -98,6 +98,10 @@ export const Settings: GlobalConfig = {
           fields: [
             urlField({ name: 'facebook', label: 'Facebook URL' }),
             urlField({ name: 'instagram', label: 'Instagram URL' }),
+            urlField({
+              name: 'googleBusiness',
+              label: 'Google Business Profile URL',
+            }),
             urlField({ name: 'yelp', label: 'Yelp URL' }),
             urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
             urlField({ name: 'github', label: 'GitHub URL' }),

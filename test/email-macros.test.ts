@@ -14,6 +14,16 @@ const macros: MacroMap = {
     key: 'phone',
     value: '902 & 315',
   },
+  facebook: {
+    key: 'facebook',
+    value: 'Facebook',
+    url: 'https://www.facebook.com/people/Your-Seamstress/61575495053065',
+    newTab: true,
+  },
+  yelp: {
+    key: 'yelp',
+    value: 'Yelp',
+  },
 };
 
 test('email macros are expanded in HTML and escaped', () => {
@@ -30,10 +40,28 @@ test('email macro text fields are expanded without HTML escaping', () => {
   );
 });
 
+test('macro url tokens resolve the link and the label comes from the value', () => {
+  assert.equal(
+    renderEmailMacros('<a href="{{macros-facebook.url}}">{{macros-facebook}}</a>', macros),
+    '<a href="https://www.facebook.com/people/Your-Seamstress/61575495053065">Facebook</a>',
+  );
+});
+
+test('macro url tokens without a link are left untouched', () => {
+  assert.equal(
+    renderEmailMacros('<a href="{{macros-yelp.url}}">Yelp</a>', macros),
+    '<a href="{{macros-yelp.url}}">Yelp</a>',
+  );
+});
+
 test('unknown email macros are left untouched', () => {
   assert.equal(
     renderEmailMacros('<p>{{macros-missing}}</p>', macros),
     '<p>{{macros-missing}}</p>',
+  );
+  assert.equal(
+    renderEmailMacros('<p>{{macros-missing.url}}</p>', macros),
+    '<p>{{macros-missing.url}}</p>',
   );
 });
 

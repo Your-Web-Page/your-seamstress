@@ -19,6 +19,8 @@ interface LinkFieldOptions {
   optional?: boolean;
   /** Help text shown on the link group. */
   description?: string;
+  /** Require the editor to choose internal or external. Defaults to true. */
+  requiredType?: boolean;
 }
 
 /**
@@ -31,6 +33,7 @@ export function linkField({
   withLabel = true,
   optional = false,
   description,
+  requiredType = true,
 }: LinkFieldOptions = {}): GroupField {
   const fields: Field[] = [];
 
@@ -65,7 +68,7 @@ export function linkField({
       name: 'type',
       type: 'select',
       label: 'Link to',
-      required: true,
+      required: requiredType,
       options: [
         { label: 'A page or entry', value: 'internal' },
         { label: 'A custom URL', value: 'external' },

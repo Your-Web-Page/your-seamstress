@@ -17,7 +17,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 
 /** PublishChannel type. */
-type PublishChannel = 'email' | 'facebook' | 'instagram' | 'googleProfile';
+type PublishChannel = 'email' | 'facebook' | 'instagram' | 'googleProfile' | 'linkedin';
 /** PublishingMode type. */
 type PublishingMode = 'post' | 'gallery';
 
@@ -34,6 +34,7 @@ type SocialStatus = {
   facebook: ChannelStatus;
   instagram: ChannelStatus;
   googleProfile: ChannelStatus;
+  linkedin: ChannelStatus;
 };
 
 /** Notice type. */
@@ -56,6 +57,8 @@ function formatWhen(value: string | null | undefined): string {
 function channelLabel(channel: PublishChannel): string {
   if (channel === 'facebook') return 'Facebook';
   if (channel === 'instagram') return 'Instagram';
+  if (channel === 'linkedin') return 'LinkedIn';
+  if (channel === 'googleProfile') return 'Google Profile';
   return 'email';
 }
 
@@ -92,6 +95,9 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   });
   const { value: googleProfilePublishedAt } = useField<string>({
     path: 'googleProfilePublishedAt',
+  });
+  const { value: linkedinPublishedAt } = useField<string>({
+    path: 'linkedinPublishedAt',
   });
   const [status, setStatus] = useState<SocialStatus | null>(null);
   const [statusError, setStatusError] = useState('');
@@ -131,10 +137,12 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const facebookConnected = status?.facebook?.connected === true;
   const instagramConnected = status?.instagram?.connected === true;
   const googleProfileConnected = status?.googleProfile?.connected === true;
+  const linkedinConnected = status?.linkedin?.connected === true;
   const availableChannels = [
     !isGallery && emailConfigured ? 'email subscribers' : '',
     facebookConnected ? 'Facebook' : '',
     instagramConnected ? 'Instagram' : '',
+    linkedinConnected ? 'LinkedIn' : '',
     googleProfileConnected ? 'Google Profile' : '',
   ].filter(Boolean);
 
@@ -175,6 +183,13 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
       setNotice({
         type: 'danger',
         text: 'Connect Instagram in the Social settings before publishing.',
+      });
+      return;
+    }
+    if (channel === 'linkedin' && !linkedinConnected) {
+      setNotice({
+        type: 'danger',
+        text: 'Connect LinkedIn in the Social settings before publishing.',
       });
       return;
     }
@@ -261,7 +276,9 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
             ? 'facebookPublishedAt'
             : channel === 'instagram'
               ? 'instagramPublishedAt'
-              : 'googleProfilePublishedAt';
+              : channel === 'linkedin'
+                ? 'linkedinPublishedAt'
+                : 'googleProfilePublishedAt';
         dispatchFields({
           type: 'UPDATE',
           path: atPath,
@@ -276,7 +293,9 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
             ? 'facebookPostId'
             : channel === 'instagram'
               ? 'instagramPostId'
-              : 'googleProfilePostId';
+              : channel === 'linkedin'
+                ? 'linkedinPostId'
+                : 'googleProfilePostId';
         dispatchFields({
           type: 'UPDATE',
           path: idPath,
@@ -410,6 +429,27 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           </div>
         </section>
       ) : null}
+      {linkedinConnected ? (
+        <section style={{ marginTop: '22px' }}>
+          <FieldLabel as="h3" label="LinkedIn" />
+          <Banner type={linkedinPublishedAt ? 'success' : 'default'}>
+            {linkedinPublishedAt
+              ? `${isGallery ? 'Last published to' : 'Last sent for'} LinkedIn ${formatWhen(linkedinPublishedAt)}.`
+              : `LinkedIn has not been ${isGallery ? 'published' : 'sent'} yet.`}
+          </Banner>
+          <div style={{ marginTop: '10px' }}>
+            <Button
+              buttonStyle="secondary"
+              disabled={!canPublish || busyChannel !== null}
+              loading={busyChannel === 'linkedin'}
+              onClick={() => requestPublish('linkedin')}
+              type="button"
+            >
+              Publish to LinkedIn
+            </Button>
+          </div>
+        </section>
+      ) : null}
       {googleProfileConnected ? (
         <section className="publishing-panel__section">
           <FieldLabel as="h3" label="Google Profile" />
@@ -434,8 +474,15 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
 
       {status &&
       (isGallery
-        ? !facebookConnected && !instagramConnected && !googleProfileConnected
-        : !emailConfigured && !facebookConnected && !instagramConnected && !googleProfileConnected) ? (
+        ? !facebookConnected &&
+          !instagramConnected &&
+          !linkedinConnected &&
+          !googleProfileConnected
+        : !emailConfigured &&
+          !facebookConnected &&
+          !instagramConnected &&
+          !linkedinConnected &&
+          !googleProfileConnected) ? (
         <div style={{ marginTop: '22px' }}>
           <Banner type="default">
             {isGallery
@@ -490,6 +537,20 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
         cancelLabel="Cancel"
         onCancel={() => closeModal('publishing-instagram')}
         onConfirm={() => publish('instagram')}
+      />
+      <ConfirmationModal
+        modalSlug="publishing-linkedin"
+        heading="Publish to LinkedIn?"
+        body={
+          linkedinPublishedAt
+            ? `This ${noun} was already published on ${formatWhen(linkedinPublishedAt)}. Publishing again creates a new LinkedIn post.`
+            : 'This creates a post on the connected LinkedIn profile.'
+        }
+        confirmLabel={linkedinPublishedAt ? 'Publish again' : 'Publish to LinkedIn'}
+        confirmingLabel="Publishing…"
+        cancelLabel="Cancel"
+        onCancel={() => closeModal('publishing-linkedin')}
+        onConfirm={() => publish('linkedin')}
       />
       <ConfirmationModal
         modalSlug="publishing-googleProfile"

@@ -299,6 +299,8 @@ video {
     linear-gradient(180deg, var(--band-wine) 0%, var(--band-deep) 70%, var(--band-thread) 100%);
 }
 
+/* Running stitch: the highlight travels along the thread and the finished
+   line stays in place. */
 @keyframes thread-stitch-run {
   to {
     stroke-dashoffset: -234;
@@ -310,15 +312,76 @@ video {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* No travel for people who ask for less motion, but the stitched thread
+     still sits there permanently instead of disappearing. */
   .thread-rule-highlight {
     animation: none;
-    opacity: 0;
+    stroke-dasharray: 7 6;
   }
 }
 
 .home-hero-panel {
   border-radius: calc(var(--radius) * 2);
   background: var(--hero-cloth);
+}
+
+/* Static woven texture. Replaces a canvas that ran ~20k fill operations on
+   hydration, which blocked the main thread on mobile. */
+.hero-cloth-texture {
+  background-color: var(--hero-cloth);
+  background-image:
+    repeating-linear-gradient(0deg, var(--hero-cloth-weave) 0 0.6px, transparent 0.6px 2.4px),
+    repeating-linear-gradient(90deg, var(--hero-cloth-weave) 0 0.6px, transparent 0.6px 2.4px),
+    repeating-linear-gradient(0deg, var(--hero-cloth-shade) 0 0.5px, transparent 0.5px 1.2px),
+    repeating-linear-gradient(45deg, var(--hero-cloth-line) 0 1px, transparent 1px 34px);
+}
+
+.hero-typewriter {
+  display: inline-block;
+  max-width: 100%;
+  /* The script face sits on a 0.8 line-height and its swashes (the Y descender,
+     tall ascenders) reach past that box, so the reveal used to cut them off.
+     Padding gives the ink room inside the clip; the negative margins keep the
+     hero spacing exactly as it was. */
+  padding-block: 0.28em 0.34em;
+  margin-block: -0.28em -0.34em;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  animation: hero-typewriter 1.8s steps(var(--hero-typewriter-steps, 18), end) 0.25s forwards;
+}
+
+.hero-typewriter::after {
+  content: '';
+  display: inline-block;
+  width: 0.045em;
+  height: 0.68em;
+  margin-left: 0.06em;
+  vertical-align: 0.02em;
+  background: currentColor;
+  animation: hero-caret 1s steps(1, end) infinite;
+}
+
+@keyframes hero-typewriter {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-typewriter {
+    animation: none;
+    clip-path: none;
+  }
+
+  .hero-typewriter::after {
+    display: none;
+  }
 }
 
 .home-hero-panel-inset {
@@ -583,6 +646,13 @@ main > section:last-of-type {
   box-shadow: 0 0 16px #e4405f;
 }
 
+[data-slot="button"][data-social="googleBusiness"]:hover {
+  border-color: #4285f4;
+  background: #4285f4;
+  color: #fff;
+  box-shadow: 0 0 16px #4285f4;
+}
+
 [data-slot="button"][data-social="yelp"]:hover {
   border-color: #d32323;
   background: #d32323;
@@ -833,6 +903,16 @@ a.group:hover > [data-slot="card"] {
   color: var(--primary-foreground);
 }
 
+.site-nav-details[open] > summary {
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+  color: var(--foreground);
+}
+
+.site-nav-details[open] > summary.site-nav-item-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
 .site-nav-content {
   left: 0;
   top: 100%;
@@ -917,6 +997,11 @@ a.group:hover > [data-slot="card"] {
   color: var(--foreground);
   box-shadow: 0 30px 90px -25px rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(24px);
+}
+
+.mobile-nav-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(3px);
 }
 
 .mobile-nav-sheet-header {

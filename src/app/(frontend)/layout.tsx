@@ -27,6 +27,9 @@ const alexBrush = Alex_Brush({
   weight: '400',
   variable: '--font-alex-brush',
   display: 'swap',
+  // Decorative hero lettering, not the LCP text. Keeping it out of the
+  // preload set leaves the first connection to the body font.
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({

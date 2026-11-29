@@ -3,6 +3,7 @@
 export interface SocialLinks {
   facebook: string;
   instagram: string;
+  googleBusiness: string;
   yelp: string;
   linkedin: string;
   github: string;
@@ -16,6 +17,7 @@ export function getSocialLinks(
   const platforms: { key: keyof SocialLinks; label: string }[] = [
     { key: 'facebook', label: 'Facebook' },
     { key: 'instagram', label: 'Instagram' },
+    { key: 'googleBusiness', label: 'Google Business' },
     { key: 'yelp', label: 'Yelp' },
     { key: 'linkedin', label: 'LinkedIn' },
     { key: 'github', label: 'GitHub' },

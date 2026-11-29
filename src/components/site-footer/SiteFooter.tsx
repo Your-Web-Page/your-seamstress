@@ -7,6 +7,7 @@ import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/site-footer/BrandLogo';
 import { FooterLink } from '@/components/site-footer/FooterLink';
 import { LexicalContent } from '@/components/content/LexicalContent';
+import { GoogleIcon } from '@/components/site-footer/GoogleIcon';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { Button } from '@/components/ui/button';
 import type { ContentRoutes } from '@/lib/routing/content-routes';
@@ -25,6 +26,7 @@ interface SiteFooterProps {
 const socialIcons = {
   facebook: Facebook,
   instagram: Instagram,
+  googleBusiness: GoogleIcon,
   yelp: YelpIcon,
   linkedin: Linkedin,
   github: Github,

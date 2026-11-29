@@ -3,6 +3,7 @@ import type { Payload } from 'payload';
 import { COMPANY } from '@/payload/seed/company';
 import { macrosFromDocs } from '@/lib/cms/macros';
 import { googleMapsSearchUrl } from '@/payload/seed/lib/map';
+import { textToLexical } from '@/payload/seed/lib/lexical';
 import type { MacroMap } from '@/lib/macros/macros';
 
 /** SeedMacro interface. */
@@ -38,6 +39,36 @@ export const MACROS: SeedMacro[] = [
     key: 'hours',
     value: COMPANY.hours,
   },
+  {
+    title: 'Facebook',
+    key: 'facebook',
+    value: 'Facebook',
+    link: { url: COMPANY.social.facebook, newTab: true },
+  },
+  {
+    title: 'Instagram',
+    key: 'instagram',
+    value: 'Instagram',
+    link: { url: COMPANY.social.instagram, newTab: true },
+  },
+  {
+    title: 'Yelp',
+    key: 'yelp',
+    value: 'Yelp',
+    link: { url: COMPANY.social.yelp, newTab: true },
+  },
+  {
+    title: 'Google',
+    key: 'google',
+    value: 'Google',
+    link: { url: COMPANY.social.googleBusiness, newTab: true },
+  },
+  {
+    title: 'Contact Page',
+    key: 'contact-page',
+    value: "contact page",
+    link: { url: "/contact", newTab: false },
+  }
 ];
 
 /** getSeedMacroMap. */
@@ -55,9 +86,23 @@ export async function getSeedMacroMap(payload: Payload): Promise<MacroMap> {
 /** seedMacros. */
 export async function seedMacros(payload: Payload): Promise<number> {
   for (const macro of MACROS) {
+    const { link, ...fields } = macro;
     await payload.create({
       collection: 'macros',
-      data: macro,
+      data: {
+        ...fields,
+        // Seed links are custom URLs, stored in the shared link field whose
+        // URL is rich text (so a Macro block can be embedded in it).
+        ...(link
+          ? {
+              link: {
+                type: 'external' as const,
+                url: textToLexical(link.url),
+                newTab: link.newTab,
+              },
+            }
+          : {}),
+      },
       overrideAccess: true,
     });
   }

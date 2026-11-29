@@ -333,6 +333,10 @@ export interface HeroBlock {
   eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
   highlight?: LexicalRichText<LexicalNodes_E1190D20> | null;
   lead?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  /**
+   * Optional photo shown softly behind the homepage hero title and used as the page metadata image if none is set in the SEO tab.
+   */
+  image?: (string | null) | Media;
   facts?:
     | {
         text: LexicalRichText<LexicalNodes_E1190D20>;
@@ -390,56 +394,6 @@ export interface HeroBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
- */
-export interface Service {
-  id: string;
-  title: string;
-  image?: (string | null) | Media;
-  short: LexicalRichText<LexicalNodes_E1190D20>;
-  intro: LexicalRichText<LexicalNodes_E1190D20>;
-  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  overview: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
-    id?: string | null;
-  }[];
-  included: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
-    id?: string | null;
-  }[];
-  forWho: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
-    id?: string | null;
-  }[];
-  steps: {
-    title: LexicalRichText<LexicalNodes_E1190D20>;
-    description: LexicalRichText<LexicalNodes_E1190D20>;
-    id?: string | null;
-  }[];
-  slug: string;
-  sortOrder?: number | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Media;
-  };
-  createdBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: string | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -621,6 +575,56 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services".
+ */
+export interface Service {
+  id: string;
+  title: string;
+  image?: (string | null) | Media;
+  short: LexicalRichText<LexicalNodes_E1190D20>;
+  intro: LexicalRichText<LexicalNodes_E1190D20>;
+  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  overview: {
+    text: LexicalRichText<LexicalNodes_E1190D20>;
+    id?: string | null;
+  }[];
+  included: {
+    text: LexicalRichText<LexicalNodes_E1190D20>;
+    id?: string | null;
+  }[];
+  forWho: {
+    text: LexicalRichText<LexicalNodes_E1190D20>;
+    id?: string | null;
+  }[];
+  steps: {
+    title: LexicalRichText<LexicalNodes_E1190D20>;
+    description: LexicalRichText<LexicalNodes_E1190D20>;
+    id?: string | null;
+  }[];
+  slug: string;
+  sortOrder?: number | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects".
  */
 export interface Project {
@@ -654,6 +658,8 @@ export interface Project {
   facebookPublishedAt?: string | null;
   instagramPostId?: string | null;
   instagramPublishedAt?: string | null;
+  linkedinPostId?: string | null;
+  linkedinPublishedAt?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -721,6 +727,8 @@ export interface Post {
   instagramPublishedAt?: string | null;
   googleProfilePostId?: string | null;
   googleProfilePublishedAt?: string | null;
+  linkedinPostId?: string | null;
+  linkedinPublishedAt?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -1335,8 +1343,29 @@ export interface Macro {
    */
   key: string;
   value: string;
+  /**
+   * Pick a page or entry, or enter a custom URL. It is used wherever the macro appears as a link, and resolves to the full site URL.
+   */
   link?: {
-    url?: string | null;
+    type?: ('internal' | 'external') | null;
+    internal?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'services';
+          value: string | Service;
+        } | null)
+      | ({
+          relationTo: 'projects';
+          value: string | Project;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: string | Post;
+        } | null);
+    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -1836,6 +1865,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
   eyebrow?: T;
   highlight?: T;
   lead?: T;
+  image?: T;
   facts?:
     | T
     | {
@@ -2149,6 +2179,8 @@ export interface ProjectsSelect<T extends boolean = true> {
   facebookPublishedAt?: T;
   instagramPostId?: T;
   instagramPublishedAt?: T;
+  linkedinPostId?: T;
+  linkedinPublishedAt?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -2190,6 +2222,8 @@ export interface PostsSelect<T extends boolean = true> {
   instagramPublishedAt?: T;
   googleProfilePostId?: T;
   googleProfilePublishedAt?: T;
+  linkedinPostId?: T;
+  linkedinPublishedAt?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -2248,6 +2282,8 @@ export interface MacrosSelect<T extends boolean = true> {
   link?:
     | T
     | {
+        type?: T;
+        internal?: T;
         url?: T;
         newTab?: T;
       };
@@ -3052,6 +3088,7 @@ export interface Setting {
   social?: {
     facebook?: string | null;
     instagram?: string | null;
+    googleBusiness?: string | null;
     yelp?: string | null;
     linkedin?: string | null;
     github?: string | null;
@@ -3175,6 +3212,17 @@ export interface Social {
         | boolean
         | null;
     };
+  };
+  linkedin?: {
+    enabled?: boolean | null;
+    /**
+     * LinkedIn Developer Portal → your app → Auth → Client ID.
+     */
+    clientId?: string | null;
+    clientSecret?: string | null;
+    accessToken?: string | null;
+    accountId?: string | null;
+    accountName?: string | null;
   };
   googleProfile?: {
     enabled?: boolean | null;
@@ -3345,6 +3393,7 @@ export interface SettingsSelect<T extends boolean = true> {
     | {
         facebook?: T;
         instagram?: T;
+        googleBusiness?: T;
         yelp?: T;
         linkedin?: T;
         github?: T;
@@ -3456,6 +3505,16 @@ export interface SocialSelect<T extends boolean = true> {
               accountName?: T;
               availableAccounts?: T;
             };
+      };
+  linkedin?:
+    | T
+    | {
+        enabled?: T;
+        clientId?: T;
+        clientSecret?: T;
+        accessToken?: T;
+        accountId?: T;
+        accountName?: T;
       };
   googleProfile?:
     | T

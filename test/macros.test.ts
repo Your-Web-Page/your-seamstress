@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { macrosFromDocs } from '../src/lib/cms/macros';
 import { resolveLink } from '../src/lib/routing/links';
 import { macroHref, resolveMacrosInValue, type MacroMap } from '../src/lib/macros/macros';
 import { textToLexical } from '../src/payload/seed/lib/lexical';
@@ -151,6 +152,101 @@ test('a Macro block in a Lexical URL supplies the link href', () => {
   });
 });
 
+test('a macro link to a page or entry resolves to the full site URL', () => {
+  const previous = process.env.NEXT_PUBLIC_SERVER_URL;
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca/';
+  try {
+    const resolved = macrosFromDocs(
+      [
+        {
+          id: 'macro-contact-page',
+          key: 'contact-page',
+          value: 'contact page',
+          link: {
+            type: 'internal',
+            internal: { relationTo: 'pages', value: { slug: 'contact', title: 'Contact' } },
+          },
+        },
+        {
+          id: 'macro-thread',
+          key: 'thread',
+          value: 'this thread',
+          link: {
+            type: 'internal',
+            internal: { relationTo: 'posts', value: { slug: 'hem-guide' } },
+          },
+        },
+        {
+          id: 'macro-custom',
+          key: 'custom',
+          value: 'the shop',
+          link: { type: 'external', url: '/shop' },
+        },
+      ],
+      {
+        projects: { label: 'Our Work', slug: 'our-work' },
+        posts: { label: 'Threads', slug: 'threads' },
+        services: { label: 'Services', slug: 'services' },
+      },
+    );
+
+    assert.equal(resolved['contact-page'].url, 'https://yourseamstress.ca/contact');
+    assert.equal(resolved.thread.url, 'https://yourseamstress.ca/threads/hem-guide');
+    assert.equal(resolved.custom.url, 'https://yourseamstress.ca/shop');
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
+    else process.env.NEXT_PUBLIC_SERVER_URL = previous;
+  }
+});
+
+test('custom macro URLs keep their own scheme and origin', () => {
+  const previous = process.env.NEXT_PUBLIC_SERVER_URL;
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca';
+  try {
+    assert.equal(
+      macroHref({ key: 'instagram', value: 'Instagram', url: 'https://instagram.com/shop' }),
+      'https://instagram.com/shop',
+    );
+    assert.equal(
+      macroHref({ key: 'phone', value: '902-555-0100', url: 'tel:+19025550100' }),
+      'tel:+19025550100',
+    );
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
+    else process.env.NEXT_PUBLIC_SERVER_URL = previous;
+  }
+});
+
+test('a macro pointing at a section page uses the configured route', () => {
+  const previous = process.env.NEXT_PUBLIC_SERVER_URL;
+  process.env.NEXT_PUBLIC_SERVER_URL = 'https://yourseamstress.ca';
+  try {
+    const resolved = macrosFromDocs(
+      [
+        {
+          id: 'macro-gallery',
+          key: 'gallery',
+          value: 'our work',
+          link: {
+            type: 'internal',
+            internal: { relationTo: 'pages', value: { slug: 'gallery' } },
+          },
+        },
+      ],
+      {
+        projects: { label: 'Our Work', slug: 'our-work' },
+        posts: { label: 'Threads', slug: 'threads' },
+        services: { label: 'Services', slug: 'services' },
+      },
+    );
+
+    assert.equal(resolved.gallery.url, 'https://yourseamstress.ca/our-work');
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
+    else process.env.NEXT_PUBLIC_SERVER_URL = previous;
+  }
+});
+
 test('a link macro uses the current value even when the stored URL is old', () => {
   const document = {
     root: {
@@ -167,4 +263,24 @@ test('a link macro uses the current value even when the stored URL is old', () =
   assert.equal(phoneLink.type, 'link');
   assert.equal(phoneLink.fields.url, 'tel:+19025550100');
   assert.equal(phoneLink.children[0].text, '902-555-0100');
+});
+
+test('the seeder deletes macros without the admin usage check', async () => {
+  const { Macros } = await import('../src/payload/collections/Macros');
+  const hook = Macros.hooks?.beforeDelete?.[0];
+  assert.equal(typeof hook, 'function');
+
+  let lookedUp = false;
+  const req = {
+    context: { skipMacroUsageCheck: true },
+    payload: {
+      findByID: async () => {
+        lookedUp = true;
+        return {};
+      },
+    },
+  };
+
+  await hook!({ id: 1, req } as never);
+  assert.equal(lookedUp, false, 'the wipe should not scan for macro usages');
 });

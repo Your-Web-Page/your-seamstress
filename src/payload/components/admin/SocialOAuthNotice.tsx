@@ -24,25 +24,28 @@ export function SocialOAuthNotice() {
     const url = new URL(window.location.href);
     const connected = url.searchParams.get('metaConnected');
     const error = url.searchParams.get('metaError');
+    const linkedinConnected = url.searchParams.get('linkedinConnected');
+    const linkedinError = url.searchParams.get('linkedinError');
+
     const nextNotice: Notice | null = connected
-      ? {
-          message: `${LABELS[connected] ?? 'Channel'} connected.`,
-          type: 'success',
-        }
+      ? { message: `${LABELS[connected] ?? 'Channel'} connected.`, type: 'success' }
       : error
         ? { message: error, type: 'danger' }
-        : null;
+        : linkedinConnected
+          ? { message: 'LinkedIn connected.', type: 'success' }
+          : linkedinError
+            ? { message: linkedinError, type: 'danger' }
+            : null;
 
     if (!nextNotice) return;
 
     url.searchParams.delete('metaConnected');
     url.searchParams.delete('metaError');
+    url.searchParams.delete('linkedinConnected');
+    url.searchParams.delete('linkedinError');
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 
-    // The message comes from an external OAuth redirect. Set it after the
-    // effect has finished so the URL cleanup does not trigger a render cascade.
     const timer = window.setTimeout(() => setNotice(nextNotice), 0);
-
     return () => window.clearTimeout(timer);
   }, []);
 

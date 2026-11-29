@@ -31,6 +31,66 @@ export const MAP_STYLE_URLS = {
   dark: 'https://tiles.openfreemap.org/styles/dark',
 } as const;
 
+/** A remote MapLibre style document, as far as this module reads it. */
+type MapStyleDocument = Record<string, unknown> & {
+  layers?: Array<Record<string, unknown>>;
+};
+
+/** Value a null/missing property compares as for each ordering operator. */
+const NULL_COMPARISON_FALLBACK: Record<string, number> = {
+  '<': 1e15,
+  '<=': 1e15,
+  '>': -1e15,
+  '>=': -1e15,
+};
+
+/** True for a two-element `["get", "property"]` expression. */
+function isGetExpression(value: unknown): value is [string, string] {
+  return Array.isArray(value) && value.length === 2 && value[0] === 'get' && typeof value[1] === 'string';
+}
+
+/**
+ * Wraps a nullable numeric property so a comparison always sees a number.
+ * OpenFreeMap's Positron style compares `ref_length` before it exists on the
+ * tile, and MapLibre logs "Expected value to be of type number, but found
+ * null" for every tile it renders.
+ */
+function guardOperand(value: unknown, fallback: number): unknown {
+  return isGetExpression(value) ? ['to-number', value, fallback] : value;
+}
+
+/** Rewrites ordering comparisons in one filter expression. */
+function guardFilter(expression: unknown): unknown {
+  if (!Array.isArray(expression)) return expression;
+
+  const operator = expression[0];
+  if (typeof operator === 'string' && operator in NULL_COMPARISON_FALLBACK) {
+    const fallback = NULL_COMPARISON_FALLBACK[operator];
+    return expression.map((item, index) =>
+      index === 0 ? item : guardOperand(item, fallback),
+    );
+  }
+
+  return expression.map(guardFilter);
+}
+
+/**
+ * Returns a copy of a remote style with null-safe layer filters. Values other
+ * than layer filters are left exactly as the style supplied them.
+ */
+export function sanitizeMapStyle(style: MapStyleDocument): MapStyleDocument {
+  if (!style || typeof style !== 'object' || !Array.isArray(style.layers)) return style;
+
+  return {
+    ...style,
+    layers: style.layers.map((layer) =>
+      layer && typeof layer === 'object' && 'filter' in layer
+        ? { ...layer, filter: guardFilter(layer.filter) }
+        : layer,
+    ),
+  };
+}
+
 /**
  * validCoordinate.
  * @param value - The value parameter.

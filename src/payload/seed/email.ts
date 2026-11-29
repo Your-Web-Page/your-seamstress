@@ -2,7 +2,8 @@
  * Seeded HTML for the Threads subscriber email.
  *
  * The complete email design lives here in the seed data. Post values use
- * tokens, and the footer contact details use the site macro tokens.
+ * tokens, and the footer contact details and social profiles use the site macro
+ * tokens (`{{macros-key}}` for the name, `{{macros-key.url}}` for its link).
  */
 export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
 <html lang="en">
@@ -76,7 +77,8 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
                 <a href="mailto:{{macros-email}}" style="color:#e6aec2;text-decoration:none;">{{macros-email}}</a>
               </p>
               <p style="margin:8px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;">Open {{macros-hours}}</p>
-              <p style="margin:14px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;"><a href="https://www.facebook.com/people/Your-Seamstress/61575495053065" style="color:#e6aec2;text-decoration:none;">Facebook</a><span style="color:#9c7185;"> &middot; </span><a href="https://www.instagram.com/your.seamstress/" style="color:#e6aec2;text-decoration:none;">Instagram</a><span style="color:#9c7185;"> &middot; </span><a href="https://www.yelp.ca/biz/your-seamstress-charlottetown?osq=Your+Seamstress" style="color:#e6aec2;text-decoration:none;">Yelp</a></p>
+              <p style="margin:8px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;">Questions? Visit the {{macros-contact-page}} to book a fitting.</p>
+              <p style="margin:14px 0 0;text-align:center;color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;"><a href="{{macros-facebook.url}}" style="color:#e6aec2;text-decoration:none;">{{macros-facebook}}</a><span style="color:#9c7185;"> &middot; </span><a href="{{macros-instagram.url}}" style="color:#e6aec2;text-decoration:none;">{{macros-instagram}}</a><span style="color:#9c7185;"> &middot; </span><a href="{{macros-yelp.url}}" style="color:#e6aec2;text-decoration:none;">{{macros-yelp}}</a><span style="color:#9c7185;"> &middot; </span><a href="{{macros-google.url}}" style="color:#e6aec2;text-decoration:none;">{{macros-google}}</a></p>
               <div style="width:34px;height:1px;background:#e6aec2;opacity:0.5;margin:22px auto 0;font-size:0;line-height:0;">&nbsp;</div>
               <p style="margin:18px 0 0;text-align:center;">
                 <a href="{{unsubscribeUrl}}" style="color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.6;text-decoration:underline;">Unsubscribe</a>

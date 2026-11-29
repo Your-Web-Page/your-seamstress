@@ -3,6 +3,10 @@
 /**
  * Client-side renderer and submission handler for Payload Form Builder forms.
  * Supports text, email, number, textarea, checkbox, select, date, time, and file upload fields.
+ *
+ * Validation rules come from `src/lib/forms/validation.ts`, the same module the
+ * Payload `beforeValidate` hook uses, so the browser and the API agree on what
+ * a valid submission is.
  */
 
 import { format } from 'date-fns';
@@ -16,6 +20,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import {
   Field,
   FieldContent,
+  FieldError,
   FieldGroup,
   FieldLabel,
 } from '@/components/ui/field';
@@ -24,17 +29,25 @@ import { FileUpload } from '@/components/ui/file-upload';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Textarea } from '@/components/ui/textarea';
 import { Reveal } from '@/components/layout/Reveal';
+import {
+  formFieldLabel,
+  validateFormValues,
+  type FormValues,
+} from '@/lib/forms/validation';
 
 /** Props for the {@link PayloadForm} component. */
 interface PayloadFormProps {
   form: any;
 }
 
-/** Returns the trimmed display label for a form field, falling back to its name. */
-function fieldLabel(field: any): string {
-  return typeof field.label === 'string' && field.label.trim()
-    ? field.label.trim()
-    : field.name;
+/** DOM id of a form field's control. */
+function fieldControlId(field: any): string {
+  return `form-${field.id || field.name}`;
+}
+
+/** DOM id of a form field's inline error message. */
+function fieldErrorId(field: any): string {
+  return `${fieldControlId(field)}-error`;
 }
 
 /** Date string format expected by Payload form submissions. */
@@ -92,7 +105,9 @@ type PickerOption = { label: string; value: string };
  * A non-modal select. Radix Select hides the rest of the page while open,
  * including the site header, so these use a Popover instead.
  */
-function PickerSelect({ ariaLabel, ariaRequired, id, onChange, options, placeholder, value }: {
+function PickerSelect({ ariaDescribedBy, ariaInvalid, ariaLabel, ariaRequired, id, onChange, options, placeholder, value }: {
+  ariaDescribedBy?: string;
+  ariaInvalid?: boolean;
   ariaLabel: string;
   ariaRequired?: boolean;
   id?: string;
@@ -116,6 +131,8 @@ function PickerSelect({ ariaLabel, ariaRequired, id, onChange, options, placehol
           aria-haspopup="listbox"
           aria-label={ariaLabel}
           aria-required={ariaRequired || undefined}
+          aria-invalid={ariaInvalid || undefined}
+          aria-describedby={ariaDescribedBy}
           data-slot="select-trigger"
           className="h-11 w-full justify-between px-4 text-base font-normal md:text-sm"
         >
@@ -156,11 +173,13 @@ function PickerSelect({ ariaLabel, ariaRequired, id, onChange, options, placehol
  * Renders a select field using {@link PickerSelect}.
  * @param props - Component props including field config, id, label, and className.
  */
-function SelectPickerField({ field, id, label, className }: {
+function SelectPickerField({ className, error, field, id, label, onValueChange }: {
   className: string;
+  error?: string;
   field: any;
   id: string;
   label: string;
+  onValueChange?: () => void;
 }) {
   const options: PickerOption[] = Array.isArray(field.options)
     ? field.options
@@ -176,18 +195,24 @@ function SelectPickerField({ field, id, label, className }: {
   );
 
   return (
-    <Field className={`min-w-0 ${className}`}>
+    <Field className={`min-w-0 ${className}`} data-invalid={error ? 'true' : undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <PickerSelect
         id={id}
         ariaLabel={label}
         ariaRequired={Boolean(field.required)}
+        ariaInvalid={Boolean(error)}
+        ariaDescribedBy={error ? fieldErrorId(field) : undefined}
         value={value}
-        onChange={setValue}
+        onChange={(next) => {
+          setValue(next);
+          onValueChange?.();
+        }}
         options={options}
         placeholder={field.placeholder || 'Choose an option'}
       />
       <input type="hidden" name={field.name} value={value} />
+      {error ? <FieldError id={fieldErrorId(field)}>{error}</FieldError> : null}
     </Field>
   );
 }
@@ -196,17 +221,19 @@ function SelectPickerField({ field, id, label, className }: {
  * Renders a date picker field using a popover calendar.
  * @param props - Component props including field config, id, label, and className.
  */
-function DatePickerField({ field, id, label, className }: {
+function DatePickerField({ className, error, field, id, label, onValueChange }: {
   className: string;
+  error?: string;
   field: any;
   id: string;
   label: string;
+  onValueChange?: () => void;
 }) {
   const [date, setDate] = useState<Date | undefined>(() => parseDateValue(field.defaultValue));
   const [open, setOpen] = useState(false);
 
   return (
-    <Field className={`min-w-0 ${className}`}>
+    <Field className={`min-w-0 ${className}`} data-invalid={error ? 'true' : undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Popover modal={false} open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
@@ -216,6 +243,8 @@ function DatePickerField({ field, id, label, className }: {
             variant="outline"
             className="h-11 w-full justify-start gap-2 px-4 text-left font-normal"
             aria-required={field.required || undefined}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? fieldErrorId(field) : undefined}
           >
             <CalendarIcon aria-hidden="true" />
             {date ? (
@@ -233,11 +262,13 @@ function DatePickerField({ field, id, label, className }: {
             onSelect={(nextDate) => {
               setDate(nextDate);
               if (nextDate) setOpen(false);
+              onValueChange?.();
             }}
           />
         </PopoverContent>
       </Popover>
       <input type="hidden" name={field.name} value={date ? format(date, DATE_VALUE_FORMAT) : ''} />
+      {error ? <FieldError id={fieldErrorId(field)}>{error}</FieldError> : null}
     </Field>
   );
 }
@@ -246,11 +277,13 @@ function DatePickerField({ field, id, label, className }: {
  * Renders a time picker field with hour, minute, and AM/PM selectors.
  * @param props - Component props including field config, id, label, and className.
  */
-function TimePickerField({ field, id, label, className }: {
+function TimePickerField({ className, error, field, id, label, onValueChange }: {
   className: string;
+  error?: string;
   field: any;
   id: string;
   label: string;
+  onValueChange?: () => void;
 }) {
   const initial = parseTimeValue(field.defaultValue);
   const [hour, setHour] = useState(initial?.hour ?? '');
@@ -262,28 +295,33 @@ function TimePickerField({ field, id, label, className }: {
     setHour(nextHour);
     setMinute((current) => current || '00');
     setPeriod((current) => current || 'AM');
+    onValueChange?.();
   }
 
   function updateMinute(nextMinute: string) {
     setMinute(nextMinute);
     setHour((current) => current || '12');
     setPeriod((current) => current || 'AM');
+    onValueChange?.();
   }
 
   function updatePeriod(nextPeriod: TimePeriod) {
     setPeriod(nextPeriod);
     setHour((current) => current || '12');
     setMinute((current) => current || '00');
+    onValueChange?.();
   }
 
   return (
-    <Field className={`min-w-0 ${className}`}>
+    <Field className={`min-w-0 ${className}`} data-invalid={error ? 'true' : undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2">
         <PickerSelect
           id={id}
           ariaLabel={`${label} hour`}
           ariaRequired={Boolean(field.required)}
+          ariaInvalid={Boolean(error)}
+          ariaDescribedBy={error ? fieldErrorId(field) : undefined}
           value={hour}
           onChange={updateHour}
           options={HOURS.map((option) => ({ label: option, value: option }))}
@@ -306,6 +344,7 @@ function TimePickerField({ field, id, label, className }: {
         />
       </div>
       <input type="hidden" name={field.name} value={value} />
+      {error ? <FieldError id={fieldErrorId(field)}>{error}</FieldError> : null}
     </Field>
   );
 }
@@ -314,35 +353,48 @@ function TimePickerField({ field, id, label, className }: {
 export function PayloadForm({ form }: PayloadFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [filesByField, setFilesByField] = useState<Record<string, File[]>>({});
   const fields = Array.isArray(form.fields) ? form.fields : [];
   const inputFields = fields.filter((field: any) => field.blockType !== 'message');
   const uploadFields = inputFields.filter((field: any) => field.blockType === 'upload');
 
+  /** Drops a field's inline error as soon as the visitor edits that field. */
+  function clearFieldError(name: string) {
+    setErrors((current) => {
+      if (!current[name]) return current;
+      const next = { ...current };
+      delete next[name];
+      return next;
+    });
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
 
-    const missingUpload = uploadFields.find(
-      (field: any) => field.required && !(filesByField[field.name]?.length),
-    );
-    if (missingUpload) {
-      setError(`${fieldLabel(missingUpload)} is required.`);
-      return;
+    const data = new FormData(event.currentTarget);
+    const values: FormValues = {};
+    for (const field of inputFields) {
+      if (!field?.name) continue;
+      if (field.blockType === 'upload') {
+        values[field.name] = filesByField[field.name] ?? [];
+      } else if (field.blockType === 'checkbox') {
+        values[field.name] = data.getAll(field.name).length > 0;
+      } else {
+        values[field.name] = String(data.get(field.name) || '');
+      }
     }
 
-    const data = new FormData(event.currentTarget);
-    const missingPicker = inputFields.find(
-      (field: any) =>
-        (field.blockType === 'date' || field.blockType === 'time' || field.blockType === 'select')
-        && field.required
-        && !String(data.get(field.name) || '').trim(),
-    );
-    if (missingPicker) {
-      setError(`${fieldLabel(missingPicker)} is required.`);
+    const nextErrors = validateFormValues(inputFields, values);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      const firstInvalid = inputFields.find((field: any) => nextErrors[field.name]);
+      if (firstInvalid) document.getElementById(fieldControlId(firstInvalid))?.focus();
       return;
     }
+    setErrors({});
 
     setSubmitting(true);
 
@@ -367,10 +419,23 @@ export function PayloadForm({ form }: PayloadFormProps) {
         method: 'POST',
         body,
       });
-      if (!response.ok) throw new Error('Submission failed');
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        const messages = Array.isArray(payload?.errors)
+          ? payload.errors
+              .map((entry: any) => entry?.message)
+              .filter((message: unknown): message is string => typeof message === 'string' && message.length > 0)
+              .join(' ')
+          : '';
+        throw new Error(messages || 'Submission failed');
+      }
       setSubmitted(true);
-    } catch {
-      setError('We could not send your message right now. Please try again or contact us directly.');
+    } catch (cause) {
+      setError(
+        cause instanceof Error && cause.message !== 'Submission failed'
+          ? cause.message
+          : 'We could not send your message right now. Please try again or contact us directly.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -397,12 +462,14 @@ export function PayloadForm({ form }: PayloadFormProps) {
   return (
     <Reveal className="h-full">
       <Card className="h-full gap-0 py-0">
-        <form className="grid grid-cols-1 gap-6 p-5 md:grid-cols-2 md:p-8" onSubmit={handleSubmit}>
+        <form className="grid grid-cols-1 gap-6 p-5 md:grid-cols-2 md:p-8" noValidate onSubmit={handleSubmit}>
           <FieldGroup className="col-span-full grid grid-cols-1 gap-5 md:grid-cols-2">
           {inputFields.map((field: any) => {
-            const label = fieldLabel(field);
+            const label = formFieldLabel(field);
             const fieldClass = Number(field.width || 100) > 50 ? 'md:col-span-2' : 'md:col-span-1';
-            const id = `form-${field.id || field.name}`;
+            const id = fieldControlId(field);
+            const error = errors[field.name];
+            const errorId = error ? fieldErrorId(field) : undefined;
 
             if (field.blockType === 'upload') {
               const accept = Array.isArray(field.mimeTypes) && field.mimeTypes.length > 0
@@ -410,7 +477,11 @@ export function PayloadForm({ form }: PayloadFormProps) {
                 : undefined;
 
               return (
-                <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+                <Field
+                  className={`min-w-0 ${fieldClass}`}
+                  data-invalid={error ? 'true' : undefined}
+                  key={field.id || field.name}
+                >
                   <FieldLabel htmlFor={id}>{label}</FieldLabel>
                   <FileUpload
                     accept={accept}
@@ -421,13 +492,17 @@ export function PayloadForm({ form }: PayloadFormProps) {
                     maxFileSize={Number(field.maxFileSize) || undefined}
                     maxFiles={Number(field.maxFiles) || undefined}
                     multiple={Boolean(field.multiple)}
-                    onFilesChange={(files) => setFilesByField((current) => ({
-                      ...current,
-                      [field.name]: files,
-                    }))}
+                    onFilesChange={(files) => {
+                      setFilesByField((current) => ({
+                        ...current,
+                        [field.name]: files,
+                      }));
+                      clearFieldError(field.name);
+                    }}
                     required={Boolean(field.required)}
                     title={field.dropzoneTitle || undefined}
                   />
+                  {error ? <FieldError id={errorId}>{error}</FieldError> : null}
                 </Field>
               );
             }
@@ -437,9 +512,11 @@ export function PayloadForm({ form }: PayloadFormProps) {
                 <SelectPickerField
                   key={field.id || field.name}
                   className={fieldClass}
+                  error={error}
                   field={field}
                   id={id}
                   label={label}
+                  onValueChange={() => clearFieldError(field.name)}
                 />
               );
             }
@@ -448,6 +525,7 @@ export function PayloadForm({ form }: PayloadFormProps) {
               return (
                 <Field
                   className={`min-w-0 ${fieldClass}`}
+                  data-invalid={error ? 'true' : undefined}
                   key={field.id || field.name}
                   orientation="horizontal"
                 >
@@ -456,11 +534,15 @@ export function PayloadForm({ form }: PayloadFormProps) {
                     name={field.name}
                     required={field.required}
                     defaultChecked={field.defaultValue}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={errorId}
+                    onCheckedChange={() => clearFieldError(field.name)}
                   />
                   <FieldContent>
                     <FieldLabel className="cursor-pointer" htmlFor={id}>
                       {label}
                     </FieldLabel>
+                    {error ? <FieldError id={errorId}>{error}</FieldError> : null}
                   </FieldContent>
                 </Field>
               );
@@ -468,14 +550,22 @@ export function PayloadForm({ form }: PayloadFormProps) {
 
             if (field.blockType === 'textarea') {
               return (
-                <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+                <Field
+                  className={`min-w-0 ${fieldClass}`}
+                  data-invalid={error ? 'true' : undefined}
+                  key={field.id || field.name}
+                >
                   <FieldLabel htmlFor={id}>{label}</FieldLabel>
                   <Textarea
                     id={id}
                     name={field.name}
                     required={field.required}
                     defaultValue={field.defaultValue || ''}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={errorId}
+                    onChange={() => clearFieldError(field.name)}
                   />
+                  {error ? <FieldError id={errorId}>{error}</FieldError> : null}
                 </Field>
               );
             }
@@ -485,9 +575,11 @@ export function PayloadForm({ form }: PayloadFormProps) {
                 <DatePickerField
                   key={field.id || field.name}
                   className={fieldClass}
+                  error={error}
                   field={field}
                   id={id}
                   label={label}
+                  onValueChange={() => clearFieldError(field.name)}
                 />
               );
             }
@@ -497,9 +589,11 @@ export function PayloadForm({ form }: PayloadFormProps) {
                 <TimePickerField
                   key={field.id || field.name}
                   className={fieldClass}
+                  error={error}
                   field={field}
                   id={id}
                   label={label}
+                  onValueChange={() => clearFieldError(field.name)}
                 />
               );
             }
@@ -511,7 +605,11 @@ export function PayloadForm({ form }: PayloadFormProps) {
                 : 'text';
 
             return (
-              <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+              <Field
+                className={`min-w-0 ${fieldClass}`}
+                data-invalid={error ? 'true' : undefined}
+                key={field.id || field.name}
+              >
                 <FieldLabel htmlFor={id}>{label}</FieldLabel>
                 <Input
                   id={id}
@@ -519,7 +617,11 @@ export function PayloadForm({ form }: PayloadFormProps) {
                   type={inputType}
                   defaultValue={field.defaultValue || ''}
                   required={field.required}
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={errorId}
+                  onChange={() => clearFieldError(field.name)}
                 />
+                {error ? <FieldError id={errorId}>{error}</FieldError> : null}
               </Field>
             );
           })}

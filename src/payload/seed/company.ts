@@ -52,6 +52,7 @@ export const COMPANY = {
   social: {
     facebook: 'https://www.facebook.com/people/Your-Seamstress/61575495053065',
     instagram: 'https://www.instagram.com/your.seamstress/',
+    googleBusiness: 'https://share.google/Gk7HwmKiP3uHnR5xa',
     yelp: 'https://www.yelp.ca/biz/your-seamstress-charlottetown?osq=Your+Seamstress',
     linkedin: '',
     github: '',

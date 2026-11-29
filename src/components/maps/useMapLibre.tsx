@@ -4,8 +4,35 @@
 
 import { useEffect, useRef, useState, type DependencyList, type RefObject } from 'react';
 import { useTheme } from 'next-themes';
-import type { Map as MapLibreMap } from 'maplibre-gl';
-import { MAP_STYLE_URLS } from '@/lib/maps/map';
+import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl';
+import { MAP_STYLE_URLS, sanitizeMapStyle } from '@/lib/maps/map';
+
+/** A style URL, or the already-fetched document handed to MapLibre. */
+type MapStyleInput = string | StyleSpecification;
+
+/** Styles fetched once per session and reused by every map on the page. */
+const styleCache = new Map<string, MapStyleInput>();
+
+/**
+ * Fetches a remote style so its filters can be made null-safe before MapLibre
+ * parses them; falls back to the URL if the request fails.
+ */
+async function loadMapStyle(url: string): Promise<MapStyleInput> {
+  const cached = styleCache.get(url);
+  if (cached) return cached;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Style request failed with ${response.status}`);
+    const style = sanitizeMapStyle(await response.json()) as unknown as StyleSpecification;
+    styleCache.set(url, style);
+    return style;
+  } catch (error) {
+    console.warn('[map] using the style URL directly', error);
+    styleCache.set(url, url);
+    return url;
+  }
+}
 
 /** Lifecycle status of a MapLibre GL map instance. */
 export type MapStatus = 'loading' | 'ready' | 'error';
@@ -23,7 +50,7 @@ interface UseMapLibreOptions {
   createMap: (
     maplibregl: MapLibreModule,
     container: HTMLDivElement,
-    initialStyle: string,
+    initialStyle: MapStyleInput,
   ) => MapLibreMap;
   /** Optional hook run inside `style.load` after status becomes `ready`. */
   onStyleLoad?: (map: MapLibreMap) => void;
@@ -68,8 +95,10 @@ export function useMapLibre({
         const initialTheme = document.documentElement.classList.contains('dark')
           ? 'dark'
           : 'light';
+        const initialStyle = await loadMapStyle(MAP_STYLE_URLS[initialTheme]);
+        if (disposed || !containerRef.current) return;
 
-        map = createMap(maplibregl, containerRef.current, MAP_STYLE_URLS[initialTheme]);
+        map = createMap(maplibregl, containerRef.current, initialStyle);
 
         map.on('style.load', () => {
           if (!disposed) setStatus('ready');
@@ -98,10 +127,21 @@ export function useMapLibre({
   }, [enabled, ...deps]);
 
   useEffect(() => {
-    if (!mapRef.current || !resolvedTheme) return;
-    mapRef.current.setStyle(
-      resolvedTheme === 'dark' ? MAP_STYLE_URLS.dark : MAP_STYLE_URLS.light,
-    );
+    const map = mapRef.current;
+    if (!map || !resolvedTheme) return;
+
+    let cancelled = false;
+    loadMapStyle(resolvedTheme === 'dark' ? MAP_STYLE_URLS.dark : MAP_STYLE_URLS.light)
+      .then((style) => {
+        if (!cancelled) map.setStyle(style);
+      })
+      .catch(() => {
+        // loadMapStyle already falls back to the URL; nothing else to do here.
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [resolvedTheme]);
 
   return { containerRef, status };

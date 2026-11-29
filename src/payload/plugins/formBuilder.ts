@@ -1,7 +1,13 @@
-/** Module for form builder (payload/plugins/formBuilder.ts). */
+﻿/** Module for form builder (payload/plugins/formBuilder.ts). */
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder';
 import { APIError, type CollectionBeforeValidateHook, type Field } from 'payload';
 import { formEmailService } from '@/lib/email/FormEmailService';
+import {
+  formatValidationMessage,
+  validateFormValues,
+  type FormFieldConfig,
+  type FormValues,
+} from '@/lib/forms/validation';
 
 /** MutableBlock type. */
 type MutableBlock = {
@@ -17,15 +23,6 @@ type MutableField = {
   fields?: MutableField[];
   name?: string;
   [key: string]: unknown;
-};
-
-/** UploadFormField type. */
-type UploadFormField = {
-  blockType?: string;
-  label?: string;
-  maxFiles?: number | null;
-  multiple?: boolean;
-  name?: string;
 };
 
 const emailsDescription =
@@ -150,6 +147,17 @@ function extendEmailsField(field: MutableField): MutableField {
               siblingData?.messageType === 'html',
           },
         },
+        {
+          name: 'htmlMessagePreview',
+          type: 'ui',
+          admin: {
+            condition: (_: unknown, siblingData: { messageType?: string }) =>
+              siblingData?.messageType === 'html',
+            components: {
+              Field: '@/payload/components/admin/HtmlRenderer#HtmlRenderer',
+            },
+          },
+        },
       ];
     }),
   };
@@ -163,12 +171,22 @@ function extendTimeField(field: MutableField): MutableField {
   return { ...field, blocks: [...field.blocks, TIME_BLOCK] };
 }
 
-const validateUploadCount: CollectionBeforeValidateHook = async ({ data, req }) => {
+/**
+ * Validates a submission against the form's current field definitions.
+ *
+ * The form builder only ships an upload-count check, so required text, email,
+ * select, date and time values were previously enforced in the browser alone
+ * and a direct POST could store an empty enquiry. This runs the same shared
+ * rules as the form component, so both paths reject the same submissions.
+ */
+const validateSubmissionValues: CollectionBeforeValidateHook = async ({ data, operation, req }) => {
+  if (operation !== 'create') return data;
+
   const formRef = data?.form;
   const formId = typeof formRef === 'string' ? formRef : formRef?.id;
   if (!formId) return data;
 
-  let form: { fields?: UploadFormField[] | null };
+  let form: { fields?: FormFieldConfig[] | null };
   try {
     form = (await req.payload.findByID({
       collection: 'forms',
@@ -176,30 +194,34 @@ const validateUploadCount: CollectionBeforeValidateHook = async ({ data, req }) 
       depth: 0,
       overrideAccess: true,
       req,
-    })) as { fields?: UploadFormField[] | null };
+    })) as { fields?: FormFieldConfig[] | null };
   } catch {
     return data;
   }
 
-  const files = req.files ?? {};
-  for (const field of form.fields ?? []) {
-    if (field.blockType !== 'upload' || !field.name) continue;
+  const fields = (form.fields ?? []).filter(
+    (field) => field?.name && field.blockType !== 'message',
+  );
+  const submitted = new Map<string, unknown>();
+  for (const entry of (data?.submissionData ?? []) as Array<{ field?: unknown; value?: unknown }>) {
+    if (typeof entry?.field === 'string') submitted.set(entry.field, entry.value);
+  }
 
-    const value = files[field.name];
-    const count = Array.isArray(value) ? value.length : value ? 1 : 0;
-    const configured = Number(field.maxFiles);
-    const limit = !field.multiple
-      ? 1
-      : Number.isFinite(configured) && configured >= 1
-        ? configured
-        : 3;
-
-    if (count > limit) {
-      throw new APIError(
-        `${field.label || field.name} allows up to ${limit} ${limit === 1 ? 'file' : 'files'}.`,
-        400,
-      );
+  const files = (req.files ?? {}) as Record<string, unknown>;
+  const values: FormValues = {};
+  for (const field of fields) {
+    if (!field.name) continue;
+    if (field.blockType === 'upload') {
+      const uploaded = files[field.name];
+      values[field.name] = Array.isArray(uploaded) ? uploaded : uploaded ? [uploaded] : [];
+    } else {
+      values[field.name] = submitted.get(field.name);
     }
+  }
+
+  const errors = validateFormValues(fields, values);
+  if (Object.keys(errors).length > 0) {
+    throw new APIError(formatValidationMessage(errors), 400);
   }
 
   return data;
@@ -227,7 +249,7 @@ export function createFormBuilderPlugin() {
         delete: ({ req }) => Boolean(req.user),
       },
       hooks: {
-        beforeValidate: [validateUploadCount],
+        beforeValidate: [validateSubmissionValues],
       },
     },
     beforeEmail: (emails, params) => formEmailService.build(emails, params),

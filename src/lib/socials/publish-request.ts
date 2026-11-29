@@ -14,9 +14,13 @@ import {
   refreshGoogleAccessToken,
   uploadGoogleProfileMedia,
 } from '@/lib/socials/google-profile';
+import {
+  publishLinkedInPost,
+  uploadLinkedInImage,
+} from '@/lib/socials/linkedin';
 
 /** SocialPublishChannel type. */
-export type SocialPublishChannel = 'facebook' | 'instagram' | 'googleProfile';
+export type SocialPublishChannel = 'facebook' | 'instagram' | 'googleProfile' | 'linkedin';
 /** SocialCollection type. */
 export type SocialCollection = 'posts' | 'projects';
 
@@ -122,7 +126,12 @@ export function isPrivateUrl(url: string): boolean {
 
 /** isSocialPublishChannel. */
 export function isSocialPublishChannel(value: unknown): value is SocialPublishChannel {
-  return value === 'facebook' || value === 'instagram' || value === 'googleProfile';
+  return (
+    value === 'facebook' ||
+    value === 'instagram' ||
+    value === 'googleProfile' ||
+    value === 'linkedin'
+  );
 }
 
 /** isSocialCollection. */
@@ -320,7 +329,9 @@ async function saveSocialStatus({
       ? { facebookPostId: postId, facebookPublishedAt: publishedAt }
       : channel === 'instagram'
         ? { instagramPostId: postId, instagramPublishedAt: publishedAt }
-        : { googleProfilePostId: postId, googleProfilePublishedAt: publishedAt };
+        : channel === 'linkedin'
+          ? { linkedinPostId: postId, linkedinPublishedAt: publishedAt }
+          : { googleProfilePostId: postId, googleProfilePublishedAt: publishedAt };
 
   try {
     await payload.update({
@@ -378,6 +389,70 @@ export async function publishSocialEntry({
     settings,
   });
   const imageUrl = image.url;
+
+  if (channel === 'linkedin') {
+    const linkedin = social.linkedin;
+    const accessToken =
+      typeof linkedin?.accessToken === 'string' ? linkedin.accessToken.trim() : '';
+    const memberId =
+      typeof linkedin?.accountId === 'string' ? linkedin.accountId.trim() : '';
+
+    if (linkedin?.enabled !== true || !accessToken || !memberId) {
+      throw new SocialPublishError(
+        'Connect LinkedIn in the Social settings before publishing.',
+      );
+    }
+
+    let mediaAssetUrn: string | undefined;
+    if (imageUrl && (!isPrivateUrl(imageUrl) || isPrivateUrl(base))) {
+      try {
+        const imageFile = await fetchImage(imageUrl, entry.imageLabel);
+        mediaAssetUrn = await uploadLinkedInImage({
+          accessToken,
+          bytes: imageFile.bytes,
+          contentType: imageFile.contentType,
+          memberId,
+        });
+      } catch (err) {
+        if (err instanceof SocialPublishError) throw err;
+        // If image upload fails when a public link is available, fall back to
+        // an article share; otherwise surface the error.
+        if (!publicUrl) throw err;
+      }
+    }
+
+    const postId = await publishLinkedInPost({
+      accessToken,
+      linkUrl: publicUrl || undefined,
+      mediaAssetUrn,
+      memberId,
+      text: caption,
+      title: entry.title,
+    });
+
+    let message = publicUrl
+      ? 'Published to LinkedIn.'
+      : `Published to LinkedIn. The ${entry.noun} link was left out because NEXT_PUBLIC_SERVER_URL is local.`;
+    const statusSaved = await saveSocialStatus({
+      channel,
+      collection: entry.collection,
+      id: entry.id,
+      payload,
+      postId,
+      publishedAt,
+    });
+
+    if (!statusSaved) {
+      message = `${message} The post is live, but its publish status could not be saved.`;
+    }
+
+    return {
+      message,
+      postId,
+      publishedAt,
+      ...(statusSaved ? {} : { warning: true }),
+    };
+  }
 
   if (channel === 'googleProfile') {
     const googleProfile = social.googleProfile;

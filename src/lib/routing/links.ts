@@ -65,24 +65,37 @@ export function linkLabelText(value: unknown): string {
   return lexicalToPlainText(value).trim();
 }
 
-/** Read a macro relationship whether Payload returned the raw macro doc or a flattened macro. */
-function macroLink(value: unknown): { href: string; label: string; newTab: boolean } | null {
+/**
+ * Read a macro relationship whether Payload returned the raw macro doc or a
+ * flattened macro. The macro's link field is either an internal page/entry or
+ * a custom URL (which may itself hold a Macro block), and either way it is
+ * resolved to a full site URL.
+ */
+function macroLink(
+  value: unknown,
+  routes?: ContentRoutes,
+): { href: string; label: string; newTab: boolean } | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const record = value as Record<string, unknown>;
   const link =
     record.link && typeof record.link === 'object' && !Array.isArray(record.link)
       ? (record.link as Record<string, unknown>)
       : null;
-  const url =
-    typeof record.url === 'string'
-      ? record.url
-      : typeof link?.url === 'string'
-        ? link.url
-        : null;
+
+  const type = typeof link?.type === 'string' ? link.type : '';
+  const internal =
+    type !== 'external' && link?.internal && typeof link.internal === 'object'
+      ? resolveLink(
+          { type: 'internal', internal: link.internal as CmsLink['internal'] },
+          '',
+          routes,
+        )
+      : null;
+
   const href = macroHref({
     key: typeof record.key === 'string' ? record.key : undefined,
     value: typeof record.value === 'string' ? record.value : '',
-    url,
+    url: internal?.href ?? linkUrl(link?.url, routes) ?? linkUrl(record.url, routes),
   });
   if (!href) return null;
   return {
@@ -113,7 +126,7 @@ function lexicalNodeText(node: unknown): string {
  * block becomes a link node when macros are resolved, so use that href. A macro
  * without a link becomes its text value and is accepted when the value is a URL.
  */
-function urlDetails(value: unknown): UrlDetails | null {
+function urlDetails(value: unknown, routes?: ContentRoutes): UrlDetails | null {
   if (typeof value === 'string') {
     const href = safeHref(value);
     return href ? { href } : null;
@@ -151,7 +164,7 @@ function urlDetails(value: unknown): UrlDetails | null {
           ? (record.fields as Record<string, unknown>)
           : null;
       if (fields?.blockType === 'macro') {
-        const macro = macroLink(fields.macro);
+        const macro = macroLink(fields.macro, routes);
         if (macro && !linked) {
           linked = { href: macro.href, label: macro.label, newTab: macro.newTab };
         }
@@ -170,8 +183,8 @@ function urlDetails(value: unknown): UrlDetails | null {
 }
 
 /** Resolve a URL field value, including a Lexical Macro inline block, to its href. */
-export function linkUrl(value: unknown): string | null {
-  return urlDetails(value)?.href ?? null;
+export function linkUrl(value: unknown, routes?: ContentRoutes): string | null {
+  return urlDetails(value, routes)?.href ?? null;
 }
 
 /** Validate a custom URL field that may hold typed text or a Macro block. */
@@ -200,8 +213,8 @@ export function resolveLink(
   if (!link || link.enabled === false) return null;
 
   if (link.type === 'external') {
-    const legacyMacro = link.urlSource === 'macro' ? macroLink(link.macro) : null;
-    const resolved = legacyMacro ?? urlDetails(link.url);
+    const legacyMacro = link.urlSource === 'macro' ? macroLink(link.macro, routes) : null;
+    const resolved = legacyMacro ?? urlDetails(link.url, routes);
     if (!resolved?.href) return null;
     return {
       href: resolved.href,

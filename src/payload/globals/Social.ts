@@ -291,6 +291,16 @@ export const Social: GlobalConfig = {
                     language: 'html',
                   },
                 },
+                {
+                  name: 'templatePreview',
+                  type: 'ui',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                    components: {
+                      Field: '@/payload/components/admin/HtmlRenderer#EmailTemplateRenderer',
+                    },
+                  },
+                },
               ],
             },
           ],
@@ -472,6 +482,83 @@ export const Social: GlobalConfig = {
                       },
                     },
                   ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'LinkedIn',
+          description: 'Connect your LinkedIn personal profile to share posts as feed updates.',
+          fields: [
+            {
+              name: 'linkedin',
+              type: 'group',
+              label: 'LinkedIn',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable LinkedIn',
+                },
+                {
+                  name: 'clientId',
+                  type: 'text',
+                  label: 'Client ID',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                    description:
+                      'LinkedIn Developer Portal → your app → Auth → Client ID.',
+                  },
+                },
+                {
+                  name: 'clientSecret',
+                  type: 'text',
+                  label: 'Client Secret',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'connection',
+                  type: 'ui',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                    components: {
+                      Field: '@/payload/components/admin/LinkedInConnection#LinkedInConnection',
+                    },
+                  },
+                },
+                {
+                  name: 'accessToken',
+                  type: 'text',
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'accountId',
+                  type: 'text',
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'accountName',
+                  type: 'text',
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
                 },
               ],
             },

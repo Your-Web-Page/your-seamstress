@@ -1,21 +1,33 @@
 /** Macro token resolution helpers for HTML and plain-text email templates. */
 
-import { normalizeMacroKey, type MacroMap } from '@/lib/macros/macros';
+import { macroHref, normalizeMacroKey, type MacroMap } from '@/lib/macros/macros';
 import { escapeHtml } from '@/lib/posts/html';
 
-const EMAIL_MACRO_TOKEN = /\{\{\s*macros-([a-z0-9][a-z0-9_-]*)\s*\}\}/gi;
+/**
+ * `{{macros-key}}` inserts the macro's text; `{{macros-key.url}}` inserts its
+ * resolved link, so a template can point at a profile without repeating the
+ * address in the markup.
+ */
+const EMAIL_MACRO_TOKEN = /\{\{\s*macros-([a-z0-9][a-z0-9_-]*)(\.url)?\s*\}\}/gi;
 
 /**
- * Look up a macro value by key, returning `null` if not found.
+ * Look up a macro by key, or `null` when the template names an unknown one.
  * @param macros - Map of normalized macro keys to macro definitions.
  * @param key - Raw macro key extracted from a template token.
  */
-function macroValue(
-  macros: MacroMap,
-  key: string,
-): string | null {
-  const macro = macros[normalizeMacroKey(key)];
-  return macro ? macro.value : null;
+function macroFor(macros: MacroMap, key: string) {
+  return macros[normalizeMacroKey(key)] ?? null;
+}
+
+/**
+ * Text a macro token should render: its link for `.url` tokens, otherwise the
+ * value. Returns `null` when the token cannot be resolved.
+ */
+function macroReplacement(macros: MacroMap, key: string, urlSuffix?: string): string | null {
+  const macro = macroFor(macros, key);
+  if (!macro) return null;
+  if (!urlSuffix) return macro.value;
+  return macroHref(macro);
 }
 
 /**
@@ -28,9 +40,9 @@ function macroValue(
 export function renderEmailMacros(template: string, macros: MacroMap): string {
   if (!template || !Object.keys(macros).length) return template;
 
-  return template.replace(EMAIL_MACRO_TOKEN, (match, key: string) => {
-    const value = macroValue(macros, key);
-    return value === null ? match : escapeHtml(value);
+  return template.replace(EMAIL_MACRO_TOKEN, (match, key: string, urlSuffix?: string) => {
+    const replacement = macroReplacement(macros, key, urlSuffix);
+    return replacement === null ? match : escapeHtml(replacement);
   });
 }
 
@@ -42,8 +54,8 @@ export function renderEmailMacros(template: string, macros: MacroMap): string {
 export function renderEmailMacrosText(template: string, macros: MacroMap): string {
   if (!template || !Object.keys(macros).length) return template;
 
-  return template.replace(EMAIL_MACRO_TOKEN, (match, key: string) => {
-    const value = macroValue(macros, key);
-    return value === null ? match : value;
+  return template.replace(EMAIL_MACRO_TOKEN, (match, key: string, urlSuffix?: string) => {
+    const replacement = macroReplacement(macros, key, urlSuffix);
+    return replacement === null ? match : replacement;
   });
 }

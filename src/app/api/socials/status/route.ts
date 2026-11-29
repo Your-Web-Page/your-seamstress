@@ -44,6 +44,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   });
   const meta = social.meta;
   const googleProfile = social.googleProfile;
+  const linkedin = social.linkedin;
 
   const response = NextResponse.json({
     email: {
@@ -51,6 +52,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     },
     facebook: channelStatus(meta?.facebook),
     instagram: channelStatus(meta?.instagram),
+    linkedin: channelStatus(linkedin),
     googleProfile: channelStatus({
       accessToken: googleProfile?.accessToken || googleProfile?.refreshToken,
       accountId: googleProfile?.accountId,

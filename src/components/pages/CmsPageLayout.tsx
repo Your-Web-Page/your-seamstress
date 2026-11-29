@@ -13,11 +13,13 @@ import { JsonLd } from '@/components/content/JsonLd';
 import { InlineLexicalContent, LexicalContent } from '@/components/content/LexicalContent';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { ParkingSection } from '@/components/maps/ParkingSection';
-import { PayloadForm } from '@/components/forms/PayloadForm';
-import { PostBrowser } from '@/components/posts/PostBrowser';
+import {
+  LazyPayloadForm as PayloadForm,
+  LazyPostBrowser as PostBrowser,
+  LazyPostForm as PostForm,
+  LazyProjectBrowser as ProjectBrowser,
+} from '@/components/pages/LazyClientBlocks';
 import { PostCard } from '@/components/posts/PostCard';
-import { PostForm } from '@/components/posts/PostForm';
-import { ProjectBrowser } from '@/components/projects/ProjectBrowser';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { ProjectGallery } from '@/components/projects/ProjectGallery';
 import { Reveal } from '@/components/layout/Reveal';

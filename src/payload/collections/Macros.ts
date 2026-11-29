@@ -9,10 +9,11 @@ import { revalidateCmsMacros } from '@/lib/cache/cms-cache';
 import { findMacroUsages, type MacroUsage } from '@/lib/macros/macro-usage';
 import {
   MACRO_KEY_PATTERN,
-  isSafeMacroHref,
   macroHref,
   normalizeMacroKey,
 } from '@/lib/macros/macros';
+import { linkUrl } from '@/lib/routing/links';
+import { linkField } from '@/payload/fields/link';
 
 /** Collection of reusable key-value macros with usage checks before deletion. */
 export const Macros: CollectionConfig = {
@@ -29,24 +30,36 @@ export const Macros: CollectionConfig = {
   hooks: {
     beforeValidate: [
       ({ data }) => {
-        let next = data?.key ? { ...data, key: normalizeMacroKey(data.key) } : data;
+        const next = data?.key ? { ...data, key: normalizeMacroKey(data.key) } : data;
         const value = typeof next?.value === 'string' ? next.value : '';
         const key = typeof next?.key === 'string' ? next.key : '';
-        const linkUrl = typeof next?.link?.url === 'string' ? next.link.url.trim() : '';
+        const link =
+          next?.link && typeof next.link === 'object' && !Array.isArray(next.link)
+            ? { ...(next.link as unknown as Record<string, unknown>) }
+            : null;
+        if (!link) return next;
+
+        const target = linkUrl(link.url) ?? '';
+
+        // Macros saved before the link field gained a type have only a URL;
+        // treat those as custom URLs so the URL field stays visible.
+        if (!link.type) {
+          if (target) link.type = 'external';
+          else if (link.internal) link.type = 'internal';
+        }
+
         const syncableLink =
-          /^(tel|mailto):/i.test(linkUrl) ||
-          (key === 'address' && /^https?:\/\/(?:www\.)?google\.[^/]+\/maps/i.test(linkUrl));
+          /^(tel|mailto):/i.test(target) ||
+          (key === 'address' && /^https?:\/\/(?:www\.)?google\.[^/]+\/maps/i.test(target));
 
         // Keep a tel:/mailto: link in sync when the value changes. Address map
         // links become an address search, so the pin stays in Settings only.
-        if (value && linkUrl && syncableLink) {
-          const href = macroHref({ key, value, url: linkUrl });
-          if (href) {
-            next = { ...next, link: { ...(next?.link ?? {}), url: href } };
-          }
+        if (value && target && syncableLink) {
+          const href = macroHref({ key, value, url: target });
+          if (href) link.url = href;
         }
 
-        return next;
+        return { ...next, link } as typeof data;
       },
     ],
     afterChange: [
@@ -57,6 +70,11 @@ export const Macros: CollectionConfig = {
     ],
     beforeDelete: [
       async ({ id, req }) => {
+        // Seeding deletes every macro before it rebuilds the pages and globals
+        // that embed them, so its wipe skips the usage check. Deletes made in
+        // the admin panel still report every place the macro is used.
+        if (req.context?.skipMacroUsageCheck) return;
+
         const macro = await req.payload.findByID({
           collection: 'macros',
           id,
@@ -123,24 +141,14 @@ export const Macros: CollectionConfig = {
       type: 'text',
       required: true,
     },
-    {
+    linkField({
       name: 'link',
-      type: 'group',
       label: 'Link (optional)',
-      fields: [
-        {
-          name: 'url',
-          type: 'text',
-          validate: (value: unknown) =>
-            !value || isSafeMacroHref(value)
-              ? true
-              : 'Use a URL starting with https://, http://, mailto:, tel: or /.',
-        },
-        {
-          name: 'newTab',
-          type: 'checkbox',
-        },
-      ],
-    },
+      withLabel: false,
+      // Most macros are plain text; only ask for a target once one is set.
+      requiredType: false,
+      description:
+        'Pick a page or entry, or enter a custom URL. It is used wherever the macro appears as a link, and resolves to the full site URL.',
+    }),
   ],
 };

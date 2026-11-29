@@ -1,4 +1,5 @@
 /** Module for macros (lib/macros/macros.ts). */
+import { getServerSideURL } from '@/lib/http/get-url';
 import { telHref } from '@/lib/site/contact';
 
 /** MacroDefinition interface. */
@@ -20,6 +21,23 @@ export const MACRO_KEY_PATTERN = /^[a-z0-9][a-z0-9_-]*$/;
 /** Normalize a raw macro key string by trimming and lowercasing it. */
 export function normalizeMacroKey(value: unknown): string {
   return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+/**
+ * Turns a site-relative href into a full site URL. Macros are used in emails,
+ * social posts and page content, where `/contact` alone is meaningless, so the
+ * configured public origin is prefixed. External, `tel:` and `mailto:` links
+ * are returned untouched, and the href is left as-is when no site URL is set.
+ */
+export function absoluteMacroHref(href: string): string {
+  const url = href.trim();
+  if (!url) return url;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) return url;
+
+  const base = getServerSideURL();
+  if (!base) return url;
+  if (url.startsWith('#') || url.startsWith('?')) return `${base}/${url}`;
+  return `${base}${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
 /** Return true if the given value is a safe relative, http(s), mailto, or tel URL. */
@@ -59,7 +77,7 @@ export function macroHref(
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(macro.value)}`;
   }
 
-  return url;
+  return absoluteMacroHref(url);
 }
 
 /** isPlainObject. */

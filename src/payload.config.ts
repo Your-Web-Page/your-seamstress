@@ -83,7 +83,10 @@ export default buildConfig({
         Logo: '@/payload/components/admin/BrandLogo#BrandLogo',
         Icon: '@/payload/components/admin/BrandIcon#BrandIcon',
       },
-      beforeNavLinks: ['@/payload/components/admin/BrandNav#BrandNav'],
+      beforeNavLinks: [
+        '@/payload/components/admin/BrandNav#BrandNav',
+        '@/payload/components/admin/ViewSiteLink#ViewSiteLink',
+      ],
       afterNavLinks: [
         '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
         '@/payload/components/admin/CacheBustButton#CacheBustButton',
