@@ -99,18 +99,18 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_E1190D20".
+ * via the `definition` "LexicalNodes_48AE6505".
  */
-export type LexicalNodes_E1190D20 =
+export type LexicalNodes_48AE6505 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_E1190D20>
+  | SerializedParagraphNode<LexicalNodes_48AE6505>
   | SerializedInlineBlockNode<MacroInlineBlock>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
   | SerializedUploadNode<'form-uploads'>
-  | SerializedQuoteNode<LexicalNodes_E1190D20>
+  | SerializedQuoteNode<LexicalNodes_48AE6505>
   | SerializedRelationshipNode<
       | 'pages'
       | 'services'
@@ -122,6 +122,7 @@ export type LexicalNodes_E1190D20 =
       | 'project-types'
       | 'post-categories'
       | 'testimonial-sources'
+      | 'faq-categories'
       | 'subscribers'
       | 'users'
       | 'redirects'
@@ -131,11 +132,11 @@ export type LexicalNodes_E1190D20 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_E1190D20, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_E1190D20, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_E1190D20>
-  | SerializedListItemNode<LexicalNodes_E1190D20>
-  | SerializedHeadingNode<LexicalNodes_E1190D20>;
+  | SerializedAutoLinkNode<LexicalNodes_48AE6505, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_48AE6505, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_48AE6505>
+  | SerializedListItemNode<LexicalNodes_48AE6505>
+  | SerializedHeadingNode<LexicalNodes_48AE6505>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_A30AD321".
@@ -185,6 +186,7 @@ export interface Config {
     'project-types': ProjectType;
     'post-categories': PostCategory;
     'testimonial-sources': TestimonialSource;
+    'faq-categories': FaqCategory;
     media: Media;
     'form-uploads': FormUpload;
     subscribers: Subscriber;
@@ -212,6 +214,7 @@ export interface Config {
     'project-types': ProjectTypesSelect<false> | ProjectTypesSelect<true>;
     'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
     'testimonial-sources': TestimonialSourcesSelect<false> | TestimonialSourcesSelect<true>;
+    'faq-categories': FaqCategoriesSelect<false> | FaqCategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
@@ -235,20 +238,24 @@ export interface Config {
     navigation: Navigation;
     footer: Footer;
     settings: Setting;
-    social: Social;
+    'social-integration': SocialIntegration;
     'projects-page': ProjectsPage;
     'posts-page': PostsPage;
     'services-page': ServicesPage;
+    'testimonials-page': TestimonialsPage;
+    'faqs-page': FaqsPage;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
-    social: SocialSelect<false> | SocialSelect<true>;
+    'social-integration': SocialIntegrationSelect<false> | SocialIntegrationSelect<true>;
     'projects-page': ProjectsPageSelect<false> | ProjectsPageSelect<true>;
     'posts-page': PostsPageSelect<false> | PostsPageSelect<true>;
     'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
+    'testimonials-page': TestimonialsPageSelect<false> | TestimonialsPageSelect<true>;
+    'faqs-page': FaqsPageSelect<false> | FaqsPageSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -335,23 +342,23 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
-  title: LexicalRichText<LexicalNodes_E1190D20>;
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  highlight?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  lead?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  title: LexicalRichText<LexicalNodes_48AE6505>;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  highlight?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  lead?: LexicalRichText<LexicalNodes_48AE6505> | null;
   /**
    * Optional photo shown softly behind the homepage hero title and used as the page metadata image if none is set in the SEO tab.
    */
   image?: (string | null) | Media;
   facts?:
     | {
-        text: LexicalRichText<LexicalNodes_E1190D20>;
+        text: LexicalRichText<LexicalNodes_48AE6505>;
         id?: string | null;
       }[]
     | null;
   primaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -370,13 +377,13 @@ export interface HeroBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -395,8 +402,8 @@ export interface HeroBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -589,24 +596,24 @@ export interface Service {
   id: string;
   title: string;
   image?: (string | null) | Media;
-  short: LexicalRichText<LexicalNodes_E1190D20>;
-  intro: LexicalRichText<LexicalNodes_E1190D20>;
-  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  short: LexicalRichText<LexicalNodes_48AE6505>;
+  intro: LexicalRichText<LexicalNodes_48AE6505>;
+  content?: LexicalRichText<LexicalNodes_48AE6505> | null;
   overview: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
+    text: LexicalRichText<LexicalNodes_48AE6505>;
     id?: string | null;
   }[];
   included: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
+    text: LexicalRichText<LexicalNodes_48AE6505>;
     id?: string | null;
   }[];
   forWho: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
+    text: LexicalRichText<LexicalNodes_48AE6505>;
     id?: string | null;
   }[];
   steps: {
-    title: LexicalRichText<LexicalNodes_E1190D20>;
-    description: LexicalRichText<LexicalNodes_E1190D20>;
+    title: LexicalRichText<LexicalNodes_48AE6505>;
+    description: LexicalRichText<LexicalNodes_48AE6505>;
     id?: string | null;
   }[];
   slug: string;
@@ -644,12 +651,12 @@ export interface Project {
     tag: string;
     id?: string | null;
   }[];
-  role: LexicalRichText<LexicalNodes_E1190D20>;
-  summary: LexicalRichText<LexicalNodes_E1190D20>;
-  challenge: LexicalRichText<LexicalNodes_E1190D20>;
-  approach: LexicalRichText<LexicalNodes_E1190D20>;
+  role: LexicalRichText<LexicalNodes_48AE6505>;
+  summary: LexicalRichText<LexicalNodes_48AE6505>;
+  challenge: LexicalRichText<LexicalNodes_48AE6505>;
+  approach: LexicalRichText<LexicalNodes_48AE6505>;
   outcomes: {
-    text: LexicalRichText<LexicalNodes_E1190D20>;
+    text: LexicalRichText<LexicalNodes_48AE6505>;
     id?: string | null;
   }[];
   meta?: {
@@ -708,7 +715,7 @@ export interface Post {
   id: string;
   title: string;
   image?: (string | null) | Media;
-  excerpt: LexicalRichText<LexicalNodes_E1190D20>;
+  excerpt: LexicalRichText<LexicalNodes_48AE6505>;
   content: LexicalRichText<LexicalNodes_A30AD321>;
   category: string | PostCategory;
   tags: {
@@ -774,9 +781,9 @@ export interface PostCategory {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  content?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  content?: LexicalRichText<LexicalNodes_48AE6505> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -787,12 +794,12 @@ export interface ContentBlock {
  * via the `definition` "CtaBlock".
  */
 export interface CtaBlock {
-  title: LexicalRichText<LexicalNodes_E1190D20>;
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  text?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  title: LexicalRichText<LexicalNodes_48AE6505>;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  text?: LexicalRichText<LexicalNodes_48AE6505> | null;
   primaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -811,13 +818,13 @@ export interface CtaBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -836,8 +843,8 @@ export interface CtaBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -849,9 +856,9 @@ export interface CtaBlock {
  * via the `definition` "CardGridBlock".
  */
 export interface CardGridBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  notice?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  notice?: LexicalRichText<LexicalNodes_48AE6505> | null;
   source: 'services' | 'projects' | 'posts' | 'faqs' | 'testimonials' | 'process' | 'custom';
   limit?: number | null;
   selectedServices?: (string | Service)[] | null;
@@ -861,9 +868,9 @@ export interface CardGridBlock {
   selectedTestimonials?: (string | Testimonial)[] | null;
   cards?:
     | {
-        title: LexicalRichText<LexicalNodes_E1190D20>;
-        eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-        description?: LexicalRichText<LexicalNodes_E1190D20> | null;
+        title: LexicalRichText<LexicalNodes_48AE6505>;
+        eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+        description?: LexicalRichText<LexicalNodes_48AE6505> | null;
         link?: {
           enabled?: boolean | null;
           type?: ('internal' | 'section' | 'external') | null;
@@ -884,8 +891,8 @@ export interface CardGridBlock {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
-          section?: ('projects' | 'posts' | 'services') | null;
-          url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+          section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+          url?: LexicalRichText<LexicalNodes_48AE6505> | null;
           newTab?: boolean | null;
         };
         number?: string | null;
@@ -902,12 +909,21 @@ export interface CardGridBlock {
  */
 export interface Faq {
   id: string;
-  groupTitle: 'General' | 'Tailoring' | 'Embroidery';
+  category: string | FaqCategory;
+  groupTitle?: ('General' | 'Tailoring' | 'Embroidery') | null;
   question: string;
-  answer: LexicalRichText<LexicalNodes_E1190D20>;
+  answer: LexicalRichText<LexicalNodes_48AE6505>;
   keyId: string;
   featuredOnHome?: boolean | null;
   sortOrder?: number | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -922,13 +938,33 @@ export interface Faq {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq-categories".
+ */
+export interface FaqCategory {
+  id: string;
+  title: string;
+  slug: string;
+  sortOrder?: number | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
   id: string;
   authorName: string;
   location: string;
-  quote: LexicalRichText<LexicalNodes_E1190D20>;
+  quote: LexicalRichText<LexicalNodes_48AE6505>;
   approved?: boolean | null;
   source?: (string | null) | TestimonialSource;
   keyId: string;
@@ -986,9 +1022,9 @@ export interface PostsBlock {
  * via the `definition` "SitemapBlock".
  */
 export interface SitemapBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  notice?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  notice?: LexicalRichText<LexicalNodes_48AE6505> | null;
   showXmlLink?: boolean | null;
   id?: string | null;
   blockName?: string | null;
@@ -999,9 +1035,9 @@ export interface SitemapBlock {
  * via the `definition` "MapBlock".
  */
 export interface MapBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  address?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  address?: LexicalRichText<LexicalNodes_48AE6505> | null;
   latitude?: number | null;
   longitude?: number | null;
   googleMapsUrl?: string | null;
@@ -1017,8 +1053,8 @@ export interface MapBlock {
  * via the `definition` "ParkingBlock".
  */
 export interface ParkingBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
   intro?: string | null;
   locations?:
     | {
@@ -1038,8 +1074,8 @@ export interface ParkingBlock {
  * via the `definition` "TestimonialsBlock".
  */
 export interface TestimonialsBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
   limit?: number | null;
   id?: string | null;
   blockName?: string | null;
@@ -1050,12 +1086,12 @@ export interface TestimonialsBlock {
  * via the `definition` "ReviewInviteBlock".
  */
 export interface ReviewInviteBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading: LexicalRichText<LexicalNodes_E1190D20>;
-  description: LexicalRichText<LexicalNodes_E1190D20>;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading: LexicalRichText<LexicalNodes_48AE6505>;
+  description: LexicalRichText<LexicalNodes_48AE6505>;
   links: {
     link: {
-      label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+      label?: LexicalRichText<LexicalNodes_48AE6505> | null;
       type: 'internal' | 'section' | 'external';
       internal?:
         | ({
@@ -1074,8 +1110,8 @@ export interface ReviewInviteBlock {
             relationTo: 'posts';
             value: string | Post;
           } | null);
-      section?: ('projects' | 'posts' | 'services') | null;
-      url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+      section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+      url?: LexicalRichText<LexicalNodes_48AE6505> | null;
       newTab?: boolean | null;
     };
     id?: string | null;
@@ -1084,7 +1120,7 @@ export interface ReviewInviteBlock {
   note?: string | null;
   secondaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -1103,8 +1139,8 @@ export interface ReviewInviteBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1116,9 +1152,9 @@ export interface ReviewInviteBlock {
  * via the `definition` "FormBlock".
  */
 export interface FormBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  heading?: LexicalRichText<LexicalNodes_E1190D20> | null;
-  description?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  eyebrow?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  heading?: LexicalRichText<LexicalNodes_48AE6505> | null;
+  description?: LexicalRichText<LexicalNodes_48AE6505> | null;
   form: string | Form;
   id?: string | null;
   blockName?: string | null;
@@ -1134,7 +1170,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date | Time)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_E1190D20>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_48AE6505>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -1159,7 +1195,7 @@ export interface Form {
          */
         includeAttachments?: boolean | null;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_E1190D20> | null;
+        message?: LexicalRichText<LexicalNodes_48AE6505> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -1220,7 +1256,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  message?: LexicalRichText<LexicalNodes_48AE6505> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1378,8 +1414,8 @@ export interface Macro {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -1738,6 +1774,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'testimonial-sources';
         value: string | TestimonialSource;
+      } | null)
+    | ({
+        relationTo: 'faq-categories';
+        value: string | FaqCategory;
       } | null)
     | ({
         relationTo: 'media';
@@ -2256,12 +2296,20 @@ export interface PostsSelect<T extends boolean = true> {
  * via the `definition` "faqs_select".
  */
 export interface FaqsSelect<T extends boolean = true> {
+  category?: T;
   groupTitle?: T;
   question?: T;
   answer?: T;
   keyId?: T;
   featuredOnHome?: T;
   sortOrder?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -2346,6 +2394,19 @@ export interface PostCategoriesSelect<T extends boolean = true> {
  */
 export interface TestimonialSourcesSelect<T extends boolean = true> {
   name?: T;
+  sortOrder?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq-categories_select".
+ */
+export interface FaqCategoriesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
   sortOrder?: T;
   createdBy?: T;
   updatedBy?: T;
@@ -2909,7 +2970,7 @@ export interface Navigation {
   items?:
     | {
         link: {
-          label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+          label?: LexicalRichText<LexicalNodes_48AE6505> | null;
           type: 'internal' | 'section' | 'external';
           internal?:
             | ({
@@ -2928,14 +2989,18 @@ export interface Navigation {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
-          section?: ('projects' | 'posts' | 'services') | null;
-          url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+          section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+          url?: LexicalRichText<LexicalNodes_48AE6505> | null;
           newTab?: boolean | null;
         };
+        /**
+         * Turn off to keep this as a single link. Its dropdown items and copy are kept for when you turn it back on.
+         */
+        dropdownEnabled?: boolean | null;
         children?:
           | {
               link: {
-                label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+                label?: LexicalRichText<LexicalNodes_48AE6505> | null;
                 type: 'internal' | 'section' | 'external';
                 internal?:
                   | ({
@@ -2954,8 +3019,8 @@ export interface Navigation {
                       relationTo: 'posts';
                       value: string | Post;
                     } | null);
-                section?: ('projects' | 'posts' | 'services') | null;
-                url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+                section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+                url?: LexicalRichText<LexicalNodes_48AE6505> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -2969,7 +3034,7 @@ export interface Navigation {
     | null;
   ctaLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -2988,8 +3053,8 @@ export interface Navigation {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -3011,14 +3076,14 @@ export interface Navigation {
 export interface Footer {
   id: string;
   tagline: string;
-  contact?: LexicalRichText<LexicalNodes_E1190D20> | null;
+  contact?: LexicalRichText<LexicalNodes_48AE6505> | null;
   columns?:
     | {
         label: string;
         items?:
           | {
               link: {
-                label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+                label?: LexicalRichText<LexicalNodes_48AE6505> | null;
                 type: 'internal' | 'section' | 'external';
                 internal?:
                   | ({
@@ -3037,8 +3102,8 @@ export interface Footer {
                       relationTo: 'posts';
                       value: string | Post;
                     } | null);
-                section?: ('projects' | 'posts' | 'services') | null;
-                url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+                section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+                url?: LexicalRichText<LexicalNodes_48AE6505> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3050,7 +3115,7 @@ export interface Footer {
   bottomLinks?:
     | {
         link: {
-          label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+          label?: LexicalRichText<LexicalNodes_48AE6505> | null;
           type: 'internal' | 'section' | 'external';
           internal?:
             | ({
@@ -3069,8 +3134,8 @@ export interface Footer {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
-          section?: ('projects' | 'posts' | 'services') | null;
-          url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+          section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+          url?: LexicalRichText<LexicalNodes_48AE6505> | null;
           newTab?: boolean | null;
         };
         id?: string | null;
@@ -3121,30 +3186,6 @@ export interface Setting {
     github?: string | null;
     x?: string | null;
   };
-  /**
-   * Turn off to remove Posts from the admin menu, the site, navigation, search, feeds and sitemaps. The posts themselves are kept, so turning it back on restores everything.
-   */
-  postsEnabled?: boolean | null;
-  contentRoutes: {
-    projects: {
-      label: string;
-      singularLabel: string;
-      pluralLabel: string;
-      slug: string;
-    };
-    posts: {
-      label: string;
-      singularLabel: string;
-      pluralLabel: string;
-      slug: string;
-    };
-    services: {
-      label: string;
-      singularLabel: string;
-      pluralLabel: string;
-      slug: string;
-    };
-  };
   areaServed?:
     | {
         label: string;
@@ -3166,6 +3207,58 @@ export interface Setting {
     label?: string | null;
     name?: string | null;
     url?: string | null;
+  };
+  contentRoutes?: {
+    projects?: {
+      /**
+       * Turn off to remove this section from the site, navigation, footer, search, feeds and sitemaps. Its content and settings are kept.
+       */
+      enabled?: boolean | null;
+      label?: string | null;
+      singularLabel?: string | null;
+      pluralLabel?: string | null;
+      slug?: string | null;
+    };
+    posts?: {
+      /**
+       * Turn off to remove this section from the site, navigation, footer, search, feeds and sitemaps. Its content and settings are kept.
+       */
+      enabled?: boolean | null;
+      label?: string | null;
+      singularLabel?: string | null;
+      pluralLabel?: string | null;
+      slug?: string | null;
+    };
+    services?: {
+      /**
+       * Turn off to remove this section from the site, navigation, footer, search, feeds and sitemaps. Its content and settings are kept.
+       */
+      enabled?: boolean | null;
+      label?: string | null;
+      singularLabel?: string | null;
+      pluralLabel?: string | null;
+      slug?: string | null;
+    };
+    testimonials?: {
+      /**
+       * Turn off to remove this section from the site, navigation, footer, search, feeds and sitemaps. Its content and settings are kept.
+       */
+      enabled?: boolean | null;
+      label?: string | null;
+      singularLabel?: string | null;
+      pluralLabel?: string | null;
+      slug?: string | null;
+    };
+    faqs?: {
+      /**
+       * Turn off to remove this section from the site, navigation, footer, search, feeds and sitemaps. Its content and settings are kept.
+       */
+      enabled?: boolean | null;
+      label?: string | null;
+      singularLabel?: string | null;
+      pluralLabel?: string | null;
+      slug?: string | null;
+    };
   };
   meta?: {
     title?: string | null;
@@ -3189,9 +3282,9 @@ export interface Setting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "social".
+ * via the `definition` "social-integration".
  */
-export interface Social {
+export interface SocialIntegration {
   id: string;
   email?: {
     enabled?: boolean | null;
@@ -3299,11 +3392,6 @@ export interface Social {
  */
 export interface ProjectsPage {
   id: string;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    image?: (string | null) | Media;
-  };
   layout: (
     | HeroBlock
     | ContentBlock
@@ -3317,6 +3405,14 @@ export interface ProjectsPage {
     | ReviewInviteBlock
     | FormBlock
   )[];
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -3334,11 +3430,6 @@ export interface ProjectsPage {
  */
 export interface PostsPage {
   id: string;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    image?: (string | null) | Media;
-  };
   layout: (
     | HeroBlock
     | ContentBlock
@@ -3352,6 +3443,14 @@ export interface PostsPage {
     | ReviewInviteBlock
     | FormBlock
   )[];
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -3369,11 +3468,6 @@ export interface PostsPage {
  */
 export interface ServicesPage {
   id: string;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    image?: (string | null) | Media;
-  };
   layout: (
     | HeroBlock
     | ContentBlock
@@ -3387,6 +3481,90 @@ export interface ServicesPage {
     | ReviewInviteBlock
     | FormBlock
   )[];
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials-page".
+ */
+export interface TestimonialsPage {
+  id: string;
+  layout: (
+    | HeroBlock
+    | ContentBlock
+    | CtaBlock
+    | CardGridBlock
+    | PostsBlock
+    | SitemapBlock
+    | MapBlock
+    | ParkingBlock
+    | TestimonialsBlock
+    | ReviewInviteBlock
+    | FormBlock
+  )[];
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs-page".
+ */
+export interface FaqsPage {
+  id: string;
+  layout: (
+    | HeroBlock
+    | ContentBlock
+    | CtaBlock
+    | CardGridBlock
+    | PostsBlock
+    | SitemapBlock
+    | MapBlock
+    | ParkingBlock
+    | TestimonialsBlock
+    | ReviewInviteBlock
+    | FormBlock
+  )[];
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -3434,6 +3612,7 @@ export interface NavigationSelect<T extends boolean = true> {
               url?: T;
               newTab?: T;
             };
+        dropdownEnabled?: T;
         children?:
           | T
           | {
@@ -3555,35 +3734,6 @@ export interface SettingsSelect<T extends boolean = true> {
         github?: T;
         x?: T;
       };
-  postsEnabled?: T;
-  contentRoutes?:
-    | T
-    | {
-        projects?:
-          | T
-          | {
-              label?: T;
-              singularLabel?: T;
-              pluralLabel?: T;
-              slug?: T;
-            };
-        posts?:
-          | T
-          | {
-              label?: T;
-              singularLabel?: T;
-              pluralLabel?: T;
-              slug?: T;
-            };
-        services?:
-          | T
-          | {
-              label?: T;
-              singularLabel?: T;
-              pluralLabel?: T;
-              slug?: T;
-            };
-      };
   areaServed?:
     | T
     | {
@@ -3610,6 +3760,55 @@ export interface SettingsSelect<T extends boolean = true> {
         name?: T;
         url?: T;
       };
+  contentRoutes?:
+    | T
+    | {
+        projects?:
+          | T
+          | {
+              enabled?: T;
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+        posts?:
+          | T
+          | {
+              enabled?: T;
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+        services?:
+          | T
+          | {
+              enabled?: T;
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+        testimonials?:
+          | T
+          | {
+              enabled?: T;
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+        faqs?:
+          | T
+          | {
+              enabled?: T;
+              label?: T;
+              singularLabel?: T;
+              pluralLabel?: T;
+              slug?: T;
+            };
+      };
   meta?:
     | T
     | {
@@ -3626,9 +3825,9 @@ export interface SettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "social_select".
+ * via the `definition` "social-integration_select".
  */
-export interface SocialSelect<T extends boolean = true> {
+export interface SocialIntegrationSelect<T extends boolean = true> {
   email?:
     | T
     | {
@@ -3697,13 +3896,6 @@ export interface SocialSelect<T extends boolean = true> {
  * via the `definition` "projects-page_select".
  */
 export interface ProjectsPageSelect<T extends boolean = true> {
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
   layout?:
     | T
     | {
@@ -3718,6 +3910,13 @@ export interface ProjectsPageSelect<T extends boolean = true> {
         testimonials?: T | TestimonialsBlockSelect<T>;
         reviewInvite?: T | ReviewInviteBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
       };
   createdBy?: T;
   updatedBy?: T;
@@ -3730,13 +3929,6 @@ export interface ProjectsPageSelect<T extends boolean = true> {
  * via the `definition` "posts-page_select".
  */
 export interface PostsPageSelect<T extends boolean = true> {
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
   layout?:
     | T
     | {
@@ -3751,6 +3943,13 @@ export interface PostsPageSelect<T extends boolean = true> {
         testimonials?: T | TestimonialsBlockSelect<T>;
         reviewInvite?: T | ReviewInviteBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
       };
   createdBy?: T;
   updatedBy?: T;
@@ -3763,13 +3962,6 @@ export interface PostsPageSelect<T extends boolean = true> {
  * via the `definition` "services-page_select".
  */
 export interface ServicesPageSelect<T extends boolean = true> {
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
   layout?:
     | T
     | {
@@ -3784,6 +3976,79 @@ export interface ServicesPageSelect<T extends boolean = true> {
         testimonials?: T | TestimonialsBlockSelect<T>;
         reviewInvite?: T | ReviewInviteBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials-page_select".
+ */
+export interface TestimonialsPageSelect<T extends boolean = true> {
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        content?: T | ContentBlockSelect<T>;
+        cta?: T | CtaBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        posts?: T | PostsBlockSelect<T>;
+        sitemap?: T | SitemapBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
+        parking?: T | ParkingBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        reviewInvite?: T | ReviewInviteBlockSelect<T>;
+        form?: T | FormBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs-page_select".
+ */
+export interface FaqsPageSelect<T extends boolean = true> {
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        content?: T | ContentBlockSelect<T>;
+        cta?: T | CtaBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        posts?: T | PostsBlockSelect<T>;
+        sitemap?: T | SitemapBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
+        parking?: T | ParkingBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        reviewInvite?: T | ReviewInviteBlockSelect<T>;
+        form?: T | FormBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
       };
   createdBy?: T;
   updatedBy?: T;
@@ -3839,6 +4104,7 @@ export interface CollectionQueryWidget {
       | 'project-types'
       | 'post-categories'
       | 'testimonial-sources'
+      | 'faq-categories'
       | 'media'
       | 'form-uploads'
       | 'subscribers'
@@ -3880,6 +4146,7 @@ export interface ActivityWidget {
           | 'project-types'
           | 'post-categories'
           | 'testimonial-sources'
+          | 'faq-categories'
           | 'media'
           | 'form-uploads'
           | 'subscribers'
@@ -3952,7 +4219,7 @@ export interface PostLinkBlock {
   id: string;
   blockType: 'linkBlock';
   link: {
-    label?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    label?: LexicalRichText<LexicalNodes_48AE6505> | null;
     type: 'internal' | 'section' | 'external';
     internal?:
       | ({
@@ -3971,8 +4238,8 @@ export interface PostLinkBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
-    section?: ('projects' | 'posts' | 'services') | null;
-    url?: LexicalRichText<LexicalNodes_E1190D20> | null;
+    section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+    url?: LexicalRichText<LexicalNodes_48AE6505> | null;
     newTab?: boolean | null;
   };
   style?: ('button' | 'link') | null;

@@ -18,13 +18,14 @@ const POST_CATEGORY_COUNT = new Set([
 
 /** getPayloadSeedStatus. */
 export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus> {
-  const [services, projectTypes, projects, postCategories, posts, faqs, testimonials, macros, pages, forms] =
+  const [services, projectTypes, projects, postCategories, posts, faqCategories, faqs, testimonials, macros, pages, forms] =
     await Promise.all([
       payload.count({ collection: 'services', overrideAccess: true }),
       payload.count({ collection: 'project-types', overrideAccess: true }),
       payload.count({ collection: 'projects', overrideAccess: true }),
       payload.count({ collection: 'post-categories', overrideAccess: true }),
       payload.count({ collection: 'posts', overrideAccess: true }),
+      payload.count({ collection: 'faq-categories', overrideAccess: true }),
       payload.count({ collection: 'faqs', overrideAccess: true }),
       payload.count({ collection: 'testimonials', overrideAccess: true }),
       payload.count({ collection: 'macros', overrideAccess: true }),
@@ -39,6 +40,7 @@ export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus
       projects: projects.totalDocs,
       postCategories: postCategories.totalDocs,
       posts: posts.totalDocs,
+      faqCategories: faqCategories.totalDocs,
       faqs: faqs.totalDocs,
       testimonials: testimonials.totalDocs,
       macros: macros.totalDocs,
@@ -51,6 +53,7 @@ export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus
       projects: PROJECTS.length,
       postCategories: POST_CATEGORY_COUNT,
       posts: POSTS.length,
+      faqCategories: FAQ_GROUPS.length,
       faqs: FAQ_GROUPS.reduce((sum, group) => sum + group.items.length, 0),
       testimonials: TESTIMONIALS.length,
       macros: MACROS.length,

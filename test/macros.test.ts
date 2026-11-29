@@ -184,9 +184,11 @@ test('a macro link to a page or entry resolves to the full site URL', () => {
         },
       ],
       {
-        projects: { label: 'Projects', singularLabel: 'Piece', slug: 'projects' },
-        posts: { label: 'Posts', singularLabel: 'Thread', slug: 'posts' },
-        services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
+        projects: { label: 'Projects', singularLabel: 'Piece', pluralLabel: 'Pieces', slug: 'projects' },
+        posts: { label: 'Posts', singularLabel: 'Post', pluralLabel: 'Posts', slug: 'posts' },
+        services: { label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
+        testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+        faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
       },
     );
 
@@ -234,9 +236,11 @@ test('a macro pointing at a section page uses the configured route', () => {
         },
       ],
       {
-        projects: { label: 'Projects', singularLabel: 'Piece', slug: 'projects' },
-        posts: { label: 'Posts', singularLabel: 'Thread', slug: 'posts' },
-        services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
+        projects: { label: 'Projects', singularLabel: 'Piece', pluralLabel: 'Pieces', slug: 'projects' },
+        posts: { label: 'Posts', singularLabel: 'Post', pluralLabel: 'Posts', slug: 'posts' },
+        services: { label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
+        testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+        faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
       },
     );
 

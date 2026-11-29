@@ -1,6 +1,7 @@
 /** Module for seeder (payload/seed/Seeder.ts). */
 import type { Payload } from 'payload';
 import {
+  seedFaqCategories,
   seedFaqs,
   seedPostCategories,
   seedPosts,
@@ -26,6 +27,7 @@ export class PayloadSeeder {
     projects: 0,
     postCategories: 0,
     posts: 0,
+    faqCategories: 0,
     faqs: 0,
     testimonials: 0,
     macros: 0,
@@ -59,7 +61,9 @@ export class PayloadSeeder {
     const categories = await seedPostCategories(this.payload);
     this.report.postCategories = categories.count;
     this.report.posts = await seedPosts(this.payload, this.authorId, categories.ids, macros);
-    this.report.faqs = await seedFaqs(this.payload, macros);
+    const faqCategories = await seedFaqCategories(this.payload);
+    this.report.faqCategories = faqCategories.count;
+    this.report.faqs = await seedFaqs(this.payload, faqCategories.ids, macros);
     const testimonialSources = await seedTestimonialSources(this.payload);
     this.report.testimonials = await seedTestimonials(this.payload, testimonialSources, macros);
 

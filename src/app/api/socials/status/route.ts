@@ -37,7 +37,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   const social = await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
     showHiddenFields: true,

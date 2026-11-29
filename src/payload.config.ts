@@ -13,6 +13,8 @@ import { fileURLToPath } from 'url';
 import { requireEnv } from '@/lib/http/env';
 import { getAllowedOrigins, getServerSideURL } from '@/lib/http/get-url';
 import { syncCollectionLabels } from '@/lib/site/collection-labels';
+import { migrateContentSections } from '@/lib/site/section-migrations';
+import { migrateSocialGlobalSlug } from '@/lib/site/social-global-migration';
 import { syncSectionFlags } from '@/lib/site/section-flags';
 import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
 import { seedEndpoints } from '@/payload/endpoints/seed';
@@ -23,6 +25,7 @@ import { createMediaStoragePlugin } from '@/payload/plugins/mediaStorage';
 import { createSearchPlugin } from '@/payload/plugins/search';
 import { createSeoPlugin } from '@/payload/plugins/seo';
 import { macroEditor } from '@/payload/fields/macroEditor';
+import { FaqCategories } from '@/payload/collections/FaqCategories';
 import { Faqs } from '@/payload/collections/Faqs';
 import { Macros } from '@/payload/collections/Macros';
 import { FormUploads } from '@/payload/collections/FormUploads';
@@ -91,7 +94,7 @@ export default buildConfig({
       ],
       afterNavLinks: [
         '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
-        '@/payload/components/admin/PostsNavVisibility#PostsNavVisibility',
+        '@/payload/components/admin/SectionsNavVisibility#SectionsNavVisibility',
       ],
     },
   },
@@ -112,6 +115,7 @@ export default buildConfig({
     ProjectTypes,
     PostCategories,
     TestimonialSources,
+    FaqCategories,
     // Media
     Media,
     // Forms & Audience
@@ -162,6 +166,17 @@ export default buildConfig({
     createMcpPlugin(),
   ],
   onInit: async (payload) => {
+    try {
+      await migrateSocialGlobalSlug(payload);
+    } catch (error) {
+      console.error(
+        '[social-migration] could not move the Social Integration global:',
+        error instanceof Error ? error.message : error,
+      );
+    }
+
+    await migrateContentSections(payload);
+
     const settings = await payload
       .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
       .catch(() => null);

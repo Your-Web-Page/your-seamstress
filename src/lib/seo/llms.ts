@@ -8,6 +8,7 @@ import {
   getCmsSettings,
 } from '@/lib/cms';
 import {
+  CONTENT_SECTION_KEYS,
   contentRoutes,
   newsSitemapPath,
   publicPagePath,
@@ -51,9 +52,7 @@ export async function buildLlmsTxt(): Promise<string> {
     getCmsProjects(),
     getCmsPosts(),
     Promise.all(
-      (['projects', 'posts', 'services'] as const).map((section) =>
-        getCmsSectionPage(section),
-      ),
+      CONTENT_SECTION_KEYS.map((section) => getCmsSectionPage(section)),
     ),
   ]);
 
@@ -85,7 +84,7 @@ export async function buildLlmsTxt(): Promise<string> {
     );
   }
 
-  if (services.length) {
+  if (services.length && routes.services.enabled !== false) {
     lines.push(`## ${routes.services.label}`, '');
     for (const service of services) {
       lines.push(entry(service.title, `${base}${sectionPath('services', routes, service.slug)}`, oneLine(service.short)));
@@ -93,7 +92,7 @@ export async function buildLlmsTxt(): Promise<string> {
     lines.push('');
   }
 
-  if (projects.length) {
+  if (projects.length && routes.projects.enabled !== false) {
     lines.push(`## ${routes.projects.label}`, '');
     for (const project of projects) {
       const note = [project.type, oneLine(project.summary)].filter(Boolean).join(': ');
@@ -121,7 +120,7 @@ export async function buildLlmsTxt(): Promise<string> {
     lines.push('');
   }
 
-  const sectionLinks = (['projects', 'posts', 'services'] as const).flatMap(
+  const sectionLinks = CONTENT_SECTION_KEYS.flatMap(
     (section, index) =>
       routes[section].enabled === false
         ? []
@@ -153,7 +152,7 @@ export async function buildLlmsTxt(): Promise<string> {
 
   lines.push('## Machine-readable', '');
   lines.push(entry('Sitemap', `${base}/sitemap.xml`, 'every indexable URL'));
-  for (const section of ['services', 'projects', 'posts'] as const) {
+  for (const section of CONTENT_SECTION_KEYS) {
     if (routes[section].enabled === false) continue;
     lines.push(
       entry(

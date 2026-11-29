@@ -10,6 +10,7 @@ export interface SeedReport {
   projects: number;
   postCategories: number;
   posts: number;
+  faqCategories: number;
   faqs: number;
   testimonials: number;
   macros: number;
@@ -26,6 +27,7 @@ export interface SeedStatus {
     projects: number;
     postCategories: number;
     posts: number;
+    faqCategories: number;
     faqs: number;
     testimonials: number;
     macros: number;
@@ -38,6 +40,7 @@ export interface SeedStatus {
     projects: number;
     postCategories: number;
     posts: number;
+    faqCategories: number;
     faqs: number;
     testimonials: number;
     macros: number;

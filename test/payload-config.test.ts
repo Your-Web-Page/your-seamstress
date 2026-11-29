@@ -79,6 +79,43 @@ test('nested slug hooks reject reserved page paths', async () => {
   );
 });
 
+test('normal slug hooks reject static and Settings-reserved routes', async () => {
+  const hook = makeSlugHook('title');
+  const isReserved = (error: any) =>
+    /reserved/.test(error?.cause?.errors?.[0]?.message || '');
+
+  await assert.rejects(
+    () => hook({ data: { title: 'Admin' }, originalDoc: null, req: {} } as any),
+    isReserved,
+  );
+
+  const payload = {
+    findGlobal: async () => ({
+      contentRoutes: {
+        projects: { slug: 'portfolio' },
+        posts: { slug: 'journal' },
+        services: { slug: 'offerings' },
+      },
+    }),
+  };
+  await assert.rejects(
+    () =>
+      hook({
+        data: { title: 'Portfolio' },
+        originalDoc: null,
+        req: { payload },
+      } as any),
+    isReserved,
+  );
+
+  const safe = (await hook({
+    data: { title: 'Summer Dress' },
+    originalDoc: null,
+    req: { payload },
+  } as any)) as any;
+  assert.equal(safe.slug, 'summer-dress');
+});
+
 test('slugField exposes the shared admin control', () => {
   const field = slugField('title');
   assert.equal(field.name, 'slug');
@@ -196,10 +233,8 @@ test('new Posts receive the signed-in author but edits do not', async () => {
 
 test('project types are their own collection referenced by projects', () => {
   assert.equal(ProjectTypes.slug, 'project-types');
-  assert.deepEqual(ProjectTypes.labels, {
-    singular: 'Project Type',
-    plural: 'Project Types',
-  });
+  assert.equal(resolvedLabel(ProjectTypes.labels?.singular), 'Project Type');
+  assert.equal(resolvedLabel(ProjectTypes.labels?.plural), 'Project Types');
 
   const titleField = ProjectTypes.fields.find(
     (field): field is any => typeof field === 'object' && (field as any).name === 'title',
@@ -249,6 +284,8 @@ test('content collections use natural fallback labels and required subscriber to
       projects: { label: 'Projects', singularLabel: 'Piece', pluralLabel: 'Pieces' },
       posts: { label: 'Posts', singularLabel: 'Article', pluralLabel: 'Articles' },
       services: { label: 'Offerings', singularLabel: 'Offering', pluralLabel: 'Offerings' },
+      testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
   });
   assert.equal(resolvedLabel(Post.labels?.singular), 'Article');
@@ -257,11 +294,15 @@ test('content collections use natural fallback labels and required subscriber to
   assert.equal(resolvedLabel(Projects.labels?.plural), 'Pieces');
   assert.equal(resolvedLabel(Services.labels?.singular), 'Offering');
   assert.equal(resolvedLabel(Services.labels?.plural), 'Offerings');
+  assert.equal(resolvedLabel(ProjectTypes.labels?.singular), 'Piece Type');
+  assert.equal(resolvedLabel(ProjectTypes.labels?.plural), 'Piece Types');
+  assert.equal(resolvedLabel(PostCategories.labels?.singular), 'Article Category');
+  assert.equal(resolvedLabel(PostCategories.labels?.plural), 'Article Categories');
   syncCollectionLabels(null);
-  assert.deepEqual(PostCategories.labels, {
-    singular: 'Post Category',
-    plural: 'Post Categories',
-  });
+  assert.equal(resolvedLabel(ProjectTypes.labels?.singular), 'Project Type');
+  assert.equal(resolvedLabel(ProjectTypes.labels?.plural), 'Project Types');
+  assert.equal(resolvedLabel(PostCategories.labels?.singular), 'Post Category');
+  assert.equal(resolvedLabel(PostCategories.labels?.plural), 'Post Categories');
 
   const tokenField = Subscribers.fields.find(
     (field): field is any => typeof field === 'object' && (field as any).name === 'unsubscribeToken',

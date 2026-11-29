@@ -34,6 +34,8 @@ const settings = {
     projects: { label: 'Projects', slug: 'projects' },
     posts: { label: 'Posts', slug: 'posts' },
     services: { label: 'Services', slug: 'services' },
+    testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+    faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
   },
   location: {
     streetNumber: '44',

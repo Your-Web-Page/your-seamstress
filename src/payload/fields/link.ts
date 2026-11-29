@@ -25,7 +25,8 @@ interface LinkFieldOptions {
 
 /**
  * Reusable link field: pick a document from Pages, Services, Projects or Posts,
- * or provide a custom URL. Resolve at render time with `resolveLink` from `lib/links`.
+ * pick a configurable section landing page, or provide a custom URL. Resolve at
+ * render time with `resolveLink` from `lib/routing/links`.
  */
 export function linkField({
   name = 'link',
@@ -93,6 +94,8 @@ export function linkField({
         { label: 'Projects', value: 'projects' },
         { label: 'Posts', value: 'posts' },
         { label: 'Services', value: 'services' },
+        { label: 'Testimonials', value: 'testimonials' },
+        { label: 'FAQs', value: 'faqs' },
       ],
       admin: {
         condition: visible((_, siblingData: any) => siblingData?.type === 'section'),

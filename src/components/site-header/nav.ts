@@ -28,6 +28,7 @@ export type NavItem = {
 /** Raw CMS navigation item shape before link resolution. */
 type SourceNavItem = {
   children?: SourceNavItem[];
+  dropdownEnabled?: boolean | null;
   dropdownCtaLabel?: string | null;
   dropdownEyebrow?: string | null;
   dropdownHeading?: string | null;
@@ -52,11 +53,15 @@ export function buildNavItems(
       return [{ id: child.id, link: childLink }];
     });
 
+    // A dropdown switched off keeps its items in the CMS but renders the
+    // top-level item as a plain link on both desktop and mobile.
+    const visibleChildren = item.dropdownEnabled === false ? [] : children;
+
     return [
       {
         id: item.id,
         link,
-        children,
+        children: visibleChildren,
         dropdown: {
           ctaLabel: item.dropdownCtaLabel,
           eyebrow: item.dropdownEyebrow,

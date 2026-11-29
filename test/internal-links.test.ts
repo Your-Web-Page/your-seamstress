@@ -12,6 +12,8 @@ const seededRoutes = {
   projects: { label: 'Projects', singularLabel: 'Projects', pluralLabel: 'Projects', slug: 'projects' },
   posts: { label: 'Posts', singularLabel: 'Thread', pluralLabel: 'Posts', slug: 'posts' },
   services: { label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
+  testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+  faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
 };
 
 function fakePayload({

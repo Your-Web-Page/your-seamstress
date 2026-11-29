@@ -184,22 +184,58 @@ export async function seedPosts(
   return POSTS.length;
 }
 
-/**
- * seedFaqs.
- * @param payload - The payload parameter.
- * @param macros - The macros parameter.
- */
-export async function seedFaqs(payload: Payload, macros?: MacroMap): Promise<number> {
+/** Categories are a separate collection, so seed them before the questions. */
+export async function seedFaqCategories(
+  payload: Payload,
+): Promise<{ count: number; ids: Map<string, string> }> {
+  const ids = new Map<string, string>();
   let sortOrder = 1;
 
   for (const group of FAQ_GROUPS) {
+    const existing = await payload.find({
+      collection: 'faq-categories',
+      where: { title: { equals: group.title } },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    });
+    const doc =
+      existing.docs[0] ??
+      (await payload.create({
+        collection: 'faq-categories',
+        data: { title: group.title, slug: toSlug(group.title), sortOrder },
+        overrideAccess: true,
+      }));
+    ids.set(group.title, String(doc.id));
+    sortOrder += 1;
+  }
+
+  return { count: FAQ_GROUPS.length, ids };
+}
+
+/**
+ * seedFaqs.
+ * @param payload - The payload parameter.
+ * @param categoryIds - The category ids parameter.
+ * @param macros - The macros parameter.
+ */
+export async function seedFaqs(
+  payload: Payload,
+  categoryIds: Map<string, string>,
+  macros?: MacroMap,
+): Promise<number> {
+  let sortOrder = 1;
+
+  for (const group of FAQ_GROUPS) {
+    const category = categoryIds.get(group.title);
+    if (!category) throw new Error(`Missing FAQ category: ${group.title}`);
     for (const item of group.items) {
       await payload.create({
         collection: 'faqs',
         data: {
           keyId: item.id,
           sortOrder: sortOrder++,
-          groupTitle: group.title as 'General' | 'Tailoring' | 'Embroidery',
+          category,
           question: item.question,
           answer: textToLexical(item.answer, macros) as unknown as FaqDoc['answer'],
           featuredOnHome: Boolean(item.featuredOnHome),

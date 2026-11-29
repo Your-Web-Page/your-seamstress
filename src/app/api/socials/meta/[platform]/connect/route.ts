@@ -24,7 +24,7 @@ type RouteContext = {
  * @param params - The params parameter.
  */
 function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
-  const url = new URL('/admin/globals/social', baseUrl);
+  const url = new URL('/admin/globals/social-integration', baseUrl);
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value);
   }
@@ -55,14 +55,14 @@ export async function GET(
 
   if (!user) {
     const loginUrl = new URL('/admin/login', baseUrl);
-    loginUrl.searchParams.set('redirect', '/admin/globals/social');
+    loginUrl.searchParams.set('redirect', '/admin/globals/social-integration');
     const response = NextResponse.redirect(loginUrl);
     response.headers.set('Cache-Control', 'no-store');
     return response;
   }
 
   const social = await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
   });
@@ -73,7 +73,7 @@ export async function GET(
 
   if (meta?.enabled !== true) {
     return redirectToSocial(baseUrl, {
-      metaError: 'Enable Meta and save the Social settings before connecting a channel.',
+      metaError: 'Enable Meta and save the Social Integration settings before connecting a channel.',
     });
   }
 
@@ -85,7 +85,7 @@ export async function GET(
 
   if (meta[platform]?.enabled !== true) {
     return redirectToSocial(baseUrl, {
-      metaError: `Enable ${label} and save the Social settings before connecting.`,
+      metaError: `Enable ${label} and save the Social Integration settings before connecting.`,
     });
   }
 

@@ -6,9 +6,11 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 import { request as httpRequest } from 'node:http';
 import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
 import {
+  CONTENT_SECTION_KEYS,
   contentRoutesWithDefaults,
   newsSitemapPath,
   publicPagePath,
+  SECTION_PAGE_GLOBALS,
   sectionPath,
   sectionSitemapPath,
   type ContentRoutes,
@@ -121,11 +123,7 @@ export const CMS_METADATA_REVALIDATE_PATHS = [
 ] as const;
 
 /** The public listing page each collection feeds, refreshed on every change. */
-const COLLECTION_LISTING_PATHS: Record<string, string[]> = {
-  faqs: ['/faq'],
-  testimonials: ['/testimonials'],
-  'testimonial-sources': ['/testimonials'],
-};
+const COLLECTION_LISTING_PATHS: Record<string, string[]> = {};
 
 /** `cardGrid` sources (and the dedicated testimonials block) that pull a
  * collection into a page layout. Used to find every page showing the content. */
@@ -136,6 +134,7 @@ const COLLECTION_BLOCK_SOURCES: Record<string, string[]> = {
   posts: ['posts'],
   'post-categories': ['posts'],
   faqs: ['faqs'],
+  'faq-categories': ['faqs'],
   testimonials: ['testimonials'],
 };
 
@@ -166,6 +165,79 @@ function documentPaths(
     default:
       return [];
   }
+}
+
+/** Exact cache tags and paths one CMS change must invalidate. */
+export interface CmsRevalidationPlan {
+  tags: string[];
+  paths: string[];
+  layout: boolean;
+}
+
+/** Build a deduplicated cache plan. */
+function buildPlan(
+  tags: readonly string[],
+  paths: readonly string[],
+  layout = false,
+): CmsRevalidationPlan {
+  return {
+    tags: [...new Set(tags)],
+    paths: [...new Set(paths)],
+    layout,
+  };
+}
+
+/**
+ * Cache plan for one collection write. `extraPagePaths` carries the public
+ * pages found by `pagesUsingCollection`, which needs a database query.
+ */
+export function cmsCollectionRevalidationPlan(
+  slug: string,
+  doc: unknown,
+  routes: ContentRoutes,
+  previousDoc?: unknown,
+  extraPagePaths: readonly string[] = [],
+): CmsRevalidationPlan {
+  const tags = [`collection-${slug}`];
+
+  // Populated relationships live inside the parent cache entry.
+  if (slug === 'post-categories') tags.push('collection-posts');
+  if (slug === 'project-types') tags.push('collection-projects');
+  if (slug === 'testimonial-sources') tags.push('collection-testimonials');
+  if (slug === 'faq-categories') tags.push('collection-faqs');
+  tags.push('site-sitemap');
+
+  const paths = new Set<string>(COLLECTION_LISTING_PATHS[slug] ?? []);
+
+  if (slug === 'services') paths.add(sectionPath('services', routes));
+  if (slug === 'projects' || slug === 'project-types') {
+    paths.add(sectionPath('projects', routes));
+  }
+  if (slug === 'posts' || slug === 'post-categories') {
+    paths.add(sectionPath('posts', routes));
+  }
+  if (slug === 'testimonials' || slug === 'testimonial-sources') {
+    paths.add(sectionPath('testimonials', routes));
+  }
+  if (slug === 'faqs' || slug === 'faq-categories') {
+    paths.add(sectionPath('faqs', routes));
+  }
+
+  // Section sitemaps and rewrites are named after the current Settings slugs.
+  for (const section of CONTENT_SECTION_KEYS) {
+    paths.add(sectionSitemapPath(section, routes));
+  }
+  paths.add(newsSitemapPath(routes));
+
+  for (const path of documentPaths(slug, doc, routes)) paths.add(path);
+
+  // A renamed document leaves its previous URL cached; refresh that too.
+  for (const path of documentPaths(slug, previousDoc, routes)) paths.add(path);
+
+  for (const path of extraPagePaths) paths.add(path);
+  for (const path of CMS_METADATA_REVALIDATE_PATHS) paths.add(path);
+
+  return buildPlan(tags, [...paths]);
 }
 
 /**
@@ -234,67 +306,66 @@ export async function revalidateCmsCollection(
   req?: PayloadRequest,
   previousDoc?: unknown,
 ): Promise<void> {
-  // `{ expire: 0 }` instead of the stale-while-revalidate 'max' profile: the
-  // next visitor gets freshly rendered HTML while the page stays prerendered.
-  safelyRevalidate(() => revalidateTag(`collection-${slug}`, { expire: 0 }));
-  // Post documents are cached with their category populated (depth 2), so
-  // a category rename has to clear the posts cache as well.
-  if (slug === 'post-categories') {
-    safelyRevalidate(() => revalidateTag('collection-posts', { expire: 0 }));
-  }
-  // Projects cache their populated type title, so a type rename has to clear
-  // the project cache as well.
-  if (slug === 'project-types') {
-    safelyRevalidate(() => revalidateTag('collection-projects', { expire: 0 }));
-  }
-  // Testimonial queries cache the populated source name, so renaming or
-  // deleting a source must refresh the testimonial cache too.
-  if (slug === 'testimonial-sources') {
-    safelyRevalidate(() => revalidateTag('collection-testimonials', { expire: 0 }));
-  }
-  safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
-
   const settings = await payload
     .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
     .catch(() => null);
   const routes = contentRoutesWithDefaults(settings);
-  const paths = new Set<string>(COLLECTION_LISTING_PATHS[slug] ?? []);
+  const extraPagePaths = await pagesUsingCollection(payload, req, slug, routes);
 
-  if (slug === 'services') paths.add(sectionPath('services', routes));
-  if (slug === 'projects' || slug === 'project-types') paths.add(sectionPath('projects', routes));
-  if (slug === 'posts' || slug === 'post-categories') paths.add(sectionPath('posts', routes));
+  applyCmsRevalidationPlan(
+    cmsCollectionRevalidationPlan(slug, doc, routes, previousDoc, extraPagePaths),
+  );
+}
 
-  // Section sitemaps are named after the current Settings slugs.
-  for (const section of ['services', 'projects', 'posts'] as const) {
-    paths.add(sectionSitemapPath(section, routes));
+/** Tags whose cached values can contain a resolved macro or a macro link. */
+const MACRO_DEPENDENT_TAGS = [
+  'collection-macros',
+  'collection-pages',
+  'collection-services',
+  'collection-projects',
+  'collection-posts',
+  'collection-post-categories',
+  'collection-faqs',
+  'collection-testimonials',
+  'global-settings',
+  'global-navigation',
+  'global-footer',
+  'site-sitemap',
+  ...Object.values(SECTION_PAGE_GLOBALS).map((slug) => `global-${slug}`),
+] as const;
+
+/**
+ * Macro edits change text embedded in every content cache and the chrome.
+ * Settings edits can change the section URLs baked into cached macro links,
+ * so the same complete set is cleared for both.
+ */
+export function cmsMacroRevalidationPlan(): CmsRevalidationPlan {
+  return buildPlan(MACRO_DEPENDENT_TAGS, CMS_METADATA_REVALIDATE_PATHS, true);
+}
+
+/** Cache plan for one global write. Settings also invalidates macro links and
+ * every section-page global because configured routes affect all of them. */
+export function cmsGlobalRevalidationPlan(slug: string): CmsRevalidationPlan {
+  if (slug === 'settings') return cmsMacroRevalidationPlan();
+  return buildPlan([`global-${slug}`], CMS_METADATA_REVALIDATE_PATHS, true);
+}
+
+/** Apply a cache plan to Next.js. `layout` clears every prerendered route. */
+function applyCmsRevalidationPlan(plan: CmsRevalidationPlan): void {
+  // `{ expire: 0 }` instead of the stale-while-revalidate 'max' profile: the
+  // next visitor gets freshly rendered HTML while the page stays prerendered.
+  for (const tag of plan.tags) {
+    safelyRevalidate(() => revalidateTag(tag, { expire: 0 }));
   }
-  paths.add(newsSitemapPath(routes));
-
-  for (const path of documentPaths(slug, doc, routes)) paths.add(path);
-
-  // A renamed document leaves its previous URL cached; refresh that too.
-  for (const path of documentPaths(slug, previousDoc, routes)) paths.add(path);
-
-  for (const path of await pagesUsingCollection(payload, req, slug, routes)) {
-    paths.add(path);
-  }
-
-  for (const path of paths) {
+  for (const path of plan.paths) {
     safelyRevalidate(() => revalidatePath(path));
   }
-
-  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
-    safelyRevalidate(() => revalidatePath(path));
-  }
+  if (plan.layout) safelyRevalidate(() => revalidatePath('/', 'layout'));
 }
 
 /** Invalidate caches for a global document and its dependent site chrome/metadata. */
 export function revalidateCmsGlobal(slug: string): void {
-  safelyRevalidate(() => revalidateTag(`global-${slug}`, { expire: 0 }));
-  safelyRevalidate(() => revalidatePath('/', 'layout'));
-  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
-    safelyRevalidate(() => revalidatePath(path));
-  }
+  applyCmsRevalidationPlan(cmsGlobalRevalidationPlan(slug));
 }
 
 /**
@@ -391,27 +462,7 @@ export function cmsMediaCacheHooks(): NonNullable<CollectionConfig['hooks']> {
  * cached readers plus the metadata routes that quote contact details.
  */
 export function revalidateCmsMacros(): void {
-  for (const tag of [
-    'collection-macros',
-    'collection-pages',
-    'collection-services',
-    'collection-projects',
-    'collection-posts',
-    'collection-faqs',
-    'collection-testimonials',
-    'global-settings',
-    'global-navigation',
-    'global-footer',
-  ]) {
-    safelyRevalidate(() => revalidateTag(tag, { expire: 0 }));
-  }
-
-  safelyRevalidate(() => revalidateTag('site-sitemap', { expire: 0 }));
-  safelyRevalidate(() => revalidatePath('/', 'layout'));
-
-  for (const path of CMS_METADATA_REVALIDATE_PATHS) {
-    safelyRevalidate(() => revalidatePath(path));
-  }
+  applyCmsRevalidationPlan(cmsMacroRevalidationPlan());
 }
 
 /** Build an `afterChange` cache-invalidation hook for a Payload global. */

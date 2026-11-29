@@ -3,7 +3,10 @@ import config from '@payload-config';
 import { getPayload } from 'payload';
 import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
-import { contentRoutes, sectionForSegment } from '@/lib/routing/content-routes';
+import {
+  contentRoutesWithDefaults,
+  sectionForSegment,
+} from '@/lib/routing/content-routes';
 import { SECTION_PAGE_GLOBALS } from '@/payload/globals/SectionPages';
 
 /** GET. */
@@ -22,7 +25,7 @@ export async function GET(request: NextRequest): Promise<Response> {
   const settings = await payload
     .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
     .catch(() => null);
-  const routes = contentRoutes(settings);
+  const routes = contentRoutesWithDefaults(settings);
   const section = segments[0] ? sectionForSegment(segments[0], routes) : null;
 
   // Section roots are globals, not Pages documents.

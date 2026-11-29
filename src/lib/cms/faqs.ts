@@ -9,23 +9,58 @@ import { getPayloadClient } from '@/lib/cms/client';
 import { getCmsMacros } from '@/lib/cms/macros';
 import type { FaqGroup, FaqItem } from '@/lib/cms/types';
 
-/** Query FAQ documents from Payload, resolve macros, and group them by title. */
+/** Query FAQ documents from Payload, resolve macros, and group them by category. */
 async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: 'faqs',
-    draft,
-    sort: 'sortOrder',
-    limit: 200,
-    where: draft ? undefined : { _status: { equals: 'published' } },
-    overrideAccess: draft,
+  const [result, categories] = await Promise.all([
+    payload.find({
+      collection: 'faqs',
+      draft,
+      sort: 'sortOrder',
+      limit: 200,
+      depth: 1,
+      where: draft ? undefined : { _status: { equals: 'published' } },
+      overrideAccess: draft,
+    }),
+    payload.find({
+      collection: 'faq-categories',
+      draft: false,
+      sort: 'sortOrder',
+      limit: 200,
+      depth: 0,
+      overrideAccess: true,
+    }),
+  ]);
+  const categoryById = new Map<string, { title: string; slug?: string; order: number }>();
+  categories.docs.forEach((category: any, index: number) => {
+    categoryById.set(String(category.id), {
+      title: String(category.title || ''),
+      slug: typeof category.slug === 'string' ? category.slug : undefined,
+      order: index,
+    });
   });
-  const groups = new Map<string, FaqItem[]>();
+
+  const groups = new Map<string, { title: string; slug?: string; order: number; items: FaqItem[] }>();
   const macros = await getCmsMacros();
 
   for (const value of result.docs) {
     const doc = resolveMacrosInValue(value, macros) as unknown as Record<string, unknown>;
-    const title = String(doc.groupTitle);
+    const relation = doc.category;
+    const categoryId =
+      relation && typeof relation === 'object'
+        ? String((relation as { id?: unknown }).id ?? '')
+        : String(relation ?? '');
+    const category = categoryById.get(categoryId);
+    // `groupTitle` is the pre-categories value; it lets a site render before
+    // the startup migration has linked every FAQ to a category.
+    const title = category?.title || String(doc.groupTitle || 'General');
+    const key = categoryId || title;
+    const group = groups.get(key) ?? {
+      title,
+      slug: category?.slug,
+      order: category?.order ?? Number.MAX_SAFE_INTEGER,
+      items: [],
+    };
     const item: FaqItem = {
       id: String(doc.keyId || doc.id),
       docId: String(doc.id),
@@ -34,10 +69,13 @@ async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
       answerContent: lexicalValue(doc.answer),
       featuredOnHome: Boolean(doc.featuredOnHome),
     };
-    groups.set(title, [...(groups.get(title) || []), item]);
+    group.items.push(item);
+    groups.set(key, group);
   }
 
-  return Array.from(groups.entries()).map(([title, items]) => ({ title, items }));
+  return Array.from(groups.values())
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+    .map(({ title, slug, items }) => ({ title, slug, items }));
 }
 
 const getCachedFaqGroups = unstable_cache(queryFaqGroups, ['cms-faq-groups'], {

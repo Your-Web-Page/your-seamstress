@@ -98,6 +98,8 @@ test('article author and publisher use valid social profiles from Settings', () 
         projects: { label: 'Projects', slug: 'projects' },
         posts: { label: 'Posts', slug: 'posts' },
         services: { label: 'Services', slug: 'services' },
+        testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+        faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
       },
       social: {
         linkedin: 'https://www.linkedin.com/company/example',

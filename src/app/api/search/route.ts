@@ -2,6 +2,11 @@
 import config from '@payload-config';
 import { getPayload, type Where } from 'payload';
 import { toPost } from '@/lib/cms/mappers';
+import {
+  CONTENT_SECTION_KEYS,
+  contentRoutesWithDefaults,
+  type ContentSectionKey,
+} from '@/lib/routing/content-routes';
 import { type NextRequest, NextResponse } from 'next/server';
 
 /** GET. */
@@ -14,14 +19,17 @@ export async function GET(request: NextRequest): Promise<Response> {
   const payload = await getPayload({ config });
 
   try {
-    // The Posts section can be switched off in Settings; when it is, nothing
-    // from those documents should surface in search results.
+    // A section can be switched off in Settings; when it is, nothing from
+    // that collection should surface in search results.
     const settings = await payload
       .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
       .catch(() => null);
-    const postsEnabled = (settings as { postsEnabled?: unknown } | null)?.postsEnabled !== false;
+    const routes = contentRoutesWithDefaults(settings);
+    const disabled = new Set<ContentSectionKey>(
+      CONTENT_SECTION_KEYS.filter((section) => routes[section].enabled === false),
+    );
 
-    if (collection === 'posts' && !postsEnabled) {
+    if (collection === 'posts' && disabled.has('posts')) {
       return NextResponse.json({ docs: [], totalDocs: 0, source: 'collection' });
     }
 
@@ -94,9 +102,10 @@ export async function GET(request: NextRequest): Promise<Response> {
       overrideAccess: true,
     });
 
-    const searchDocs = postsEnabled
-      ? searchResults.docs
-      : searchResults.docs.filter((item: any) => item.doc?.relationTo !== 'posts');
+    const searchDocs = searchResults.docs.filter((item: any) => {
+      const relationTo = item.doc?.relationTo;
+      return !CONTENT_SECTION_KEYS.includes(relationTo) || !disabled.has(relationTo);
+    });
 
     if (searchDocs.length > 0) {
       const docs = searchDocs

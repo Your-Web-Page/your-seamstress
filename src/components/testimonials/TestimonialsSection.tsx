@@ -20,6 +20,8 @@ export async function TestimonialsSection({
   paginate = false,
   selectedIds = [],
   showViewMore = false,
+  sectionLabel = 'Testimonials',
+  viewMoreHref,
 }: {
   draft?: boolean;
   showEmpty?: boolean;
@@ -30,6 +32,10 @@ export async function TestimonialsSection({
   /** Restrict the section to these testimonial documents, in this order. */
   selectedIds?: string[];
   showViewMore?: boolean;
+  /** Public label from Settings, used for the view-all button. */
+  sectionLabel?: string;
+  /** Configured section URL, used for the view-all button. */
+  viewMoreHref?: string;
 }) {
   const allApproved = await getCmsApprovedTestimonials(draft);
   const approvedAll = selectedIds.length
@@ -58,10 +64,10 @@ export async function TestimonialsSection({
             {heading ? <h2 id="testimonials-heading" className="break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">{heading}</h2> : null}
             <ThreadRule className="mt-4 h-3 w-44 text-primary/65" />
           </div>
-          {hasMore ? (
+          {hasMore && viewMoreHref ? (
             <Button asChild variant="outline" size="sm">
-              <Link href="/testimonials">
-                View all testimonials
+              <Link href={viewMoreHref}>
+                View all {sectionLabel.toLowerCase()}
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </Button>

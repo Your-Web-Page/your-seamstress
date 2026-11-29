@@ -27,7 +27,7 @@ export class PostMailer {
         overrideAccess: false,
       }),
       this.payload.findGlobal({
-        slug: 'social',
+        slug: 'social-integration',
         depth: 0,
         overrideAccess: true,
       }),

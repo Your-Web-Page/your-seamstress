@@ -15,6 +15,7 @@ import { sectionsToLexical, textToLexical } from '@/payload/seed/lib/lexical';
 import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from '@/payload/seed/lib/map';
 import { PAGE_RICH_TEXT_FIELDS } from '@/lib/lexical/fields';
 import { SECTION_PAGE_GLOBALS } from '@/payload/globals/SectionPages';
+import { CONTENT_SECTION_KEYS } from '@/lib/routing/content-routes';
 import type { MacroMap } from '@/lib/macros/macros';
 
 /** PageBlueprint type. */
@@ -141,16 +142,6 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       parkingBlock(),
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Plan your visit.', text: 'Tell us what you are bringing and when you need it, and we will find a time that suits.', primaryLink: { type: 'external', url: '/contact', label: 'Request a time' } },
     ] },
-  { slug: 'testimonials', title: 'Testimonials', meta: { title: 'Client Reviews | Your Seamstress and Embroidery Tailoring PEI', description: 'Read reviews from Your Seamstress and Embroidery customers in Charlottetown and across PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Customer reviews', title: 'What our customers say', lead: 'Reviews from customers in Charlottetown and across PEI, shown as written.', facts: [{ text: 'Customer reviews' }, { text: 'Google · Facebook · Yelp' }, { text: 'Charlottetown, PE' }] },
-      { blockType: 'testimonials', eyebrow: 'Customer reviews', heading: 'In their words', limit: 12 },
-      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'See the pieces in person.', text: 'Book a fitting and judge the finish for yourself.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
-    ] },
-  { slug: 'faq', title: 'FAQ', meta: { title: 'Tailoring FAQs | Your Seamstress and Embroidery in Charlottetown, PEI', description: 'Find answers about booking, fittings, alterations, embroidery, turnaround times and pricing at Your Seamstress and Embroidery in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered.', lead: ['Open ', { macro: 'hours' }, '. Booking, pricing and what to expect at your fitting.'] },
-      { blockType: 'cardGrid', source: 'faqs', limit: 100 },
-      { blockType: 'cta', eyebrow: 'Still wondering?', title: 'Ask us directly.', text: 'Send a photo of the piece or describe what you need. We will give you a straight answer.', primaryLink: { type: 'external', url: '/contact', label: 'Contact us' } },
-    ] },
   { slug: 'contact', title: 'Contact', meta: { title: 'Book a Fitting Today | Contact Your Seamstress and Embroidery PEI', description: `Contact the Charlottetown shop about alterations, custom sewing or embroidery. Open ${COMPANY.hours}.` }, layout: [
       { blockType: 'hero', eyebrow: 'Contact', title: 'Book your fitting.', lead: ['Call, email or send the form. Open ', { macro: 'hours' }, '.'] },
       { blockType: 'cardGrid', eyebrow: 'Get in touch', heading: 'Contact us your way', source: 'custom', cards: [
@@ -184,7 +175,7 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   ];
 
 
-/** Layout and SEO copy for the three section landing page globals. */
+/** Layout and SEO copy for the section landing page globals. */
 export const SECTION_PAGE_BLUEPRINTS = {
   projects: { meta: { title: 'Projects | Your Seamstress and Embroidery in PEI', description: 'Browse custom garments, bridal alterations and embroidery projects made by Your Seamstress and Embroidery in Charlottetown, PEI.' }, layout: [
       { blockType: 'hero', eyebrow: 'Projects', title: 'Pieces made to fit.', lead: 'A selection of custom garments, alterations and finished pieces from the shop.' },
@@ -203,6 +194,16 @@ export const SECTION_PAGE_BLUEPRINTS = {
         { paragraphs: ['A photo of the piece, the label and the area that bothers you is enough to start. We will tell you whether it is a straightforward alteration, a rebuild or an embroidery job, and what the change involves.'] },
       ]), columns: 'two' },
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Tell us about the piece.', text: 'Send a photo and the date you need it. We will assess the piece, confirm the right service and book the next fitting.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
+    ] },
+  testimonials: { meta: { title: 'Client Reviews | Your Seamstress and Embroidery Tailoring PEI', description: 'Read reviews from Your Seamstress and Embroidery customers in Charlottetown and across PEI.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Customer reviews', title: 'What our customers say', lead: 'Reviews from customers in Charlottetown and across PEI, shown as written.', facts: [{ text: 'Customer reviews' }, { text: 'Google · Facebook · Yelp' }, { text: 'Charlottetown, PE' }] },
+      { blockType: 'testimonials', eyebrow: 'Customer reviews', heading: 'In their words', limit: 12 },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'See the pieces in person.', text: 'Book a fitting and judge the finish for yourself.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
+    ] },
+  faqs: { meta: { title: 'Tailoring FAQs | Your Seamstress and Embroidery in Charlottetown, PEI', description: 'Find answers about booking, fittings, alterations, embroidery, turnaround times and pricing at Your Seamstress and Embroidery in Charlottetown, PEI.' }, layout: [
+      { blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered.', lead: ['Open ', { macro: 'hours' }, '. Booking, pricing and what to expect at your fitting.'] },
+      { blockType: 'cardGrid', source: 'faqs', limit: 100 },
+      { blockType: 'cta', eyebrow: 'Still wondering?', title: 'Ask us directly.', text: 'Send a photo of the piece or describe what you need. We will give you a straight answer.', primaryLink: { type: 'external', url: '/contact', label: 'Contact us' } },
     ] },
 };
 
@@ -292,15 +293,15 @@ export async function seedPages(
 }
 
 /**
- * Seed the three section landing page globals. Their public name and URL come
- * from Settings, so only the page content and SEO copy live here.
+ * Seed the section landing page globals. Their public label, slug and
+ * visibility come from Settings, so only page content and SEO copy live here.
  */
 export async function seedSectionPages(
   payload: Payload,
   macros?: MacroMap,
 ): Promise<number> {
   let count = 0;
-  for (const section of ['projects', 'posts', 'services'] as const) {
+  for (const section of CONTENT_SECTION_KEYS) {
     const blueprint = SECTION_PAGE_BLUEPRINTS[section];
     const layout = blueprint.layout.map((block: any) =>
       withPageRichText(block, undefined, macros),

@@ -85,7 +85,7 @@ function fakePayload(overrides: Record<string, unknown> = {}) {
       meta: null,
     }),
     findGlobal: async ({ slug }: { slug: string }) =>
-      slug === 'social'
+      slug === 'social-integration'
         ? { meta: { enabled: false } }
         : {
             meta: {},
@@ -93,6 +93,8 @@ function fakePayload(overrides: Record<string, unknown> = {}) {
               projects: { label: 'Projects', slug: 'projects' },
               posts: { label: 'Posts', slug: 'posts' },
               services: { label: 'Services', slug: 'services' },
+              testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+              faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
             },
           },
     logger: { error() {} },
@@ -479,7 +481,7 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
   try {
     const payload = fakePayload({
       findGlobal: async ({ slug }: { slug: string }) => {
-        if (slug === 'social') {
+        if (slug === 'social-integration') {
           return {
             meta: {
               enabled: true,
@@ -496,6 +498,8 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
             projects: { label: 'Projects', slug: 'projects' },
             posts: { label: 'Posts', slug: 'posts' },
             services: { label: 'Services', slug: 'services' },
+            testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+            faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
           },
           meta: {},
         };

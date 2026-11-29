@@ -118,6 +118,8 @@ export interface FaqItem {
 /** FaqGroup interface. */
 export interface FaqGroup {
   title: string;
+  /** Category slug, when the group comes from the FAQ categories collection. */
+  slug?: string;
   items: FaqItem[];
 }
 

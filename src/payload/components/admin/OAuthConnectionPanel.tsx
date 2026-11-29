@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Shared OAuth connection panel for the Social settings (Facebook, Instagram,
+ * Shared OAuth connection panel for the Social Integration settings (Facebook, Instagram,
  * LinkedIn, Google Business Profile). It mirrors the Facebook panel: callback
  * URL with copy, connection status, account picker, connect/disconnect, and a
  * silent verification call that re-reads the connected account from the provider.
@@ -306,7 +306,7 @@ export function OAuthConnectionPanel({
         SAVE_TIMEOUT_MS,
       );
       if (!result || !result.res.ok) {
-        setActionError('Save the Social settings before connecting.');
+        setActionError('Save the Social Integration settings before connecting.');
         setConnecting(false);
         return;
       }
@@ -315,8 +315,8 @@ export function OAuthConnectionPanel({
     } catch (error) {
       setActionError(
         error instanceof Error && error.message === 'SAVE_TIMEOUT'
-          ? 'Saving the Social settings timed out. Try again.'
-          : 'The Social settings could not be saved. Try again.',
+          ? 'Saving the Social Integration settings timed out. Try again.'
+          : 'The Social Integration settings could not be saved. Try again.',
       );
       setConnecting(false);
     }

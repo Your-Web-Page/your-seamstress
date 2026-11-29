@@ -11,6 +11,7 @@ import {
   getCmsSettings,
 } from '@/lib/cms';
 import {
+  CONTENT_SECTION_KEYS,
   contentRoutes,
   sectionPath,
   type ContentSectionKey,
@@ -21,7 +22,7 @@ import { getBaseUrl } from '@/lib/seo/seo';
 /** SitemapEntry type. */
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
-const SECTION_KEYS: ContentSectionKey[] = ['services', 'projects', 'posts'];
+const SECTION_KEYS: ContentSectionKey[] = [...CONTENT_SECTION_KEYS];
 
 /**
  * absoluteImage.
@@ -102,7 +103,7 @@ export async function buildSitemapEntries(
     add(`/${slug}`, page.updatedAt, 'weekly', 0.8);
   }
 
-  if (!section || section === 'services') {
+  if ((!section || section === 'services') && routes.services.enabled !== false) {
     for (const service of services) {
       add(
         sectionPath('services', routes, service.slug),
@@ -114,7 +115,7 @@ export async function buildSitemapEntries(
     }
   }
 
-  if (!section || section === 'projects') {
+  if ((!section || section === 'projects') && routes.projects.enabled !== false) {
     for (const project of projects) {
       add(
         sectionPath('projects', routes, project.slug),

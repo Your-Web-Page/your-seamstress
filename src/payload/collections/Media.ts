@@ -11,7 +11,7 @@ import { cmsMediaCacheHooks } from '@/lib/cache/cms-cache';
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: {
-    group: 'Media',
+    group: 'Content',
     useAsTitle: 'alt',
     defaultColumns: ['alt', 'filename', 'mimeType', 'updatedAt'],
   },

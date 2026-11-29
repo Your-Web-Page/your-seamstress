@@ -29,6 +29,8 @@ function fakePayload({
       projects: { label: 'Projects', slug: 'projects' },
       posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
+      testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
   },
   social = {
@@ -66,7 +68,7 @@ function fakePayload({
     },
     findGlobal: async ({ slug }: { slug: string }) => {
       if (slug === 'settings') return settings;
-      if (slug === 'social') return social;
+      if (slug === 'social-integration') return social;
       return {};
     },
     sendEmail: async (message: any) => {

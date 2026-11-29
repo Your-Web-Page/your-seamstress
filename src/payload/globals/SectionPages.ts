@@ -1,35 +1,35 @@
 /**
- * The three section landing pages live in globals instead of the Pages
- * collection. Their public URL and visible name come from Settings → Section
- * routes, so changing a segment or label needs no page-slug edit.
+ * The section landing pages live in globals instead of the Pages collection.
+ * Their public URL, visible name and visibility come from Settings → Sections,
+ * so changing a slug, label or switch needs no page edit.
  */
 import type { GlobalConfig } from 'payload';
 import { cmsGlobalCacheHooks } from '@/lib/cache/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import {
+  DEFAULT_CONTENT_ROUTES,
+  SECTION_PAGE_GLOBALS,
+  type ContentSectionKey,
+} from '@/lib/routing/content-routes';
+import { sectionPageLabel } from '@/lib/site/collection-labels';
 import { pageLayoutField } from '@/payload/fields/pageLayout';
 
-/** Fixed global slugs used by the section page fetchers. */
-export const SECTION_PAGE_GLOBALS = {
-  projects: 'projects-page',
-  posts: 'posts-page',
-  services: 'services-page',
-} as const;
+/** Re-export the shared section global slugs for callers that import them here. */
+export { SECTION_PAGE_GLOBALS };
 
 /** Build one section landing page global with the shared page blocks. */
 function sectionPageGlobal({
   slug,
-  label,
-  group,
+  section,
 }: {
   slug: string;
-  label: string;
-  group: string;
+  section: ContentSectionKey;
 }): GlobalConfig {
   return {
     slug,
-    label,
+    label: () => sectionPageLabel(section),
     admin: {
-      group,
+      group: DEFAULT_CONTENT_ROUTES[section].label,
       livePreview: {
         url: ({ req }) =>
           livePreviewUrl({ data: {}, globalSlug: slug, payload: req.payload }),
@@ -44,42 +44,47 @@ function sectionPageGlobal({
     hooks: {
       ...cmsGlobalCacheHooks(slug),
     },
-    fields: [
-      {
-        name: 'meta',
-        type: 'group',
-        label: 'SEO',
-        fields: [
-          { name: 'title', type: 'text' },
-          { name: 'description', type: 'textarea' },
-          { name: 'image', type: 'upload', relationTo: 'media' },
-        ],
-      },
-      pageLayoutField,
-    ],
+    // The SEO plugin adds the SEO tab (title, description, image and preview)
+    // to every section page global.
+    fields: [pageLayoutField],
   };
 }
 
 /** The Projects section landing page. */
 export const ProjectsPage = sectionPageGlobal({
   slug: SECTION_PAGE_GLOBALS.projects,
-  label: 'Projects page',
-  group: 'Projects',
+  section: 'projects',
 });
 
 /** The Posts section landing page. */
 export const PostsPage = sectionPageGlobal({
   slug: SECTION_PAGE_GLOBALS.posts,
-  label: 'Posts page',
-  group: 'Posts',
+  section: 'posts',
 });
 
 /** The Services section landing page. */
 export const ServicesPage = sectionPageGlobal({
   slug: SECTION_PAGE_GLOBALS.services,
-  label: 'Services page',
-  group: 'Services',
+  section: 'services',
+});
+
+/** The Testimonials section landing page. */
+export const TestimonialsPage = sectionPageGlobal({
+  slug: SECTION_PAGE_GLOBALS.testimonials,
+  section: 'testimonials',
+});
+
+/** The FAQs section landing page. */
+export const FaqsPage = sectionPageGlobal({
+  slug: SECTION_PAGE_GLOBALS.faqs,
+  section: 'faqs',
 });
 
 /** All section page globals, ready for the Payload config. */
-export const SECTION_PAGES = [ProjectsPage, PostsPage, ServicesPage];
+export const SECTION_PAGES = [
+  ProjectsPage,
+  PostsPage,
+  ServicesPage,
+  TestimonialsPage,
+  FaqsPage,
+];

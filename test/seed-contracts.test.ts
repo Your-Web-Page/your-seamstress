@@ -81,7 +81,7 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
   await seedSettings(settingsPayload);
 
   const social = socialUpdates[0];
-  assert.equal(social.slug, 'social');
+  assert.equal(social.slug, 'social-integration');
   assert.equal(social.data.email.enabled, true);
   assert.equal(social.data.email.template, SUBSCRIBER_EMAIL_HTML);
   assert.equal(social.data.email.fromName, COMPANY.brand);
@@ -93,26 +93,28 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
   assert.equal(settings.data.domain, COMPANY.domain);
   assert.equal(settings.data.location.city, COMPANY.location.city);
   assert.deepEqual(settings.data.social, COMPANY.social);
-  // Seeding must leave the Posts section switched on.
-  assert.equal(settings.data.postsEnabled, true);
-
   const routes = settings.data.contentRoutes;
-  for (const key of ['projects', 'posts', 'services'] as const) {
+  for (const key of ['projects', 'posts', 'services', 'testimonials', 'faqs'] as const) {
     assert.ok(routes[key].label.trim(), `${key} public label`);
     assert.ok(routes[key].singularLabel.trim(), `${key} singular label`);
     assert.ok(routes[key].pluralLabel.trim(), `${key} plural label`);
     assert.match(routes[key].slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${key} slug`);
+    assert.equal(routes[key].enabled, true, `${key} visibility`);
   }
   assert.deepEqual(
     {
       posts: [routes.posts.singularLabel, routes.posts.pluralLabel],
       projects: [routes.projects.singularLabel, routes.projects.pluralLabel],
       services: [routes.services.singularLabel, routes.services.pluralLabel],
+      testimonials: [routes.testimonials.singularLabel, routes.testimonials.pluralLabel],
+      faqs: [routes.faqs.singularLabel, routes.faqs.pluralLabel],
     },
     {
       posts: ['Post', 'Posts'],
       projects: ['Project', 'Projects'],
       services: ['Service', 'Services'],
+      testimonials: ['Testimonial', 'Testimonials'],
+      faqs: ['FAQ', 'FAQs'],
     },
   );
   const routeSlugs = Object.values(routes).map((route: any) => route.slug);

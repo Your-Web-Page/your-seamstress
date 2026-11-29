@@ -6,7 +6,34 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- **Read-only full-site verifier** — `pnpm test:e2e` checks `robots.txt`, every advertised section and news sitemap, the full sitemap, the HTML sitemap, the RSS feed, `llms.txt`, every indexable URL and the 404 routes. It accepts `SITE_URL` and never signs in or writes CMS data.
+- **Cache and MCP regression coverage** — tests now assert the exact tags and paths cleared for collection writes, deletes, macros, Settings, section-page globals, sitemaps and metadata routes, plus the MCP Social Integration global, content guide and LinkedIn status.
+- **One-time reset-and-seed build step** — `scripts/reset-and-seed.ts` clears seeded content and redirects, then rebuilds the site from the seed data. Media, users, subscribers and form uploads are preserved. The temporary `prebuild` hook runs it during the next deployment build; remove both after that reseed.
+- **Testimonials section** — Testimonials now has a landing-page global, a Settings route, and a section link type like Projects, Posts and Services. Existing Testimonials Pages content is migrated on startup.
+- **FAQs section** — FAQs now has a landing-page global, a Settings route and a section link type like the other content sections. Existing FAQ Pages content is migrated on startup, and old FAQ navigation/footer links are repaired.
+- **FAQ categories** — added a `faq-categories` collection with title, slug and sort order. FAQs reference a required category, and existing FAQ groups are migrated into categories on startup.
+- **Per-section visibility switches** — Projects, Posts, Services, Testimonials and FAQs can each be turned off from Settings. Disabled sections return 404, close collection writes, remove their entire admin group (landing page, taxonomies and collection), and disappear from navigation, footer, search, feeds, sitemaps and page blocks.
+- **Section SEO tabs** — each section landing page now has the SEO plugin’s tabbed editor. Title, description and URL generate from the configured section and page content, and the image generator uses the site-wide SEO image from Settings.
+
+### Changed
+
+- **Social Integration global** — the Social global now uses the `social-integration` slug and is labelled **Social Integration** in the admin. A startup migration moves the existing global document so saved credentials, templates and channel settings are preserved.
+- **MCP Social Integration** — added the `social-integration` global to the MCP schema and updated the content guide and channel-status resource for the Social Integration rename, LinkedIn publishing and automatic cache invalidation. Social credentials remain admin-only; the status resource reports connection state without returning secrets.
+- **Media admin group** — the Media collection now sits in the Content group instead of its own group.
+- **Settings → Section configuration tab** — all five sections live in their own tab with public label, singular label, plural label and **Slug** fields. The alias and URL fields appear only while a section is on, and missing values fall back to that section’s defaults. The old standalone Posts switch and “URL segment” wording were removed.
+- Section links throughout the site now resolve their aliases, slugs and visibility from Settings.
+- Admin navigation now follows the same section aliases: group headings, landing-page labels, project types, post categories, testimonial sources and FAQ categories all use the configured names.
+
+### Removed
+
+- **One-off link normalization script** — removed `scripts/normalize-links.ts`; link normalization continues to run through the CMS seed logic.
+
+### Fixed
+
+- **Settings and macro cache invalidation** — saving Settings now clears cached macro links and every section landing-page global, because section URLs are baked into those values. Macro edits now also clear the section-page globals and post-category reader, so a changed contact value or link cannot linger on a section page or listing.
+- Generated slugs for Projects, Posts, Services, Pages and taxonomy terms now reject the site’s fixed reserved routes and every section slug currently configured in Settings, so normal content cannot shadow a section or system URL.
 
 ## [2026.11.29.1] - 2026-11-29
 

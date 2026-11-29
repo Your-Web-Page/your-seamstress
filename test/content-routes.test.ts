@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  CONTENT_SECTION_KEYS,
   DEFAULT_CONTENT_ROUTES,
   cleanSectionSlug,
   contentRoutes,
@@ -16,37 +17,41 @@ import {
 } from '../src/lib/routing/content-routes';
 import { resolveLink } from '../src/lib/routing/links';
 import { seedSettings } from '../src/payload/seed/globals';
-import { textToLexical } from '../src/payload/seed/lib/lexical';
-import { lexicalToPlainText } from '../src/lib/lexical/text';
 
 const custom = contentRoutes({
   contentRoutes: {
-    projects: { label: 'Portfolio', slug: 'portfolio' },
-    posts: { label: 'Journal', slug: 'journal' },
-    services: { label: 'Offerings', slug: 'offerings' },
+    projects: { label: 'Portfolio', singularLabel: 'Piece', pluralLabel: 'Pieces', slug: 'portfolio' },
+    posts: { label: 'Journal', singularLabel: 'Note', pluralLabel: 'Journal', slug: 'journal' },
+    services: { label: 'Offerings', singularLabel: 'Offering', pluralLabel: 'Offerings', slug: 'offerings' },
+    testimonials: { label: 'Kind Words', singularLabel: 'Review', pluralLabel: 'Kind Words', slug: 'kind-words' },
+    faqs: { label: 'Questions', singularLabel: 'FAQ', pluralLabel: 'FAQ', slug: 'questions' },
   },
 });
 
 const shop = contentRoutes({
   contentRoutes: {
-    projects: { label: 'Projects', slug: 'projects' },
-    posts: { label: 'Posts', slug: 'posts' },
-    services: { label: 'Services', slug: 'services' },
+    projects: { label: 'Projects', singularLabel: 'Project', pluralLabel: 'Projects', slug: 'projects' },
+    posts: { label: 'Posts', singularLabel: 'Post', pluralLabel: 'Posts', slug: 'posts' },
+    services: { label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
+    testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+    faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
   },
 });
 
 test('content routes require every Settings value and never fall back', () => {
-  assert.throws(() => contentRoutes(undefined), /Section routes are required/);
-  assert.throws(() => contentRoutes({}), /Section routes are required/);
+  assert.throws(() => contentRoutes(undefined), /Sections are required/);
+  assert.throws(() => contentRoutes({}), /Sections are required/);
   assert.throws(
     () =>
       contentRoutes({
         contentRoutes: {
           projects: { label: 'Projects', slug: 'projects' },
           posts: { label: 'Posts', slug: 'posts' },
+          testimonials: { label: 'Testimonials', slug: 'testimonials' },
+          faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
         },
       }),
-    /services.*URL segment is required/,
+    /services.*Slug is required/,
   );
   assert.throws(
     () =>
@@ -55,6 +60,8 @@ test('content routes require every Settings value and never fall back', () => {
           projects: { label: 'Projects', slug: 'projects' },
           posts: { label: 'Posts', slug: 'posts' },
           services: { label: '', slug: 'services' },
+          testimonials: { label: 'Testimonials', slug: 'testimonials' },
+          faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
         },
       }),
     /services.*Label is required/,
@@ -66,6 +73,8 @@ test('content routes require every Settings value and never fall back', () => {
           projects: { label: 'Projects', slug: 'Projects' },
           posts: { label: 'Posts', slug: 'posts' },
           services: { label: 'Services', slug: 'services' },
+          testimonials: { label: 'Testimonials', slug: 'testimonials' },
+          faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
         },
       }),
     /lowercase path segment/,
@@ -84,8 +93,14 @@ test('missing section routes fall back to the seeded public paths', () => {
     }),
     {
       projects: DEFAULT_CONTENT_ROUTES.projects,
-      posts: { enabled: true, label: 'Journal', singularLabel: 'Post', slug: 'journal' },
+      posts: {
+        ...DEFAULT_CONTENT_ROUTES.posts,
+        label: 'Journal',
+        slug: 'journal',
+      },
       services: DEFAULT_CONTENT_ROUTES.services,
+      testimonials: DEFAULT_CONTENT_ROUTES.testimonials,
+      faqs: DEFAULT_CONTENT_ROUTES.faqs,
     },
   );
 
@@ -100,42 +115,80 @@ test('missing section routes fall back to the seeded public paths', () => {
   );
 });
 
-test('content routes read labels and URL segments from Settings', () => {
+test('content routes read labels, plurals and slugs from Settings', () => {
   assert.deepEqual(custom, {
-    projects: { enabled: true, label: 'Portfolio', singularLabel: 'Project', slug: 'portfolio' },
-    posts: { enabled: true, label: 'Journal', singularLabel: 'Post', slug: 'journal' },
-    services: { enabled: true, label: 'Offerings', singularLabel: 'Service', slug: 'offerings' },
+    projects: { enabled: true, label: 'Portfolio', singularLabel: 'Piece', pluralLabel: 'Pieces', slug: 'portfolio' },
+    posts: { enabled: true, label: 'Journal', singularLabel: 'Note', pluralLabel: 'Journal', slug: 'journal' },
+    services: { enabled: true, label: 'Offerings', singularLabel: 'Offering', pluralLabel: 'Offerings', slug: 'offerings' },
+    testimonials: { enabled: true, label: 'Kind Words', singularLabel: 'Review', pluralLabel: 'Kind Words', slug: 'kind-words' },
+    faqs: { enabled: true, label: 'Questions', singularLabel: 'FAQ', pluralLabel: 'FAQ', slug: 'questions' },
   });
   assert.equal(sectionPath('projects', custom), '/portfolio');
   assert.equal(sectionPath('posts', custom, '/spring-notes/'), '/journal/spring-notes');
   assert.equal(sectionPath('services', custom, '/tailoring/'), '/offerings/tailoring');
+  assert.equal(sectionPath('testimonials', custom), '/kind-words');
 });
 
-test('the Posts switch only turns off the Posts section', () => {
-  const contentRoutes_ = {
-    projects: { label: 'Projects', slug: 'projects' },
-    posts: { label: 'Posts', slug: 'posts' },
-    services: { label: 'Services', slug: 'services' },
+test('each section switch turns off only its own section', () => {
+  const configured = {
+    projects: { label: 'Projects', slug: 'projects', enabled: false },
+    posts: { label: 'Posts', slug: 'posts', enabled: false },
+    services: { label: 'Services', slug: 'services', enabled: false },
+    testimonials: { label: 'Testimonials', slug: 'testimonials', enabled: false },
+    faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq', enabled: false },
   };
+  const off = contentRoutes({ contentRoutes: configured });
+  for (const section of CONTENT_SECTION_KEYS) {
+    assert.equal(off[section].enabled, false, `${section} switch`);
+    // The route itself is kept so turning the section back on restores it.
+    assert.equal(off[section].slug, section === 'faqs' ? 'faq' : section);
+  }
 
-  const off = contentRoutes({ contentRoutes: contentRoutes_, postsEnabled: false });
-  assert.equal(off.posts.enabled, false);
-  assert.equal(off.projects.enabled, true);
-  assert.equal(off.services.enabled, true);
-  // The route itself is kept so turning the section back on restores it.
-  assert.equal(off.posts.slug, 'posts');
-  assert.equal(off.posts.label, 'Posts');
+  const mixed = contentRoutes({
+    contentRoutes: {
+      ...configured,
+      projects: { label: 'Projects', slug: 'projects', enabled: true },
+    },
+  });
+  assert.equal(mixed.projects.enabled, true);
+  assert.equal(mixed.posts.enabled, false);
+  assert.equal(mixed.services.enabled, false);
+  assert.equal(mixed.testimonials.enabled, false);
 
-  const on = contentRoutes({ contentRoutes: contentRoutes_, postsEnabled: true });
-  assert.equal(on.posts.enabled, true);
+  const missing = contentRoutes({
+    contentRoutes: {
+      projects: { label: 'Projects', slug: 'projects' },
+      posts: { label: 'Posts', slug: 'posts' },
+      services: { label: 'Services', slug: 'services' },
+      testimonials: { label: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
+    },
+  });
+  for (const section of CONTENT_SECTION_KEYS) {
+    assert.equal(missing[section].enabled, true, `${section} missing switch counts as on`);
+  }
 
-  const missing = contentRoutes({ contentRoutes: contentRoutes_ });
-  assert.equal(missing.posts.enabled, true, 'missing switch counts as on');
+  // The old single Posts switch still works until the Settings migration runs.
+  const legacyOff = contentRoutes({
+    contentRoutes: {
+      ...shop,
+      posts: { ...shop.posts, enabled: undefined },
+    },
+    postsEnabled: false,
+  });
+  assert.equal(legacyOff.posts.enabled, false);
+  assert.equal(legacyOff.projects.enabled, true);
+  assert.equal(legacyOff.testimonials.enabled, true);
 
-  const defaultsOff = contentRoutesWithDefaults({ postsEnabled: false });
-  assert.equal(defaultsOff.posts.enabled, false);
-  assert.equal(defaultsOff.posts.slug, DEFAULT_CONTENT_ROUTES.posts.slug);
-  assert.equal(defaultsOff.projects.enabled, true);
+  // Once the per-section switch is saved, it wins over the stale legacy flag.
+  const legacyOn = contentRoutes({
+    contentRoutes: {
+      ...shop,
+      posts: { ...shop.posts, enabled: true },
+    },
+    postsEnabled: false,
+  });
+  assert.equal(legacyOn.posts.enabled, true);
 });
 
 test('disabled section paths are matched by path and ignore external URLs', () => {
@@ -144,34 +197,26 @@ test('disabled section paths are matched by path and ignore external URLs', () =
       projects: { label: 'Projects', slug: 'projects' },
       posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
+      testimonials: { label: 'Testimonials', slug: 'testimonials', enabled: false },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
-    postsEnabled: false,
   });
 
-  assert.equal(disabledSectionForPath('/posts', off), 'posts');
-  assert.equal(disabledSectionForPath('/posts/', off), 'posts');
-  assert.equal(disabledSectionForPath('/posts/what-to-bring', off), 'posts');
-  assert.equal(disabledSectionForPath('/posts?page=2', off), 'posts');
-  assert.equal(disabledSectionForPath('/posts#top', off), 'posts');
+  assert.equal(disabledSectionForPath('/testimonials', off), 'testimonials');
+  assert.equal(disabledSectionForPath('/testimonials/', off), 'testimonials');
+  assert.equal(disabledSectionForPath('/testimonials?page=2', off), 'testimonials');
   assert.equal(disabledSectionForPath('/projects', off), null);
   assert.equal(disabledSectionForPath('/', off), null);
-  assert.equal(disabledSectionForPath('https://yourseamstress.ca/posts', off), null);
-  assert.equal(disabledSectionForPath('//yourseamstress.ca/posts', off), null);
-
-  const on = contentRoutes({
-    contentRoutes: {
-      projects: { label: 'Projects', slug: 'projects' },
-      posts: { label: 'Posts', slug: 'posts' },
-      services: { label: 'Services', slug: 'services' },
-    },
-  });
-  assert.equal(disabledSectionForPath('/posts', on), null);
+  assert.equal(disabledSectionForPath('https://yourseamstress.ca/testimonials', off), null);
+  assert.equal(disabledSectionForPath('//yourseamstress.ca/testimonials', off), null);
 });
 
 test('sitemap URLs are named from the configured section slugs', () => {
   assert.equal(sectionSitemapPath('projects', custom), '/portfolio-sitemap.xml');
   assert.equal(sectionSitemapPath('posts', custom), '/journal-sitemap.xml');
   assert.equal(sectionSitemapPath('services', custom), '/offerings-sitemap.xml');
+  assert.equal(sectionSitemapPath('testimonials', custom), '/kind-words-sitemap.xml');
+  assert.equal(sectionSitemapPath('faqs', custom), '/questions-sitemap.xml');
   assert.equal(newsSitemapPath(custom), '/journal-news-sitemap.xml');
 
   assert.equal(sectionSitemapPath('posts', shop), '/posts-sitemap.xml');
@@ -183,29 +228,33 @@ test('section slugs are normalised and reserved routes are rejected', () => {
   assert.equal(cleanSectionSlug('///'), '');
   assert.equal(validateSectionSlug('portfolio'), true);
   assert.equal(validateSectionSlug('Portfolio'), true);
-  assert.match(String(validateSectionSlug('')), /Enter a URL segment/);
+  assert.match(String(validateSectionSlug('')), /Enter a slug/);
   assert.match(String(validateSectionSlug('our section!')), /lowercase/);
   assert.match(String(validateSectionSlug('services')), /already used/);
   assert.match(String(validateSectionSlug('projects')), /already used/);
   assert.match(String(validateSectionSlug('posts')), /already used/);
+  assert.match(String(validateSectionSlug('testimonials')), /already used/);
   assert.equal(validateSectionSlug('projects', ['projects']), true);
   assert.equal(validateSectionSlug('posts', ['posts']), true);
   assert.equal(validateSectionSlug('services', ['services']), true);
+  assert.equal(validateSectionSlug('testimonials', ['testimonials']), true);
 });
 
 test('reserved section slugs include configured and derived sitemap routes', () => {
   const reserved = reservedSectionSlugs(custom);
   assert.ok(reserved.has('portfolio'));
   assert.ok(reserved.has('portfolio-sitemap.xml'));
+  assert.ok(reserved.has('kind-words'));
+  assert.ok(reserved.has('questions'));
   assert.ok(reserved.has('journal-news-sitemap.xml'));
   assert.ok(reserved.has('sitemaps'));
   assert.match(String(validateSectionSlug('portfolio', [], custom)), /already used/);
-  assert.match(String(validateSectionSlug('journal', [], custom)), /already used/);
+  assert.match(String(validateSectionSlug('kind-words', [], custom)), /already used/);
   assert.equal(validateSectionSlug('portfolio', ['portfolio'], custom), true);
   assert.equal(validateSectionSlug('new-section', [], custom), true);
 });
 
-test('duplicate Settings segments are rejected instead of being auto-renamed', () => {
+test('duplicate Settings slugs are rejected instead of being auto-renamed', () => {
   assert.throws(
     () =>
       contentRoutes({
@@ -213,9 +262,11 @@ test('duplicate Settings segments are rejected instead of being auto-renamed', (
           projects: { label: 'Projects', slug: 'stories' },
           posts: { label: 'Posts', slug: 'stories' },
           services: { label: 'Services', slug: 'services' },
+          testimonials: { label: 'Testimonials', slug: 'testimonials' },
+          faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
         },
       }),
-    /URL segments must be unique/,
+    /Slugs must be unique/,
   );
 });
 
@@ -226,6 +277,10 @@ test('configured section URLs map to their section keys', () => {
   assert.equal(sectionForSegment('posts', custom), null);
   assert.equal(sectionForSegment('offerings', custom), 'services');
   assert.equal(sectionForSegment('services', custom), null);
+  assert.equal(sectionForSegment('kind-words', custom), 'testimonials');
+  assert.equal(sectionForSegment('testimonials', custom), null);
+  assert.equal(sectionForSegment('questions', custom), 'faqs');
+  assert.equal(sectionForSegment('faq', custom), null);
   assert.equal(sectionForSegment('contact', custom), null);
 });
 
@@ -242,10 +297,14 @@ test('the seed configures a complete, unique content route for every section', a
   const routes = contentRoutes(updates[0].data);
   const routeValues = Object.values(routes);
   assert.equal(new Set(routeValues.map((route) => route.slug)).size, routeValues.length);
+  assert.deepEqual(Object.keys(routes), [...CONTENT_SECTION_KEYS]);
 
-  for (const section of Object.keys(routes) as (keyof typeof routes)[]) {
+  for (const section of CONTENT_SECTION_KEYS) {
     const route = routes[section];
     assert.ok(route.label.trim(), `${section} label`);
+    assert.ok(route.singularLabel.trim(), `${section} singular label`);
+    assert.ok(route.pluralLabel.trim(), `${section} plural label`);
+    assert.equal(route.enabled, true);
     assert.equal(sectionForSegment(route.slug, routes), section);
     assert.equal(sectionPath(section, routes), `/${route.slug}`);
     assert.equal(sectionSitemapPath(section, routes), `/${route.slug}-sitemap.xml`);
@@ -303,4 +362,39 @@ test('links use the configured paths and section labels', () => {
     resolveLink({ type: 'section', section: 'services' }, '', custom),
     { href: '/offerings', label: 'Offerings', newTab: false },
   );
+  assert.deepEqual(
+    resolveLink({ type: 'section', section: 'testimonials' }, '', custom),
+    { href: '/kind-words', label: 'Kind Words', newTab: false },
+  );
+  assert.deepEqual(
+    resolveLink({ type: 'section', section: 'faqs' }, '', custom),
+    { href: '/questions', label: 'Questions', newTab: false },
+  );
+});
+
+test('links to a switched-off section are hidden everywhere', () => {
+  const off = contentRoutes({
+    contentRoutes: {
+      projects: { label: 'Projects', slug: 'projects', enabled: false },
+      posts: { label: 'Posts', slug: 'posts' },
+      services: { label: 'Services', slug: 'services' },
+      testimonials: { label: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
+    },
+  });
+
+  assert.equal(resolveLink({ type: 'section', section: 'projects' }, '', off), null);
+  assert.equal(resolveLink({ type: 'external', url: '/projects' }, '', off), null);
+  assert.equal(
+    resolveLink(
+      {
+        type: 'internal',
+        internal: { relationTo: 'projects', value: { slug: 'dress', title: 'Dress' } },
+      },
+      '',
+      off,
+    ),
+    null,
+  );
+  assert.equal(resolveLink({ type: 'external', url: '/about' }, '', off)?.href, '/about');
 });

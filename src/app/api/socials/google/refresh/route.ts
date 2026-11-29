@@ -24,7 +24,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   const social = await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
     showHiddenFields: true,
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       locations.find((location) => location.id === googleProfile?.accountId) ?? locations[0];
 
     await payload.updateGlobal({
-      slug: 'social',
+      slug: 'social-integration',
       data: {
         googleProfile: {
           ...googleProfile,

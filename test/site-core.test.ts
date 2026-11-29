@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { formatPostalAddress, resolveContact, telHref } from '../src/lib/site/contact';
+import { buildNavItems } from '../src/components/site-header/nav';
 import { contentRoutes } from '../src/lib/routing/content-routes';
 import { normalizeEmailAddress } from '../src/lib/site/contact';
 import { requireEnv } from '../src/lib/http/env';
@@ -34,6 +35,8 @@ const seededRoutes = contentRoutes({
     projects: { label: 'Projects', slug: 'projects' },
     posts: { label: 'Posts', slug: 'posts' },
     services: { label: 'Services', slug: 'services' },
+    testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+    faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
   },
 });
 
@@ -226,6 +229,34 @@ test('navigation section labels follow the Settings label', () => {
     ),
     { href: '/projects', label: 'Portfolio', newTab: false },
   );
+});
+
+test('navigation dropdown can be switched off while keeping its items', () => {
+  const item = {
+    id: 'nav-services',
+    link: { type: 'section', section: 'services', label: textToLexical('Services') },
+    dropdownEnabled: false,
+    children: [
+      {
+        id: 'nav-child',
+        link: {
+          type: 'internal',
+          internal: { relationTo: 'pages', value: { slug: 'contact' } },
+        },
+      },
+    ],
+  };
+
+  const [off] = buildNavItems({ items: [item] }, seededRoutes);
+  assert.equal(off.children.length, 0);
+  assert.equal(off.link.href, '/services');
+
+  const [on] = buildNavItems(
+    { items: [{ ...item, dropdownEnabled: true }] },
+    seededRoutes,
+  );
+  assert.equal(on.children.length, 1);
+  assert.equal(on.children[0].link.href, '/contact');
 });
 
 test('postal addresses use structured Settings fields with fallbacks', () => {

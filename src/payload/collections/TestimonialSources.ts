@@ -1,7 +1,9 @@
 /** Module for testimonial sources (payload/collections/TestimonialSources.ts). */
 import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '@/payload/access';
+import { isAuthenticated } from '@/payload/access';
 import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { isSectionEnabled } from '@/lib/site/section-flags';
+import { sectionTaxonomyLabels } from '@/lib/site/collection-labels';
 
 /**
  * Where a client review was published. Keeping this separate from the quote
@@ -10,12 +12,18 @@ import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
  */
 export const TestimonialSources: CollectionConfig = {
   slug: 'testimonial-sources',
+  labels: sectionTaxonomyLabels('testimonials', { singular: 'Source', plural: 'Sources' }),
   admin: {
     group: 'Testimonials',
     useAsTitle: 'name',
     defaultColumns: ['name', 'sortOrder', 'updatedAt'],
   },
-  access: publicReadAdminWrite,
+  access: {
+    read: (): boolean => true,
+    create: (args) => isSectionEnabled('testimonials') && isAuthenticated(args),
+    update: (args) => isSectionEnabled('testimonials') && isAuthenticated(args),
+    delete: (args) => isSectionEnabled('testimonials') && isAuthenticated(args),
+  },
   hooks: cmsCollectionCacheHooks('testimonial-sources'),
   fields: [
     {

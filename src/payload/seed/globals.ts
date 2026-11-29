@@ -35,7 +35,7 @@ type SocialSeedState = {
 /** seedSocial. */
 export async function seedSocial(payload: Payload): Promise<void> {
   const current = (await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
   })) as SocialSeedState | null;
@@ -48,7 +48,7 @@ export async function seedSocial(payload: Payload): Promise<void> {
   );
 
   await payload.updateGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     data: {
       email: {
         enabled: true,
@@ -76,22 +76,39 @@ export async function seedSocial(payload: Payload): Promise<void> {
 /** The section labels and public segments written by the seed. */
 export const SEED_CONTENT_ROUTES = {
   projects: {
+    enabled: true,
     label: 'Projects',
     singularLabel: 'Project',
     pluralLabel: 'Projects',
     slug: 'projects',
   },
   posts: {
+    enabled: true,
     label: 'Posts',
     singularLabel: 'Post',
     pluralLabel: 'Posts',
     slug: 'posts',
   },
   services: {
+    enabled: true,
     label: 'Services',
     singularLabel: 'Service',
     pluralLabel: 'Services',
     slug: 'services',
+  },
+  testimonials: {
+    enabled: true,
+    label: 'Testimonials',
+    singularLabel: 'Testimonial',
+    pluralLabel: 'Testimonials',
+    slug: 'testimonials',
+  },
+  faqs: {
+    enabled: true,
+    label: 'FAQs',
+    singularLabel: 'FAQ',
+    pluralLabel: 'FAQs',
+    slug: 'faq',
   },
 };
 
@@ -125,7 +142,6 @@ export async function seedSettings(payload: Payload): Promise<void> {
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       keywords: SETTINGS_KEYWORDS.map((keyword) => ({ keyword })),
       social: COMPANY.social,
-      postsEnabled: true,
       contentRoutes: SEED_CONTENT_ROUTES,
     },
     overrideAccess: true,
@@ -157,7 +173,10 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
       : null;
   };
 
-  const sectionItem = (section: 'projects' | 'posts' | 'services', label?: string) => ({
+  const sectionItem = (
+    section: 'projects' | 'posts' | 'services' | 'testimonials' | 'faqs',
+    label?: string,
+  ) => ({
     link: {
       type: 'section' as const,
       section,
@@ -190,6 +209,7 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
         servicesNavItem
           ? {
               ...servicesNavItem,
+              dropdownEnabled: true,
               dropdownEyebrow: 'Services',
               dropdownHeading: 'Tailoring and embroidery, made to measure.',
               dropdownCtaLabel: 'Explore all services',
@@ -199,9 +219,9 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
         sectionItem('projects', SEED_CONTENT_ROUTES.projects.label),
         pageItem('about', 'About'),
         pageItem('process', 'Our Process'),
-        pageItem('testimonials', 'Testimonials'),
+        sectionItem('testimonials', SEED_CONTENT_ROUTES.testimonials.label),
         sectionItem('posts', SEED_CONTENT_ROUTES.posts.label),
-        pageItem('faq', 'FAQ'),
+        sectionItem('faqs', SEED_CONTENT_ROUTES.faqs.label),
       ]),
       ...(headerCta ? { ctaLink: headerCta } : {}),
     },
@@ -225,9 +245,9 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
             pageItem('about'),
             sectionItem('projects'),
             pageItem('process'),
-            pageItem('testimonials'),
+            sectionItem('testimonials'),
             sectionItem('posts'),
-            pageItem('faq'),
+            sectionItem('faqs'),
           ]),
         },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },

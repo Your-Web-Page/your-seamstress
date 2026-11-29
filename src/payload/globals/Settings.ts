@@ -2,15 +2,39 @@
 import type { GlobalConfig } from 'payload';
 import { cmsGlobalCacheHooks } from '@/lib/cache/cms-cache';
 import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
-import { validateSectionSlug } from '@/lib/routing/content-routes';
+import {
+  CONTENT_SECTION_KEYS,
+  contentRoutesWithDefaults,
+  validateSectionSlug,
+  type ContentSectionKey,
+} from '@/lib/routing/content-routes';
 import { syncCollectionLabels } from '@/lib/site/collection-labels';
 import { syncSectionFlags } from '@/lib/site/section-flags';
 import { urlField } from '@/payload/fields/urlField';
 
 /** SectionKey type. */
-type SectionKey = 'projects' | 'posts' | 'services';
+type SectionKey = ContentSectionKey;
+
+/** Admin heading for each section group. */
+const SECTION_TITLES: Record<SectionKey, string> = {
+  projects: 'Projects',
+  posts: 'Posts',
+  services: 'Services',
+  testimonials: 'Testimonials',
+  faqs: 'FAQs',
+};
 
 const settingsCacheHooks = cmsGlobalCacheHooks('settings');
+
+/** Show the route fields only while the section switch is on. */
+function enabledSectionField(_: unknown, siblingData: any): boolean {
+  return siblingData?.enabled !== false;
+}
+
+/** Keep every route populated even when a section is switched off. */
+function withSectionDefaults(data: Record<string, any>): Record<string, any> {
+  return { ...data, contentRoutes: contentRoutesWithDefaults(data) };
+}
 
 /** Validate one section against the static routes and the other Settings routes. */
 function routeSlugValidator(section: SectionKey, allowed: string[]) {
@@ -24,6 +48,56 @@ function routeSlugValidator(section: SectionKey, allowed: string[]) {
   };
 }
 
+/** One section's visibility, public labels and URL slug. */
+function sectionRouteFields(section: SectionKey, label: string) {
+  return {
+    name: section,
+    type: 'group' as const,
+    label: `${label} section`,
+    fields: [
+      {
+        name: 'enabled',
+        type: 'checkbox' as const,
+        label: 'Show this section',
+        defaultValue: true,
+        admin: {
+          description:
+            'Turn off to remove this section from the site, navigation, footer, search, feeds and sitemaps. Its content and settings are kept.',
+        },
+      },
+      {
+        name: 'label',
+        type: 'text' as const,
+        label: 'Public label (alias)',
+        required: true,
+        admin: { condition: enabledSectionField },
+      },
+      {
+        name: 'singularLabel',
+        type: 'text' as const,
+        label: 'Singular label',
+        required: true,
+        admin: { condition: enabledSectionField },
+      },
+      {
+        name: 'pluralLabel',
+        type: 'text' as const,
+        label: 'Plural label',
+        required: true,
+        admin: { condition: enabledSectionField },
+      },
+      {
+        name: 'slug',
+        type: 'text' as const,
+        label: 'Slug',
+        required: true,
+        admin: { condition: enabledSectionField },
+        validate: routeSlugValidator(section, [section]),
+      },
+    ],
+  };
+}
+
 /** Settings. */
 export const Settings: GlobalConfig = {
   slug: 'settings',
@@ -31,6 +105,9 @@ export const Settings: GlobalConfig = {
   access: { read: () => true, update: ({ req }) => Boolean(req.user) },
   hooks: {
     ...settingsCacheHooks,
+    beforeValidate: [
+      ({ data }) => withSectionDefaults((data ?? {}) as Record<string, any>),
+    ],
     afterChange: [
       ...(settingsCacheHooks.afterChange ?? []),
       ({ doc }) => {
@@ -48,244 +125,147 @@ export const Settings: GlobalConfig = {
   versions: { drafts: { autosave: true } },
   fields: [
     {
-      type: 'collapsible',
-      label: 'Business details',
-      admin: { initCollapsed: true },
-      fields: [
-        { name: 'brand', type: 'text', required: true },
+      type: 'tabs',
+      tabs: [
         {
-          name: 'seoName',
-          type: 'text',
-          admin: {
-            description:
-              'Business name used in meta titles, social cards and structured data. Leave empty to use the brand above.',
-          },
-        },
-        { name: 'domain', type: 'text', required: true },
-        { name: 'priceRange', type: 'text' },
-      ],
-    },
-    {
-      type: 'collapsible',
-      label: 'Location',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'location',
-          type: 'group',
-          label: 'Address',
-          fields: [
-            { name: 'streetNumber', type: 'text' },
-            { name: 'streetAddress', type: 'text' },
-            { name: 'city', type: 'text', required: true },
-            { name: 'province', type: 'text', required: true },
-            { name: 'provinceCode', type: 'text', required: true },
-            { name: 'country', type: 'text', required: true },
-            { name: 'countryCode', type: 'text', required: true },
-            { name: 'postalCode', type: 'text' },
-            { name: 'summary', type: 'textarea', required: true },
-          ],
-        },
-      ],
-    },
-    {
-      type: 'collapsible',
-      label: 'Social links',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'social',
-          type: 'group',
-          label: 'Profiles',
-          fields: [
-            urlField({ name: 'facebook', label: 'Facebook URL' }),
-            urlField({ name: 'instagram', label: 'Instagram URL' }),
-            urlField({
-              name: 'googleBusiness',
-              label: 'Google Business Profile URL',
-            }),
-            urlField({ name: 'yelp', label: 'Yelp URL' }),
-            urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
-            urlField({ name: 'github', label: 'GitHub URL' }),
-            urlField({ name: 'x', label: 'X URL' }),
-          ],
-        },
-      ],
-    },
-    {
-      name: 'postsEnabled',
-      type: 'checkbox',
-      label: 'Show the Posts section',
-      defaultValue: true,
-      admin: {
-        description:
-          'Turn off to remove Posts from the admin menu, the site, navigation, search, feeds and sitemaps. The posts themselves are kept, so turning it back on restores everything.',
-      },
-    },
-    {
-      type: 'collapsible',
-      label: 'Section routes',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'contentRoutes',
-          type: 'group',
-          label: 'Routes',
+          label: 'General',
           fields: [
             {
-              name: 'projects',
-              type: 'group',
-              label: 'Projects section',
+              type: 'collapsible',
+              label: 'Business details',
+              admin: { initCollapsed: true },
+              fields: [
+                { name: 'brand', type: 'text', required: true },
+                {
+                  name: 'seoName',
+                  type: 'text',
+                  admin: {
+                    description:
+                      'Business name used in meta titles, social cards and structured data. Leave empty to use the brand above.',
+                  },
+                },
+                { name: 'domain', type: 'text', required: true },
+                { name: 'priceRange', type: 'text' },
+              ],
+            },
+            {
+              type: 'collapsible',
+              label: 'Location',
+              admin: { initCollapsed: true },
               fields: [
                 {
-                  name: 'label',
-                  type: 'text',
-                  label: 'Public label (alias)',
-                  required: true,
-                },
-                {
-                  name: 'singularLabel',
-                  type: 'text',
-                  label: 'Singular label',
-                  required: true,
-                },
-                {
-                  name: 'pluralLabel',
-                  type: 'text',
-                  label: 'Plural label',
-                  required: true,
-                },
-                {
-                  name: 'slug',
-                  type: 'text',
-                  label: 'URL segment',
-                  required: true,
-                  validate: routeSlugValidator('projects', ['projects']),
+                  name: 'location',
+                  type: 'group',
+                  label: 'Address',
+                  fields: [
+                    { name: 'streetNumber', type: 'text' },
+                    { name: 'streetAddress', type: 'text' },
+                    { name: 'city', type: 'text', required: true },
+                    { name: 'province', type: 'text', required: true },
+                    { name: 'provinceCode', type: 'text', required: true },
+                    { name: 'country', type: 'text', required: true },
+                    { name: 'countryCode', type: 'text', required: true },
+                    { name: 'postalCode', type: 'text' },
+                    { name: 'summary', type: 'textarea', required: true },
+                  ],
                 },
               ],
             },
             {
-              name: 'posts',
-              type: 'group',
-              label: 'Posts section',
+              type: 'collapsible',
+              label: 'Social links',
+              admin: { initCollapsed: true },
               fields: [
                 {
-                  name: 'label',
-                  type: 'text',
-                  label: 'Public label (alias)',
-                  required: true,
-                },
-                {
-                  name: 'singularLabel',
-                  type: 'text',
-                  label: 'Singular label',
-                  required: true,
-                },
-                {
-                  name: 'pluralLabel',
-                  type: 'text',
-                  label: 'Plural label',
-                  required: true,
-                },
-                {
-                  name: 'slug',
-                  type: 'text',
-                  label: 'URL segment',
-                  required: true,
-                  validate: routeSlugValidator('posts', ['posts']),
+                  name: 'social',
+                  type: 'group',
+                  label: 'Profiles',
+                  fields: [
+                    urlField({ name: 'facebook', label: 'Facebook URL' }),
+                    urlField({ name: 'instagram', label: 'Instagram URL' }),
+                    urlField({
+                      name: 'googleBusiness',
+                      label: 'Google Business Profile URL',
+                    }),
+                    urlField({ name: 'yelp', label: 'Yelp URL' }),
+                    urlField({ name: 'linkedin', label: 'LinkedIn URL' }),
+                    urlField({ name: 'github', label: 'GitHub URL' }),
+                    urlField({ name: 'x', label: 'X URL' }),
+                  ],
                 },
               ],
             },
             {
-              name: 'services',
-              type: 'group',
-              label: 'Services section',
+              type: 'collapsible',
+              label: 'Site coverage',
+              admin: { initCollapsed: true },
               fields: [
                 {
-                  name: 'label',
-                  type: 'text',
-                  label: 'Public label (alias)',
-                  required: true,
+                  name: 'areaServed',
+                  type: 'array',
+                  label: 'Areas served',
+                  fields: [{ name: 'label', type: 'text', required: true }],
                 },
                 {
-                  name: 'singularLabel',
-                  type: 'text',
-                  label: 'Singular label',
-                  required: true,
-                },
-                {
-                  name: 'pluralLabel',
-                  type: 'text',
-                  label: 'Plural label',
-                  required: true,
-                },
-                {
-                  name: 'slug',
-                  type: 'text',
-                  label: 'URL segment',
-                  required: true,
-                  validate: routeSlugValidator('services', ['services']),
+                  name: 'keywords',
+                  type: 'array',
+                  label: 'Site keywords',
+                  fields: [{ name: 'keyword', type: 'text', required: true }],
                 },
               ],
+            },
+            {
+              type: 'collapsible',
+              label: 'Legal and credit',
+              admin: { initCollapsed: true },
+              fields: [
+                {
+                  name: 'legal',
+                  type: 'group',
+                  label: 'Legal',
+                  fields: [
+                    { name: 'entity', type: 'text', required: true },
+                    { name: 'tradeNameStatement', type: 'textarea', required: true },
+                    { name: 'copyrightHolder', type: 'text', required: true },
+                  ],
+                },
+                {
+                  name: 'credit',
+                  type: 'group',
+                  label: 'Website credit',
+                  fields: [
+                    { name: 'label', type: 'text' },
+                    { name: 'name', type: 'text' },
+                    urlField({ name: 'url' }),
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'seedTool',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/components/payload/SeedBanner#SeedBanner',
+                },
+              },
+            },
+          ],
+        },
+        {
+          label: 'Section configuration',
+          fields: [
+            {
+              name: 'contentRoutes',
+              type: 'group',
+              label: 'Sections',
+              fields: CONTENT_SECTION_KEYS.map((section) =>
+                sectionRouteFields(section, SECTION_TITLES[section]),
+              ),
             },
           ],
         },
       ],
-    },
-    {
-      type: 'collapsible',
-      label: 'Site coverage',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'areaServed',
-          type: 'array',
-          label: 'Areas served',
-          fields: [{ name: 'label', type: 'text', required: true }],
-        },
-        {
-          name: 'keywords',
-          type: 'array',
-          label: 'Site keywords',
-          fields: [{ name: 'keyword', type: 'text', required: true }],
-        },
-      ],
-    },
-    {
-      type: 'collapsible',
-      label: 'Legal and credit',
-      admin: { initCollapsed: true },
-      fields: [
-        {
-          name: 'legal',
-          type: 'group',
-          label: 'Legal',
-          fields: [
-            { name: 'entity', type: 'text', required: true },
-            { name: 'tradeNameStatement', type: 'textarea', required: true },
-            { name: 'copyrightHolder', type: 'text', required: true },
-          ],
-        },
-        {
-          name: 'credit',
-          type: 'group',
-          label: 'Website credit',
-          fields: [
-            { name: 'label', type: 'text' },
-            { name: 'name', type: 'text' },
-            urlField({ name: 'url' }),
-          ],
-        },
-      ],
-    },
-    {
-      name: 'seedTool',
-      type: 'ui',
-      admin: {
-        components: {
-          Field: '@/components/payload/SeedBanner#SeedBanner',
-        },
-      },
     },
   ],
 };

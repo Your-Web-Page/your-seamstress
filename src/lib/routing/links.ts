@@ -2,7 +2,12 @@
  * Helpers for normalizing, validating, and resolving CMS link fields into safe URLs.
  */
 import { hasLexicalMacro, lexicalToPlainText } from '@/lib/lexical/text';
-import { sectionPath, type ContentRoutes } from '@/lib/routing/content-routes';
+import {
+  disabledSectionForPath,
+  isContentSectionKey,
+  sectionPath,
+  type ContentRoutes,
+} from '@/lib/routing/content-routes';
 import { macroHref } from '@/lib/macros/macros';
 
 /** Strip leading and trailing slashes from a page slug. */
@@ -26,7 +31,7 @@ export interface CmsLink {
   label?: unknown;
   type?: 'internal' | 'section' | 'external' | string | null;
   /** Which section landing page to link to when `type` is `section`. */
-  section?: 'projects' | 'posts' | 'services' | string | null;
+  section?: string | null;
   internal?: {
     relationTo?: string | null;
     value?: string | { slug?: string | null; title?: string | null } | null;
@@ -216,7 +221,7 @@ export function resolveLink(
 
   if (link.type === 'section') {
     const section = link.section;
-    if (!routes || (section !== 'projects' && section !== 'posts' && section !== 'services')) {
+    if (!routes || !isContentSectionKey(section) || routes[section].enabled === false) {
       return null;
     }
     return {
@@ -230,6 +235,7 @@ export function resolveLink(
     const legacyMacro = link.urlSource === 'macro' ? macroLink(link.macro, routes) : null;
     const resolved = legacyMacro ?? urlDetails(link.url, routes);
     if (!resolved?.href) return null;
+    if (routes && disabledSectionForPath(resolved.href, routes)) return null;
     return {
       href: resolved.href,
       label: linkLabelText(link.label) || resolved.label || fallbackLabel || resolved.href,
@@ -253,7 +259,7 @@ export function resolveLink(
           : null;
   let prefix: string | undefined;
   if (section) {
-    if (!routes) return null;
+    if (!routes || routes[section].enabled === false) return null;
     prefix = `${sectionPath(section, routes)}/`;
   } else {
     prefix = ROUTE_PREFIXES[relationTo];
@@ -286,10 +292,7 @@ export function resolveItemLink(
   // Navigation and footer entries for a section follow its Settings label, so
   // renaming a section does not leave an old label in either menu.
   const section = item.link.section;
-  if (
-    item.link.type === 'section' &&
-    (section === 'projects' || section === 'posts' || section === 'services')
-  ) {
+  if (item.link.type === 'section' && isContentSectionKey(section)) {
     return { ...resolved, label: routes[section].label };
   }
 

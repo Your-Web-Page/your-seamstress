@@ -59,8 +59,8 @@ export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<str
   const globSlug = globalSlug || globalConfig?.slug;
 
   const rawSlug = typeof data?.slug === 'string' ? data.slug.trim().replace(/^\/+/, '') : '';
-  // Section URLs come from Settings → Section routes, so previews follow the
-  // same URLs the public site uses instead of hard-coded section slugs.
+  // Section URLs come from Settings → Sections, so previews follow the same
+  // URLs the public site uses instead of hard-coded section slugs.
   const routes = args.routes ?? (await sectionRoutes(payload));
 
   let route = '/';
@@ -80,10 +80,10 @@ export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<str
         route = sectionPath('posts', routes, rawSlug);
         break;
       case 'faqs':
-        route = '/faq';
+        route = sectionPath('faqs', routes);
         break;
       case 'testimonials':
-        route = '/testimonials';
+        route = sectionPath('testimonials', routes);
         break;
       case 'media':
       case 'users':
@@ -101,6 +101,12 @@ export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<str
         break;
       case 'services-page':
         route = sectionPath('services', routes);
+        break;
+      case 'testimonials-page':
+        route = sectionPath('testimonials', routes);
+        break;
+      case 'faqs-page':
+        route = sectionPath('faqs', routes);
         break;
       case 'footer':
       case 'navigation':

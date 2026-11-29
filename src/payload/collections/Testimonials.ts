@@ -1,13 +1,16 @@
 /** Module for testimonials (payload/collections/Testimonials.ts). */
 import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '@/payload/access';
+import { isAuthenticated } from '@/payload/access';
 import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
 import { macroRichText } from '@/payload/fields/macroEditor';
+import { collectionLabels } from '@/lib/site/collection-labels';
+import { isSectionEnabled } from '@/lib/site/section-flags';
 
 /** Testimonials. */
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
+  labels: collectionLabels('testimonials'),
   admin: {
     group: 'Testimonials',
     useAsTitle: 'authorName',
@@ -17,7 +20,15 @@ export const Testimonials: CollectionConfig = {
       breakpoints: livePreviewBreakpoints,
     },
   },
-  access: publicReadAdminWrite,
+  access: {
+    // Public reads stay available so caches and previews can still resolve
+    // quotes while the section is off; the switch removes them from every
+    // public surface and closes writes.
+    read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    create: (args) => isSectionEnabled('testimonials') && isAuthenticated(args),
+    update: (args) => isSectionEnabled('testimonials') && isAuthenticated(args),
+    delete: (args) => isSectionEnabled('testimonials') && isAuthenticated(args),
+  },
   hooks: {
     ...cmsCollectionCacheHooks('testimonials'),
   },

@@ -45,7 +45,7 @@ export async function POST(
   }
 
   const social = await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
     showHiddenFields: true,
@@ -65,7 +65,7 @@ export async function POST(
     const account = await fetchCurrentMetaAccount({ platform, token });
 
     await payload.updateGlobal({
-      slug: 'social',
+      slug: 'social-integration',
       data: {
         meta: {
           ...meta,

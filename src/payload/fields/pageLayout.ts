@@ -1,4 +1,4 @@
-/** Reusable block layout for CMS pages and the three section landing pages. */
+/** Reusable block layout for CMS pages and the section landing pages. */
 import type { Field } from 'payload';
 import { linkField } from '@/payload/fields/link';
 import { macroEditor, macroRichText } from '@/payload/fields/macroEditor';

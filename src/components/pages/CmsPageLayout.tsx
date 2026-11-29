@@ -67,7 +67,6 @@ const SECTION_BANDS = [
 const INNER_PAGE_BANDS = ['theme-band-wine', 'theme-band-deep', 'theme-band-rose'] as const;
 
 const OWN_COLLECTION_BY_PATH: Record<string, string> = {
-  '/faq': 'faqs',
   '/testimonials': 'testimonials',
 };
 
@@ -244,12 +243,12 @@ function pageSchemaType(
 ): 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'FAQPage' {
   if (path === '/about') return 'AboutPage';
   if (path === '/contact') return 'ContactPage';
-  if (path === '/faq') return 'FAQPage';
+  if (path === sectionPath('faqs', routes)) return 'FAQPage';
   if (
     path === sectionPath('services', routes) ||
     path === sectionPath('projects', routes) ||
     path === sectionPath('posts', routes) ||
-    path === '/testimonials'
+    path === sectionPath('testimonials', routes)
   ) {
     return 'CollectionPage';
   }
@@ -266,7 +265,7 @@ export async function CmsPageLayout({
   page: any;
   isHome: boolean;
   draft: boolean;
-  /** Set when this is one of the three section landing pages from a global. */
+  /** Set when this is one of the section landing pages from a global. */
   section?: ContentSectionKey;
 }) {
   const settings = await getCmsSettings(draft);
@@ -289,11 +288,17 @@ export async function CmsPageLayout({
 
   const hero = layout.find((block: any) => block.blockType === 'hero');
   const description = page?.meta?.description || plain(hero?.lead) || '';
-  const hasFaqs = layout.some(
-    (block: any) => block.blockType === 'cardGrid' && block.source === 'faqs',
-  );
-  const isFaqPage = pagePath === '/faq';
-  const faqItems = hasFaqs ? (await getCmsFaqGroups(draft)).flatMap((group) => group.items) : [];
+  const faqsEnabled = routes.faqs.enabled !== false;
+  const hasFaqs =
+    faqsEnabled &&
+    layout.some(
+      (block: any) => block.blockType === 'cardGrid' && block.source === 'faqs',
+    );
+  const isFaqPage = pageSection === 'faqs' && faqsEnabled;
+  const faqItems =
+    hasFaqs || isFaqPage
+      ? (await getCmsFaqGroups(draft)).flatMap((group) => group.items)
+      : [];
 
   const collectionItems =
     pageSection === 'services'
@@ -497,6 +502,7 @@ export async function CmsPageLayout({
             );
 
           case 'testimonials':
+            if (routes.testimonials.enabled === false) return null;
             return (
               <TestimonialsSection
                 key={key}
@@ -506,6 +512,7 @@ export async function CmsPageLayout({
                 heading={plain(block.heading)}
                 limit={Number(block.limit)}
                 paginate={ownCollection === 'testimonials'}
+                sectionLabel={routes.testimonials.label}
               />
             );
 
@@ -630,6 +637,7 @@ async function CardGrid({
   );
 
   if (block.source === 'services') {
+    if (routes.services.enabled === false) return null;
     const servicesPath = sectionPath('services', routes);
     const services = await getCmsServices(draft);
     const chosenIds = relationshipIds(block.selectedServices);
@@ -663,6 +671,7 @@ async function CardGrid({
   }
 
   if (block.source === 'projects') {
+    if (routes.projects.enabled === false) return null;
     const projectsPath = sectionPath('projects', routes);
     const projects = await getCmsProjects(draft);
     const chosenIds = relationshipIds(block.selectedProjects);
@@ -736,6 +745,7 @@ async function CardGrid({
   }
 
   if (block.source === 'faqs') {
+    if (routes.faqs.enabled === false) return null;
     const groups = await getCmsFaqGroups(draft);
     const allItems = groups.flatMap((group) => group.items);
     const chosenIds = relationshipIds(block.selectedFaqs);
@@ -750,7 +760,12 @@ async function CardGrid({
           }))
           .filter((group) => group.items.length)
       : groups;
-    const action = isHome ? <SectionViewMore href="/faq" label="View all FAQs" /> : undefined;
+    const action = isHome ? (
+      <SectionViewMore
+        href={sectionPath('faqs', routes)}
+        label={`View all ${routes.faqs.label}`}
+      />
+    ) : undefined;
 
     if (!(chosenIds.length ? chosen.length : allItems.length)) {
       if (!showEmpty) return null;
@@ -794,6 +809,7 @@ async function CardGrid({
   }
 
   if (block.source === 'testimonials') {
+    if (routes.testimonials.enabled === false) return null;
     const chosenIds = relationshipIds(block.selectedTestimonials);
     return (
       <TestimonialsSection
@@ -805,6 +821,8 @@ async function CardGrid({
         paginate={showEmpty}
         selectedIds={chosenIds}
         showViewMore={isHome && !chosenIds.length}
+        sectionLabel={routes.testimonials.label}
+        viewMoreHref={sectionPath('testimonials', routes)}
       />
     );
   }

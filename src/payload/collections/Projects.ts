@@ -1,11 +1,12 @@
 ﻿/** Module for projects (payload/collections/Projects.ts). */
 import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '@/payload/access';
+import { isAuthenticated } from '@/payload/access';
 import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
 import { slugField, makeSlugHook } from '@/payload/fields/slug';
 import { macroEditor, macroRichText } from '@/payload/fields/macroEditor';
 import { collectionLabels } from '@/lib/site/collection-labels';
+import { isSectionEnabled } from '@/lib/site/section-flags';
 
 /** Projects. */
 export const Projects: CollectionConfig = {
@@ -20,7 +21,15 @@ export const Projects: CollectionConfig = {
       breakpoints: livePreviewBreakpoints,
     },
   },
-  access: publicReadAdminWrite,
+  access: {
+    // Public reads stay available so sitemaps and previews can still resolve
+    // documents while the section is off; the switch removes them from every
+    // public surface and closes writes.
+    read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    create: (args) => isSectionEnabled('projects') && isAuthenticated(args),
+    update: (args) => isSectionEnabled('projects') && isAuthenticated(args),
+    delete: (args) => isSectionEnabled('projects') && isAuthenticated(args),
+  },
   hooks: {
     ...cmsCollectionCacheHooks('projects'),
     beforeValidate: [makeSlugHook('title')],

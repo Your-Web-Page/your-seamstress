@@ -12,8 +12,11 @@ no code changes and no separate CMS deployment.
 
 ## What the site includes
 
-- CMS-composed pages: Home, About, Contact, Projects, FAQ, Privacy, plus any new
-  page an editor adds.
+- CMS-composed pages: Home, About, Contact, Privacy, plus any new page an
+  editor adds.
+- Section landing pages for Projects, Posts, Services, Testimonials and FAQs,
+  each with Settings-controlled labels, visibility and URL slug, plus an SEO
+  tab with generated metadata and a Settings-image fallback.
 - Services and projects, each with a detail page, media-library images, and SEO
   metadata.
 - A Posts archive with article pages, an RSS feed, and subscriber signup and
@@ -21,11 +24,15 @@ no code changes and no separate CMS deployment.
   `/sitemap.xml`; section and news sitemaps are named from the configured URL
   slugs, so a Posts archive gets `/posts-sitemap.xml` and
   `/posts-news-sitemap.xml`.
-- Testimonials, grouped FAQs, and a form-builder contact form.
+- Configurable Projects, Posts, Services, Testimonials and FAQs sections: each has a visibility switch, public alias, singular and plural labels, and URL slug in Settings.
+- FAQ categories with their own collection and sort order, plus a form-builder contact form.
 - Live preview and draft mode, so editors can review changes before publishing.
-- Incremental static regeneration: public pages revalidate every five minutes,
-  and publishing, updating, unpublishing or deleting content invalidates the
-  affected routes immediately, with a "Clear All Cache" button in the admin.
+- Prerendered public pages stay cached until a CMS write invalidates them.
+  Publishing, updating, unpublishing or deleting content clears the affected
+  pages, listings, sitemaps, feed, `llms.txt` and `robots.txt`; macro and
+  Settings edits clear every route that embeds a resolved macro or section URL,
+  and deletes clear every prerendered route. The admin also has a
+  "Clear All Cache" button.
 - SEO plumbing: sitemap, robots, canonical URLs, structured data, and generated
   Open Graph images.
 - An MCP endpoint at `/api/mcp`, so an agent with an API token can manage content
@@ -44,9 +51,11 @@ no code changes and no separate CMS deployment.
 
 The public site reads its content and branding from Payload. Application code lives
 in `src/` and tests live in `test/`. The `src/payload/seed/` directory contains the seed
-content, company configuration, and seed routine; it is used only by the seed
-endpoint and is not a runtime content fallback. Published Payload reads use tagged
+content, company configuration, and seed routine; it is used by the seed endpoint
+and the one-time reset script, and is not a runtime content fallback. Published Payload reads use tagged
 Next.js caching, and Payload writes invalidate the related cache tags and routes.
+Settings changes additionally clear cached macro links and every section-page
+global, because section routes are resolved into those cached values.
 
 Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an authenticated Payload
 session on the same origin. Preview links enable Next.js Draft Mode through
@@ -129,6 +138,26 @@ set in Dokploy. The container listens on port 3001 and starts ClamAV itself, so
 there is no separate scanner service or Compose file. Authenticate Docker to
 GHCR first if the package is private.
 
+## Tests
+
+```bash
+pnpm exec tsc --noEmit   # types
+pnpm lint                # eslint
+pnpm test                # unit and contract tests
+pnpm test:e2e            # read-only checks against a running site
+```
+
+`test:e2e` reads `robots.txt`, every advertised section and news sitemap, the
+full sitemap, the HTML sitemap, the RSS feed and `llms.txt`, then fetches every
+indexable URL and checks the 404 routes. It defaults to
+`http://127.0.0.1:3001`; set `SITE_URL` to check a preview or production origin.
+It never signs in or writes CMS data.
+
 ## Build
 
 `pnpm build`
+
+For the one-time reseed deployment, `prebuild` runs `scripts/reset-and-seed.ts`
+before Next.js builds. It clears seeded content and redirects, then reseeds the
+database while keeping media, users, subscribers and form uploads. Remove the
+`prebuild` hook and the script after that deployment.

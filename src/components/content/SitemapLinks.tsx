@@ -6,6 +6,7 @@ import { TextLink } from '@/components/content/TextLink';
 import { Card } from '@/components/ui/card';
 import { getCmsPages, getCmsProjects, getCmsServices, getCmsSettings, getCmsPosts } from '@/lib/cms';
 import {
+  CONTENT_SECTION_KEYS,
   contentRoutes,
   newsSitemapPath,
   publicPagePath,
@@ -89,7 +90,7 @@ export async function SitemapLinks({
   const seenPages = new Set(pageLinks.map((link) => link.href));
 
   // Section landing pages are globals; their labels and URLs come from Settings.
-  for (const section of ['projects', 'posts', 'services'] as const) {
+  for (const section of CONTENT_SECTION_KEYS) {
     if (routes[section].enabled === false) continue;
     const href = sectionPath(section, routes);
     if (seenPages.has(href)) continue;
@@ -109,14 +110,18 @@ export async function SitemapLinks({
     });
   }
 
-  const serviceLinks: GroupLink[] = services.map((service) => ({
-    href: sectionPath('services', routes, service.slug),
-    label: service.title,
-  }));
-  const projectLinks: GroupLink[] = projects.map((project) => ({
-    href: sectionPath('projects', routes, project.slug),
-    label: project.title,
-  }));
+  const serviceLinks: GroupLink[] = routes.services.enabled === false
+    ? []
+    : services.map((service) => ({
+        href: sectionPath('services', routes, service.slug),
+        label: service.title,
+      }));
+  const projectLinks: GroupLink[] = routes.projects.enabled === false
+    ? []
+    : projects.map((project) => ({
+        href: sectionPath('projects', routes, project.slug),
+        label: project.title,
+      }));
   const postLinks: GroupLink[] = routes.posts.enabled !== false
     ? posts.map((entry) => ({
         href: sectionPath('posts', routes, entry.slug),

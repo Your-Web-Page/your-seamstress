@@ -22,19 +22,36 @@ export const Navigation: GlobalConfig = {
       fields: [
         linkField({ name: 'link', label: 'Link' }),
         {
-          name: 'children',
-          type: 'array',
-          label: 'Dropdown items',
-          labels: { singular: 'Dropdown item', plural: 'Dropdown items' },
-          fields: [linkField({ name: 'link', label: 'Link' })],
+          name: 'dropdownEnabled',
+          type: 'checkbox',
+          label: 'Show dropdown menu',
+          defaultValue: true,
+          admin: {
+            description:
+              'Turn off to keep this as a single link. Its dropdown items and copy are kept for when you turn it back on.',
+          },
         },
         {
-          name: 'dropdownEyebrow',
-          type: 'text',
-          label: 'Dropdown eyebrow',
+          type: 'collapsible',
+          label: 'Dropdown menu',
+          admin: { initCollapsed: true },
+          fields: [
+            {
+              name: 'children',
+              type: 'array',
+              label: 'Dropdown items',
+              labels: { singular: 'Dropdown item', plural: 'Dropdown items' },
+              fields: [linkField({ name: 'link', label: 'Link' })],
+            },
+            {
+              name: 'dropdownEyebrow',
+              type: 'text',
+              label: 'Dropdown eyebrow',
+            },
+            { name: 'dropdownHeading', type: 'textarea', label: 'Dropdown heading' },
+            { name: 'dropdownCtaLabel', type: 'text', label: 'Dropdown view-all label' },
+          ],
         },
-        { name: 'dropdownHeading', type: 'textarea', label: 'Dropdown heading' },
-        { name: 'dropdownCtaLabel', type: 'text', label: 'Dropdown view-all label' },
       ],
     },
     linkField({

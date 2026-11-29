@@ -105,6 +105,8 @@ test('livePreviewUrl uses the section slugs configured in Settings', async () =>
       projects: { label: 'Projects', slug: 'projects' },
       posts: { label: 'Posts', slug: 'posts' },
       services: { label: 'Services', slug: 'services' },
+      testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
   });
   const previewPath = (url: string) => new URL(url, 'https://example.com').searchParams.get('path');

@@ -3,23 +3,53 @@
  *
  * Payload resolves collection config (labels, admin visibility, access) before
  * a request reaches the database, so the switches are read synchronously here.
- * The value is filled during Payload initialization and refreshed whenever the
- * Settings global changes. Missing values mean the section is on.
+ * The values are filled during Payload initialization and refreshed whenever
+ * the Settings global changes. Missing values mean the section is on.
  */
 
-let postsEnabled = true;
+import {
+  CONTENT_SECTION_KEYS,
+  type ContentSectionKey,
+} from '@/lib/routing/content-routes';
 
-/** Read the Posts switch from a Settings document. */
-export function postsSectionEnabledFrom(settings: unknown): boolean {
-  return (settings as { postsEnabled?: unknown } | null)?.postsEnabled !== false;
+type SectionSwitches = Record<ContentSectionKey, boolean>;
+
+const enabled: SectionSwitches = {
+  projects: true,
+  posts: true,
+  services: true,
+  testimonials: true,
+  faqs: true,
+};
+
+/** Read one section's switch from a Settings document. */
+export function sectionEnabledFrom(
+  settings: unknown,
+  section: ContentSectionKey,
+): boolean {
+  const doc = settings as
+    | { contentRoutes?: Record<string, { enabled?: unknown } | undefined>; postsEnabled?: unknown }
+    | null;
+  const configured = doc?.contentRoutes?.[section]?.enabled;
+  if (typeof configured === 'boolean') return configured;
+  // Sites that predate the per-section switch stored Posts visibility alone.
+  if (section === 'posts') return doc?.postsEnabled !== false;
+  return true;
 }
 
 /** Copy the Settings switches into the process cache. */
 export function syncSectionFlags(settings: unknown): void {
-  postsEnabled = postsSectionEnabledFrom(settings);
+  for (const section of CONTENT_SECTION_KEYS) {
+    enabled[section] = sectionEnabledFrom(settings, section);
+  }
+}
+
+/** Whether one content section is currently enabled. */
+export function isSectionEnabled(section: ContentSectionKey): boolean {
+  return enabled[section];
 }
 
 /** Whether the Posts section is currently enabled. */
 export function isPostsSectionEnabled(): boolean {
-  return postsEnabled;
+  return isSectionEnabled('posts');
 }

@@ -175,21 +175,21 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
     if (channel === 'facebook' && !facebookConnected) {
       setNotice({
         type: 'danger',
-        text: 'Connect Facebook in the Social settings before publishing.',
+        text: 'Connect Facebook in the Social Integration settings before publishing.',
       });
       return;
     }
     if (channel === 'instagram' && !instagramConnected) {
       setNotice({
         type: 'danger',
-        text: 'Connect Instagram in the Social settings before publishing.',
+        text: 'Connect Instagram in the Social Integration settings before publishing.',
       });
       return;
     }
     if (channel === 'linkedin' && !linkedinConnected) {
       setNotice({
         type: 'danger',
-        text: 'Connect LinkedIn in the Social settings before publishing.',
+        text: 'Connect LinkedIn in the Social Integration settings before publishing.',
       });
       return;
     }
@@ -486,8 +486,8 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
         <div style={{ marginTop: '22px' }}>
           <Banner type="default">
             {isProject
-              ? 'No publishing channels are available. Connect Facebook or Instagram in the Social settings.'
-              : 'No publishing channels are available. Configure email or connect Facebook or Instagram in the Social settings.'}
+              ? 'No publishing channels are available. Connect Facebook or Instagram in the Social Integration settings.'
+              : 'No publishing channels are available. Configure email or connect Facebook or Instagram in the Social Integration settings.'}
           </Banner>
         </div>
       ) : null}

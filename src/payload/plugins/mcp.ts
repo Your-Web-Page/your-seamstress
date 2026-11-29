@@ -74,6 +74,15 @@ hyphens. Pages support nested paths such as about/team; Post slugs are flat.
 - Pages are versioned with drafts: save with _status "draft" and let a human
   publish. Never set _status to "published" unless explicitly asked to publish.
 
+## Section landing pages (globals)
+Projects, Posts, Services, Testimonials and FAQs each have a landing-page global:
+projects-page, posts-page, services-page, testimonials-page and faqs-page. They
+use the same layout blocks as Pages. Their public URL, label, singular/plural
+labels and visibility come from Settings → Sections (contentRoutes), not from
+the global. Use findGlobal/updateGlobal on those slugs, and remember that a
+section switched off returns 404 and is hidden from navigation, footer, search,
+feeds, sitemaps and llms.txt.
+
 ## Posts (collection: posts)
 All of these are required except image and slug:
 - title, excerpt (Lexical rich text), category, tags (array of { tag }), publishDate
@@ -120,8 +129,8 @@ challenge, approach, outcomes. Each entry has an image field.
   steps[{ title, description }] are all required. short, overview,
   included, forWho and step copy are Lexical rich text. Services do not have
   a Publishing tab; they are not posted to social media directly.
-- faqs: keyId (unique string), groupTitle, question, answer required. groupTitle
-  must be one of: General, Tailoring, Embroidery.
+- faqs: keyId (unique string), category (relationship to faq-categories),
+  question and answer required. Look up or create a faq-categories entry first.
 - testimonials: keyId (unique), quote (Lexical rich text), authorName, source,
   location required, approved checkbox. source is a required relationship to the
   testimonial-sources collection: look the source id up with findDocuments on
@@ -138,7 +147,7 @@ The endpoint is POST /api/socials/publish with a JSON body:
 
 The endpoint:
 1. Authenticates the caller (session cookie or Authorization header).
-2. Loads the Social global to read credentials for the requested channel.
+2. Loads the Social Integration global to read credentials for the requested channel.
 3. Resolves the entry image using this fallback chain:
    entry.image → entry meta.image → Settings meta.image → /og-default.jpg
 4. Fetches that image, checks its size and MIME type.
@@ -146,13 +155,13 @@ The endpoint:
 6. Saves the returned postId and timestamp on the document.
 
 ### Facebook
-- Requires Social › Meta › Facebook: enabled + accessToken + accountId.
+- Requires Social Integration › Meta › Facebook: enabled + accessToken + accountId.
 - Calls POST https://graph.facebook.com/v18.0/{pageId}/photos with
   url (the image URL) and message (title + excerpt + site URL).
 - Returns { id } which is stored as facebookPostId.
 
 ### Instagram
-- Requires Social › Meta › Instagram: enabled + accessToken + accountId.
+- Requires Social Integration › Meta › Instagram: enabled + accessToken + accountId.
 - Two-step: POST .../media to create a container, then POST .../media_publish
   to publish it. Polls until the container status is FINISHED.
 - The image URL must be publicly reachable (not localhost). In development,
@@ -163,7 +172,7 @@ The endpoint:
 - Returns { id } stored as instagramPostId.
 
 ### LinkedIn
-- Requires Social › LinkedIn: enabled + accessToken + accountId (company page ID).
+- Requires Social Integration › LinkedIn: enabled + accessToken + accountId (company page ID).
 - If an image is resolved, registers and uploads the image via the LinkedIn Assets
   API (POST /v2/assets?action=registerUpload) and publishes a public ugcPosts
   feed update (POST /v2/ugcPosts); otherwise falls back to an ARTICLE or text
@@ -171,7 +180,7 @@ The endpoint:
 - Returns the post URN/ID stored as linkedinPostId.
 
 ### Google Business Profile
-- Requires Social › Google Profile: enabled + accountId (location name in
+- Requires Social Integration › Google Profile: enabled + accountId (location name in
   "accounts/{id}/locations/{id}" format) + accessToken + refreshToken.
 - Access tokens expire in 1 hour; the publish flow refreshes automatically
   using the refreshToken and clientId/clientSecret stored in the global.
@@ -202,8 +211,9 @@ LinkedIn uses an OAuth 2.0 flow:
   GET /api/socials/linkedin/connect  → redirects to LinkedIn
   GET /api/socials/linkedin/callback → exchanges code, saves member token & profile
 Do not attempt to connect social channels through MCP or the publishToSocial tool;
-direct the user to the Social global in the admin panel instead.
-Google Business Profile tokens must be pasted manually into the Social global.
+direct the user to Social Integration in the admin panel instead
+(/admin/globals/social-integration).
+Google Business Profile tokens must be pasted manually into Social Integration.
 
 ## Link groups
 - type is required: "internal" or "external".
@@ -228,6 +238,12 @@ Google Business Profile tokens must be pasted manually into the Social global.
   when asked, because an edit is site-wide. Navigation.ctaLink is the header
   button (also shown at the end of the mobile menu) and uses the same link group
   as any other page or entry link.
+- social-integration is the **Social Integration** global at
+  /admin/globals/social-integration. It holds subscriber-email settings and
+  templates, plus the Meta (Facebook and Instagram), LinkedIn and Google
+  Business Profile credentials. Credentials are hidden fields: never ask for,
+  print or write them through MCP. Read payload://social-status for connection
+  state, and send the user to the admin panel for OAuth and secret changes.
 
 ## SEO and social metadata
 Pages, services, projects, Posts and testimonials all have a meta group from
@@ -241,11 +257,11 @@ Settings meta.image → /og-default.jpg.
 
 ## URLs
 - pages: /{slug}, nested slugs allowed
-- services: /services/{slug}
-- projects: /{projects-slug}/{slug} (the Projects section URL segment is in Settings)
-- Posts: /{posts-slug}/{slug} (the posts URL segment is in Settings)
-- testimonials: /testimonials/{slug}
-Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
+- services: /{services-slug}/{slug} (the Services slug is in Settings)
+- projects: /{projects-slug}/{slug} (the Projects slug is in Settings)
+- Posts: /{posts-slug}/{slug} (the Posts slug is in Settings)
+- testimonials: /{testimonials-slug} (the Testimonials landing page; quotes have no detail URL)
+Prefix with the site origin. The SEO plugin derives the canonical URL the same way. A section switched off in Settings returns 404 and its navigation/footer links are hidden.
 
 ## Media uploads
 Chat clients (such as ChatGPT and Claude) vary in how they handle images.
@@ -278,6 +294,14 @@ Rules for all uploads:
 - Once uploaded, link the returned \`media.id\` to \`image\` or \`meta.image\` on the
   Post, Project, Page, or Settings global.
 
+## Caching and publishing
+Successful creates, updates, deletes, macro edits and global saves invalidate the
+Next.js cache automatically: affected detail pages, listing pages, section
+sitemaps, /sitemap.xml, /sitemap, /feed.xml, /llms.txt and /robots.txt.
+Do not call a cache endpoint after a write. Publishing a draft or changing
+Settings likewise refreshes every affected public surface. Draft saves do not
+change public HTML; publish with _status "published" only when asked.
+
 ## House style
 Canadian spelling (colour, centre, organisation), plain language, no exclamation
 marks, sentence case headings. Do not invent statistics, clients or quotes.`;
@@ -287,7 +311,7 @@ export function createMcpPlugin() {
   return mcpPlugin({
     mcp: {
       serverOptions: {
-        serverInfo: { name: 'yourseamstress.ca CMS', version: '1.0.0' },
+        serverInfo: { name: 'yourseamstress.ca CMS', version: '1.1.0' },
       },
     },
     collections: {
@@ -317,7 +341,11 @@ export function createMcpPlugin() {
       },
       faqs: {
         description:
-          'FAQ entries with a unique keyId, a groupTitle (General | Tailoring | Embroidery), question, answer and a featuredOnHome flag. Feeds the FAQ page and FAQPage JSON-LD.',
+          'FAQ entries with a unique keyId, a category relationship, question, answer and a featuredOnHome flag. Feeds the FAQ section page and FAQPage JSON-LD.',
+      },
+      'faq-categories': {
+        description:
+          'FAQ topics with a unique title, slug and sortOrder. The FAQ page renders one accordion per category in this order.',
       },
       testimonials: {
         description:
@@ -357,7 +385,27 @@ export function createMcpPlugin() {
     globals: {
       settings: {
         description:
-          'Site-wide settings: brand, structured location, price range, legal entity and social profiles. Contact details and the displayed postal address live in Macros; the map address, pin and Google/Apple links live on each page\'s map block. The SEO meta image here is the last-resort fallback for social publishing when neither the entry image nor its SEO image is set. These values feed the Organization JSON-LD.',
+          'Site-wide settings: brand, structured location, price range, legal entity and social profiles, plus contentRoutes (enabled, label, singularLabel, pluralLabel and slug) for Projects, Posts, Services, Testimonials and FAQs. Contact details and the displayed postal address live in Macros; the map address, pin and Google/Apple links live on each page\'s map block. The SEO meta image here is the last-resort fallback for social publishing when neither the entry image nor its SEO image is set. These values feed the Organization JSON-LD.',
+      },
+      'projects-page': {
+        description:
+          'Projects section landing page: the same page layout blocks and SEO fields as Pages. The public URL, labels and on/off switch come from Settings → Sections → Projects.',
+      },
+      'posts-page': {
+        description:
+          'Posts section landing page: the same page layout blocks and SEO fields as Pages. The public URL, labels and on/off switch come from Settings → Sections → Posts.',
+      },
+      'services-page': {
+        description:
+          'Services section landing page: the same page layout blocks and SEO fields as Pages. The public URL, labels and on/off switch come from Settings → Sections → Services.',
+      },
+      'testimonials-page': {
+        description:
+          'Testimonials section landing page: the same page layout blocks and SEO fields as Pages. Only approved testimonials render. The public URL, labels and on/off switch come from Settings → Sections → Testimonials.',
+      },
+      'faqs-page': {
+        description:
+          'FAQs section landing page: the same page layout blocks and SEO fields as Pages, including FAQPage JSON-LD. The public URL, labels and on/off switch come from Settings → Sections → FAQs.',
       },
       navigation: {
         description:
@@ -366,6 +414,10 @@ export function createMcpPlugin() {
       footer: {
         description:
           'Footer tagline, contact rich text, link columns and the small bottom links (Accessibility, Sitemap) shown on every page.',
+      },
+      'social-integration': {
+        description:
+          'Social Integration (formerly Social): subscriber-email settings and template, Meta app plus Facebook and Instagram accounts, LinkedIn, and Google Business Profile credentials. Hidden credentials must never be read back or written through MCP. Use the socialStatus resource for connection state; OAuth connections and secret changes happen in the admin panel.',
       },
     },
     resources: {
@@ -411,6 +463,7 @@ export function createMcpPlugin() {
                 lastSentAt: true,
                 facebookPublishedAt: true,
                 instagramPublishedAt: true,
+                linkedinPublishedAt: true,
                 googleProfilePublishedAt: true,
               },
               overrideAccess: false,
@@ -429,6 +482,7 @@ export function createMcpPlugin() {
                 updatedAt: true,
                 facebookPublishedAt: true,
                 instagramPublishedAt: true,
+                linkedinPublishedAt: true,
                 googleProfilePublishedAt: true,
               },
               overrideAccess: false,
@@ -454,15 +508,16 @@ export function createMcpPlugin() {
       socialStatus: {
         title: 'Social channel connection status',
         description:
-          'Live status of every social publishing channel: Facebook, Instagram, Google Business Profile and email. Shows whether each channel is connected and which account is active.',
+          'Live status of every social publishing channel: Facebook, Instagram, LinkedIn, Google Business Profile and email. Shows whether each channel is connected and which account is active.',
         uri: 'payload://social-status',
         mimeType: 'application/json',
         handler: async ({ req }: { req: PayloadRequest }) => {
           const social = await req.payload
-            .findGlobal({ slug: 'social', depth: 0, overrideAccess: true, showHiddenFields: true })
+            .findGlobal({ slug: 'social-integration', depth: 0, overrideAccess: true, showHiddenFields: true })
             .catch(() => null);
 
           const meta = (social as any)?.meta;
+          const linkedin = (social as any)?.linkedin;
           const googleProfile = (social as any)?.googleProfile;
 
           const channelStatus = (ch: {
@@ -486,6 +541,7 @@ export function createMcpPlugin() {
                     email: { configured: Boolean(process.env.SMTP_HOST) },
                     facebook: channelStatus(meta?.facebook),
                     instagram: channelStatus(meta?.instagram),
+                    linkedin: channelStatus(linkedin),
                     googleProfile: channelStatus({
                       accessToken: googleProfile?.accessToken || googleProfile?.refreshToken,
                       accountId: googleProfile?.accountId,

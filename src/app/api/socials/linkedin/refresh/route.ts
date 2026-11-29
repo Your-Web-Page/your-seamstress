@@ -23,7 +23,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   const social = await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
     showHiddenFields: true,
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     await payload.updateGlobal({
-      slug: 'social',
+      slug: 'social-integration',
       data: {
         linkedin: {
           ...linkedin,

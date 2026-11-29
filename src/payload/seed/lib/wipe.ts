@@ -11,6 +11,7 @@ type SeedableCollection =
   | 'project-types'
   | 'posts'
   | 'post-categories'
+  | 'faq-categories'
   | 'faqs'
   | 'testimonials'
   | 'testimonial-sources'
@@ -25,6 +26,7 @@ const SEEDED_COLLECTIONS: SeedableCollection[] = [
   'posts',
   'post-categories',
   'faqs',
+  'faq-categories',
   'testimonials',
   'testimonial-sources',
   'macros',

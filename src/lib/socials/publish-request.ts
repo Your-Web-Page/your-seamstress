@@ -364,7 +364,7 @@ export async function publishSocialEntry({
   payload: Payload;
 }): Promise<SocialPublishResult> {
   const social = await payload.findGlobal({
-    slug: 'social',
+    slug: 'social-integration',
     depth: 0,
     overrideAccess: true,
     showHiddenFields: true,
@@ -399,7 +399,7 @@ export async function publishSocialEntry({
 
     if (linkedin?.enabled !== true || !accessToken || !organizationId) {
       throw new SocialPublishError(
-        'Connect LinkedIn in the Social settings before publishing.',
+        'Connect LinkedIn in the Social Integration settings before publishing.',
       );
     }
 
@@ -469,14 +469,14 @@ export async function publishSocialEntry({
 
     if (googleProfile?.enabled !== true || !accountId || (!accessToken && !refreshToken)) {
       throw new SocialPublishError(
-        'Connect Google Business Profile in the Social settings before publishing.',
+        'Connect Google Business Profile in the Social Integration settings before publishing.',
       );
     }
 
     if (!accessToken && refreshToken) {
       if (!clientId || !clientSecret) {
         throw new SocialPublishError(
-          'Add your Google OAuth Client ID and Client Secret in Social settings to refresh the token.',
+          'Add your Google OAuth Client ID and Client Secret in Social Integration settings to refresh the token.',
         );
       }
       accessToken = await refreshGoogleAccessToken({
@@ -546,7 +546,7 @@ export async function publishSocialEntry({
     !socialChannel.accountId
   ) {
     throw new SocialPublishError(
-      `Connect ${channel === 'facebook' ? 'Facebook' : 'Instagram'} in the Social settings before publishing.`,
+      `Connect ${channel === 'facebook' ? 'Facebook' : 'Instagram'} in the Social Integration settings before publishing.`,
     );
   }
 

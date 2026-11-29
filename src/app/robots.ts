@@ -2,6 +2,7 @@
 import type { MetadataRoute } from 'next';
 import { getCmsSettings } from '@/lib/cms';
 import {
+  CONTENT_SECTION_KEYS,
   contentRoutes,
   newsSitemapPath,
   sectionSitemapPath,
@@ -40,10 +41,12 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     ],
     sitemap: [
       `${base}/sitemap.xml`,
-      `${base}${sectionSitemapPath('projects', routes)}`,
-      `${base}${sectionSitemapPath('posts', routes)}`,
-      `${base}${sectionSitemapPath('services', routes)}`,
-      `${base}${newsSitemapPath(routes)}`,
+      ...CONTENT_SECTION_KEYS.flatMap((section) =>
+        routes[section].enabled === false
+          ? []
+          : [`${base}${sectionSitemapPath(section, routes)}`],
+      ),
+      ...(routes.posts.enabled === false ? [] : [`${base}${newsSitemapPath(routes)}`]),
     ],
   };
 }

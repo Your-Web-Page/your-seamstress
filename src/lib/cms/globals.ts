@@ -37,7 +37,7 @@ async function querySettings(draft = false): Promise<any> {
   };
 }
 
-const getCachedSettings = unstable_cache(() => querySettings(false), ['cms-global-settings'], {
+const getCachedSettings = unstable_cache(() => querySettings(false), ['cms-global-settings-v3'], {
   tags: ['global-settings'],
   revalidate: false,
 });
@@ -98,6 +98,16 @@ const cachedSectionPages: Record<ContentSectionKey, () => Promise<any>> = {
     () => queryGlobalWithMacros(SECTION_PAGE_GLOBALS.services, false),
     ['cms-global-services-page'],
     { tags: [`global-${SECTION_PAGE_GLOBALS.services}`], revalidate: false },
+  ),
+  testimonials: unstable_cache(
+    () => queryGlobalWithMacros(SECTION_PAGE_GLOBALS.testimonials, false),
+    ['cms-global-testimonials-page'],
+    { tags: [`global-${SECTION_PAGE_GLOBALS.testimonials}`], revalidate: false },
+  ),
+  faqs: unstable_cache(
+    () => queryGlobalWithMacros(SECTION_PAGE_GLOBALS.faqs, false),
+    ['cms-global-faqs-page'],
+    { tags: [`global-${SECTION_PAGE_GLOBALS.faqs}`], revalidate: false },
   ),
 };
 

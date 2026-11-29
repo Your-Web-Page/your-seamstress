@@ -30,6 +30,8 @@ test('collection labels follow Settings singular and plural labels', () => {
       projects: { label: 'Projects', singularLabel: 'Piece', pluralLabel: 'Pieces' },
       posts: { label: 'Posts', singularLabel: 'Article', pluralLabel: 'Articles' },
       services: { label: 'Offerings', singularLabel: 'Offering', pluralLabel: 'Offerings' },
+      testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
   });
 
@@ -46,6 +48,8 @@ test('public section labels do not rename the admin collections', () => {
       projects: { label: 'Projects' },
       posts: { label: 'Posts' },
       services: { label: 'Offerings' },
+      testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+      faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
   });
 

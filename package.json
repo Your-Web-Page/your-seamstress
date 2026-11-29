@@ -12,11 +12,14 @@
   "packageManager": "pnpm@11.21.0",
   "scripts": {
     "dev": "next dev -p 3001",
+    "prebuild": "tsx --env-file-if-exists=.env scripts/reset-and-seed.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "test": "tsx --test test/*.test.ts",
-    "clean": "next clean"
+    "test:e2e": "tsx scripts/verify-site.ts",
+    "clean": "next clean",
+    "seed:reset": "tsx --env-file-if-exists=.env scripts/reset-and-seed.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

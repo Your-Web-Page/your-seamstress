@@ -9,7 +9,12 @@ import { lexicalToPlainText } from '@/lib/lexical/text';
  * title. `value` may be a populated document, an id or an ObjectId, depending
  * on where the sync runs from.
  */
-async function resolveCategory(value: unknown, payload: Payload, req: PayloadRequest): Promise<string> {
+async function resolveCategory(
+  value: unknown,
+  payload: Payload,
+  req: PayloadRequest,
+  collection: 'post-categories' | 'faq-categories' = 'post-categories',
+): Promise<string> {
   const title = categoryTitle(value);
   if (title) return title;
   if (typeof value !== 'object' || value === null) return '';
@@ -25,7 +30,7 @@ async function resolveCategory(value: unknown, payload: Payload, req: PayloadReq
 
   const parent = await payload
     .findByID({
-      collection: 'post-categories',
+      collection,
       id,
       depth: 0,
       req,
@@ -51,7 +56,9 @@ export function createSearchPlugin() {
       category:
         collectionSlug === 'posts'
           ? await resolveCategory(originalDoc?.category, payload, req)
-          : categoryTitle(originalDoc?.category),
+          : collectionSlug === 'faqs'
+            ? await resolveCategory(originalDoc?.category, payload, req, 'faq-categories')
+            : categoryTitle(originalDoc?.category),
       excerpt:
         lexicalToPlainText(originalDoc?.excerpt) ||
         lexicalToPlainText(originalDoc?.summary) ||

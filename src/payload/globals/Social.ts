@@ -152,8 +152,8 @@ function metaIsClean(meta: MetaData): boolean {
 
 /** Social. */
 export const Social: GlobalConfig = {
-  slug: 'social',
-  label: 'Social',
+  slug: 'social-integration',
+  label: 'Social Integration',
   admin: {
     group: 'Site',
   },
@@ -220,7 +220,7 @@ export const Social: GlobalConfig = {
         );
 
         return req.payload.updateGlobal({
-          slug: 'social',
+          slug: 'social-integration',
           data: { meta: cleaned },
           context: { ...(req.context ?? {}), skipSocialCleanup: true },
           depth: 0,

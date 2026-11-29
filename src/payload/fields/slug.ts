@@ -1,6 +1,10 @@
 /** Module for slug (payload/fields/slug.ts). */
 import { ValidationError, type CollectionBeforeValidateHook, type TextField } from 'payload';
-import { configuredSectionSlugs, cleanSectionSlug } from '@/lib/routing/content-routes';
+import {
+  configuredSectionSlugs,
+  cleanSectionSlug,
+  reservedSectionSlugs,
+} from '@/lib/routing/content-routes';
 
 /** SingleTextField type. */
 type SingleTextField = Extract<TextField, { hasMany?: false }>;
@@ -43,7 +47,7 @@ export function validatePageSlug(slug: string, sectionSlugs: string[] = []): tru
       return cleaned ? [cleaned] : [];
     }),
   );
-  // Section routes and every path beneath them belong to the section landing
+  // Section slugs and every path beneath them belong to the section landing
   // page and its detail pages, so ordinary pages cannot claim them.
   if (segments.length === 1) {
     if (configuredSlugs.has(segments[0])) {
@@ -75,20 +79,36 @@ export function makeSlugHook(sourceField = 'title', allowNested = false): Collec
 
     if (typeof raw !== 'string') return data;
     const slug = allowNested ? toPageSlug(raw) : toSlug(raw);
+    let configuredRoutes: unknown;
+    try {
+      const settings = req?.payload
+        ? await req.payload.findGlobal({
+            slug: 'settings',
+            depth: 0,
+            draft: true,
+            overrideAccess: true,
+          })
+        : null;
+      configuredRoutes = settings?.contentRoutes;
+    } catch {
+      // Keep the static reserved-route guard when Settings cannot be read.
+    }
+
     if (allowNested) {
-      let sectionSlugs: string[] = [];
-      try {
-        const settings = req?.payload
-          ? await req.payload.findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
-          : null;
-        sectionSlugs = configuredSectionSlugs(settings?.contentRoutes);
-      } catch {
-        // Keep the static page-route guard when Settings cannot be read.
-      }
-      const result = validatePageSlug(slug, sectionSlugs);
+      const result = validatePageSlug(slug, configuredSectionSlugs(configuredRoutes));
       if (result !== true) {
         throw new ValidationError({ collection: 'pages', errors: [{ path: 'slug', message: result }], req });
       }
+    } else if (reservedSectionSlugs(configuredRoutes).has(slug)) {
+      throw new ValidationError({
+        errors: [
+          {
+            path: 'slug',
+            message: `/${slug} is reserved by the site or a Settings section. Choose another slug.`,
+          },
+        ],
+        req,
+      });
     }
     return { ...data, slug };
   };

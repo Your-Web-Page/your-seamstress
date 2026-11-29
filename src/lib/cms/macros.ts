@@ -18,6 +18,7 @@ import {
 import {
   DEFAULT_CONTENT_ROUTES,
   contentRoutesWithDefaults,
+  isContentSectionKey,
   publicPagePath,
   sectionPath,
   type ContentRoutes,
@@ -60,10 +61,7 @@ function macroTarget(link: Record<string, unknown>, routes: ContentRoutes): stri
   const type = typeof link.type === 'string' ? link.type : '';
   if (type === 'section') {
     const section = link.section;
-    if (section === 'projects' || section === 'posts' || section === 'services') {
-      return sectionPath(section, routes);
-    }
-    return null;
+    return isContentSectionKey(section) ? sectionPath(section, routes) : null;
   }
   if (type !== 'external') {
     const internalPath = internalMacroPath(link.internal, routes);

@@ -15,7 +15,7 @@ const MAX_ERROR_LENGTH = 300;
 
 /** redirectToSocial. */
 function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
-  const url = new URL('/admin/globals/social', baseUrl);
+  const url = new URL('/admin/globals/social-integration', baseUrl);
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value.slice(0, MAX_ERROR_LENGTH));
   }
@@ -76,7 +76,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   try {
     const payload = await getPayload({ config });
     const social = await payload.findGlobal({
-      slug: 'social',
+      slug: 'social-integration',
       depth: 0,
       overrideAccess: true,
       showHiddenFields: true,
@@ -110,7 +110,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     }
 
     await payload.updateGlobal({
-      slug: 'social',
+      slug: 'social-integration',
       data: {
         linkedin: {
           ...linkedin,

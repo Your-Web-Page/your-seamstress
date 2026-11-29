@@ -15,7 +15,7 @@ const GOOGLE_SCOPES = [
   'email',
 ];
 
-/** A business location selectable in the Social settings. */
+/** A business location selectable in the Social Integration settings. */
 export type GoogleLocation = {
   id: string;
   name: string;

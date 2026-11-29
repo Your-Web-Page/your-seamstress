@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
 import {
+  CONTENT_SECTION_KEYS,
   contentRoutes,
   sectionForSegment,
   sectionPath,
@@ -59,17 +60,17 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
       params.push({ slug: s.split('/') });
     }
 
-    // The three section landing pages are globals rendered at the segment
-    // configured in Settings, so their params come from the routes.
-    for (const section of ['projects', 'posts', 'services'] as const) {
+    // The section landing pages are globals rendered at the slug configured in
+    // Settings, so their params come from the routes.
+    for (const section of CONTENT_SECTION_KEYS) {
       if (routes[section].enabled !== false) params.push({ slug: [routes[section].slug] });
     }
 
-    for (const service of services) {
+    for (const service of routes.services.enabled === false ? [] : services) {
       params.push({ slug: [routes.services.slug, service.slug] });
     }
 
-    for (const project of projects) {
+    for (const project of routes.projects.enabled === false ? [] : projects) {
       params.push({ slug: [routes.projects.slug, project.slug] });
     }
 
