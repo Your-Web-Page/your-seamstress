@@ -9,7 +9,13 @@ import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
 /** Newsletter subscription form for receiving new posts via email. */
-export function PostForm({ label = 'Posts' }: { label?: string }) {
+export function PostForm({
+  label = 'Posts',
+  singularLabel = 'post',
+}: {
+  label?: string;
+  singularLabel?: string;
+}) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
@@ -38,7 +44,8 @@ export function PostForm({ label = 'Posts' }: { label?: string }) {
         <CardContent className="p-6 sm:p-8">
           <CardTitle>Subscribe to {label}</CardTitle>
           <CardDescription className="mt-2 text-base leading-relaxed">
-            Get each new post in your inbox. Unsubscribe at any time.
+            Get each new {singularLabel.toLowerCase()} in your inbox. Unsubscribe at any
+            time.
           </CardDescription>
           <FieldGroup className="mt-5">
             <Field>

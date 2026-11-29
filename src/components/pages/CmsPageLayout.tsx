@@ -534,6 +534,7 @@ export async function CmsPageLayout({
                 showSubscribe={Boolean(block.showSubscribe)}
                 hrefBase={sectionPath('posts', routes)}
                 label={routes.posts.label}
+                singularLabel={routes.posts.singularLabel}
               />
             );
 
@@ -874,11 +875,13 @@ async function PostsBlock({
   showSubscribe,
   hrefBase,
   label,
+  singularLabel,
 }: {
   draft: boolean;
   showSubscribe: boolean;
   hrefBase: string;
   label: string;
+  singularLabel: string;
 }) {
   const [posts, categories] = await Promise.all([
     getCmsPosts(draft),
@@ -887,7 +890,7 @@ async function PostsBlock({
   return (
     <section className="theme-band-deep border-b border-border py-8 md:py-16">
       <div className={CONTAINER_CLASS}>
-        {showSubscribe ? <PostForm label={label} /> : null}
+        {showSubscribe ? <PostForm label={label} singularLabel={singularLabel} /> : null}
         <PostBrowser
           posts={posts}
           categoryOptions={categories.map((category) => category.title)}

@@ -8,6 +8,8 @@ export type ContentSectionKey = 'projects' | 'posts' | 'services';
 /** Route label and URL segment for a configurable content section. */
 export interface ContentSectionRoute {
   label: string;
+  /** One-item label from Settings, used in prose such as "each new thread". */
+  singularLabel: string;
   slug: string;
 }
 
@@ -20,9 +22,9 @@ export interface ContentRoutes {
 
 /** Default public URLs and labels for the configurable content sections. */
 export const DEFAULT_CONTENT_ROUTES: ContentRoutes = {
-  projects: { label: 'Projects', slug: 'projects' },
-  posts: { label: 'Posts', slug: 'posts' },
-  services: { label: 'Services', slug: 'services' },
+  projects: { label: 'Projects', singularLabel: 'Project', slug: 'projects' },
+  posts: { label: 'Posts', singularLabel: 'Post', slug: 'posts' },
+  services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
 };
 
 /** Public page documents that back the configurable sections. */
@@ -114,6 +116,7 @@ function validateRoute(
   section: ContentSectionKey,
   slug: string,
   label: string,
+  singularLabel: string,
 ): ContentSectionRoute {
   if (!slug) {
     throw new Error(`Settings → Section routes → ${section} → URL segment is required.`);
@@ -127,7 +130,11 @@ function validateRoute(
     throw new Error(`Settings → Section routes → ${section} → Label is required.`);
   }
 
-  return { label, slug };
+  return {
+    label,
+    singularLabel: singularLabel || DEFAULT_CONTENT_ROUTES[section].singularLabel,
+    slug,
+  };
 }
 
 /** Extract and validate a required section route from Settings. */
@@ -138,7 +145,9 @@ function requiredRoute(
   const value = configured?.[section];
   const slug = typeof value?.slug === 'string' ? value.slug.trim() : '';
   const label = typeof value?.label === 'string' ? value.label.trim() : '';
-  return validateRoute(section, slug, label);
+  const singularLabel =
+    typeof value?.singularLabel === 'string' ? value.singularLabel.trim() : '';
+  return validateRoute(section, slug, label, singularLabel);
 }
 
 /** Ensure all configured section routes have distinct URL slugs. */
@@ -187,7 +196,11 @@ export function contentRoutesWithDefaults(settings: any): ContentRoutes {
       typeof value?.label === 'string' && value.label.trim()
         ? value.label.trim()
         : fallback.label;
-    return validateRoute(section, slug, label);
+    const singularLabel =
+      typeof value?.singularLabel === 'string' && value.singularLabel.trim()
+        ? value.singularLabel.trim()
+        : fallback.singularLabel;
+    return validateRoute(section, slug, label, singularLabel);
   };
 
   return assertUniqueRoutes({

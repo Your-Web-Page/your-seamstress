@@ -184,9 +184,9 @@ test('a macro link to a page or entry resolves to the full site URL', () => {
         },
       ],
       {
-        projects: { label: 'Our Work', slug: 'our-work' },
-        posts: { label: 'Threads', slug: 'threads' },
-        services: { label: 'Services', slug: 'services' },
+        projects: { label: 'Our Work', singularLabel: 'Piece', slug: 'our-work' },
+        posts: { label: 'Threads', singularLabel: 'Thread', slug: 'threads' },
+        services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
       },
     );
 
@@ -234,9 +234,9 @@ test('a macro pointing at a section page uses the configured route', () => {
         },
       ],
       {
-        projects: { label: 'Our Work', slug: 'our-work' },
-        posts: { label: 'Threads', slug: 'threads' },
-        services: { label: 'Services', slug: 'services' },
+        projects: { label: 'Our Work', singularLabel: 'Piece', slug: 'our-work' },
+        posts: { label: 'Threads', singularLabel: 'Thread', slug: 'threads' },
+        services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
       },
     );
 
