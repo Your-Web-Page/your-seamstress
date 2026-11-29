@@ -25,7 +25,7 @@ no code changes and no separate CMS deployment.
 - Live preview and draft mode, so editors can review changes before publishing.
 - Incremental static regeneration: public pages revalidate every five minutes,
   and publishing, updating, unpublishing or deleting content invalidates the
-  affected routes immediately, with a "Bust All Cache" button in the admin.
+  affected routes immediately, with a "Clear All Cache" button in the admin.
 - SEO plumbing: sitemap, robots, canonical URLs, structured data, and generated
   Open Graph images.
 - An MCP endpoint at `/api/mcp`, so an agent with an API token can manage content

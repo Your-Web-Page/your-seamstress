@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ok: true,
       revalidated: true,
-      message: 'All cache tags busted successfully.',
+      message: 'All cache tags cleared successfully.',
       collections,
       globals,
       timestamp: new Date().toISOString(),

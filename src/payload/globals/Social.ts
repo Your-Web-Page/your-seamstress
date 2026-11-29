@@ -282,24 +282,32 @@ export const Social: GlobalConfig = {
                   },
                 },
                 {
-                  name: 'template',
-                  type: 'code',
+                  type: 'collapsible',
                   label: 'Email template',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description: `Tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}, plus {{macros-key}}.`,
-                    language: 'html',
+                    initCollapsed: true,
                   },
-                },
-                {
-                  name: 'templatePreview',
-                  type: 'ui',
-                  admin: {
-                    condition: (_data, siblingData) => siblingData?.enabled === true,
-                    components: {
-                      Field: '@/payload/components/admin/HtmlRenderer#EmailTemplateRenderer',
+                  fields: [
+                    {
+                      name: 'template',
+                      type: 'code',
+                      label: 'HTML',
+                      admin: {
+                        description: `Tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}, plus {{macros-key}}.`,
+                        language: 'html',
+                      },
                     },
-                  },
+                    {
+                      name: 'templatePreview',
+                      type: 'ui',
+                      admin: {
+                        components: {
+                          Field: '@/payload/components/admin/HtmlRenderer#EmailTemplateRenderer',
+                        },
+                      },
+                    },
+                  ],
                 },
               ],
             },

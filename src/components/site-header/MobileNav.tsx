@@ -112,9 +112,6 @@ export function MobileNav({
 
           <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
           <div className="mobile-nav-sheet-header">
-            <p className="font-mono text-label font-semibold uppercase tracking-[0.16em] text-primary-strong">
-              Menu
-            </p>
             <h2 id="mobile-navigation-title" className="mt-1 flex items-center">
               <BrandLogo className="h-9" />
               <span className="sr-only">{brand}</span>

@@ -26,7 +26,7 @@ const EXPECTED_OUTSIDE_REQUEST = [
 
 /**
  * Next's revalidation APIs require an active request. Payload jobs run without
- * one, so ask the running server to perform the same cache bust over HTTP.
+ * one, so ask the running server to perform the same cache clear over HTTP.
  * The endpoint authenticates with the existing server-only Payload secret.
  */
 function sendCacheRefresh(secret: string): Promise<void> {
@@ -64,7 +64,7 @@ function requestCacheRefresh(): Promise<void> {
 
   const secret = process.env.PAYLOAD_SECRET;
   if (!secret) {
-    console.warn('[cms-cache] PAYLOAD_SECRET is missing; scheduled changes cannot bust the cache');
+    console.warn('[cms-cache] PAYLOAD_SECRET is missing; scheduled changes cannot clear the cache');
     return Promise.resolve();
   }
 
@@ -95,7 +95,7 @@ function requestCacheRefresh(): Promise<void> {
  * Payload jobs (scheduled publish, cron tasks) run outside a Next.js request,
  * where revalidateTag/revalidatePath are not allowed. Content caches have no
  * time-based TTL, so those jobs ask the running server to perform an
- * authenticated cache bust over HTTP.
+ * authenticated cache clear over HTTP.
  */
 function safelyRevalidate(run: () => void): void {
   try {
@@ -298,7 +298,7 @@ export function revalidateCmsGlobal(slug: string): void {
 }
 
 /**
- * Bust every Next.js cache tag and layout path used by the CMS.
+ * Clear every Next.js cache tag and layout path used by the CMS.
  * Shared by `/api/revalidate-all` and the `/api/seed` endpoint.
  */
 export function revalidateAllCmsCaches(payload: Payload): {

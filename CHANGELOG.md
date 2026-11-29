@@ -84,7 +84,7 @@ No unreleased changes yet.
 - Added the contact form with validation, spam protection, and email notifications.
 - Added the Payload admin with media uploads, live preview, draft mode, and an MCP endpoint for content management.
 - Added SEO foundations: page metadata, canonical URLs, structured data, Open Graph images, sitemap, robots, RSS, and a news sitemap.
-- Added event-driven cache invalidation, incremental static regeneration, and a “Bust All Cache” action in the admin.
+- Added event-driven cache invalidation, incremental static regeneration, and a “Clear All Cache” action in the admin.
 - Added CMS-managed redirects and a Docker-based local stack for MongoDB, S3-compatible storage, and Mailpit.
 - Added the Docker image and GitHub Actions deployment workflow.
 

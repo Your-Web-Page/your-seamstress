@@ -66,7 +66,7 @@ export function resolveImageUrl(
 }
 
 /**
- * Append an updatedAt cache-buster query param.
+ * Append an updatedAt cache-clearer query param.
  * Uses the full ISO timestamp so the browser re-fetches after every save.
  */
 export function withCacheBuster(url: string | null | undefined, updatedAt?: string | null): string | null {

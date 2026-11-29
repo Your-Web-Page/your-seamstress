@@ -185,7 +185,7 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
               children: servicesDropdownItems,
             }
           : null,
-        pageItem('gallery', 'Gallery'),
+        pageItem('our-work', 'Our Work'),
         pageItem('about', 'About'),
         pageItem('process', 'Our Process'),
         pageItem('testimonials', 'Testimonials'),

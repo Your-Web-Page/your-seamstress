@@ -138,25 +138,32 @@ function extendEmailsField(field: MutableField): MutableField {
           },
         },
         {
-          name: 'htmlMessage',
-          type: 'code',
+          type: 'collapsible',
           label: 'HTML Message',
           admin: {
-            language: 'html',
             condition: (_: unknown, siblingData: { messageType?: string }) =>
               siblingData?.messageType === 'html',
+            initCollapsed: true,
           },
-        },
-        {
-          name: 'htmlMessagePreview',
-          type: 'ui',
-          admin: {
-            condition: (_: unknown, siblingData: { messageType?: string }) =>
-              siblingData?.messageType === 'html',
-            components: {
-              Field: '@/payload/components/admin/HtmlRenderer#HtmlRenderer',
+          fields: [
+            {
+              name: 'htmlMessage',
+              type: 'code',
+              label: 'HTML',
+              admin: {
+                language: 'html',
+              },
             },
-          },
+            {
+              name: 'htmlMessagePreview',
+              type: 'ui',
+              admin: {
+                components: {
+                  Field: '@/payload/components/admin/HtmlRenderer#HtmlRenderer',
+                },
+              },
+            },
+          ],
         },
       ];
     }),
