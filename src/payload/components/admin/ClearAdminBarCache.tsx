@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { forgetAnonymousAdminSession } from '@/lib/admin-bar-cache';
+import { forgetAnonymousAdminSession } from '@/lib/cache/admin-bar-cache';
 
 /**
  * Rendered in the admin sidebar, which only exists for an authenticated user.

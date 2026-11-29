@@ -2,8 +2,8 @@ import { getCmsSettings } from '@/lib/cms';
 import {
   contentRoutes,
   sectionForSegment,
-} from '@/lib/content-routes';
-import { buildSitemapEntries, renderSitemapXml } from '@/lib/sitemap';
+} from '@/lib/routing/content-routes';
+import { buildSitemapEntries, renderSitemapXml } from '@/lib/seo/sitemap';
 
 export const dynamic = 'force-dynamic';
 

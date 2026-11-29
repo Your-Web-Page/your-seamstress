@@ -1,4 +1,4 @@
-import type { SocialLinks } from '@/lib/social-links';
+import type { SocialLinks } from '@/lib/site/social-links';
 
 export const COMPANY = {
   brand: 'Your Seamstress',

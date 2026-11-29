@@ -1,6 +1,6 @@
 import { defineTool, mcpPlugin } from '@payloadcms/plugin-mcp';
 import type { PayloadRequest } from 'payload';
-import { getServerSideURL } from '@/lib/get-url';
+import { getServerSideURL } from '@/lib/http/get-url';
 import { PostMailer } from '@/lib/posts/PostMailer';
 
 /**

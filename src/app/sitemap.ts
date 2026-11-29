@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { buildSitemapEntries } from '@/lib/sitemap';
+import { buildSitemapEntries } from '@/lib/seo/sitemap';
 
 /**
  * Full sitemap: every published page, service, project and post.

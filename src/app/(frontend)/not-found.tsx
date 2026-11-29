@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription } from '@/components/ui/card';
-import { Reveal } from '@/components/Reveal';
+import { Reveal } from '@/components/layout/Reveal';
 
 export const metadata: Metadata = {
   title: 'Page not found',

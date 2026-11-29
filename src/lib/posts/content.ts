@@ -5,14 +5,14 @@ import {
 import type { Payload } from 'payload';
 import type { Post } from '@/payload-types';
 import { queryMacroMap } from '@/lib/cms/macros';
-import { resolveMacrosInValue } from '@/lib/macros';
+import { resolveMacrosInValue } from '@/lib/macros/macros';
 import {
   pageSectionKey,
   publicPagePath,
   sectionPath,
   type ContentRoutes,
-} from '@/lib/content-routes';
-import { resolveLink, type CmsLink } from '@/lib/links';
+} from '@/lib/routing/content-routes';
+import { resolveLink, type CmsLink } from '@/lib/routing/links';
 import { EMAIL_THEME } from '@/lib/email/layout';
 import { escapeHtml, safeUrl } from './html';
 

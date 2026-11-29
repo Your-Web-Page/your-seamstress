@@ -1,13 +1,13 @@
 import { APIError, type CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { revalidateCmsMacros } from '../../lib/cms-cache';
-import { findMacroUsages, type MacroUsage } from '../../lib/macro-usage';
+import { revalidateCmsMacros } from '../../lib/cache/cms-cache';
+import { findMacroUsages, type MacroUsage } from '../../lib/macros/macro-usage';
 import {
   MACRO_KEY_PATTERN,
   isSafeMacroHref,
   macroHref,
   normalizeMacroKey,
-} from '../../lib/macros';
+} from '../../lib/macros/macros';
 
 export const Macros: CollectionConfig = {
   slug: 'macros',

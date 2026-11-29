@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveImageUrl, withCacheBuster } from '../src/lib/media';
+import { resolveImageUrl, withCacheBuster } from '../src/lib/media/media';
 
 test('keeps Payload media paths relative to the current origin', () => {
   const previousAppUrl = process.env.NEXT_PUBLIC_SERVER_URL;

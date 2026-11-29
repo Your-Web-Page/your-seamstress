@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
-import { resolveMacrosInValue } from '@/lib/macros';
-import { canonicalPageSlug } from '@/lib/routes';
+import { resolveMacrosInValue } from '@/lib/macros/macros';
+import { canonicalPageSlug } from '@/lib/routing/links';
 import { getPayloadClient } from './client';
 import { getCmsMacros } from './macros';
 

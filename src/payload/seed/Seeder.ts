@@ -10,12 +10,12 @@ import {
   seedTestimonials,
 } from './collections';
 import { seedForms } from './forms';
-import { normalizeCmsLinks } from './internal-links';
+import { normalizeCmsLinks } from './lib/internal-links';
 import { seedNavigationAndFooter, seedSettings, seedSocial } from './globals';
 import { getSeedMacroMap, seedMacros } from './macros';
 import { seedPages } from './pages';
-import type { SeedReport } from './types';
-import { wipeSearchIndex, wipeSeedCollections } from './wipe';
+import type { SeedReport } from './lib/types';
+import { wipeSearchIndex, wipeSeedCollections } from './lib/wipe';
 
 export class PayloadSeeder {
   private readonly report: SeedReport = {
@@ -60,7 +60,7 @@ export class PayloadSeeder {
     const testimonialSources = await seedTestimonialSources(this.payload);
     this.report.testimonials = await seedTestimonials(this.payload, testimonialSources, macros);
 
-    await seedNavigationAndFooter(this.payload);
+    await seedNavigationAndFooter(this.payload, macros);
     // Seeded copy uses custom URLs for internal destinations. Once every
     // collection exists, store those as page/entry relationships instead.
     await normalizeCmsLinks(this.payload, { apply: true });

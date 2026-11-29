@@ -1,12 +1,12 @@
 ﻿import type { CollectionConfig, Field } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
 import { linkField } from '../fields/link';
 import { macroEditor, macroRichText } from '../fields/macroEditor';
 import { urlField } from '../fields/urlField';
-import { mapLinkUrl } from '../../lib/map';
+import { mapLinkUrl } from '../../lib/maps/map';
 
 /** Fold secondary fields away so a page block opens with only its main controls. */
 const optionalSection = (

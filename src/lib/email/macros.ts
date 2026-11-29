@@ -1,4 +1,4 @@
-import { normalizeMacroKey, type MacroMap } from '@/lib/macros';
+import { normalizeMacroKey, type MacroMap } from '@/lib/macros/macros';
 import { escapeHtml } from '@/lib/posts/html';
 
 const EMAIL_MACRO_TOKEN = /\{\{\s*macros-([a-z0-9][a-z0-9_-]*)\s*\}\}/gi;

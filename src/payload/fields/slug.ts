@@ -1,5 +1,5 @@
 import { ValidationError, type CollectionBeforeValidateHook, type TextField } from 'payload';
-import { configuredSectionSlugs, cleanSectionSlug } from '../../lib/content-routes';
+import { configuredSectionSlugs, cleanSectionSlug } from '../../lib/routing/content-routes';
 
 type SingleTextField = Extract<TextField, { hasMany?: false }>;
 

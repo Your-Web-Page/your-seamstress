@@ -1,6 +1,6 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
-import { getServerSideURL } from '@/lib/get-url';
+import { getServerSideURL } from '@/lib/http/get-url';
 import { PostMailer } from '@/lib/posts/PostMailer';
 
 export async function POST(request: Request) {

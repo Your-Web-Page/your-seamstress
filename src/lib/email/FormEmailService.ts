@@ -3,7 +3,7 @@ import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html';
 import Handlebars from 'handlebars';
 import { readFile } from 'node:fs/promises';
 import { queryMacroMap } from '@/lib/cms/macros';
-import { resolveMacrosInValue } from '@/lib/macros';
+import { resolveMacrosInValue } from '@/lib/macros/macros';
 import { renderEmailMacros, renderEmailMacrosText } from './macros';
 import { basename } from 'node:path';
 import type { Payload, PayloadRequest } from 'payload';

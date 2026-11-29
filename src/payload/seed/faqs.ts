@@ -1,4 +1,4 @@
-import type { SeedText } from './types';
+import type { SeedText } from './lib/types';
 
 export interface FaqItem {
   id: string;

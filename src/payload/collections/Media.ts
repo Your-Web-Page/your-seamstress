@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { cmsMediaCacheHooks } from '../../lib/cms-cache';
+import { cmsMediaCacheHooks } from '../../lib/cache/cms-cache';
 
 export const Media: CollectionConfig = {
   slug: 'media',

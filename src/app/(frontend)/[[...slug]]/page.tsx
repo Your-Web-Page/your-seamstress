@@ -5,12 +5,12 @@ import {
   pageSectionKey,
   sectionForSegment,
   sectionPath,
-} from '@/lib/content-routes';
+} from '@/lib/routing/content-routes';
 import { lexicalToPlainText } from '@/lib/lexical/text';
-import { buildPageMetadata } from '@/lib/seo';
-import { CmsPageLayout } from './CmsPageLayout';
-import { DetailPage } from './DetailPage';
-import { resolvePageContent } from './resolvePageContent';
+import { buildPageMetadata } from '@/lib/seo/seo';
+import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
+import { DetailPage } from '@/components/pages/DetailPage';
+import { resolvePageContent } from '@/lib/cms/resolve-page';
 
 /** Public pages are prerendered and stay cached until a CMS edit or a new
  * deployment invalidates them. Draft previews live under /preview instead. */

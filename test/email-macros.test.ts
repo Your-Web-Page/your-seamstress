@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import Handlebars from 'handlebars';
 import { renderEmailMacros, renderEmailMacrosText } from '../src/lib/email/macros';
-import type { MacroMap } from '../src/lib/macros';
+import type { MacroMap } from '../src/lib/macros/macros';
 import { contactCustomerHtml } from '../src/payload/seed/forms';
 
 const macros: MacroMap = {

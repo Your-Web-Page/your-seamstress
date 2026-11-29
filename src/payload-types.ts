@@ -2941,6 +2941,7 @@ export interface Navigation {
 export interface Footer {
   id: string;
   tagline: string;
+  contact?: LexicalRichText<LexicalNodes_E1190D20> | null;
   columns?:
     | {
         label: string;
@@ -3254,6 +3255,7 @@ export interface NavigationSelect<T extends boolean = true> {
  */
 export interface FooterSelect<T extends boolean = true> {
   tagline?: T;
+  contact?: T;
   columns?:
     | T
     | {

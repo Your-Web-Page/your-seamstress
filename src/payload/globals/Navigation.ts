@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload';
-import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { cmsGlobalCacheHooks } from '../../lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
 import { linkField } from '../fields/link';
 
 export const Navigation: GlobalConfig = {

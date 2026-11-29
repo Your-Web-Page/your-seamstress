@@ -1,9 +1,9 @@
 import type { Payload } from 'payload';
 import { cleanEmailText } from '@/lib/email/text';
-import { getServerSideURL } from '@/lib/get-url';
-import { contentRoutes, sectionPath } from '@/lib/content-routes';
+import { getServerSideURL } from '@/lib/http/get-url';
+import { contentRoutes, sectionPath } from '@/lib/routing/content-routes';
 import { lexicalToPlainText } from '@/lib/lexical/text';
-import { resolveEntryImage, type SocialImage } from '@/lib/post-image';
+import { resolveEntryImage, type SocialImage } from '@/lib/media/post-image';
 import {
   publishFacebookPagePhoto,
   publishInstagramImage,

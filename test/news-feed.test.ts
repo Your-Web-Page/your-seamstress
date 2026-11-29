@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildNewsSitemap, buildRssFeed, getPostPublishedDate } from '../src/lib/news-feed';
+import { buildNewsSitemap, buildRssFeed, getPostPublishedDate } from '../src/lib/seo/news-feed';
 import type { PostEntry } from '../src/lib/cms/types';
 
 const entry: PostEntry = {

@@ -2,7 +2,7 @@ import type { Payload } from 'payload';
 import type { Post } from '@/payload-types';
 import { queryMacroMap } from '@/lib/cms/macros';
 import { PostEmail } from './PostEmail';
-import { normalizeEmailAddress } from '@/lib/email-address';
+import { normalizeEmailAddress } from '@/lib/site/contact';
 
 export interface PostDelivery {
   failed: number;

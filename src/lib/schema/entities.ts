@@ -1,7 +1,7 @@
 import type { FaqItem, Project, Service } from '@/lib/cms';
 import type { JsonLdNode } from './types';
 import { organizationId } from './ids';
-import { absoluteUrl, resolveOgImageUrl, type SeoImage } from '../seo';
+import { absoluteUrl, resolveOgImageUrl, type SeoImage } from '../seo/seo';
 
 /** Build a JSON-LD Service node for a service detail page. */
 export function serviceNode(service: Service, path: string): JsonLdNode {

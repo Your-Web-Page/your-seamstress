@@ -1,8 +1,8 @@
 import type { GlobalConfig } from 'payload';
-import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
-import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
-import { validateSectionSlug } from '../../lib/content-routes';
-import { syncCollectionLabels } from '../../lib/collection-labels';
+import { cmsGlobalCacheHooks } from '../../lib/cache/cms-cache';
+import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
+import { validateSectionSlug } from '../../lib/routing/content-routes';
+import { syncCollectionLabels } from '../../lib/site/collection-labels';
 import { urlField } from '../fields/urlField';
 
 type SectionKey = 'projects' | 'posts' | 'services';

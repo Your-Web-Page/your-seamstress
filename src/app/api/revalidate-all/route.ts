@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPayload } from 'payload';
 import config from '@payload-config';
-import { revalidateAllCmsCaches } from '@/lib/cms-cache';
+import { revalidateAllCmsCaches } from '@/lib/cache/cms-cache';
 
 /**
  * POST /api/revalidate-all

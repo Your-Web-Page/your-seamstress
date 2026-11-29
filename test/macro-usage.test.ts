@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { findMacroReferences } from '../src/lib/macro-usage';
+import { findMacroReferences } from '../src/lib/macros/macro-usage';
 
 const macro = { id: 'macro-phone', key: 'phone' };
 

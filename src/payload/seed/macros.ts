@@ -1,8 +1,8 @@
 import type { Payload } from 'payload';
 import { COMPANY } from './company';
 import { macrosFromDocs } from '@/lib/cms/macros';
-import { googleMapsSearchUrl } from '@/lib/map';
-import type { MacroMap } from '@/lib/macros';
+import { googleMapsSearchUrl } from './lib/map';
+import type { MacroMap } from '@/lib/macros/macros';
 
 export interface SeedMacro {
   title: string;

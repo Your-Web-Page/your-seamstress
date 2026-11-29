@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { PreviewLivePreview } from '@/components/PreviewLivePreview';
-import { getPreviewUser } from '@/lib/preview-auth';
-import { toPreviewPath, toPublicPath } from '@/lib/preview-paths';
-import { CmsPageLayout } from '../../[[...slug]]/CmsPageLayout';
-import { DetailPage } from '../../[[...slug]]/DetailPage';
-import { resolvePageContent } from '../../[[...slug]]/resolvePageContent';
+import { PreviewLivePreview } from '@/components/preview/PreviewLivePreview';
+import { getPreviewUser } from '@/lib/preview/preview-auth';
+import { toPreviewPath, toPublicPath } from '@/lib/preview/preview-paths';
+import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
+import { DetailPage } from '@/components/pages/DetailPage';
+import { resolvePageContent } from '@/lib/cms/resolve-page';
 
 /**
  * Draft preview has to read cookies on every request, so it lives on its own

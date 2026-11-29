@@ -4,8 +4,8 @@ import { getPayload } from 'payload';
 import { draftMode } from 'next/headers';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getPreviewSecret } from '@/lib/live-preview';
-import { getRequestOrigin } from '@/lib/request-origin';
+import { getPreviewSecret } from '@/lib/preview/live-preview';
+import { getRequestOrigin } from '@/lib/http/request-origin';
 
 export async function GET(request: NextRequest): Promise<Response> {
   const { searchParams } = request.nextUrl;

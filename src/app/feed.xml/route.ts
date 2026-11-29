@@ -1,7 +1,7 @@
 import { getCmsPosts, getCmsSettings } from '@/lib/cms';
-import { contentRoutes, sectionPath } from '@/lib/content-routes';
-import { buildRssFeed } from '@/lib/news-feed';
-import { getBaseUrl } from '@/lib/seo';
+import { contentRoutes, sectionPath } from '@/lib/routing/content-routes';
+import { buildRssFeed } from '@/lib/seo/news-feed';
+import { getBaseUrl } from '@/lib/seo/seo';
 
 // Prerendered at build time; refreshed on CMS edits or a new deployment.
 export const dynamic = 'force-static';

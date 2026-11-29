@@ -1,0 +1,511 @@
+'use client';
+
+import { format } from 'date-fns';
+import { CalendarIcon, CheckIcon, ChevronDownIcon } from 'lucide-react';
+import { useState } from 'react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import { Calendar } from '@/components/ui/calendar';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Field,
+  FieldContent,
+  FieldGroup,
+  FieldLabel,
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { FileUpload } from '@/components/ui/file-upload';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Textarea } from '@/components/ui/textarea';
+import { Reveal } from '@/components/layout/Reveal';
+
+interface PayloadFormProps {
+  form: any;
+}
+
+function fieldLabel(field: any): string {
+  return typeof field.label === 'string' && field.label.trim()
+    ? field.label.trim()
+    : field.name;
+}
+
+const DATE_VALUE_FORMAT = 'yyyy-MM-dd';
+const HOURS = Array.from({ length: 12 }, (_, index) => String(index + 1));
+const MINUTES = Array.from({ length: 12 }, (_, index) => String(index * 5).padStart(2, '0'));
+const PERIODS = ['AM', 'PM'] as const;
+
+type TimePeriod = (typeof PERIODS)[number];
+
+function parseDateValue(value: unknown): Date | undefined {
+  const match = String(value ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return undefined;
+
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+function parseTimeValue(value: unknown): { hour: string; minute: string; period: TimePeriod } | undefined {
+  const match = String(value ?? '').trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?(?:\s*(AM|PM))?$/i);
+  if (!match) return undefined;
+
+  const rawHour = Number(match[1]);
+  const minute = match[2];
+  if (rawHour > 23 || Number(minute) > 59) return undefined;
+
+  return {
+    hour: String(rawHour % 12 || 12),
+    minute,
+    period: (match[3]?.toUpperCase() as TimePeriod | undefined) ?? (rawHour >= 12 ? 'PM' : 'AM'),
+  };
+}
+
+function formatTimeValue(hour: string, minute: string, period: TimePeriod): string {
+  const hour24 = (Number(hour) % 12) + (period === 'PM' ? 12 : 0);
+  return `${String(hour24).padStart(2, '0')}:${minute}`;
+}
+
+type PickerOption = { label: string; value: string };
+
+/**
+ * A non-modal select. Radix Select hides the rest of the page while open,
+ * including the site header, so these use a Popover instead.
+ */
+function PickerSelect({ ariaLabel, ariaRequired, id, onChange, options, placeholder, value }: {
+  ariaLabel: string;
+  ariaRequired?: boolean;
+  id?: string;
+  onChange: (value: string) => void;
+  options: PickerOption[];
+  placeholder: string;
+  value: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = options.find((option) => option.value === value);
+
+  return (
+    <Popover modal={false} open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          id={id}
+          type="button"
+          role="combobox"
+          variant="outline"
+          aria-expanded={open}
+          aria-haspopup="listbox"
+          aria-label={ariaLabel}
+          aria-required={ariaRequired || undefined}
+          data-slot="select-trigger"
+          className="h-11 w-full justify-between px-4 text-base font-normal md:text-sm"
+        >
+          <span className={selected ? undefined : 'text-muted-foreground'}>
+            {selected?.label || placeholder}
+          </span>
+          <ChevronDownIcon aria-hidden="true" className="size-4 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="max-h-72 w-[var(--radix-popover-trigger-width)] min-w-0 overflow-y-auto p-1">
+        <div role="listbox" aria-label={ariaLabel} className="grid gap-0.5">
+          {options.map((option) => {
+            const active = option.value === value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="option"
+                aria-selected={active}
+                className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground ${active ? 'font-medium' : ''}`}
+                onClick={() => {
+                  onChange(option.value);
+                  setOpen(false);
+                }}
+              >
+                <span>{option.label}</span>
+                {active ? <CheckIcon aria-hidden="true" className="size-4" /> : null}
+              </button>
+            );
+          })}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+function SelectPickerField({ field, id, label, className }: {
+  className: string;
+  field: any;
+  id: string;
+  label: string;
+}) {
+  const options: PickerOption[] = Array.isArray(field.options)
+    ? field.options
+        .filter((option: any) => option && option.value !== undefined)
+        .map((option: any) => ({
+          label: String(option.label ?? option.value),
+          value: String(option.value),
+        }))
+    : [];
+  const initial = String(field.defaultValue ?? '');
+  const [value, setValue] = useState(() =>
+    options.some((option) => option.value === initial) ? initial : '',
+  );
+
+  return (
+    <Field className={`min-w-0 ${className}`}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <PickerSelect
+        id={id}
+        ariaLabel={label}
+        ariaRequired={Boolean(field.required)}
+        value={value}
+        onChange={setValue}
+        options={options}
+        placeholder={field.placeholder || 'Choose an option'}
+      />
+      <input type="hidden" name={field.name} value={value} />
+    </Field>
+  );
+}
+
+function DatePickerField({ field, id, label, className }: {
+  className: string;
+  field: any;
+  id: string;
+  label: string;
+}) {
+  const [date, setDate] = useState<Date | undefined>(() => parseDateValue(field.defaultValue));
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Field className={`min-w-0 ${className}`}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Popover modal={false} open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            id={id}
+            type="button"
+            variant="outline"
+            className="h-11 w-full justify-start gap-2 px-4 text-left font-normal"
+            aria-required={field.required || undefined}
+          >
+            <CalendarIcon aria-hidden="true" />
+            {date ? (
+              <span>{format(date, 'MMM d, yyyy')}</span>
+            ) : (
+              <span className="text-muted-foreground">{field.placeholder || 'Pick a date'}</span>
+            )}
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-auto p-0">
+          <Calendar
+            mode="single"
+            selected={date}
+            defaultMonth={date}
+            onSelect={(nextDate) => {
+              setDate(nextDate);
+              if (nextDate) setOpen(false);
+            }}
+          />
+        </PopoverContent>
+      </Popover>
+      <input type="hidden" name={field.name} value={date ? format(date, DATE_VALUE_FORMAT) : ''} />
+    </Field>
+  );
+}
+
+function TimePickerField({ field, id, label, className }: {
+  className: string;
+  field: any;
+  id: string;
+  label: string;
+}) {
+  const initial = parseTimeValue(field.defaultValue);
+  const [hour, setHour] = useState(initial?.hour ?? '');
+  const [minute, setMinute] = useState(initial?.minute ?? '');
+  const [period, setPeriod] = useState<TimePeriod | ''>(initial?.period ?? '');
+  const value = hour && minute && period ? formatTimeValue(hour, minute, period) : '';
+
+  function updateHour(nextHour: string) {
+    setHour(nextHour);
+    setMinute((current) => current || '00');
+    setPeriod((current) => current || 'AM');
+  }
+
+  function updateMinute(nextMinute: string) {
+    setMinute(nextMinute);
+    setHour((current) => current || '12');
+    setPeriod((current) => current || 'AM');
+  }
+
+  function updatePeriod(nextPeriod: TimePeriod) {
+    setPeriod(nextPeriod);
+    setHour((current) => current || '12');
+    setMinute((current) => current || '00');
+  }
+
+  return (
+    <Field className={`min-w-0 ${className}`}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2">
+        <PickerSelect
+          id={id}
+          ariaLabel={`${label} hour`}
+          ariaRequired={Boolean(field.required)}
+          value={hour}
+          onChange={updateHour}
+          options={HOURS.map((option) => ({ label: option, value: option }))}
+          placeholder="HH"
+        />
+        <span aria-hidden="true" className="text-muted-foreground">:</span>
+        <PickerSelect
+          ariaLabel={`${label} minute`}
+          value={minute}
+          onChange={updateMinute}
+          options={MINUTES.map((option) => ({ label: option, value: option }))}
+          placeholder="MM"
+        />
+        <PickerSelect
+          ariaLabel={`${label} AM or PM`}
+          value={period}
+          onChange={(nextPeriod) => updatePeriod(nextPeriod as TimePeriod)}
+          options={PERIODS.map((option) => ({ label: option, value: option }))}
+          placeholder="AM/PM"
+        />
+      </div>
+      <input type="hidden" name={field.name} value={value} />
+    </Field>
+  );
+}
+
+/** Client-side renderer and submission handler for Payload Form Builder forms. */
+export function PayloadForm({ form }: PayloadFormProps) {
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [filesByField, setFilesByField] = useState<Record<string, File[]>>({});
+  const fields = Array.isArray(form.fields) ? form.fields : [];
+  const inputFields = fields.filter((field: any) => field.blockType !== 'message');
+  const uploadFields = inputFields.filter((field: any) => field.blockType === 'upload');
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError('');
+
+    const missingUpload = uploadFields.find(
+      (field: any) => field.required && !(filesByField[field.name]?.length),
+    );
+    if (missingUpload) {
+      setError(`${fieldLabel(missingUpload)} is required.`);
+      return;
+    }
+
+    const data = new FormData(event.currentTarget);
+    const missingPicker = inputFields.find(
+      (field: any) =>
+        (field.blockType === 'date' || field.blockType === 'time' || field.blockType === 'select')
+        && field.required
+        && !String(data.get(field.name) || '').trim(),
+    );
+    if (missingPicker) {
+      setError(`${fieldLabel(missingPicker)} is required.`);
+      return;
+    }
+
+    setSubmitting(true);
+
+    const submissionData = inputFields
+      .filter((field: any) => field.blockType !== 'upload')
+      .map((field: any) => ({
+        field: field.name,
+        value: field.blockType === 'checkbox'
+          ? data.getAll(field.name).length > 0
+          : String(data.get(field.name) || ''),
+      }));
+    const body = new FormData();
+    body.append('_payload', JSON.stringify({ form: form.id, submissionData }));
+    for (const field of uploadFields) {
+      for (const file of filesByField[field.name] ?? []) {
+        body.append(field.name, file);
+      }
+    }
+
+    try {
+      const response = await fetch('/api/form-submissions', {
+        method: 'POST',
+        body,
+      });
+      if (!response.ok) throw new Error('Submission failed');
+      setSubmitted(true);
+    } catch {
+      setError('We could not send your message right now. Please try again or contact us directly.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (submitted) {
+    return (
+      <Reveal className="h-full">
+        <Card className="h-full gap-0 py-0" role="status">
+          <CardHeader className="gap-4 p-6 md:p-8">
+            <p className="font-mono text-label font-semibold uppercase tracking-[0.08em] text-primary-strong">Message received</p>
+            <CardTitle className="break-words [overflow-wrap:anywhere]">
+              Thank you
+            </CardTitle>
+            <CardDescription className="text-base leading-relaxed">
+              We aim to reply within one business day.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      </Reveal>
+    );
+  }
+
+  return (
+    <Reveal className="h-full">
+      <Card className="h-full gap-0 py-0">
+        <form className="grid grid-cols-1 gap-6 p-5 md:grid-cols-2 md:p-8" onSubmit={handleSubmit}>
+          <FieldGroup className="col-span-full grid grid-cols-1 gap-5 md:grid-cols-2">
+          {inputFields.map((field: any) => {
+            const label = fieldLabel(field);
+            const fieldClass = Number(field.width || 100) > 50 ? 'md:col-span-2' : 'md:col-span-1';
+            const id = `form-${field.id || field.name}`;
+
+            if (field.blockType === 'upload') {
+              const accept = Array.isArray(field.mimeTypes) && field.mimeTypes.length > 0
+                ? field.mimeTypes.map((mime: any) => mime.mimeType).filter(Boolean).join(',')
+                : undefined;
+
+              return (
+                <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+                  <FieldLabel htmlFor={id}>{label}</FieldLabel>
+                  <FileUpload
+                    accept={accept}
+                    disabled={submitting}
+                    files={filesByField[field.name] ?? []}
+                    id={id}
+                    label={label}
+                    maxFileSize={Number(field.maxFileSize) || undefined}
+                    maxFiles={Number(field.maxFiles) || undefined}
+                    multiple={Boolean(field.multiple)}
+                    onFilesChange={(files) => setFilesByField((current) => ({
+                      ...current,
+                      [field.name]: files,
+                    }))}
+                    required={Boolean(field.required)}
+                    title={field.dropzoneTitle || undefined}
+                  />
+                </Field>
+              );
+            }
+
+            if (field.blockType === 'select') {
+              return (
+                <SelectPickerField
+                  key={field.id || field.name}
+                  className={fieldClass}
+                  field={field}
+                  id={id}
+                  label={label}
+                />
+              );
+            }
+
+            if (field.blockType === 'checkbox') {
+              return (
+                <Field
+                  className={`min-w-0 ${fieldClass}`}
+                  key={field.id || field.name}
+                  orientation="horizontal"
+                >
+                  <Checkbox
+                    id={id}
+                    name={field.name}
+                    required={field.required}
+                    defaultChecked={field.defaultValue}
+                  />
+                  <FieldContent>
+                    <FieldLabel className="cursor-pointer" htmlFor={id}>
+                      {label}
+                    </FieldLabel>
+                  </FieldContent>
+                </Field>
+              );
+            }
+
+            if (field.blockType === 'textarea') {
+              return (
+                <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+                  <FieldLabel htmlFor={id}>{label}</FieldLabel>
+                  <Textarea
+                    id={id}
+                    name={field.name}
+                    required={field.required}
+                    defaultValue={field.defaultValue || ''}
+                  />
+                </Field>
+              );
+            }
+
+            if (field.blockType === 'date') {
+              return (
+                <DatePickerField
+                  key={field.id || field.name}
+                  className={fieldClass}
+                  field={field}
+                  id={id}
+                  label={label}
+                />
+              );
+            }
+
+            if (field.blockType === 'time') {
+              return (
+                <TimePickerField
+                  key={field.id || field.name}
+                  className={fieldClass}
+                  field={field}
+                  id={id}
+                  label={label}
+                />
+              );
+            }
+
+            const inputType: React.HTMLInputTypeAttribute = field.blockType === 'email'
+              ? 'email'
+              : field.blockType === 'number'
+                ? 'number'
+                : 'text';
+
+            return (
+              <Field className={`min-w-0 ${fieldClass}`} key={field.id || field.name}>
+                <FieldLabel htmlFor={id}>{label}</FieldLabel>
+                <Input
+                  id={id}
+                  name={field.name}
+                  type={inputType}
+                  defaultValue={field.defaultValue || ''}
+                  required={field.required}
+                />
+              </Field>
+            );
+          })}
+          </FieldGroup>
+          {error ? (
+            <Alert className="col-span-full" variant="destructive">
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          ) : null}
+          <Button
+            className="col-span-full w-full sm:w-fit"
+            size="lg"
+            type="submit"
+            disabled={submitting}
+          >
+            {submitting ? 'Sending…' : form.submitButtonLabel || 'Submit'}
+          </Button>
+        </form>
+      </Card>
+    </Reveal>
+  );
+}

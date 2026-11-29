@@ -1,0 +1,155 @@
+import {
+  getCmsPosts,
+  getCmsPages,
+  getCmsProjects,
+  getCmsServices,
+  getCmsSettings,
+} from '@/lib/cms';
+import {
+  contentRoutes,
+  newsSitemapPath,
+  pageSectionKey,
+  publicPagePath,
+  sectionPath,
+  sectionSitemapPath,
+} from '@/lib/routing/content-routes';
+import { normalizeEmailAddress } from '@/lib/site/contact';
+import { getBaseUrl } from '@/lib/seo/seo';
+
+const clean = (value: unknown): string =>
+  typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+
+const oneLine = (value: unknown, max = 220): string => {
+  const text = clean(value);
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+};
+
+const label = (value: unknown): string => oneLine(value).replace(/[[\]]/g, '');
+
+function entry(title: string, path: string, note?: string): string {
+  const suffix = note ? `: ${note}` : '';
+  return `- [${label(title)}](${path})${suffix}`;
+}
+
+/**
+ * Builds the /llms.txt body: a compact, plain-text map of the site for AI
+ * assistants, generated from the same CMS data as the sitemap.
+ */
+export async function buildLlmsTxt(): Promise<string> {
+  const base = getBaseUrl();
+  const [settings, pages, services, projects, posts] = await Promise.all([
+    getCmsSettings(),
+    getCmsPages(),
+    getCmsServices(),
+    getCmsProjects(),
+    getCmsPosts(),
+  ]);
+
+  const routes = contentRoutes(settings);
+  const brand = clean(settings?.seoName) || clean(settings?.brand);
+  const description = clean(settings?.meta?.description);
+  const city = clean(settings?.location?.city);
+  const province = clean(settings?.location?.province);
+  const country = clean(settings?.location?.country);
+  const locationSummary = oneLine(settings?.location?.summary, 320);
+  const email = normalizeEmailAddress(settings?.email);
+  const phone = clean(settings?.phone);
+
+  const place = [city, province, country].filter(Boolean).join(', ');
+  const contact = [email, phone].filter(Boolean).join(' · ');
+
+  const lines: string[] = [`# ${brand}`, ''];
+
+  if (description) lines.push(`> ${description}`, '');
+
+  if (locationSummary) lines.push(locationSummary, '');
+
+  if (place || contact) {
+    lines.push(
+      [place ? `Based in ${place}.` : '', contact ? `Contact: ${contact}.` : '']
+        .filter(Boolean)
+        .join(' '),
+      '',
+    );
+  }
+
+  if (services.length) {
+    lines.push(`## ${routes.services.label}`, '');
+    for (const service of services) {
+      lines.push(entry(service.title, `${base}${sectionPath('services', routes, service.slug)}`, oneLine(service.short)));
+    }
+    lines.push('');
+  }
+
+  if (projects.length) {
+    lines.push(`## ${routes.projects.label}`, '');
+    for (const project of projects) {
+      const note = [project.type, oneLine(project.summary)].filter(Boolean).join(': ');
+      lines.push(entry(project.title, `${base}${sectionPath('projects', routes, project.slug)}`, note));
+    }
+    lines.push('');
+  }
+
+  const latest = [...posts].slice(0, 20);
+  if (latest.length) {
+    lines.push(`## Latest from ${routes.posts.label}`, '');
+    for (const item of latest) {
+      const date = new Date(item.isoDate);
+      const when = Number.isNaN(date.getTime())
+        ? ''
+        : date.toLocaleDateString('en-CA', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            timeZone: 'UTC',
+          });
+      const note = [item.category, when, oneLine(item.excerpt)].filter(Boolean).join(' / ');
+      lines.push(entry(item.title, `${base}${sectionPath('posts', routes, item.slug)}`, note));
+    }
+    lines.push('');
+  }
+
+  const listed = (pages as any[])
+    .filter((page) => typeof page?.slug === 'string' && page.slug !== 'home')
+    .map((page) => {
+      const pageSection = pageSectionKey(page.slug);
+      return {
+        note: oneLine(page.meta?.description),
+        path: publicPagePath(page.slug, routes),
+        title: pageSection
+          ? routes[pageSection].label
+          : clean(page.title) || page.slug,
+      };
+    });
+
+  if (listed.length) {
+    lines.push('## Pages', '');
+    for (const page of listed) {
+      lines.push(entry(page.title, `${base}${page.path}`, page.note));
+    }
+    lines.push('');
+  }
+
+  lines.push('## Machine-readable', '');
+  lines.push(entry('Sitemap', `${base}/sitemap.xml`, 'every indexable URL'));
+  for (const section of ['services', 'projects', 'posts'] as const) {
+    lines.push(
+      entry(
+        `${routes[section].label} sitemap`,
+        `${base}${sectionSitemapPath(section, routes)}`,
+        `all ${routes[section].label.toLowerCase()} URLs`,
+      ),
+    );
+  }
+  lines.push(
+    entry(
+      'News sitemap',
+      `${base}${newsSitemapPath(routes)}`,
+      `${routes.posts.label.toLowerCase()} from the last 48 hours`,
+    ),
+    entry('RSS feed', `${base}/feed.xml`, `latest from ${routes.posts.label}`),
+    '',
+  );
+
+  return `${lines.join('\n').trim()}\n`;
+}

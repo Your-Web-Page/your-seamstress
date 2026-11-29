@@ -1,7 +1,7 @@
 import { draftMode } from 'next/headers';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getRequestOrigin } from '@/lib/request-origin';
+import { getRequestOrigin } from '@/lib/http/request-origin';
 
 export async function GET(request: NextRequest): Promise<Response> {
   const path = request.nextUrl.searchParams.get('path') || '/';

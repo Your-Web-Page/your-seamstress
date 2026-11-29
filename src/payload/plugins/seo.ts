@@ -1,14 +1,14 @@
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import type { PayloadRequest } from 'payload';
-import { getServerSideURL } from '@/lib/get-url';
+import { getServerSideURL } from '@/lib/http/get-url';
 import { lexicalToPlainText } from '@/lib/lexical/text';
-import { buildSeoTitle } from '@/lib/seo';
+import { buildSeoTitle } from '@/lib/seo/seo';
 import {
   contentRoutesWithDefaults,
   pageSectionKey,
   publicPagePath,
   sectionPath,
-} from '@/lib/content-routes';
+} from '@/lib/routing/content-routes';
 
 const collectionPrefixes: Record<string, string> = {
   pages: '',

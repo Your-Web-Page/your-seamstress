@@ -10,10 +10,10 @@ import {
   SECTORS,
   TERMS_SECTIONS,
 } from './page-content';
-import { sectionsToLexical, textToLexical } from './lexical';
-import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from '@/lib/map';
+import { sectionsToLexical, textToLexical } from './lib/lexical';
+import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from './lib/map';
 import { PAGE_RICH_TEXT_FIELDS } from '@/lib/lexical/fields';
-import type { MacroMap } from '@/lib/macros';
+import type { MacroMap } from '@/lib/macros/macros';
 
 type PageBlueprint = {
   slug: string;

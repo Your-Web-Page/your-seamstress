@@ -1,5 +1,5 @@
-import type { ContentRoutes } from '@/lib/content-routes';
-import { resolveItemLink, type CmsLink, type ResolvedLink } from '@/lib/links';
+import type { ContentRoutes } from '@/lib/routing/content-routes';
+import { resolveItemLink, type CmsLink, type ResolvedLink } from '@/lib/routing/links';
 
 export type NavChild = {
   id?: string;

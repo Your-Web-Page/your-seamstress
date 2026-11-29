@@ -1,5 +1,5 @@
 import { renderEmailMacros } from '@/lib/email/macros';
-import type { MacroMap } from '@/lib/macros';
+import type { MacroMap } from '@/lib/macros/macros';
 
 /**
  * Dynamic values an admin can drop into the subscriber email HTML. These are

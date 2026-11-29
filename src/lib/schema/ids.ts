@@ -1,4 +1,4 @@
-import { getBaseUrl } from '../seo';
+import { getBaseUrl } from '../seo/seo';
 
 /** Canonical JSON-LD `@id` for the site's Organization node. */
 export function organizationId(): string {

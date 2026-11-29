@@ -5,9 +5,9 @@ import { Menu } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { ThreadRule } from '@/components/ThreadRule';
+import { ThreadRule } from '@/components/layout/ThreadRule';
 import { cn } from '@/lib/utils';
-import type { ResolvedLink } from '@/lib/links';
+import type { ResolvedLink } from '@/lib/routing/links';
 import { isSectionActive, type NavItem } from './nav';
 
 type MobileNavProps = {

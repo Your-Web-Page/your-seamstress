@@ -1,10 +1,10 @@
 import type { Service } from '@/lib/cms';
 import type { JsonLdNode } from './types';
-import { getSocialLinks } from '@/lib/social-links';
+import { getSocialLinks } from '@/lib/site/social-links';
 import { organizationId, websiteId } from './ids';
-import { normalizeEmailAddress } from '../email-address';
-import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo';
-import { contentRoutes, sectionPath } from '../content-routes';
+import { normalizeEmailAddress } from '../site/contact';
+import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo/seo';
+import { contentRoutes, sectionPath } from '../routing/content-routes';
 
 function postalAddress(settings: any): JsonLdNode | undefined {
   const location = settings?.location;

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
+import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
 import { makeSlugHook, slugField } from '../fields/slug';
 
 export const PostCategories: CollectionConfig = {

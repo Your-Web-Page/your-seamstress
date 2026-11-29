@@ -1,8 +1,8 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getPreviewSecret } from '@/lib/live-preview';
-import { toPreviewPath } from '@/lib/preview-paths';
+import { getPreviewSecret } from '@/lib/preview/live-preview';
+import { toPreviewPath } from '@/lib/preview/preview-paths';
 
 const noStoreHeaders = {
   'Cache-Control': 'no-store',

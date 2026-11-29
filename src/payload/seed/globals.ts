@@ -2,7 +2,8 @@ import type { Payload } from 'payload';
 import { COMPANY } from './company';
 import { SERVICES } from './services';
 import { SUBSCRIBER_EMAIL_HTML } from './email';
-import { textToLexical } from './lexical';
+import { sectionsToLexical, textToLexical } from './lib/lexical';
+import type { MacroMap } from '@/lib/macros/macros';
 
 export const SETTINGS_SEO = {
   title: 'Tailoring and Custom Embroidery | Your Seamstress and Embroidery',
@@ -121,7 +122,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
   });
 }
 
-export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
+export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMap): Promise<void> {
   const [pageDocs, serviceDocs] = await Promise.all([
     payload.find({ collection: 'pages', limit: 1000, pagination: false, overrideAccess: true }),
     payload.find({ collection: 'services', limit: 1000, pagination: false, overrideAccess: true }),
@@ -188,6 +189,10 @@ export async function seedNavigationAndFooter(payload: Payload): Promise<void> {
     slug: 'footer',
     data: {
       tagline: 'A tailoring and embroidery shop in Charlottetown.',
+      contact: sectionsToLexical(
+        [{ paragraphs: [[{ macro: 'email' }], [{ macro: 'phone' }]] }],
+        macros,
+      ),
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
         { label: 'Explore', items: present(['where-we-work', 'about', 'gallery', 'process', 'testimonials', 'posts', 'faq'].map((slug) => pageItem(slug))) },

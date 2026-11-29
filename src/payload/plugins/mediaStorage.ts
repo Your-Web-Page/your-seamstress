@@ -1,6 +1,6 @@
 import { s3Storage } from '@payloadcms/storage-s3';
 import type { Config, Plugin } from 'payload';
-import { requireEnv } from '@/lib/env';
+import { requireEnv } from '@/lib/http/env';
 
 export function createMediaStoragePlugin(): Plugin {
   const storageAdapter = s3Storage({

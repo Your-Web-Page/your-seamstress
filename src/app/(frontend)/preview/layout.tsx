@@ -1,4 +1,4 @@
-import { PreviewLinkGuard } from '@/components/PreviewLinkGuard';
+import { PreviewLinkGuard } from '@/components/preview/PreviewLinkGuard';
 
 /** Every draft preview route keeps its internal links under /preview. */
 export default function PreviewLayout({ children }: { children: React.ReactNode }) {

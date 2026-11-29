@@ -16,7 +16,7 @@ import {
 } from '../src/lib/email/layout';
 import { cleanEmailHtml, cleanEmailText } from '../src/lib/email/text';
 import { escapeHtml, safeUrl } from '../src/lib/posts/html';
-import { resolveEntryImage, resolvePostImage } from '../src/lib/post-image';
+import { resolveEntryImage, resolvePostImage } from '../src/lib/media/post-image';
 import {
   categoryTitle,
   toProject,
@@ -29,7 +29,7 @@ import {
   lexicalToPlainText,
   lexicalValue,
 } from '../src/lib/lexical/text';
-import { textToLexical } from '../src/payload/seed/lexical';
+import { textToLexical } from '../src/payload/seed/lib/lexical';
 
 test('email text normalises long dashes and punctuation', () => {
   assert.equal(cleanEmailText('A — B – C'), 'A, B to C');

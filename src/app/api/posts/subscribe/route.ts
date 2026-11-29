@@ -1,7 +1,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { randomBytes } from 'node:crypto';
-import { isValidEmail } from '@/lib/validation';
+import { isValidEmail } from '@/lib/http/validation';
 
 export async function POST(request: Request) {
   let body: { email?: unknown };

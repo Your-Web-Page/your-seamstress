@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
+import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
 
 /**
  * Where a client review was published. Keeping this separate from the quote

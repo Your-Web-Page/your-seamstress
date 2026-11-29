@@ -3,10 +3,10 @@ import test from 'node:test';
 import { COMPANY } from '../src/payload/seed/company';
 import { MACROS } from '../src/payload/seed/macros';
 import { PAGE_BLUEPRINTS, seedPages } from '../src/payload/seed/pages';
-import { sectionsToLexical, textToLexical } from '../src/payload/seed/lexical';
+import { sectionsToLexical, textToLexical } from '../src/payload/seed/lib/lexical';
 import { lexicalToPlainText } from '../src/lib/lexical/text';
-import { resolveLink } from '../src/lib/links';
-import { resolveMacrosInValue, type MacroMap } from '../src/lib/macros';
+import { resolveLink } from '../src/lib/routing/links';
+import { resolveMacrosInValue, type MacroMap } from '../src/lib/macros/macros';
 
 function nodesOfType(value: any, type: string): any[] {
   const nodes: any[] = [];
@@ -51,11 +51,14 @@ function seedMacroMap(): MacroMap {
   );
 }
 
-test('seeded text stores contact details as mailto and tel links', () => {
+test('seeded text resolves contact macros as mailto and tel links', () => {
+  const macros = seedMacroMap();
   const lexical = textToLexical(
-    `Call ${COMPANY.phone} or email ${COMPANY.email} for help.`,
+    ['Call ', { macro: 'phone' }, ' or email ', { macro: 'email' }, ' for help.'],
+    macros,
   );
-  const links = linksIn(lexical);
+  const resolved = resolveMacrosInValue(lexical, macros);
+  const links = linksIn(resolved);
 
   assert.equal(links.length, 2);
   assert.deepEqual(
@@ -69,12 +72,17 @@ test('seeded text stores contact details as mailto and tel links', () => {
   assert.ok(links.every((link) => link.fields.linkType === 'custom'));
 });
 
-test('seeded sections link contact details inside paragraphs and bullets', () => {
-  const lexical = sectionsToLexical([
-    { paragraphs: [`Email ${COMPANY.email}.`] },
-    { bullets: [`Call ${COMPANY.phone}.`] },
-  ]);
-  const links = linksIn(lexical);
+test('seeded sections resolve contact macros inside paragraphs and bullets', () => {
+  const macros = seedMacroMap();
+  const lexical = sectionsToLexical(
+    [
+      { paragraphs: [['Email ', { macro: 'email' }, '.']] },
+      { bullets: [['Call ', { macro: 'phone' }, '.']] },
+    ],
+    macros,
+  );
+  const resolved = resolveMacrosInValue(lexical, macros);
+  const links = linksIn(resolved);
 
   assert.deepEqual(
     links.map((link) => link.fields.url),

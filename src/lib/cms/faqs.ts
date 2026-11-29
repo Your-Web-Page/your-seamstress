@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
-import { resolveMacrosInValue } from '@/lib/macros';
+import { resolveMacrosInValue } from '@/lib/macros/macros';
 import { getPayloadClient } from './client';
 import { getCmsMacros } from './macros';
 import type { FaqGroup, FaqItem } from './types';

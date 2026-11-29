@@ -1,7 +1,8 @@
 import type { GlobalConfig } from 'payload';
-import { cmsGlobalCacheHooks } from '../../lib/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { cmsGlobalCacheHooks } from '../../lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
 import { linkField } from '../fields/link';
+import { macroEditor } from '../fields/macroEditor';
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
@@ -15,6 +16,12 @@ export const Footer: GlobalConfig = {
   versions: { drafts: { autosave: true } },
   fields: [
     { name: 'tagline', type: 'textarea', required: true },
+    {
+      name: 'contact',
+      type: 'richText',
+      label: 'Contact details',
+      editor: macroEditor(),
+    },
     {
       name: 'columns',
       type: 'array',

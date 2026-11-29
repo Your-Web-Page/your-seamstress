@@ -4,8 +4,8 @@ import {
   contentRoutes,
   newsSitemapPath,
   sectionSitemapPath,
-} from '@/lib/content-routes';
-import { getBaseUrl } from '@/lib/seo';
+} from '@/lib/routing/content-routes';
+import { getBaseUrl } from '@/lib/seo/seo';
 
 export const dynamic = 'force-static';
 export const revalidate = false;

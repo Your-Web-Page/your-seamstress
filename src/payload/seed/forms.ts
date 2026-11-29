@@ -1,6 +1,6 @@
 import type { Payload } from 'payload';
 import { COMPANY } from './company';
-import { getSocialLinks } from '@/lib/social-links';
+import { getSocialLinks } from '@/lib/site/social-links';
 import {
   EMAIL_THEME,
   emailButton,

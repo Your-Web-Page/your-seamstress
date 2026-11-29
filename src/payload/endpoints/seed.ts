@@ -1,5 +1,5 @@
 import type { Endpoint } from 'payload';
-import { revalidateAllCmsCaches } from '@/lib/cms-cache';
+import { revalidateAllCmsCaches } from '@/lib/cache/cms-cache';
 import { getPayloadSeedStatus, seedAllPayloadData } from '../seed';
 
 export const seedEndpoints: Endpoint[] = [

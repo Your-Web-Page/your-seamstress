@@ -6,8 +6,8 @@ import { toSlug } from '@/payload/fields/slug';
 import { PROJECT_TYPES, PROJECTS } from './projects';
 import { SERVICES } from './services';
 import { TESTIMONIALS, TESTIMONIAL_SOURCES } from './testimonials';
-import type { MacroMap } from '@/lib/macros';
-import { sectionsToLexical, textToLexical } from './lexical';
+import type { MacroMap } from '@/lib/macros/macros';
+import { sectionsToLexical, textToLexical } from './lib/lexical';
 
 export async function seedServices(payload: Payload, macros?: MacroMap): Promise<number> {
   for (const [index, service] of SERVICES.entries()) {

@@ -6,7 +6,7 @@ import { PostCategories } from '../src/payload/collections/PostCategories';
 import { Projects } from '../src/payload/collections/Projects';
 import { ProjectTypes } from '../src/payload/collections/ProjectTypes';
 import { Services } from '../src/payload/collections/Services';
-import { syncCollectionLabels } from '../src/lib/collection-labels';
+import { syncCollectionLabels } from '../src/lib/site/collection-labels';
 import { Subscribers } from '../src/payload/collections/Subscribers';
 import { stampPublishDate, stampPostAuthor } from '../src/payload/collections/posts/hooks';
 import {

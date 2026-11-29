@@ -1,6 +1,6 @@
 import type { PostEntry } from '@/lib/cms';
 import type { JsonLdNode } from './types';
-import { getSocialLinks } from '@/lib/social-links';
+import { getSocialLinks } from '@/lib/site/social-links';
 import { organizationId, websiteId } from './ids';
 import {
   absoluteUrl,
@@ -9,7 +9,7 @@ import {
   resolveOgImageUrl,
   resolveStructuredImageUrls,
   type SeoImage,
-} from '../seo';
+} from '../seo/seo';
 
 /** Build a JSON-LD WebPage (or subtype) node for a public route. */
 export function webPageNode({

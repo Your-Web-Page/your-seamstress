@@ -1,22 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { autoLinkSegments, hasAutoLink, telHref } from '../src/lib/autolink';
-import { formatPostalAddress, resolveContact } from '../src/lib/contact';
-import { contentRoutes } from '../src/lib/content-routes';
-import { normalizeEmailAddress } from '../src/lib/email-address';
-import { requireEnv } from '../src/lib/env';
-import { getAllowedOrigins, getServerSideURL } from '../src/lib/get-url';
+import { formatPostalAddress, resolveContact, telHref } from '../src/lib/site/contact';
+import { contentRoutes } from '../src/lib/routing/content-routes';
+import { normalizeEmailAddress } from '../src/lib/site/contact';
+import { requireEnv } from '../src/lib/http/env';
+import { getAllowedOrigins, getServerSideURL } from '../src/lib/http/get-url';
 import {
   linkLabelText,
   resolveItemLink,
   resolveLink,
   safeHref,
-} from '../src/lib/links';
-import { getRequestOrigin } from '../src/lib/request-origin';
-import { canonicalPagePath, canonicalPageSlug } from '../src/lib/routes';
-import { isValidEmail, isValidOptionalUrl } from '../src/lib/validation';
+} from '../src/lib/routing/links';
+import { getRequestOrigin } from '../src/lib/http/request-origin';
+import { canonicalPagePath, canonicalPageSlug } from '../src/lib/routing/links';
+import { isValidEmail, isValidOptionalUrl } from '../src/lib/http/validation';
 import { COMPANY } from '../src/payload/seed/company';
-import { textToLexical } from '../src/payload/seed/lexical';
+import { textToLexical } from '../src/payload/seed/lib/lexical';
 
 function restoreEnv(name: string, value: string | undefined) {
   if (value === undefined) delete process.env[name];
@@ -36,26 +35,6 @@ const seededRoutes = contentRoutes({
     posts: { label: 'Threads', slug: 'threads' },
     services: { label: 'Services', slug: 'services' },
   },
-});
-
-test('auto-linking separates text, email and phone values', () => {
-  const segments = autoLinkSegments('Email INFO@Example.ca or call (902) 315-3691.');
-
-  assert.deepEqual(
-    segments.map(({ type, value, href }) => ({ type, value, href })),
-    [
-      { type: 'text', value: 'Email ', href: undefined },
-      { type: 'email', value: 'info@example.ca', href: 'mailto:info@example.ca' },
-      { type: 'text', value: ' or call ', href: undefined },
-      { type: 'phone', value: '(902) 315-3691', href: 'tel:+19023153691' },
-      { type: 'text', value: '.', href: undefined },
-    ],
-  );
-});
-
-test('auto-linking does not turn years or unseparated numbers into phone links', () => {
-  assert.equal(hasAutoLink('The 2026 collection has 1234567890 stitches.'), false);
-  assert.deepEqual(autoLinkSegments(''), []);
 });
 
 test('phone hrefs normalise North American numbers', () => {

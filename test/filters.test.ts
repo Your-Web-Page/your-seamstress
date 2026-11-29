@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterProjects, filterPosts } from '../src/lib/filters';
+import { filterProjects, filterPosts } from '../src/lib/routing/filters';
 
 const projects = [
   { id: 1, slug: 'one', title: 'One', type: 'Tailoring', tags: [], role: '', summary: '', challenge: '', approach: '', outcomes: [] },

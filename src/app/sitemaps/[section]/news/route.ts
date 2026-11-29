@@ -3,9 +3,9 @@ import {
   contentRoutes,
   sectionForSegment,
   sectionPath,
-} from '@/lib/content-routes';
-import { buildNewsSitemap } from '@/lib/news-feed';
-import { getBaseUrl } from '@/lib/seo';
+} from '@/lib/routing/content-routes';
+import { buildNewsSitemap } from '@/lib/seo/news-feed';
+import { getBaseUrl } from '@/lib/seo/seo';
 
 export const dynamic = 'force-dynamic';
 

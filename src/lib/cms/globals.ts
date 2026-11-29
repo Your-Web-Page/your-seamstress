@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache';
-import { contentRoutesWithDefaults } from '@/lib/content-routes';
-import { resolveContact } from '@/lib/contact';
-import { resolveMacrosInValue } from '@/lib/macros';
+import { contentRoutesWithDefaults } from '@/lib/routing/content-routes';
+import { resolveContact } from '@/lib/site/contact';
+import { resolveMacrosInValue } from '@/lib/macros/macros';
 import { getPayloadClient } from './client';
 import { getCmsMacros } from './macros';
 

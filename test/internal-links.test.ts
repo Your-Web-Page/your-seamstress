@@ -5,7 +5,7 @@ import {
   internalPath,
   normalizeCmsLinks,
   upgradeInternalLink,
-} from '../src/payload/seed/internal-links';
+} from '../src/payload/seed/lib/internal-links';
 import { coerceLexical } from '../src/lib/lexical/text';
 
 function fakePayload({

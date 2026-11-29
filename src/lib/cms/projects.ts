@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { resolveMacrosInValue } from '@/lib/macros';
+import { resolveMacrosInValue } from '@/lib/macros/macros';
 import { getPayloadClient } from './client';
 import { getCmsMacros } from './macros';
 import { toProject } from './mappers';

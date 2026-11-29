@@ -1,10 +1,10 @@
 ﻿import type { CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
 import { slugField, makeSlugHook } from '../fields/slug';
 import { macroEditor, macroRichText } from '../fields/macroEditor';
-import { collectionLabels } from '../../lib/collection-labels';
+import { collectionLabels } from '../../lib/site/collection-labels';
 
 export const Services: CollectionConfig = {
   slug: 'services',

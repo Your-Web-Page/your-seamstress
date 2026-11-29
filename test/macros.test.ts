@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { resolveLink } from '../src/lib/links';
-import { macroHref, resolveMacrosInValue, type MacroMap } from '../src/lib/macros';
-import { textToLexical } from '../src/payload/seed/lexical';
+import { resolveLink } from '../src/lib/routing/links';
+import { macroHref, resolveMacrosInValue, type MacroMap } from '../src/lib/macros/macros';
+import { textToLexical } from '../src/payload/seed/lib/lexical';
 
 const macros: MacroMap = {
   phone: {

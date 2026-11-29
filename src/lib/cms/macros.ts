@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import type { Payload } from 'payload';
-import { normalizeMacroKey, type MacroDefinition, type MacroMap } from '@/lib/macros';
+import { normalizeMacroKey, type MacroDefinition, type MacroMap } from '@/lib/macros/macros';
 
 function toMacro(value: unknown): MacroDefinition | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;

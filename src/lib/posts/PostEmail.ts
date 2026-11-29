@@ -1,8 +1,8 @@
 import type { Payload } from 'payload';
 import type { Post, Setting } from '@/payload-types';
-import type { MacroMap } from '@/lib/macros';
-import { contentRoutes, sectionPath } from '@/lib/content-routes';
-import { resolvePostImage } from '@/lib/post-image';
+import type { MacroMap } from '@/lib/macros/macros';
+import { contentRoutes, sectionPath } from '@/lib/routing/content-routes';
+import { resolvePostImage } from '@/lib/media/post-image';
 import { cleanEmailHtml, cleanEmailText } from '@/lib/email/text';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { escapeHtml, safeUrl } from './html';

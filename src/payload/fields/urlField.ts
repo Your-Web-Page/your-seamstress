@@ -1,5 +1,5 @@
 import type { TextField } from 'payload';
-import { safeHref } from '../../lib/links';
+import { safeHref } from '../../lib/routing/links';
 
 type SingleTextField = Extract<TextField, { hasMany?: false }>;
 

@@ -1,4 +1,4 @@
-import { buildLlmsTxt } from '@/lib/llms';
+import { buildLlmsTxt } from '@/lib/seo/llms';
 
 /**
  * Prerendered at build time like the sitemap, then refreshed on CMS edits or

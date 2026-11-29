@@ -6,7 +6,7 @@ import {
   CONTENT_SECTION_PAGE_SLUGS,
   contentRoutes,
   sectionForSegment,
-} from '@/lib/content-routes';
+} from '@/lib/routing/content-routes';
 
 export async function GET(request: NextRequest): Promise<Response> {
   const payload = await getPayload({ config });

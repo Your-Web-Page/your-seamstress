@@ -1,3 +1,3 @@
 export { seedAllPayloadData } from './Seeder';
-export { getPayloadSeedStatus } from './status';
-export type { SeedReport, SeedStatus } from './types';
+export { getPayloadSeedStatus } from './lib/status';
+export type { SeedReport, SeedStatus } from './lib/types';

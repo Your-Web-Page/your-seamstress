@@ -1,7 +1,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getServerSideURL } from '@/lib/get-url';
+import { getServerSideURL } from '@/lib/http/get-url';
 import { isMetaPlatform, META_PLATFORM_LABEL } from '@/lib/socials/meta-oauth';
 
 type RouteContext = {

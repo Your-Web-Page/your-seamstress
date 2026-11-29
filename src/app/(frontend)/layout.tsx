@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import { Alex_Brush, Archivo, JetBrains_Mono } from 'next/font/google';
-import { ScrollReset } from '@/components/ScrollReset';
-import { SiteFooter } from '@/components/SiteFooter';
-import { SiteHeader } from '@/components/SiteHeader';
-import { ThemeProvider } from '@/components/ThemeProvider';
-import { SiteBackground } from '@/components/SiteBackground';
+import { ScrollReset } from '@/components/layout/ScrollReset';
+import { SiteFooter } from '@/components/site-footer/SiteFooter';
+import { SiteHeader } from '@/components/site-header/SiteHeader';
+import { ThemeProvider } from '@/components/layout/ThemeProvider';
+import { SiteBackground } from '@/components/layout/SiteBackground';
 import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@/lib/cms';
-import { contentRoutes } from '@/lib/content-routes';
-import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@/lib/seo';
+import { contentRoutes } from '@/lib/routing/content-routes';
+import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@/lib/seo/seo';
 import { organizationNode, websiteNode } from '@/lib/schema';
-import { JsonLd } from '@/components/JsonLd';
-import { AdminBarGate } from '@/components/AdminBarGate';
+import { JsonLd } from '@/components/content/JsonLd';
+import { AdminBarGate } from '@/components/preview/AdminBarGate';
 import './globals.css';
 
 const archivo = Archivo({

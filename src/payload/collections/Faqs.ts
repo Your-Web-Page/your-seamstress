@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload';
 import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/live-preview';
+import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
 import { macroEditor } from '../fields/macroEditor';
 
 export const Faqs: CollectionConfig = {
