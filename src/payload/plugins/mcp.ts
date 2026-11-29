@@ -151,6 +151,9 @@ The endpoint:
   to publish it. Polls until the container status is FINISHED.
 - The image URL must be publicly reachable (not localhost). In development,
   use a tunnel (e.g. ngrok) so Instagram can fetch the image.
+- Non-JPEG media assets (PNG, WebP, etc.), files over 8 MB, or images outside
+  4:5–1.91:1 are automatically converted to JPEG via
+  /api/socials/instagram-image?id=<mediaId> when NEXT_PUBLIC_SERVER_URL is public.
 - Returns { id } stored as instagramPostId.
 
 ### Google Business Profile
@@ -326,7 +329,7 @@ export function createMcpPlugin() {
       },
       forms: {
         description:
-          'Form definitions used by the form block on pages: title, fields, notification emails and confirmation behaviour. Create or edit a form here, then reference its id from a page block.',
+          'Form definitions used by the form block on pages: title, fields (including upload and time blocks), notification emails (each email row has includeAttachments to attach uploaded files, plus messageType "rich_text" or "html") and confirmation behaviour. Create or edit a form here, then reference its id from a page block.',
       },
     },
     globals: {
