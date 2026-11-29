@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.29.0] - 2026-11-29
+
 ### Added
 
 - Added `MacroText` and Lexical `inlineBlocks.macro` rendering so macros with custom links render as links across rich text and footer contact details.
@@ -83,7 +87,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.27.0...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.29.0...HEAD
+[2026.11.29.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.0
 [2026.11.27.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.27.0
 [2026.11.26.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.2
 [2026.11.26.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.1
