@@ -54,7 +54,7 @@ export const COMPANY = {
     instagram: 'https://www.instagram.com/your.seamstress/',
     googleBusiness: 'https://share.google/Gk7HwmKiP3uHnR5xa',
     yelp: 'https://www.yelp.ca/biz/your-seamstress-charlottetown?osq=Your+Seamstress',
-    linkedin: '',
+    linkedin: 'https://linkedin.com/company/your-seamstress-and-embroidery',
     github: '',
     x: '',
   } satisfies SocialLinks,
