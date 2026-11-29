@@ -394,10 +394,10 @@ export async function publishSocialEntry({
     const linkedin = social.linkedin;
     const accessToken =
       typeof linkedin?.accessToken === 'string' ? linkedin.accessToken.trim() : '';
-    const memberId =
+    const organizationId =
       typeof linkedin?.accountId === 'string' ? linkedin.accountId.trim() : '';
 
-    if (linkedin?.enabled !== true || !accessToken || !memberId) {
+    if (linkedin?.enabled !== true || !accessToken || !organizationId) {
       throw new SocialPublishError(
         'Connect LinkedIn in the Social settings before publishing.',
       );
@@ -411,7 +411,7 @@ export async function publishSocialEntry({
           accessToken,
           bytes: imageFile.bytes,
           contentType: imageFile.contentType,
-          memberId,
+          organizationId,
         });
       } catch (err) {
         if (err instanceof SocialPublishError) throw err;
@@ -425,7 +425,7 @@ export async function publishSocialEntry({
       accessToken,
       linkUrl: publicUrl || undefined,
       mediaAssetUrn,
-      memberId,
+      organizationId,
       text: caption,
       title: entry.title,
     });

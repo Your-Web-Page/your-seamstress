@@ -3223,6 +3223,15 @@ export interface Social {
     accessToken?: string | null;
     accountId?: string | null;
     accountName?: string | null;
+    availableAccounts?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
   };
   googleProfile?: {
     enabled?: boolean | null;
@@ -3521,6 +3530,7 @@ export interface SocialSelect<T extends boolean = true> {
         accessToken?: T;
         accountId?: T;
         accountName?: T;
+        availableAccounts?: T;
       };
   googleProfile?:
     | T

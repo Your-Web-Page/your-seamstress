@@ -489,7 +489,7 @@ export const Social: GlobalConfig = {
         },
         {
           label: 'LinkedIn',
-          description: 'Connect your LinkedIn personal profile to share posts as feed updates.',
+          description: 'Connect a LinkedIn company page to share posts as page updates.',
           fields: [
             {
               name: 'linkedin',
@@ -558,6 +558,15 @@ export const Social: GlobalConfig = {
                 {
                   name: 'accountName',
                   type: 'text',
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'availableAccounts',
+                  type: 'json',
                   admin: { hidden: true },
                   access: {
                     read: ({ req }) => Boolean(req.user),

@@ -3,7 +3,7 @@ import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
 import { getServerSideURL } from '@/lib/http/get-url';
-import { fetchLinkedInProfile } from '@/lib/socials/linkedin';
+import { fetchLinkedInOrganizations } from '@/lib/socials/linkedin';
 
 /** POST. */
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -37,15 +37,25 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   try {
-    const profile = await fetchLinkedInProfile(token);
+    const organizations = await fetchLinkedInOrganizations(token);
+    const selected =
+      organizations.find((organization) => organization.id === linkedin.accountId) ??
+      organizations[0];
+
+    if (!selected) {
+      throw new Error(
+        'No LinkedIn company pages you administer were found. Reconnect LinkedIn after the app has r_organization_admin and w_organization_social.',
+      );
+    }
 
     await payload.updateGlobal({
       slug: 'social',
       data: {
         linkedin: {
           ...linkedin,
-          accountId: profile.id,
-          accountName: profile.name,
+          accountId: selected.id,
+          accountName: selected.name,
+          availableAccounts: organizations,
         },
       },
       depth: 0,
@@ -53,7 +63,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     });
 
     const response = NextResponse.json({
-      account: { id: profile.id, name: profile.name },
+      account: { id: selected.id, name: selected.name },
+      accounts: organizations,
     });
     response.headers.set('Cache-Control', 'no-store');
     return response;

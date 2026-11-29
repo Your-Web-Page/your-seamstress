@@ -5,7 +5,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { getServerSideURL } from '@/lib/http/get-url';
 import {
   exchangeLinkedInCode,
-  fetchLinkedInProfile,
+  fetchLinkedInOrganizations,
   linkedinCallbackUrl,
   linkedinStateCookieName,
   linkedinStateCookiePath,
@@ -100,7 +100,14 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       redirectUri,
     });
 
-    const profile = await fetchLinkedInProfile(accessToken);
+    const organizations = await fetchLinkedInOrganizations(accessToken);
+    const selected = organizations[0];
+
+    if (!selected) {
+      throw new Error(
+        'No LinkedIn company pages you administer were found. Make sure the LinkedIn app has the r_organization_admin and w_organization_social products approved.',
+      );
+    }
 
     await payload.updateGlobal({
       slug: 'social',
@@ -108,8 +115,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         linkedin: {
           ...linkedin,
           accessToken,
-          accountId: profile.id,
-          accountName: profile.name,
+          accountId: selected.id,
+          accountName: selected.name,
+          availableAccounts: organizations,
         },
       },
       depth: 0,

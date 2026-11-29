@@ -8,7 +8,7 @@ import { OAuthConnectionPanel } from '@/payload/components/admin/OAuthConnection
 export function LinkedInConnection() {
   return (
     <OAuthConnectionPanel
-      accountHint="The LinkedIn profile used when publishing."
+      accountHint="The LinkedIn company page used when publishing."
       callbackHint="Add this exact URL to your LinkedIn app's Authorized Redirect URLs."
       callbackPath="/api/socials/linkedin/callback"
       connectPath="/api/socials/linkedin/connect"
@@ -16,6 +16,7 @@ export function LinkedInConnection() {
       fieldPrefix="linkedin"
       label="LinkedIn"
       verifyPath="/api/socials/linkedin/refresh"
+      withAccounts
     />
   );
 }

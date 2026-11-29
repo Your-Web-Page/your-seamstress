@@ -21,6 +21,10 @@ import {
   isPrivateUrl,
 } from '../src/lib/socials/publish-request';
 import {
+  fetchLinkedInOrganizations,
+  publishLinkedInPost,
+} from '../src/lib/socials/linkedin';
+import {
   buildGoogleAuthorizationUrl,
   createGoogleOAuthState,
   exchangeGoogleCode,
@@ -654,4 +658,61 @@ test('Google location listing flattens accounts into publishing resources', asyn
       ]);
     },
   );
+});
+
+test('LinkedIn organization listing returns the pages the member administers', async () => {
+  await withFetch(
+    (url) => {
+      if (url.pathname.endsWith('/organizationAcls')) {
+        assert.equal(url.searchParams.get('role'), 'ADMINISTRATOR');
+        return jsonResponse({
+          elements: [
+            { organization: 'urn:li:organization:111' },
+            { organization: 'urn:li:organization:222' },
+          ],
+        });
+      }
+      if (url.pathname.endsWith('/organizations/111')) {
+        return jsonResponse({ localizedName: 'Your Seamstress' });
+      }
+      if (url.pathname.endsWith('/organizations/222')) {
+        return jsonResponse({ message: 'forbidden' }, 403);
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    },
+    async () => {
+      const organizations = await fetchLinkedInOrganizations('access-1');
+
+      assert.deepEqual(organizations, [
+        { id: '111', name: 'Your Seamstress' },
+        { id: '222', name: 'LinkedIn page 222' },
+      ]);
+    },
+  );
+});
+
+test('LinkedIn posts are authored by the company page', async () => {
+  let author = '';
+
+  await withFetch(
+    (_url, init) => {
+      const body = JSON.parse(String(init?.body)) as { author?: string };
+      author = body.author ?? '';
+      return new Response('{}', {
+        status: 201,
+        headers: { 'content-type': 'application/json', 'x-restli-id': 'urn:li:share:9' },
+      });
+    },
+    async () => {
+      const postId = await publishLinkedInPost({
+        accessToken: 'access-1',
+        organizationId: '111',
+        text: 'A new thread',
+      });
+
+      assert.equal(postId, 'urn:li:share:9');
+    },
+  );
+
+  assert.equal(author, 'urn:li:organization:111');
 });

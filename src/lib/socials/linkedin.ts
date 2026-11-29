@@ -5,8 +5,16 @@ const LINKEDIN_API_BASE = 'https://api.linkedin.com/v2';
 const LINKEDIN_AUTH_BASE = 'https://www.linkedin.com/oauth/v2';
 const LINKEDIN_REQUEST_TIMEOUT_MS = 20_000;
 
-/** LinkedIn OAuth scopes required for posting. */
-const LINKEDIN_SCOPES = ['openid', 'profile', 'w_member_social'];
+/**
+ * LinkedIn OAuth scopes required to list the pages the member administers and
+ * publish company updates to them.
+ */
+const LINKEDIN_SCOPES = [
+  'openid',
+  'profile',
+  'r_organization_admin',
+  'w_organization_social',
+];
 
 /** LinkedIn cookie / redirect path helpers. */
 export function linkedinStateCookieName(): string {
@@ -96,43 +104,102 @@ export async function exchangeLinkedInCode({
   return { accessToken: result.access_token };
 }
 
-/** LinkedInProfileResponse type. */
-type LinkedInProfileResponse = {
-  sub?: unknown;
-  name?: unknown;
-  error?: unknown;
+/** A company page the connected member can publish as. */
+export type LinkedInOrganization = {
+  id: string;
+  name: string;
+};
+
+/** organizationUrn. */
+function organizationUrn(organizationId: string): string {
+  const id = organizationId.replace(/^urn:li:organization:/, '').replace(/\D+/g, '');
+  return `urn:li:organization:${id}`;
+}
+
+/** LinkedInAclResponse type. */
+type LinkedInAclResponse = {
+  elements?: unknown;
   message?: unknown;
 };
 
-/** Fetch the authenticated member's profile (id + display name) using OpenID Connect userinfo. */
-export async function fetchLinkedInProfile(accessToken: string): Promise<{
-  id: string;
-  name: string;
-}> {
-  const response = await fetch(`${LINKEDIN_API_BASE}/userinfo`, {
+/** LinkedInOrganizationResponse type. */
+type LinkedInOrganizationResponse = {
+  id?: unknown;
+  localizedName?: unknown;
+  vanityName?: unknown;
+  message?: unknown;
+};
+
+/**
+ * Fetch the LinkedIn company pages the authenticated member administers. The
+ * access token needs `r_organization_admin`; publishing to a page needs
+ * `w_organization_social`.
+ */
+export async function fetchLinkedInOrganizations(
+  accessToken: string,
+): Promise<LinkedInOrganization[]> {
+  const params = new URLSearchParams({
+    q: 'roleAssignee',
+    role: 'ADMINISTRATOR',
+    state: 'APPROVED',
+    count: '50',
+  });
+
+  const response = await fetch(`${LINKEDIN_API_BASE}/organizationAcls?${params.toString()}`, {
     cache: 'no-store',
-    headers: { Authorization: `Bearer ${accessToken}` },
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'X-Restli-Protocol-Version': '2.0.0',
+    },
     signal: AbortSignal.timeout(LINKEDIN_REQUEST_TIMEOUT_MS),
   });
 
-  const result = (await response.json().catch(() => ({}))) as LinkedInProfileResponse;
+  const result = (await response.json().catch(() => ({}))) as LinkedInAclResponse;
 
   if (!response.ok) {
     const msg =
       typeof result.message === 'string'
         ? result.message
-        : `Could not fetch LinkedIn profile (${response.status}).`;
+        : `Could not fetch LinkedIn pages (${response.status}).`;
     throw new Error(msg);
   }
 
-  const id = typeof result.sub === 'string' ? result.sub : '';
-  const name = typeof result.name === 'string' ? result.name : '';
+  const elements = Array.isArray(result.elements) ? result.elements : [];
+  const organizationIds = elements.flatMap((entry) => {
+    if (!entry || typeof entry !== 'object') return [];
+    const organization = (entry as { organization?: unknown }).organization;
+    if (typeof organization !== 'string') return [];
+    const id = organization.replace(/^urn:li:organization:/, '').trim();
+    return id && /^\d+$/.test(id) ? [id] : [];
+  });
 
-  if (!id) {
-    throw new Error('LinkedIn did not return a member ID.');
+  const organizations: LinkedInOrganization[] = [];
+  for (const id of [...new Set(organizationIds)]) {
+    let name = '';
+    try {
+      const orgResponse = await fetch(
+        `${LINKEDIN_API_BASE}/organizations/${id}?projection=(id,localizedName,vanityName)`,
+        {
+          cache: 'no-store',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'X-Restli-Protocol-Version': '2.0.0',
+          },
+          signal: AbortSignal.timeout(LINKEDIN_REQUEST_TIMEOUT_MS),
+        },
+      );
+      if (orgResponse.ok) {
+        const org = (await orgResponse.json().catch(() => ({}))) as LinkedInOrganizationResponse;
+        name = typeof org.localizedName === 'string' ? org.localizedName : '';
+      }
+    } catch {
+      // A page without a readable name still stays selectable below.
+    }
+
+    organizations.push({ id, name: name || `LinkedIn page ${id}` });
   }
 
-  return { id, name: name || 'LinkedIn member' };
+  return organizations;
 }
 
 /** LinkedInRegisterUploadResponse type. */
@@ -156,12 +223,12 @@ export async function uploadLinkedInImage({
   accessToken,
   bytes,
   contentType,
-  memberId,
+  organizationId,
 }: {
   accessToken: string;
   bytes: Uint8Array;
   contentType: string;
-  memberId: string;
+  organizationId: string;
 }): Promise<string> {
   const registerResponse = await fetch(`${LINKEDIN_API_BASE}/assets?action=registerUpload`, {
     cache: 'no-store',
@@ -174,7 +241,7 @@ export async function uploadLinkedInImage({
     body: JSON.stringify({
       registerUploadRequest: {
         recipes: ['urn:li:digitalmediaRecipe:feedshare-image'],
-        owner: `urn:li:person:${memberId}`,
+        owner: organizationUrn(organizationId),
         serviceRelationships: [
           {
             relationshipType: 'OWNER',
@@ -240,20 +307,20 @@ type LinkedInUGCResponse = {
  */
 export async function publishLinkedInPost({
   accessToken,
-  memberId,
+  organizationId,
   text,
   mediaAssetUrn,
   linkUrl,
   title,
 }: {
   accessToken: string;
-  memberId: string;
+  organizationId: string;
   text: string;
   mediaAssetUrn?: string;
   linkUrl?: string;
   title?: string;
 }): Promise<string> {
-  const author = `urn:li:person:${memberId}`;
+  const author = organizationUrn(organizationId);
 
   // Clamp text to LinkedIn's 3 000 character limit.
   const commentary = text.slice(0, 3000);

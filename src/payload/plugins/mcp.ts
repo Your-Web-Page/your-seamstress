@@ -163,7 +163,7 @@ The endpoint:
 - Returns { id } stored as instagramPostId.
 
 ### LinkedIn
-- Requires Social › LinkedIn: enabled + accessToken + accountId (member ID).
+- Requires Social › LinkedIn: enabled + accessToken + accountId (company page ID).
 - If an image is resolved, registers and uploads the image via the LinkedIn Assets
   API (POST /v2/assets?action=registerUpload) and publishes a public ugcPosts
   feed update (POST /v2/ugcPosts); otherwise falls back to an ARTICLE or text
