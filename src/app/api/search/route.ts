@@ -14,6 +14,17 @@ export async function GET(request: NextRequest): Promise<Response> {
   const payload = await getPayload({ config });
 
   try {
+    // The Posts section can be switched off in Settings; when it is, nothing
+    // from those documents should surface in search results.
+    const settings = await payload
+      .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
+      .catch(() => null);
+    const postsEnabled = (settings as { postsEnabled?: unknown } | null)?.postsEnabled !== false;
+
+    if (collection === 'posts' && !postsEnabled) {
+      return NextResponse.json({ docs: [], totalDocs: 0, source: 'collection' });
+    }
+
     if (collection === 'posts') {
       const conditions: Where[] = [{ _status: { equals: 'published' } }];
       if (q) conditions.push({ or: [
@@ -83,8 +94,12 @@ export async function GET(request: NextRequest): Promise<Response> {
       overrideAccess: true,
     });
 
-    if (searchResults.docs.length > 0) {
-      const docs = searchResults.docs
+    const searchDocs = postsEnabled
+      ? searchResults.docs
+      : searchResults.docs.filter((item: any) => item.doc?.relationTo !== 'posts');
+
+    if (searchDocs.length > 0) {
+      const docs = searchDocs
         .map((item: any) => {
           const populated = typeof item.doc?.value === 'object' ? item.doc.value : null;
           if (populated) return populated;
@@ -104,7 +119,7 @@ export async function GET(request: NextRequest): Promise<Response> {
 
       return NextResponse.json({
         docs,
-        totalDocs: searchResults.totalDocs,
+        totalDocs: docs.length,
         source: 'payload-search-plugin',
       });
     }

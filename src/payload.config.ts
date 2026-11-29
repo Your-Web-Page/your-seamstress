@@ -13,6 +13,7 @@ import { fileURLToPath } from 'url';
 import { requireEnv } from '@/lib/http/env';
 import { getAllowedOrigins, getServerSideURL } from '@/lib/http/get-url';
 import { syncCollectionLabels } from '@/lib/site/collection-labels';
+import { syncSectionFlags } from '@/lib/site/section-flags';
 import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
 import { seedEndpoints } from '@/payload/endpoints/seed';
 import { createEmailAdapter } from '@/payload/plugins/email';
@@ -87,7 +88,10 @@ export default buildConfig({
         '@/payload/components/admin/BrandNav#BrandNav',
         '@/payload/components/admin/ViewSiteLink#ViewSiteLink',
       ],
-      afterNavLinks: ['@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache'],
+      afterNavLinks: [
+        '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
+        '@/payload/components/admin/PostsNavVisibility#PostsNavVisibility',
+      ],
     },
   },
   serverURL: getServerSideURL(),
@@ -161,6 +165,7 @@ export default buildConfig({
       .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
       .catch(() => null);
     syncCollectionLabels(settings);
+    syncSectionFlags(settings);
   },
   endpoints: seedEndpoints,
 });

@@ -18,6 +18,10 @@ export async function GET() {
   const description = settings?.meta?.description ?? '';
 
   const routes = contentRoutes(settings);
+  // The feed carries the Posts section; when that is switched off, so is it.
+  if (routes.posts.enabled === false) {
+    return new Response('Feed not found', { status: 404 });
+  }
   const xml = buildRssFeed(
     posts,
     base,

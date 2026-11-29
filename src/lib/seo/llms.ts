@@ -97,7 +97,7 @@ export async function buildLlmsTxt(): Promise<string> {
     lines.push('');
   }
 
-  const latest = [...posts].slice(0, 20);
+  const latest = routes.posts.enabled === false ? [] : [...posts].slice(0, 20);
   if (latest.length) {
     lines.push(`## Latest from ${routes.posts.label}`, '');
     for (const item of latest) {
@@ -118,6 +118,10 @@ export async function buildLlmsTxt(): Promise<string> {
 
   const listed = (pages as any[])
     .filter((page) => typeof page?.slug === 'string' && page.slug !== 'home')
+    .filter((page) => {
+      const section = pageSectionKey(page.slug);
+      return !section || routes[section].enabled !== false;
+    })
     .map((page) => {
       const pageSection = pageSectionKey(page.slug);
       return {
@@ -140,6 +144,7 @@ export async function buildLlmsTxt(): Promise<string> {
   lines.push('## Machine-readable', '');
   lines.push(entry('Sitemap', `${base}/sitemap.xml`, 'every indexable URL'));
   for (const section of ['services', 'projects', 'posts'] as const) {
+    if (routes[section].enabled === false) continue;
     lines.push(
       entry(
         `${routes[section].label} sitemap`,
@@ -148,15 +153,17 @@ export async function buildLlmsTxt(): Promise<string> {
       ),
     );
   }
-  lines.push(
-    entry(
-      'News sitemap',
-      `${base}${newsSitemapPath(routes)}`,
-      `${routes.posts.label.toLowerCase()} from the last 48 hours`,
-    ),
-    entry('RSS feed', `${base}/feed.xml`, `latest from ${routes.posts.label}`),
-    '',
-  );
+  if (routes.posts.enabled !== false) {
+    lines.push(
+      entry(
+        'News sitemap',
+        `${base}${newsSitemapPath(routes)}`,
+        `${routes.posts.label.toLowerCase()} from the last 48 hours`,
+      ),
+      entry('RSS feed', `${base}/feed.xml`, `latest from ${routes.posts.label}`),
+    );
+  }
+  lines.push('');
 
   return `${lines.join('\n').trim()}\n`;
 }

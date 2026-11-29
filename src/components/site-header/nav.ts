@@ -1,7 +1,7 @@
 /**
  * Navigation data transformation and active-section matching helpers for the site header.
  */
-import type { ContentRoutes } from '@/lib/routing/content-routes';
+import { disabledSectionForPath, type ContentRoutes } from '@/lib/routing/content-routes';
 import { resolveItemLink, type CmsLink, type ResolvedLink } from '@/lib/routing/links';
 
 /** Resolved child link entry inside a navigation dropdown. */
@@ -43,10 +43,13 @@ export function buildNavItems(
   return (navigation.items ?? []).flatMap((item) => {
     const link = resolveItemLink(item as unknown as CmsLink, routes);
     if (!link) return [];
+    // A section switched off in Settings takes its navigation links with it.
+    if (disabledSectionForPath(link.href, routes)) return [];
 
     const children = (item.children ?? []).flatMap((child) => {
       const childLink = resolveItemLink(child as unknown as CmsLink, routes);
-      return childLink ? [{ id: child.id, link: childLink }] : [];
+      if (!childLink || disabledSectionForPath(childLink.href, routes)) return [];
+      return [{ id: child.id, link: childLink }];
     });
 
     return [

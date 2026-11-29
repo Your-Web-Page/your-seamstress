@@ -93,6 +93,8 @@ export async function buildSitemapEntries(
   // otherwise the sitemap would advertise a URL that renders a 404.
   for (const key of SECTION_KEYS) {
     if (section && section !== key) continue;
+    // A switched-off section has no public pages to list.
+    if (routes[key].enabled === false) continue;
     const page = sectionPages.get(key);
     if (!page) continue;
     add(
@@ -135,7 +137,7 @@ export async function buildSitemapEntries(
     }
   }
 
-  if (!section || section === 'posts') {
+  if ((!section || section === 'posts') && routes.posts.enabled !== false) {
     for (const entry of posts) {
       add(
         sectionPath('posts', routes, entry.slug),

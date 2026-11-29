@@ -92,10 +92,11 @@ export async function SitemapLinks({
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
     if (!slug || slug === 'home' || slug === 'sitemap' || slug === 'privacy' || slug === 'terms' || slug === 'accessibility') continue;
+    const pageSection = pageSectionKey(slug);
+    if (pageSection && routes[pageSection].enabled === false) continue;
     const href = publicPagePath(slug, routes);
     if (seenPages.has(href)) continue;
     seenPages.add(href);
-    const pageSection = pageSectionKey(slug);
     pageLinks.push({
       href,
       label: pageSection ? routes[pageSection].label : String(page.title || slug),
@@ -110,11 +111,13 @@ export async function SitemapLinks({
     href: sectionPath('projects', routes, project.slug),
     label: project.title,
   }));
-  const postLinks: GroupLink[] = posts.map((entry) => ({
-    href: sectionPath('posts', routes, entry.slug),
-    label: entry.title,
-    note: entry.publishDate || undefined,
-  }));
+  const postLinks: GroupLink[] = routes.posts.enabled !== false
+    ? posts.map((entry) => ({
+        href: sectionPath('posts', routes, entry.slug),
+        label: entry.title,
+        note: entry.publishDate || undefined,
+      }))
+    : [];
   const informationLinks: GroupLink[] = [
     { href: '/accessibility', label: 'Accessibility' },
     { href: '/privacy', label: 'Privacy policy' },
@@ -127,18 +130,28 @@ export async function SitemapLinks({
         <LinkGroup index="01" links={pageLinks} title="Pages" />
         <LinkGroup index="02" links={serviceLinks} title={routes.services.label} />
         <LinkGroup index="03" links={galleryLinks} title={routes.projects.label} />
-        <LinkGroup index="04" links={postLinks} title={routes.posts.label} />
+        {routes.posts.enabled !== false ? (
+          <LinkGroup index="04" links={postLinks} title={routes.posts.label} />
+        ) : null}
         <LinkGroup index="05" links={informationLinks} title="Site information" />
       </div>
       {showXmlLink ? (
         <p className="mt-8 text-copy leading-relaxed text-muted-foreground">
           Looking for the machine-readable index?{' '}
-          <TextLink href="/sitemap.xml">Open the full XML sitemap</TextLink>, the{' '}
-          <TextLink href={sectionSitemapPath('posts', routes)}>
-            {routes.posts.label} sitemap
-          </TextLink>
-          {', or the '}
-          <TextLink href={newsSitemapPath(routes)}>{routes.posts.label} news sitemap</TextLink>.
+          <TextLink href="/sitemap.xml">Open the full XML sitemap</TextLink>
+          {routes.posts.enabled !== false ? (
+            <>
+              {', the '}
+              <TextLink href={sectionSitemapPath('posts', routes)}>
+                {routes.posts.label} sitemap
+              </TextLink>
+              {', or the '}
+              <TextLink href={newsSitemapPath(routes)}>
+                {routes.posts.label} news sitemap
+              </TextLink>
+            </>
+          ) : null}
+          .
         </p>
       ) : null}
     </>

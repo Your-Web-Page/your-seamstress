@@ -84,7 +84,7 @@ test('missing section routes fall back to the seeded public paths', () => {
     }),
     {
       projects: DEFAULT_CONTENT_ROUTES.projects,
-      posts: { label: 'Journal', singularLabel: 'Post', slug: 'journal' },
+      posts: { enabled: true, label: 'Journal', singularLabel: 'Post', slug: 'journal' },
       services: DEFAULT_CONTENT_ROUTES.services,
     },
   );
@@ -102,9 +102,9 @@ test('missing section routes fall back to the seeded public paths', () => {
 
 test('content routes read labels and URL segments from Settings', () => {
   assert.deepEqual(custom, {
-    projects: { label: 'Portfolio', singularLabel: 'Project', slug: 'portfolio' },
-    posts: { label: 'Journal', singularLabel: 'Post', slug: 'journal' },
-    services: { label: 'Offerings', singularLabel: 'Service', slug: 'offerings' },
+    projects: { enabled: true, label: 'Portfolio', singularLabel: 'Project', slug: 'portfolio' },
+    posts: { enabled: true, label: 'Journal', singularLabel: 'Post', slug: 'journal' },
+    services: { enabled: true, label: 'Offerings', singularLabel: 'Service', slug: 'offerings' },
   });
   assert.equal(sectionPath('projects', custom), '/portfolio');
   assert.equal(sectionPath('posts', custom, '/spring-notes/'), '/journal/spring-notes');

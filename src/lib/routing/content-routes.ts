@@ -7,6 +7,12 @@ export type ContentSectionKey = 'projects' | 'posts' | 'services';
 
 /** Route label and URL segment for a configurable content section. */
 export interface ContentSectionRoute {
+  /**
+   * Whether the section is published. A disabled section keeps its content
+   * and route values, but the site, navigation, feeds, sitemaps and search
+   * leave it out and its public pages return 404. Missing means enabled.
+   */
+  enabled?: boolean;
   label: string;
   /** One-item label from Settings, used in prose such as "each new thread". */
   singularLabel: string;
@@ -22,9 +28,9 @@ export interface ContentRoutes {
 
 /** Default public URLs and labels for the configurable content sections. */
 export const DEFAULT_CONTENT_ROUTES: ContentRoutes = {
-  projects: { label: 'Projects', singularLabel: 'Project', slug: 'projects' },
-  posts: { label: 'Posts', singularLabel: 'Post', slug: 'posts' },
-  services: { label: 'Services', singularLabel: 'Service', slug: 'services' },
+  projects: { enabled: true, label: 'Projects', singularLabel: 'Project', slug: 'projects' },
+  posts: { enabled: true, label: 'Posts', singularLabel: 'Post', slug: 'posts' },
+  services: { enabled: true, label: 'Services', singularLabel: 'Service', slug: 'services' },
 };
 
 /** Public page documents that back the configurable sections. */
@@ -117,6 +123,7 @@ function validateRoute(
   slug: string,
   label: string,
   singularLabel: string,
+  enabled: boolean,
 ): ContentSectionRoute {
   if (!slug) {
     throw new Error(`Settings → Section routes → ${section} → URL segment is required.`);
@@ -131,6 +138,7 @@ function validateRoute(
   }
 
   return {
+    enabled,
     label,
     singularLabel: singularLabel || DEFAULT_CONTENT_ROUTES[section].singularLabel,
     slug,
@@ -147,7 +155,7 @@ function requiredRoute(
   const label = typeof value?.label === 'string' ? value.label.trim() : '';
   const singularLabel =
     typeof value?.singularLabel === 'string' ? value.singularLabel.trim() : '';
-  return validateRoute(section, slug, label, singularLabel);
+  return validateRoute(section, slug, label, singularLabel, true);
 }
 
 /** Ensure all configured section routes have distinct URL slugs. */
@@ -171,7 +179,10 @@ export function contentRoutes(settings: any): ContentRoutes {
   const configured = settings.contentRoutes;
   return assertUniqueRoutes({
     projects: requiredRoute(configured, 'projects'),
-    posts: requiredRoute(configured, 'posts'),
+    posts: {
+      ...requiredRoute(configured, 'posts'),
+      enabled: settings.postsEnabled !== false,
+    },
     services: requiredRoute(configured, 'services'),
   });
 }
@@ -200,14 +211,32 @@ export function contentRoutesWithDefaults(settings: any): ContentRoutes {
       typeof value?.singularLabel === 'string' && value.singularLabel.trim()
         ? value.singularLabel.trim()
         : fallback.singularLabel;
-    return validateRoute(section, slug, label, singularLabel);
+    return validateRoute(section, slug, label, singularLabel, true);
   };
 
   return assertUniqueRoutes({
     projects: route('projects'),
-    posts: route('posts'),
+    posts: {
+      ...route('posts'),
+      enabled: settings?.postsEnabled !== false,
+    },
     services: route('services'),
   });
+}
+
+/** The section key whose public path contains `href`, when that section is off. */
+export function disabledSectionForPath(
+  href: string,
+  routes: ContentRoutes,
+): ContentSectionKey | null {
+  if (typeof href !== 'string' || href.startsWith('//')) return null;
+  const path = href.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+  for (const section of Object.keys(routes) as ContentSectionKey[]) {
+    if (routes[section].enabled !== false) continue;
+    const base = sectionPath(section, routes);
+    if (path === base || path.startsWith(`${base}/`)) return section;
+  }
+  return null;
 }
 
 /** Build the public path for a configurable section or one of its items. */

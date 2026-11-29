@@ -527,6 +527,7 @@ export async function CmsPageLayout({
             return <FormBlock key={key} block={block} tone={tone} />;
 
           case 'posts':
+            if (routes.posts.enabled === false) return null;
             return (
               <PostsBlock
                 key={key}
@@ -706,6 +707,7 @@ async function CardGrid({
   }
 
   if (block.source === 'posts') {
+    if (routes.posts.enabled === false) return null;
     const postsPath = sectionPath('posts', routes);
     const posts = await getCmsPosts(draft);
     const chosenIds = relationshipIds(block.selectedPosts);

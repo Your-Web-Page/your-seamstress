@@ -15,7 +15,7 @@ import { Button } from '@/components/ui/button';
 import { DesktopNav } from '@/components/site-header/DesktopNav';
 import { MobileNav } from '@/components/site-header/MobileNav';
 import { buildNavItems } from '@/components/site-header/nav';
-import type { ContentRoutes } from '@/lib/routing/content-routes';
+import { disabledSectionForPath, type ContentRoutes } from '@/lib/routing/content-routes';
 import { resolveLink, type CmsLink } from '@/lib/routing/links';
 
 /** Props for the `SiteHeader` component. */
@@ -32,7 +32,8 @@ export function SiteHeader({ settings, navigation, routes }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navItems = buildNavItems(navigation, routes);
-  const ctaLink = resolveLink(navigation?.ctaLink, '', routes);
+  const resolvedCta = resolveLink(navigation?.ctaLink, '', routes);
+  const ctaLink = resolvedCta && !disabledSectionForPath(resolvedCta.href, routes) ? resolvedCta : null;
   const brandName = settings.brand?.trim() ?? '';
 
   return (

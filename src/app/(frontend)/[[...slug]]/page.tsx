@@ -1,5 +1,6 @@
 /** Module for page (app/(frontend)/[[...slug]]/page.tsx). */
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
 import {
   contentRoutes,
@@ -57,6 +58,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
       const s = String((page as { slug?: unknown }).slug ?? '');
       if (!s || s === 'home') continue;
       const section = pageSectionKey(s);
+      if (section && routes[section].enabled === false) continue;
       params.push({ slug: section ? [routes[section].slug] : s.split('/') });
     }
     for (const service of services) {
@@ -67,7 +69,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
       params.push({ slug: [routes.projects.slug, project.slug] });
     }
 
-    for (const entry of posts) {
+    for (const entry of routes.posts.enabled === false ? [] : posts) {
       params.push({ slug: [routes.posts.slug, entry.slug] });
     }
 
@@ -82,6 +84,8 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;
   const { page, routes, settings } = await resolvePageContent(slug, false);
+  const requestedSection = slug.length ? sectionForSegment(slug[0], routes) : null;
+  if (requestedSection && routes[requestedSection].enabled === false) return {};
   const settingsMeta = settings?.meta;
   const fallbackImage = settingsMeta?.image;
   if (!page && slug.length === 2) {
@@ -158,7 +162,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 /** CatchAllPage. */
 export default async function CatchAllPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
-  const { page, isHome } = await resolvePageContent(slug, false);
+  const { page, isHome, routes } = await resolvePageContent(slug, false);
+
+  // A section switched off in Settings has no public pages, even though its
+  // documents and route values are kept for when it is switched back on.
+  const requestedSection = slug.length ? sectionForSegment(slug[0], routes) : null;
+  if (requestedSection && routes[requestedSection].enabled === false) notFound();
+
   if (!page) return <DetailPage slug={slug} draft={false} />;
+
+  const pageSection = pageSectionKey(String((page as { slug?: unknown }).slug ?? ''));
+  if (pageSection && routes[pageSection].enabled === false) notFound();
+
   return <CmsPageLayout page={page} isHome={isHome} draft={false} />;
 }

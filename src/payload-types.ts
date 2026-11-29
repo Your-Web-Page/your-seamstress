@@ -3094,6 +3094,10 @@ export interface Setting {
     github?: string | null;
     x?: string | null;
   };
+  /**
+   * Turn off to remove Posts from the admin menu, the site, navigation, search, feeds and sitemaps. The posts themselves are kept, so turning it back on restores everything.
+   */
+  postsEnabled?: boolean | null;
   contentRoutes: {
     projects: {
       label: string;
@@ -3414,6 +3418,7 @@ export interface SettingsSelect<T extends boolean = true> {
         github?: T;
         x?: T;
       };
+  postsEnabled?: T;
   contentRoutes?:
     | T
     | {

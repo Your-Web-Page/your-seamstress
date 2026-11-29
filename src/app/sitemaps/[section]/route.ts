@@ -23,7 +23,7 @@ export async function GET(
   const routes = contentRoutes(settings);
   const section = sectionForSegment(segment, routes);
 
-  if (!section) {
+  if (!section || routes[section].enabled === false) {
     return new Response('Sitemap not found', { status: 404 });
   }
 

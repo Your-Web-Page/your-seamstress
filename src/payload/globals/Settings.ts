@@ -4,6 +4,7 @@ import { cmsGlobalCacheHooks } from '@/lib/cache/cms-cache';
 import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
 import { validateSectionSlug } from '@/lib/routing/content-routes';
 import { syncCollectionLabels } from '@/lib/site/collection-labels';
+import { syncSectionFlags } from '@/lib/site/section-flags';
 import { urlField } from '@/payload/fields/urlField';
 
 /** SectionKey type. */
@@ -34,6 +35,7 @@ export const Settings: GlobalConfig = {
       ...(settingsCacheHooks.afterChange ?? []),
       ({ doc }) => {
         syncCollectionLabels(doc);
+        syncSectionFlags(doc);
         clearPreviewRouteCache();
         return doc;
       },
@@ -109,6 +111,16 @@ export const Settings: GlobalConfig = {
           ],
         },
       ],
+    },
+    {
+      name: 'postsEnabled',
+      type: 'checkbox',
+      label: 'Show the Posts section',
+      defaultValue: true,
+      admin: {
+        description:
+          'Turn off to remove Posts from the admin menu, the site, navigation, search, feeds and sitemaps. The posts themselves are kept, so turning it back on restores everything.',
+      },
     },
     {
       type: 'collapsible',

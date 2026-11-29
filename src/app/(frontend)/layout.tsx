@@ -81,9 +81,9 @@ export async function generateMetadata(): Promise<Metadata> {
     referrer: 'origin-when-cross-origin',
     alternates: {
       canonical: buildCanonicalUrl('/'),
-      types: {
-        'application/rss+xml': buildCanonicalUrl('/feed.xml'),
-      },
+      types: contentRoutes(settings).posts.enabled !== false
+        ? { 'application/rss+xml': buildCanonicalUrl('/feed.xml') }
+        : undefined,
     },
     manifest: '/site.webmanifest',
     icons: {

@@ -103,6 +103,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       keywords: SETTINGS_KEYWORDS.map((keyword) => ({ keyword })),
       social: COMPANY.social,
+      postsEnabled: true,
       contentRoutes: {
         projects: {
           label: 'Our Work',

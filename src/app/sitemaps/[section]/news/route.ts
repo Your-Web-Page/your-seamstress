@@ -24,7 +24,7 @@ export async function GET(
   const [posts, settings] = await Promise.all([getCmsPosts(), getCmsSettings()]);
   const routes = contentRoutes(settings);
 
-  if (sectionForSegment(segment, routes) !== 'posts') {
+  if (sectionForSegment(segment, routes) !== 'posts' || routes.posts.enabled === false) {
     return new Response('Sitemap not found', { status: 404 });
   }
 

@@ -10,9 +10,9 @@ import { LexicalContent } from '@/components/content/LexicalContent';
 import { GoogleIcon } from '@/components/site-footer/GoogleIcon';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { Button } from '@/components/ui/button';
-import type { ContentRoutes } from '@/lib/routing/content-routes';
+import { disabledSectionForPath, type ContentRoutes } from '@/lib/routing/content-routes';
 import { lexicalValue } from '@/lib/lexical/text';
-import { resolveLink } from '@/lib/routing/links';
+import { resolveLink, type ResolvedLink } from '@/lib/routing/links';
 import { getSocialLinks } from '@/lib/site/social-links';
 
 /** Props for the `SiteFooter` component. */
@@ -46,7 +46,10 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
   const hasCredit = Boolean(creditLabel && creditName && creditUrl);
   const bottomLinks = (footer.bottomLinks || [])
     .map((item: any) => resolveLink(item.link ?? item, '', routes))
-    .filter(Boolean);
+    .filter(
+      (link: ResolvedLink | null): link is ResolvedLink =>
+        Boolean(link) && !disabledSectionForPath(link!.href, routes),
+    );
 
   return (
     <footer className="theme-site-footer relative z-10 backdrop-blur-md text-foreground">
@@ -100,7 +103,7 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
               <ul className="m-0 grid list-none gap-2 p-0">
                 {(column.items || []).map((item: any) => {
                   const link = resolveLink(item.link ?? item, '', routes);
-                  if (!link) return null;
+                  if (!link || disabledSectionForPath(link.href, routes)) return null;
                   return (
                     <li key={item.id || link.href}>
                       <FooterLink href={link.href} newTab={link.newTab}>
