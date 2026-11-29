@@ -165,6 +165,18 @@ export const Post: CollectionConfig = {
       access: { read: ({ req }) => Boolean(req.user) },
       admin: { hidden: true, readOnly: true },
     },
+    {
+      name: 'googleProfilePostId',
+      type: 'text',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
+    },
+    {
+      name: 'googleProfilePublishedAt',
+      type: 'date',
+      access: { read: ({ req }) => Boolean(req.user) },
+      admin: { hidden: true, readOnly: true },
+    },
   ],
   versions: {
     drafts: {

@@ -477,6 +477,87 @@ export const Social: GlobalConfig = {
             },
           ],
         },
+        {
+          label: 'Google Profile',
+          description:
+            'Connect your Google Business Profile to share posts and gallery pieces as Google updates.',
+          fields: [
+            {
+              name: 'googleProfile',
+              type: 'group',
+              label: 'Google Business Profile',
+              fields: [
+                {
+                  name: 'enabled',
+                  type: 'checkbox',
+                  label: 'Enable Google Profile',
+                },
+                {
+                  name: 'clientId',
+                  type: 'text',
+                  label: 'OAuth Client ID',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  },
+                },
+                {
+                  name: 'clientSecret',
+                  type: 'text',
+                  label: 'OAuth Client Secret',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'accountId',
+                  type: 'text',
+                  label: 'Location Resource Name',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                    description:
+                      'Google Business Profile resource path, e.g. accounts/123456/locations/789012.',
+                  },
+                },
+                {
+                  name: 'accountName',
+                  type: 'text',
+                  label: 'Business Name',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  },
+                },
+                {
+                  name: 'accessToken',
+                  type: 'text',
+                  label: 'Access Token',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'refreshToken',
+                  type: 'text',
+                  label: 'Refresh Token',
+                  admin: {
+                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

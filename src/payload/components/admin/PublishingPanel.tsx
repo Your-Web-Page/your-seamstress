@@ -17,7 +17,7 @@ import {
 import { useEffect, useRef, useState } from 'react';
 
 /** PublishChannel type. */
-type PublishChannel = 'email' | 'facebook' | 'instagram';
+type PublishChannel = 'email' | 'facebook' | 'instagram' | 'googleProfile';
 /** PublishingMode type. */
 type PublishingMode = 'post' | 'gallery';
 
@@ -33,6 +33,7 @@ type SocialStatus = {
   email: { configured: boolean };
   facebook: ChannelStatus;
   instagram: ChannelStatus;
+  googleProfile: ChannelStatus;
 };
 
 /** Notice type. */
@@ -89,6 +90,9 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const { value: instagramPublishedAt } = useField<string>({
     path: 'instagramPublishedAt',
   });
+  const { value: googleProfilePublishedAt } = useField<string>({
+    path: 'googleProfilePublishedAt',
+  });
   const [status, setStatus] = useState<SocialStatus | null>(null);
   const [statusError, setStatusError] = useState('');
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -126,10 +130,12 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const emailConfigured = status?.email?.configured === true;
   const facebookConnected = status?.facebook?.connected === true;
   const instagramConnected = status?.instagram?.connected === true;
+  const googleProfileConnected = status?.googleProfile?.connected === true;
   const availableChannels = [
     !isGallery && emailConfigured ? 'email subscribers' : '',
     facebookConnected ? 'Facebook' : '',
     instagramConnected ? 'Instagram' : '',
+    googleProfileConnected ? 'Google Profile' : '',
   ].filter(Boolean);
 
   function requestPublish(channel: PublishChannel) {
@@ -253,7 +259,9 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
         const atPath =
           channel === 'facebook'
             ? 'facebookPublishedAt'
-            : 'instagramPublishedAt';
+            : channel === 'instagram'
+              ? 'instagramPublishedAt'
+              : 'googleProfilePublishedAt';
         dispatchFields({
           type: 'UPDATE',
           path: atPath,
@@ -264,7 +272,11 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
 
       if (typeof result.postId === 'string') {
         const idPath =
-          channel === 'facebook' ? 'facebookPostId' : 'instagramPostId';
+          channel === 'facebook'
+            ? 'facebookPostId'
+            : channel === 'instagram'
+              ? 'instagramPostId'
+              : 'googleProfilePostId';
         dispatchFields({
           type: 'UPDATE',
           path: idPath,
@@ -398,11 +410,32 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
           </div>
         </section>
       ) : null}
+      {googleProfileConnected ? (
+        <section className="publishing-panel__section">
+          <FieldLabel as="h3" label="Google Profile" />
+          <Banner type={googleProfilePublishedAt ? 'success' : 'default'}>
+            {googleProfilePublishedAt
+              ? `${isGallery ? 'Last published to' : 'Last sent for'} Google Profile ${formatWhen(googleProfilePublishedAt)}`
+              : `Google Profile has not been ${isGallery ? 'published' : 'sent'} yet.`}
+          </Banner>
+          <div className="publishing-panel__actions">
+            <Button
+              buttonStyle="secondary"
+              disabled={busyChannel !== null}
+              loading={busyChannel === 'googleProfile'}
+              onClick={() => requestPublish('googleProfile')}
+              type="button"
+            >
+              Publish to Google Profile
+            </Button>
+          </div>
+        </section>
+      ) : null}
 
       {status &&
       (isGallery
-        ? !facebookConnected && !instagramConnected
-        : !emailConfigured && !facebookConnected && !instagramConnected) ? (
+        ? !facebookConnected && !instagramConnected && !googleProfileConnected
+        : !emailConfigured && !facebookConnected && !instagramConnected && !googleProfileConnected) ? (
         <div style={{ marginTop: '22px' }}>
           <Banner type="default">
             {isGallery
@@ -457,6 +490,19 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
         cancelLabel="Cancel"
         onCancel={() => closeModal('publishing-instagram')}
         onConfirm={() => publish('instagram')}
+      />
+      <ConfirmationModal
+        modalSlug="publishing-googleProfile"
+        heading="Publish to Google Profile?"
+        body={
+          googleProfilePublishedAt
+            ? `This ${noun} was already published on ${formatWhen(googleProfilePublishedAt)}. Publishing again creates another Google Business Profile update.`
+            : 'This creates a Google Business Profile update with the selected image.'
+        }
+        confirmLabel={googleProfilePublishedAt ? 'Publish again' : 'Publish to Google Profile'}
+        cancelLabel="Cancel"
+        onCancel={() => closeModal('publishing-googleProfile')}
+        onConfirm={() => publish('googleProfile')}
       />
     </div>
   );

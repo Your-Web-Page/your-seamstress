@@ -9,9 +9,14 @@ import {
   publishFacebookPagePhoto,
   publishInstagramImage,
 } from '@/lib/socials/meta-publish';
+import {
+  publishGoogleProfilePost,
+  refreshGoogleAccessToken,
+  uploadGoogleProfileMedia,
+} from '@/lib/socials/google-profile';
 
 /** SocialPublishChannel type. */
-export type SocialPublishChannel = 'facebook' | 'instagram';
+export type SocialPublishChannel = 'facebook' | 'instagram' | 'googleProfile';
 /** SocialCollection type. */
 export type SocialCollection = 'posts' | 'projects';
 
@@ -117,7 +122,7 @@ export function isPrivateUrl(url: string): boolean {
 
 /** isSocialPublishChannel. */
 function isSocialPublishChannel(value: unknown): value is SocialPublishChannel {
-  return value === 'facebook' || value === 'instagram';
+  return value === 'facebook' || value === 'instagram' || value === 'googleProfile';
 }
 
 /** isSocialCollection. */
@@ -318,7 +323,9 @@ async function saveSocialStatus({
   const data =
     channel === 'facebook'
       ? { facebookPostId: postId, facebookPublishedAt: publishedAt }
-      : { instagramPostId: postId, instagramPublishedAt: publishedAt };
+      : channel === 'instagram'
+        ? { instagramPostId: postId, instagramPublishedAt: publishedAt }
+        : { googleProfilePostId: postId, googleProfilePublishedAt: publishedAt };
 
   try {
     await payload.update({
@@ -356,21 +363,6 @@ export async function publishSocialEntry({
     overrideAccess: true,
     showHiddenFields: true,
   });
-  const socialChannel: SocialChannel = social.meta?.[channel];
-
-  if (
-    social.meta?.enabled !== true ||
-    socialChannel?.enabled !== true ||
-    typeof socialChannel.accessToken !== 'string' ||
-    !socialChannel.accessToken ||
-    typeof socialChannel.accountId !== 'string' ||
-    !socialChannel.accountId
-  ) {
-    throw new SocialPublishError(
-      `Connect ${channel === 'facebook' ? 'Facebook' : 'Instagram'} in the Social settings before publishing.`,
-    );
-  }
-
   const url = `${base}${entry.path}`;
   const publicUrl = isPrivateUrl(url) ? '' : url;
   const caption = socialCaption({
@@ -391,6 +383,102 @@ export async function publishSocialEntry({
     settings,
   });
   const imageUrl = image.url;
+
+  if (channel === 'googleProfile') {
+    const googleProfile = social.googleProfile;
+    const accountId =
+      typeof googleProfile?.accountId === 'string' ? googleProfile.accountId.trim() : '';
+    let accessToken =
+      typeof googleProfile?.accessToken === 'string' ? googleProfile.accessToken.trim() : '';
+    const refreshToken =
+      typeof googleProfile?.refreshToken === 'string' ? googleProfile.refreshToken.trim() : '';
+    const clientId =
+      typeof googleProfile?.clientId === 'string' ? googleProfile.clientId.trim() : '';
+    const clientSecret =
+      typeof googleProfile?.clientSecret === 'string' ? googleProfile.clientSecret.trim() : '';
+
+    if (googleProfile?.enabled !== true || !accountId || (!accessToken && !refreshToken)) {
+      throw new SocialPublishError(
+        'Connect Google Business Profile in the Social settings before publishing.',
+      );
+    }
+
+    if (!accessToken && refreshToken) {
+      if (!clientId || !clientSecret) {
+        throw new SocialPublishError(
+          'Add your Google OAuth Client ID and Client Secret in Social settings to refresh the token.',
+        );
+      }
+      accessToken = await refreshGoogleAccessToken({
+        clientId,
+        clientSecret,
+        refreshToken,
+      });
+    }
+
+    if (isPrivateUrl(imageUrl)) {
+      throw new SocialPublishError(
+        'Google Business Profile needs a publicly accessible image URL. Set NEXT_PUBLIC_SERVER_URL to the public site URL.',
+      );
+    }
+
+    const postId =
+      entry.collection === 'projects'
+        ? await uploadGoogleProfileMedia({
+            accessToken,
+            accountId,
+            description: caption,
+            imageUrl,
+          })
+        : await publishGoogleProfilePost({
+            accessToken,
+            accountId,
+            callToActionUrl: publicUrl || undefined,
+            imageUrl,
+            summary: caption,
+          });
+
+    let message =
+      entry.collection === 'projects'
+        ? 'Uploaded photo to Google Business Profile.'
+        : publicUrl
+          ? 'Published update to Google Business Profile.'
+          : `Published update to Google Business Profile. The ${entry.noun} link was left out because NEXT_PUBLIC_SERVER_URL is local.`;
+    const statusSaved = await saveSocialStatus({
+      channel,
+      collection: entry.collection,
+      id: entry.id,
+      payload,
+      postId,
+      publishedAt,
+    });
+
+    if (!statusSaved) {
+      message = `${message} The post is live, but its publish status could not be saved.`;
+    }
+
+    return {
+      message,
+      postId,
+      publishedAt,
+      ...(statusSaved ? {} : { warning: true }),
+    };
+  }
+
+  const socialChannel: SocialChannel = social.meta?.[channel];
+
+  if (
+    social.meta?.enabled !== true ||
+    socialChannel?.enabled !== true ||
+    typeof socialChannel.accessToken !== 'string' ||
+    !socialChannel.accessToken ||
+    typeof socialChannel.accountId !== 'string' ||
+    !socialChannel.accountId
+  ) {
+    throw new SocialPublishError(
+      `Connect ${channel === 'facebook' ? 'Facebook' : 'Instagram'} in the Social settings before publishing.`,
+    );
+  }
 
   if (channel === 'facebook') {
     if (isPrivateUrl(imageUrl) && !isPrivateUrl(base)) {

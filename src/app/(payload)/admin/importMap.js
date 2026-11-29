@@ -36,7 +36,7 @@ import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from 
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { SeedBanner as SeedBanner_f901848a3837a6ee60acda8a96fd6e26 } from '../../../components/payload/SeedBanner'
+import { SeedBanner as SeedBanner_bfcc72596240b7ace2d872c283e13247 } from '@/payload/globals/components/payload/SeedBanner'
 import { SocialOAuthNotice as SocialOAuthNotice_ac16d48ed528b823fdc70a4a42585283 } from '@/payload/components/admin/SocialOAuthNotice'
 import { SocialMetaGuard as SocialMetaGuard_4219fa76bf67063673e1d31edcf4192d } from '@/payload/components/admin/SocialMetaGuard'
 import { FacebookConnection as FacebookConnection_895bd417ae1e08c1deb49f6fb6af1293 } from '@/payload/components/admin/SocialConnection'
@@ -97,7 +97,7 @@ export const importMap = {
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
-  "./components/payload/SeedBanner#SeedBanner": SeedBanner_f901848a3837a6ee60acda8a96fd6e26,
+  "@/payload/globals/components/payload/SeedBanner#SeedBanner": SeedBanner_bfcc72596240b7ace2d872c283e13247,
   "@/payload/components/admin/SocialOAuthNotice#SocialOAuthNotice": SocialOAuthNotice_ac16d48ed528b823fdc70a4a42585283,
   "@/payload/components/admin/SocialMetaGuard#SocialMetaGuard": SocialMetaGuard_4219fa76bf67063673e1d31edcf4192d,
   "@/payload/components/admin/SocialConnection#FacebookConnection": FacebookConnection_895bd417ae1e08c1deb49f6fb6af1293,

@@ -719,6 +719,8 @@ export interface Post {
   facebookPublishedAt?: string | null;
   instagramPostId?: string | null;
   instagramPublishedAt?: string | null;
+  googleProfilePostId?: string | null;
+  googleProfilePublishedAt?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -2182,6 +2184,8 @@ export interface PostsSelect<T extends boolean = true> {
   facebookPublishedAt?: T;
   instagramPostId?: T;
   instagramPublishedAt?: T;
+  googleProfilePostId?: T;
+  googleProfilePublishedAt?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -3167,6 +3171,18 @@ export interface Social {
         | null;
     };
   };
+  googleProfile?: {
+    enabled?: boolean | null;
+    clientId?: string | null;
+    clientSecret?: string | null;
+    /**
+     * Google Business Profile resource path, e.g. accounts/123456/locations/789012.
+     */
+    accountId?: string | null;
+    accountName?: string | null;
+    accessToken?: string | null;
+    refreshToken?: string | null;
+  };
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -3435,6 +3451,17 @@ export interface SocialSelect<T extends boolean = true> {
               accountName?: T;
               availableAccounts?: T;
             };
+      };
+  googleProfile?:
+    | T
+    | {
+        enabled?: T;
+        clientId?: T;
+        clientSecret?: T;
+        accountId?: T;
+        accountName?: T;
+        accessToken?: T;
+        refreshToken?: T;
       };
   createdBy?: T;
   updatedBy?: T;

@@ -43,6 +43,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     showHiddenFields: true,
   });
   const meta = social.meta;
+  const googleProfile = social.googleProfile;
 
   const response = NextResponse.json({
     email: {
@@ -50,6 +51,12 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     },
     facebook: channelStatus(meta?.facebook),
     instagram: channelStatus(meta?.instagram),
+    googleProfile: channelStatus({
+      accessToken: googleProfile?.accessToken || googleProfile?.refreshToken,
+      accountId: googleProfile?.accountId,
+      accountName: googleProfile?.accountName,
+      enabled: googleProfile?.enabled,
+    }),
   });
   response.headers.set('Cache-Control', 'no-store');
 
