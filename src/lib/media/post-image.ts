@@ -1,5 +1,7 @@
+/** Module for post image (lib/media/post-image.ts). */
 import type { Post, Setting } from '@/payload-types';
 
+/** SocialImage type. */
 export type SocialImage = {
   alt?: string | null;
   filesize?: number | null;
@@ -12,11 +14,17 @@ export type SocialImage = {
 /** The Post email uses the same image rules as other entries. */
 export type PostImage = SocialImage;
 
+/**
+ * absoluteUrl.
+ * @param raw - The raw parameter.
+ * @param base - The base parameter.
+ */
 function absoluteUrl(raw: string, base: string): string {
   if (/^https?:\/\//i.test(raw)) return raw;
   return `${base.replace(/\/+$/, '')}/${raw.replace(/^\/+/, '')}`;
 }
 
+/** mediaImage. */
 function mediaImage(value: unknown): SocialImage | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const media = value as Record<string, unknown>;

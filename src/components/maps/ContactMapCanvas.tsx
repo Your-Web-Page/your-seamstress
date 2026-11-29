@@ -1,5 +1,7 @@
 'use client';
 
+/** Interactive MapLibre GL canvas component for displaying the business location pin. */
+
 import { MapStatusOverlay, useMapLibre } from '@/components/maps/useMapLibre';
 
 import type { Map as MapLibreMap } from 'maplibre-gl';
@@ -24,6 +26,7 @@ function collapseMapAttribution(map: MapLibreMap): void {
   map.once('idle', collapse);
 }
 
+/** Props for the {@link ContactMapCanvas} component. */
 interface ContactMapCanvasProps {
   address: string;
   brand?: string | null;

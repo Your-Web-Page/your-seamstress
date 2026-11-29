@@ -1,3 +1,8 @@
+/**
+ * Main Payload CMS configuration defining collections, globals, plugins,
+ * database adapter, media transforms, and admin panel settings.
+ */
+
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import { redirectsPlugin } from '@payloadcms/plugin-redirects';
 import { sharpTransformer } from '@payloadcms/transformer-sharp';
@@ -5,36 +10,36 @@ import path from 'path';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { fileURLToPath } from 'url';
-import { requireEnv } from './lib/http/env';
-import { getAllowedOrigins, getServerSideURL } from './lib/http/get-url';
-import { syncCollectionLabels } from './lib/site/collection-labels';
-import { livePreviewBreakpoints, livePreviewUrl } from './lib/preview/live-preview';
-import { seedEndpoints } from './payload/endpoints/seed';
-import { createEmailAdapter } from './payload/plugins/email';
-import { createFormBuilderPlugin } from './payload/plugins/formBuilder';
-import { createMcpPlugin } from './payload/plugins/mcp';
-import { createMediaStoragePlugin } from './payload/plugins/mediaStorage';
-import { createSearchPlugin } from './payload/plugins/search';
-import { createSeoPlugin } from './payload/plugins/seo';
-import { macroEditor } from './payload/fields/macroEditor';
-import { Faqs } from './payload/collections/Faqs';
-import { Macros } from './payload/collections/Macros';
-import { FormUploads } from './payload/collections/FormUploads';
-import { Media } from './payload/collections/Media';
-import { Post } from './payload/collections/Posts';
-import { PostCategories } from './payload/collections/PostCategories';
-import { Pages } from './payload/collections/Pages';
-import { Projects } from './payload/collections/Projects';
-import { ProjectTypes } from './payload/collections/ProjectTypes';
-import { Services } from './payload/collections/Services';
-import { Subscribers } from './payload/collections/Subscribers';
-import { TestimonialSources } from './payload/collections/TestimonialSources';
-import { Testimonials } from './payload/collections/Testimonials';
-import { Users } from './payload/collections/Users';
-import { Footer } from './payload/globals/Footer';
-import { Navigation } from './payload/globals/Navigation';
-import { Settings } from './payload/globals/Settings';
-import { Social } from './payload/globals/Social';
+import { requireEnv } from '@/lib/http/env';
+import { getAllowedOrigins, getServerSideURL } from '@/lib/http/get-url';
+import { syncCollectionLabels } from '@/lib/site/collection-labels';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { seedEndpoints } from '@/payload/endpoints/seed';
+import { createEmailAdapter } from '@/payload/plugins/email';
+import { createFormBuilderPlugin } from '@/payload/plugins/formBuilder';
+import { createMcpPlugin } from '@/payload/plugins/mcp';
+import { createMediaStoragePlugin } from '@/payload/plugins/mediaStorage';
+import { createSearchPlugin } from '@/payload/plugins/search';
+import { createSeoPlugin } from '@/payload/plugins/seo';
+import { macroEditor } from '@/payload/fields/macroEditor';
+import { Faqs } from '@/payload/collections/Faqs';
+import { Macros } from '@/payload/collections/Macros';
+import { FormUploads } from '@/payload/collections/FormUploads';
+import { Media } from '@/payload/collections/Media';
+import { Post } from '@/payload/collections/Posts';
+import { PostCategories } from '@/payload/collections/PostCategories';
+import { Pages } from '@/payload/collections/Pages';
+import { Projects } from '@/payload/collections/Projects';
+import { ProjectTypes } from '@/payload/collections/ProjectTypes';
+import { Services } from '@/payload/collections/Services';
+import { Subscribers } from '@/payload/collections/Subscribers';
+import { TestimonialSources } from '@/payload/collections/TestimonialSources';
+import { Testimonials } from '@/payload/collections/Testimonials';
+import { Users } from '@/payload/collections/Users';
+import { Footer } from '@/payload/globals/Footer';
+import { Navigation } from '@/payload/globals/Navigation';
+import { Settings } from '@/payload/globals/Settings';
+import { Social } from '@/payload/globals/Social';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const allowedOrigins = getAllowedOrigins();

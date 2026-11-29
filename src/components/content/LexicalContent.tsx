@@ -1,3 +1,5 @@
+/** Lexical rich-text renderers with shared link and macro inline-block converters. */
+
 import { type ReactNode } from 'react';
 import {
   RichText,
@@ -27,6 +29,7 @@ function macroInlineBlock({ node }: any): ReactNode {
   return <MacroText macro={macro} />;
 }
 
+/** Props for {@link LexicalContent} and {@link InlineLexicalContent}. */
 interface LexicalContentProps {
   data: unknown;
   converters?: JSXConverters;

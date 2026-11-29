@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Slide-over mobile navigation drawer component with accordion sub-menus
+ * and optional call-to-action button.
+ */
+
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -8,8 +13,9 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ThreadRule } from '@/components/layout/ThreadRule';
 import { cn } from '@/lib/utils';
 import type { ResolvedLink } from '@/lib/routing/links';
-import { isSectionActive, type NavItem } from './nav';
+import { isSectionActive, type NavItem } from '@/components/site-header/nav';
 
+/** Props for the `MobileNav` component. */
 type MobileNavProps = {
   brand: string;
   ctaLink?: ResolvedLink | null;

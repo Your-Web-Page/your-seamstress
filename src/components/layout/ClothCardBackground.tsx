@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for cloth card background (components/layout/ClothCardBackground.tsx). */
+
 import { useEffect, useRef } from 'react';
 
 const TILE = 240;
@@ -9,10 +11,21 @@ const rnd = (i: number): number => {
   return x - Math.floor(x);
 };
 
+/**
+ * readColor.
+ * @param styles - The styles parameter.
+ * @param name - The name parameter.
+ * @param fallback - The fallback parameter.
+ */
 function readColor(styles: CSSStyleDeclaration, name: string, fallback: string): string {
   return styles.getPropertyValue(name).trim() || fallback;
 }
 
+/**
+ * paintCloth.
+ * @param canvas - The canvas parameter.
+ * @param ctx - The ctx parameter.
+ */
 function paintCloth(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): void {
   const rect = canvas.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);

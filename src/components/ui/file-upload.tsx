@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for file upload (components/ui/file-upload.tsx). */
+
 import * as React from 'react';
 import Image from 'next/image';
 import { FileText, UploadCloud, X } from 'lucide-react';
@@ -14,6 +16,7 @@ import {
   AttachmentTitle,
 } from '@/components/ui/attachment';
 
+/** FileUploadProps type. */
 type FileUploadProps = {
   accept?: string;
   disabled?: boolean;
@@ -28,12 +31,18 @@ type FileUploadProps = {
   title?: string;
 };
 
+/** formatBytes. */
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/**
+ * matchesAccept.
+ * @param file - The file parameter.
+ * @param accept - The accept parameter.
+ */
 function matchesAccept(file: File, accept?: string): boolean {
   if (!accept) return true;
   return accept.split(',').some((pattern) => {
@@ -44,6 +53,7 @@ function matchesAccept(file: File, accept?: string): boolean {
   });
 }
 
+/** FilePreview. */
 function FilePreview({ file }: { file: File }) {
   const isImage = file.type.startsWith('image/');
   const [previewUrl] = React.useState(() => (isImage ? URL.createObjectURL(file) : null));
@@ -59,6 +69,7 @@ function FilePreview({ file }: { file: File }) {
   return <FileText aria-hidden="true" />;
 }
 
+/** FileUpload. */
 export function FileUpload({
   accept,
   disabled = false,

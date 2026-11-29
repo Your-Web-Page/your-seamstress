@@ -1,8 +1,10 @@
+/** Module for route (app/api/search/route.ts). */
 import config from '@payload-config';
 import { getPayload, type Where } from 'payload';
 import { toPost } from '@/lib/cms/mappers';
 import { type NextRequest, NextResponse } from 'next/server';
 
+/** GET. */
 export async function GET(request: NextRequest): Promise<Response> {
   const { searchParams } = request.nextUrl;
   const q = searchParams.get('q')?.trim() || '';

@@ -1,5 +1,7 @@
 "use client"
 
+/** Module for sheet (components/ui/sheet.tsx). */
+
 import * as React from "react"
 import { cn } from "cn"
 import { Dialog as SheetPrimitive } from "radix-ui"
@@ -7,28 +9,33 @@ import { Dialog as SheetPrimitive } from "radix-ui"
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
 
+/** Sheet. */
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
+/** SheetTrigger. */
 function SheetTrigger({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
+/** SheetClose. */
 function SheetClose({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
+/** SheetPortal. */
 function SheetPortal({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Portal>) {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />
 }
 
+/** SheetOverlay. */
 function SheetOverlay({
   className,
   ...props
@@ -45,6 +52,7 @@ function SheetOverlay({
   )
 }
 
+/** SheetContent. */
 function SheetContent({
   className,
   children,
@@ -86,6 +94,7 @@ function SheetContent({
   )
 }
 
+/** SheetHeader. */
 function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -96,6 +105,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** SheetFooter. */
 function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -106,6 +116,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** SheetTitle. */
 function SheetTitle({
   className,
   ...props
@@ -122,6 +133,7 @@ function SheetTitle({
   )
 }
 
+/** SheetDescription. */
 function SheetDescription({
   className,
   ...props

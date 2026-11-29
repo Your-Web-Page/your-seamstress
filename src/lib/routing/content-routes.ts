@@ -5,11 +5,13 @@
  */
 export type ContentSectionKey = 'projects' | 'posts' | 'services';
 
+/** Route label and URL segment for a configurable content section. */
 export interface ContentSectionRoute {
   label: string;
   slug: string;
 }
 
+/** Configured public routes for projects, posts, and services sections. */
 export interface ContentRoutes {
   projects: ContentSectionRoute;
   posts: ContentSectionRoute;
@@ -107,6 +109,7 @@ export function validateSectionSlug(
   return true;
 }
 
+/** Validate that a section slug and label are non-empty and properly formatted. */
 function validateRoute(
   section: ContentSectionKey,
   slug: string,
@@ -127,6 +130,7 @@ function validateRoute(
   return { label, slug };
 }
 
+/** Extract and validate a required section route from Settings. */
 function requiredRoute(
   configured: any,
   section: ContentSectionKey,
@@ -137,6 +141,7 @@ function requiredRoute(
   return validateRoute(section, slug, label);
 }
 
+/** Ensure all configured section routes have distinct URL slugs. */
 function assertUniqueRoutes(routes: ContentRoutes): ContentRoutes {
   const slugs = new Set<string>();
   for (const route of Object.values(routes)) {

@@ -1,7 +1,10 @@
 'use client';
 
+/** Module for content filters (components/filters/ContentFilters.tsx). */
+
 import { Button } from '@/components/ui/button';
 
+/** ContentFiltersProps interface. */
 interface ContentFiltersProps<T extends string> {
   options: T[];
   value: T;

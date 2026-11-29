@@ -1,3 +1,4 @@
+/** Module for page (app/(frontend)/unsubscribe/page.tsx). */
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/content/JsonLd';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -10,6 +11,7 @@ const path = '/unsubscribe';
 const title = 'Unsubscribe';
 const crumbs = [{ label: 'Home', href: '/' }, { label: title }];
 
+/** unsubscribeCopy. */
 async function unsubscribeCopy() {
   const routes = contentRoutes(await getCmsSettings());
   return {
@@ -18,6 +20,7 @@ async function unsubscribeCopy() {
   };
 }
 
+/** generateMetadata. */
 export async function generateMetadata(): Promise<Metadata> {
   const { description } = await unsubscribeCopy();
   return {
@@ -30,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** UnsubscribePage. */
 export default async function UnsubscribePage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token } = await searchParams;
   const { label, description } = await unsubscribeCopy();

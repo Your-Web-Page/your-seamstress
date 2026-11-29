@@ -1,9 +1,11 @@
+/** Module for page header (components/layout/PageHeader.tsx). */
 import type { ReactNode } from 'react';
 import { LexicalContent } from '@/components/content/LexicalContent';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/layout/Breadcrumbs';
 import { FactStrip, type Fact } from '@/components/content/FactStrip';
 import { Reveal } from '@/components/layout/Reveal';
 
+/** PageHeaderProps interface. */
 interface PageHeaderProps {
   label: string;
   title: string;

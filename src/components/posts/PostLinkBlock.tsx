@@ -1,7 +1,9 @@
+/** Module for post link block (components/posts/PostLinkBlock.tsx). */
 import Link from 'next/link';
 import { TextLink } from '@/components/content/TextLink';
 import { Button } from '@/components/ui/button';
 
+/** PostLinkBlockProps interface. */
 interface PostLinkBlockProps {
   label: string;
   href: string;

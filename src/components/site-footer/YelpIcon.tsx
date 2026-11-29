@@ -1,3 +1,6 @@
+/**
+ * Inline SVG Yelp brand icon component used in footer and social link lists.
+ */
 import type { SVGProps } from 'react';
 
 /** Inline SVG brand icon for Yelp links in the footer and social sections. */

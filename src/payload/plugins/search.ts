@@ -1,3 +1,4 @@
+/** Module for search (payload/plugins/search.ts). */
 import { searchPlugin } from '@payloadcms/plugin-search';
 import type { Payload, PayloadRequest } from 'payload';
 import { categoryTitle } from '@/lib/cms/mappers';
@@ -34,6 +35,7 @@ async function resolveCategory(value: unknown, payload: Payload, req: PayloadReq
   return parent ? String(parent.title) : '';
 }
 
+/** createSearchPlugin. */
 export function createSearchPlugin() {
   return searchPlugin({
     collections: ['pages', 'services', 'projects', 'posts', 'faqs'],

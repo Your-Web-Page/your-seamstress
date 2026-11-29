@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for testimonials browser (components/testimonials/TestimonialsBrowser.tsx). */
+
 import { useMemo, useRef, useState } from 'react';
 import type { Testimonial } from '@/lib/cms/types';
 import { ContentFilters } from '@/components/filters/ContentFilters';

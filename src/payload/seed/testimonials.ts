@@ -1,3 +1,5 @@
+/** TESTIMONIAL_SOURCES. */
+/** Module for testimonials (payload/seed/testimonials.ts). */
 export const TESTIMONIAL_SOURCES = [
   { name: 'Google', sortOrder: 1 },
   { name: 'Facebook', sortOrder: 2 },
@@ -5,8 +7,10 @@ export const TESTIMONIAL_SOURCES = [
   { name: 'Yelp', sortOrder: 4 },
 ] as const;
 
+/** TestimonialSourceName type. */
 export type TestimonialSourceName = (typeof TESTIMONIAL_SOURCES)[number]['name'];
 
+/** Testimonial interface. */
 export interface Testimonial {
   id: string;
   quote: string;
@@ -16,6 +20,7 @@ export interface Testimonial {
   approved: boolean;
 }
 
+/** TESTIMONIALS. */
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
@@ -190,6 +195,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
+/** getApprovedTestimonials. */
 export function getApprovedTestimonials(): Testimonial[] {
   return TESTIMONIALS.filter((item) => item.approved);
 }

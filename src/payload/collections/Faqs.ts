@@ -1,9 +1,14 @@
-import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { macroEditor } from '../fields/macroEditor';
+/**
+ * Payload CMS collection configuration for frequently asked questions.
+ */
 
+import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { macroEditor } from '@/payload/fields/macroEditor';
+
+/** Collection of FAQ entries grouped by topic with draft and live-preview support. */
 export const Faqs: CollectionConfig = {
   slug: 'faqs',
   labels: {

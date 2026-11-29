@@ -1,9 +1,13 @@
+/** Module for meta oauth (lib/socials/meta-oauth.ts). */
 import { randomBytes } from 'node:crypto';
 
+/** META_PLATFORMS. */
 export const META_PLATFORMS = ['facebook', 'instagram'] as const;
 
+/** MetaPlatform type. */
 export type MetaPlatform = (typeof META_PLATFORMS)[number];
 
+/** META_PLATFORM_LABEL. */
 export const META_PLATFORM_LABEL: Record<MetaPlatform, string> = {
   facebook: 'Facebook',
   instagram: 'Instagram',
@@ -11,6 +15,7 @@ export const META_PLATFORM_LABEL: Record<MetaPlatform, string> = {
 
 // Instagram uses Facebook Login and the Instagram Graph API so both channels
 // can share the Meta app ID and secret configured in the Social global.
+/** META_GRAPH_VERSION. */
 export const META_GRAPH_VERSION = process.env.META_GRAPH_VERSION?.trim() || 'v27.0';
 const GRAPH_BASE = `https://graph.facebook.com/${META_GRAPH_VERSION}`;
 const DIALOG_BASE = `https://www.facebook.com/${META_GRAPH_VERSION}/dialog/oauth`;
@@ -32,7 +37,9 @@ const SCOPES: Record<MetaPlatform, string[]> = {
   ],
 };
 
+/** MetaJson type. */
 type MetaJson = Record<string, unknown>;
+/** MetaPage type. */
 type MetaPage = MetaJson & {
   access_token?: unknown;
   id?: unknown;
@@ -40,6 +47,7 @@ type MetaPage = MetaJson & {
   name?: unknown;
 };
 
+/** MetaAccount type. */
 export type MetaAccount = {
   accessToken: string;
   id: string;
@@ -47,6 +55,7 @@ export type MetaAccount = {
   pageId?: string;
 };
 
+/** MetaConnection type. */
 export type MetaConnection = {
   accessToken: string;
   accountId: string;
@@ -213,6 +222,11 @@ export async function completeMetaOAuth({
   return selectConnection(accounts, preferredAccountId);
 }
 
+/**
+ * selectConnection.
+ * @param accounts - The accounts parameter.
+ * @param preferredAccountId - The preferred account id parameter.
+ */
 function selectConnection(
   accounts: MetaAccount[],
   preferredAccountId?: string,
@@ -228,6 +242,7 @@ function selectConnection(
   };
 }
 
+/** exchangeCode. */
 async function exchangeCode({
   appId,
   appSecret,
@@ -251,6 +266,7 @@ async function exchangeCode({
   return readAccessToken(result, 'Meta did not return an access token.');
 }
 
+/** exchangeForLongLivedToken. */
 async function exchangeForLongLivedToken({
   appId,
   appSecret,
@@ -272,6 +288,7 @@ async function exchangeForLongLivedToken({
   return readAccessToken(result, 'Meta did not return a long-lived access token.');
 }
 
+/** fetchPages. */
 async function fetchPages(userToken: string): Promise<MetaPage[]> {
   const url = new URL(`${GRAPH_BASE}/me/accounts`);
   url.search = new URLSearchParams({
@@ -286,6 +303,7 @@ async function fetchPages(userToken: string): Promise<MetaPage[]> {
   return result.data.filter(isRecord).map((page) => page as MetaPage);
 }
 
+/** fetchMetaJson. */
 async function fetchMetaJson(url: URL): Promise<MetaJson> {
   let response: Response;
 
@@ -327,12 +345,18 @@ async function fetchMetaJson(url: URL): Promise<MetaJson> {
   return payload;
 }
 
+/**
+ * readAccessToken.
+ * @param value - The value parameter.
+ * @param fallback - The fallback parameter.
+ */
 function readAccessToken(value: MetaJson, fallback: string): string {
   const token = readString(value.access_token);
   if (!token) throw new Error(fallback);
   return token;
 }
 
+/** readMetaError. */
 function readMetaError(value: unknown): string | null {
   if (!isRecord(value)) return null;
 
@@ -344,10 +368,12 @@ function readMetaError(value: unknown): string | null {
   return readString(value.error_message) ?? readString(value.error_description) ?? null;
 }
 
+/** readString. */
 function readString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
+/** isRecord. */
 function isRecord(value: unknown): value is MetaJson {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

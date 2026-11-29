@@ -1,10 +1,12 @@
+/** Module for services (lib/cms/services.ts). */
 import { unstable_cache } from 'next/cache';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
-import { toService } from './mappers';
-import type { Service } from './types';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
+import { toService } from '@/lib/cms/mappers';
+import type { Service } from '@/lib/cms/types';
 
+/** queryServices. */
 async function queryServices(draft = false): Promise<Service[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({
@@ -30,6 +32,11 @@ export function getCmsServices(draft = false): Promise<Service[]> {
   return draft ? queryServices(true) : getCachedServices();
 }
 
+/**
+ * queryServiceBySlug.
+ * @param slug - The slug parameter.
+ * @param draft - The draft parameter.
+ */
 async function queryServiceBySlug(slug: string, draft = false): Promise<Service | undefined> {
   const payload = await getPayloadClient();
   const result = await payload.find({

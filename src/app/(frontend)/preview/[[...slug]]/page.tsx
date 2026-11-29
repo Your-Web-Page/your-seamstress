@@ -1,3 +1,4 @@
+/** Module for page (app/(frontend)/preview/[[...slug]]/page.tsx). */
 import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   };
 }
 
+/** PreviewPage. */
 export default async function PreviewPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
   const publicPath = toPublicPath(slug.length ? `/${slug.join('/')}` : '/');

@@ -1,6 +1,7 @@
+/** Module for pages (payload/seed/pages.ts). */
 import type { Payload } from 'payload';
-import { ACCESSIBILITY_PAGE, ACCESSIBILITY_SECTIONS } from './accessibility';
-import { COMPANY } from './company';
+import { ACCESSIBILITY_PAGE, ACCESSIBILITY_SECTIONS } from '@/payload/seed/accessibility';
+import { COMPANY } from '@/payload/seed/company';
 import {
   HOME_PROCESS_STEPS,
   PRIVACY_SECTIONS,
@@ -9,12 +10,13 @@ import {
   REMOTE_PRACTICES,
   SECTORS,
   TERMS_SECTIONS,
-} from './page-content';
-import { sectionsToLexical, textToLexical } from './lib/lexical';
-import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from './lib/map';
+} from '@/payload/seed/page-content';
+import { sectionsToLexical, textToLexical } from '@/payload/seed/lib/lexical';
+import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from '@/payload/seed/lib/map';
 import { PAGE_RICH_TEXT_FIELDS } from '@/lib/lexical/fields';
 import type { MacroMap } from '@/lib/macros/macros';
 
+/** PageBlueprint type. */
 type PageBlueprint = {
   slug: string;
   title: string;
@@ -53,6 +55,7 @@ const PARKING_LOCATIONS = [
   },
 ];
 
+/** parkingBlock. */
 function parkingBlock() {
   return {
     blockType: 'parking',
@@ -63,6 +66,7 @@ function parkingBlock() {
   };
 }
 
+/** PAGE_BLUEPRINTS. */
 export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', meta: { title: 'Tailoring & Embroidery in Charlottetown | Your Seamstress and Embroidery', description: 'Alterations, custom sewing and machine embroidery from a small shop on Beach Grove Road in Charlottetown, PEI.' }, layout: [
       { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: 'Your Seamstress', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/gallery', label: 'See the gallery' }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal sewing' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
@@ -196,8 +200,10 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
     ] },
   ];
 
+/** PAGE_COUNT. */
 export const PAGE_COUNT = PAGE_BLUEPRINTS.length;
 
+/** isLinkObject. */
 function isLinkObject(value: any): boolean {
   return Boolean(
     value &&
@@ -246,6 +252,12 @@ function withPageRichText(value: any, key?: string, macros?: MacroMap, parentIsL
   return link && next.enabled === undefined ? { ...next, enabled: true } : next;
 }
 
+/**
+ * seedPages.
+ * @param payload - The payload parameter.
+ * @param contactFormId - The contact form id parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedPages(
   payload: Payload,
   contactFormId: string | number | null,

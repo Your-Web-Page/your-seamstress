@@ -1,3 +1,4 @@
+/** Module for template (lib/posts/template.ts). */
 import { renderEmailMacros } from '@/lib/email/macros';
 import type { MacroMap } from '@/lib/macros/macros';
 
@@ -23,7 +24,9 @@ export const SUBSCRIBER_EMAIL_TOKEN_HELP = SUBSCRIBER_EMAIL_TOKENS.map(
   (token) => `{{${token}}}`,
 ).join(', ');
 
+/** SubscriberEmailToken type. */
 export type SubscriberEmailToken = (typeof SUBSCRIBER_EMAIL_TOKENS)[number];
+/** SubscriberEmailTokens type. */
 export type SubscriberEmailTokens = Record<SubscriberEmailToken, string>;
 
 /**

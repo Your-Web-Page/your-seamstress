@@ -1,6 +1,8 @@
+/** Module for email (payload/plugins/email.ts). */
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer';
 import { requireEnv } from '@/lib/http/env';
 
+/** createEmailAdapter. */
 export async function createEmailAdapter() {
   const smtpConfigured = Boolean(process.env.SMTP_HOST);
 

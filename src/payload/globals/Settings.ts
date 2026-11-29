@@ -1,10 +1,12 @@
+/** Module for settings (payload/globals/Settings.ts). */
 import type { GlobalConfig } from 'payload';
-import { cmsGlobalCacheHooks } from '../../lib/cache/cms-cache';
-import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { validateSectionSlug } from '../../lib/routing/content-routes';
-import { syncCollectionLabels } from '../../lib/site/collection-labels';
-import { urlField } from '../fields/urlField';
+import { cmsGlobalCacheHooks } from '@/lib/cache/cms-cache';
+import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { validateSectionSlug } from '@/lib/routing/content-routes';
+import { syncCollectionLabels } from '@/lib/site/collection-labels';
+import { urlField } from '@/payload/fields/urlField';
 
+/** SectionKey type. */
 type SectionKey = 'projects' | 'posts' | 'services';
 
 const settingsCacheHooks = cmsGlobalCacheHooks('settings');
@@ -21,6 +23,7 @@ function routeSlugValidator(section: SectionKey, allowed: string[]) {
   };
 }
 
+/** Settings. */
 export const Settings: GlobalConfig = {
   slug: 'settings',
   label: 'Settings',
@@ -264,7 +267,7 @@ export const Settings: GlobalConfig = {
       type: 'ui',
       admin: {
         components: {
-          Field: './components/payload/SeedBanner#SeedBanner',
+          Field: '@/payload/globals/components/payload/SeedBanner#SeedBanner',
         },
       },
     },

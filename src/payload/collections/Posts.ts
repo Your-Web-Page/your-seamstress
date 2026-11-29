@@ -1,13 +1,19 @@
-import type { CollectionConfig } from 'payload';
-import { isAuthenticated } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { makeSlugHook, slugField } from '../fields/slug';
-import { postsEditor } from './posts/editor';
-import { stampPostAuthor, stampPublishDate } from './posts/hooks';
-import { macroRichText } from '../fields/macroEditor';
-import { collectionLabels } from '../../lib/site/collection-labels';
+/**
+ * Payload CMS collection configuration for blog posts, including rich-text
+ * content, categories, publish metadata, and draft/live-preview support.
+ */
 
+import type { CollectionConfig } from 'payload';
+import { isAuthenticated } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { makeSlugHook, slugField } from '@/payload/fields/slug';
+import { postsEditor } from '@/payload/collections/posts/editor';
+import { stampPostAuthor, stampPublishDate } from '@/payload/collections/posts/hooks';
+import { macroRichText } from '@/payload/fields/macroEditor';
+import { collectionLabels } from '@/lib/site/collection-labels';
+
+/** Collection of blog posts with public read access restricted to published entries. */
 export const Post: CollectionConfig = {
   slug: 'posts',
   labels: collectionLabels('posts'),

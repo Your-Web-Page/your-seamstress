@@ -1,6 +1,9 @@
+/** CMS macro text renderer that links values when a URL is configured. */
+
 import { TextLink } from '@/components/content/TextLink';
 import { macroHref, type MacroDefinition } from '@/lib/macros/macros';
 
+/** Macro definition or partial macro-like object accepted by {@link MacroText}. */
 export type MacroLike =
   | MacroDefinition
   | {
@@ -11,6 +14,7 @@ export type MacroLike =
       link?: { url?: string | null; newTab?: boolean | null } | null;
     };
 
+/** Props for the {@link MacroText} component. */
 interface MacroTextProps {
   macro?: MacroLike | null;
   className?: string;

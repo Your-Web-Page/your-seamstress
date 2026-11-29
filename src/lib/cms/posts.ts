@@ -1,10 +1,15 @@
+/**
+ * CMS query helpers for fetching and caching blog posts.
+ */
+
 import { unstable_cache } from 'next/cache';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
-import { toPost } from './mappers';
-import type { PostEntry } from './types';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
+import { toPost } from '@/lib/cms/mappers';
+import type { PostEntry } from '@/lib/cms/types';
 
+/** Query all post documents from Payload, sorted newest first, with macros resolved. */
 async function queryPosts(draft = false): Promise<PostEntry[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({
@@ -31,6 +36,11 @@ export function getCmsPosts(draft = false): Promise<PostEntry[]> {
   return draft ? queryPosts(true) : getCachedPosts();
 }
 
+/**
+ * queryPostBySlug.
+ * @param slug - The slug parameter.
+ * @param draft - The draft parameter.
+ */
 async function queryPostBySlug(slug: string, draft = false): Promise<PostEntry | undefined> {
   const payload = await getPayloadClient();
   const result = await payload.find({

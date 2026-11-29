@@ -1,3 +1,4 @@
+/** Module for route (app/sitemaps/[section]/route.ts). */
 import { getCmsSettings } from '@/lib/cms';
 import {
   contentRoutes,
@@ -5,8 +6,14 @@ import {
 } from '@/lib/routing/content-routes';
 import { buildSitemapEntries, renderSitemapXml } from '@/lib/seo/sitemap';
 
+/** dynamic. */
 export const dynamic = 'force-dynamic';
 
+/**
+ * GET.
+ * @param _request - The request parameter.
+ * @param props - The props parameter.
+ */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ section: string }> },

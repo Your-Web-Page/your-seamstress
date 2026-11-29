@@ -1,13 +1,19 @@
 'use client';
 
+/**
+ * Lazy-loading gate for the public admin toolbar that defers loading until
+ * first user interaction on public pages or immediately on preview routes.
+ */
+
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { hasAnonymousAdminSession } from '@/lib/cache/admin-bar-cache';
 import { isPreviewPath } from '@/lib/preview/preview-paths';
 
+/** Dynamically imported client-only `PublicAdminBar` component. */
 const PublicAdminBar = dynamic(
-  () => import('./PublicAdminBar').then((module) => module.PublicAdminBar),
+  () => import('@/components/preview/PublicAdminBar').then((module) => module.PublicAdminBar),
   { ssr: false },
 );
 

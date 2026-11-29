@@ -1,6 +1,9 @@
-import { hasLexicalMacro, lexicalToPlainText } from '../lexical/text';
-import { pageSectionKey, sectionPath, type ContentRoutes } from './content-routes';
-import { macroHref } from '../macros/macros';
+/**
+ * Helpers for normalizing, validating, and resolving CMS link fields into safe URLs.
+ */
+import { hasLexicalMacro, lexicalToPlainText } from '@/lib/lexical/text';
+import { pageSectionKey, sectionPath, type ContentRoutes } from '@/lib/routing/content-routes';
+import { macroHref } from '@/lib/macros/macros';
 
 /** Strip leading and trailing slashes from a page slug. */
 export function canonicalPageSlug(value: string): string {
@@ -13,6 +16,7 @@ export function canonicalPagePath(value: string): string {
   return !slug || slug === 'home' ? '/' : `/${slug}`;
 }
 
+/** Structured link value stored by Payload CMS link and navigation fields. */
 export interface CmsLink {
   /** Set on optional page links; false hides the link without deleting its values. */
   enabled?: boolean | null;
@@ -34,6 +38,7 @@ export interface CmsLink {
   newTab?: boolean | null;
 }
 
+/** Resolved link ready for rendering in UI components. */
 export interface ResolvedLink {
   href: string;
   label: string;
@@ -87,12 +92,14 @@ function macroLink(value: unknown): { href: string; label: string; newTab: boole
   };
 }
 
+/** UrlDetails interface. */
 interface UrlDetails {
   href: string;
   label?: string;
   newTab?: boolean;
 }
 
+/** lexicalNodeText. */
 function lexicalNodeText(node: unknown): string {
   if (!node || typeof node !== 'object') return '';
   const record = node as Record<string, unknown>;

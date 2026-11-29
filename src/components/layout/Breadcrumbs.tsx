@@ -1,3 +1,4 @@
+/** Module for breadcrumbs (components/layout/Breadcrumbs.tsx). */
 import { Fragment } from 'react';
 import Link from 'next/link';
 import {
@@ -9,6 +10,7 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 
+/** BreadcrumbItem interface. */
 export interface BreadcrumbItem {
   label: string;
   href?: string;

@@ -1,5 +1,6 @@
+/** Module for brand nav (payload/components/admin/BrandNav.tsx). */
 import Link from 'next/link';
-import { BrandLogo } from './BrandLogo';
+import { BrandLogo } from '@/payload/components/admin/BrandLogo';
 
 /**
  * Payload's sidebar does not render `graphics.Logo` (only the login and auth

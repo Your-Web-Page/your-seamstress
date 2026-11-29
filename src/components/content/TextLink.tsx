@@ -1,3 +1,5 @@
+/** Shared inline text link component for internal Next.js routes and external URLs. */
+
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -6,6 +8,7 @@ import { cn } from '@/lib/utils';
 export const textLinkClassName =
   'font-medium text-primary-strong no-underline decoration-current underline-offset-4 transition-colors hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
+/** TextLinkProps interface. */
 interface TextLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'> {
   href: string;

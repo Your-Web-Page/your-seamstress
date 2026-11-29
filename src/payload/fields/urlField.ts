@@ -1,8 +1,11 @@
+/** Module for url field (payload/fields/urlField.ts). */
 import type { TextField } from 'payload';
-import { safeHref } from '../../lib/routing/links';
+import { safeHref } from '@/lib/routing/links';
 
+/** SingleTextField type. */
 type SingleTextField = Extract<TextField, { hasMany?: false }>;
 
+/** UrlFieldOptions type. */
 type UrlFieldOptions = {
   name: string;
   label?: string;

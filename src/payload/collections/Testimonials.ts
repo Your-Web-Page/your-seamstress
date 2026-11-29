@@ -1,9 +1,11 @@
+/** Module for testimonials (payload/collections/Testimonials.ts). */
 import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { macroRichText } from '../fields/macroEditor';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { macroRichText } from '@/payload/fields/macroEditor';
 
+/** Testimonials. */
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   admin: {

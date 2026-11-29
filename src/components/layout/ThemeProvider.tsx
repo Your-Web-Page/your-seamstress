@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for theme provider (components/layout/ThemeProvider.tsx). */
+
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import type { ComponentProps } from 'react';
 

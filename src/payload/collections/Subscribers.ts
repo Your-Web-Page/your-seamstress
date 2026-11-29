@@ -1,7 +1,9 @@
+/** Module for subscribers (payload/collections/Subscribers.ts). */
 import { randomBytes } from 'node:crypto';
 import type { CollectionConfig } from 'payload';
-import { adminOnly } from '../access';
+import { adminOnly } from '@/payload/access';
 
+/** Subscribers. */
 export const Subscribers: CollectionConfig = {
   slug: 'subscribers',
   labels: { singular: 'Subscriber', plural: 'Subscribers' },

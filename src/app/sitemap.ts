@@ -1,3 +1,4 @@
+/** Module for sitemap (app/sitemap.ts). */
 import type { MetadataRoute } from 'next';
 import { buildSitemapEntries } from '@/lib/seo/sitemap';
 
@@ -6,8 +7,10 @@ import { buildSitemapEntries } from '@/lib/seo/sitemap';
  * Prerendered at build time, then refreshed when CMS content changes.
  */
 export const dynamic = 'force-static';
+/** revalidate. */
 export const revalidate = false;
 
+/** sitemap. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return buildSitemapEntries();
 }

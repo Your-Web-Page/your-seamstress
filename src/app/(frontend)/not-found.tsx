@@ -1,3 +1,4 @@
+/** Module for not found (app/(frontend)/not-found.tsx). */
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
@@ -5,11 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription } from '@/components/ui/card';
 import { Reveal } from '@/components/layout/Reveal';
 
+/** metadata. */
 export const metadata: Metadata = {
   title: 'Page not found',
   robots: { index: false, follow: false },
 };
 
+/** NotFound. */
 export default function NotFound() {
   return (
     <section className="border-b border-border/50 bg-muted/10">

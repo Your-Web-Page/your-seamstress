@@ -1,7 +1,12 @@
+/**
+ * CMS query helpers for fetching, normalizing, and caching site macro definitions.
+ */
+
 import { unstable_cache } from 'next/cache';
 import type { Payload } from 'payload';
 import { normalizeMacroKey, type MacroDefinition, type MacroMap } from '@/lib/macros/macros';
 
+/** Normalize a raw CMS macro document into a MacroDefinition, or return null if invalid. */
 function toMacro(value: unknown): MacroDefinition | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const doc = value as Record<string, unknown>;
@@ -51,7 +56,7 @@ const getCachedMacroMap = unstable_cache(
     // Keep the Payload config out of modules that only need the raw query
     // helper (email jobs and their tests), so importing it does not require a
     // full database configuration.
-    const { getPayloadClient } = await import('./client');
+    const { getPayloadClient } = await import('@/lib/cms/client');
     return queryMacroMap(await getPayloadClient());
   },
   ['cms-macros'],

@@ -1,9 +1,14 @@
+/**
+ * CMS query helpers for fetching and caching page documents.
+ */
+
 import { unstable_cache } from 'next/cache';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
 import { canonicalPageSlug } from '@/lib/routing/links';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
 
+/** Query a single page document by slug from Payload and resolve inline macros. */
 async function queryPage(slug: string, draft = false): Promise<any | null> {
   const payload = await getPayloadClient();
   const normalized = canonicalPageSlug(slug || 'home');
@@ -39,6 +44,7 @@ export function getCmsPage(slug: string, draft = false): Promise<any | null> {
   const normalized = canonicalPageSlug(slug || 'home');
   return draft ? queryPage(normalized, true) : getCachedPage(normalized);
 }
+/** queryPages. */
 async function queryPages(draft = false): Promise<any[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({

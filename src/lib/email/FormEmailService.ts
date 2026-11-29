@@ -1,16 +1,19 @@
+/** Module for form email service (lib/email/FormEmailService.ts). */
 import type { FormattedEmail } from '@payloadcms/plugin-form-builder/types';
 import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html';
 import Handlebars from 'handlebars';
 import { readFile } from 'node:fs/promises';
 import { queryMacroMap } from '@/lib/cms/macros';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { renderEmailMacros, renderEmailMacrosText } from './macros';
+import { renderEmailMacros, renderEmailMacrosText } from '@/lib/email/macros';
 import { basename } from 'node:path';
 import type { Payload, PayloadRequest } from 'payload';
-import { formatEmailDate, formatEmailTime } from './format';
+import { formatEmailDate, formatEmailTime } from '@/lib/email/format';
 
+/** SubmissionField type. */
 type SubmissionField = { field: string; value: unknown };
 
+/** FormEmailConfig type. */
 type FormEmailConfig = {
   bcc?: string | null;
   cc?: string | null;
@@ -23,6 +26,7 @@ type FormEmailConfig = {
   subject?: string | null;
 };
 
+/** UploadedFile type. */
 type UploadedFile = {
   data?: Buffer;
   mimetype?: string;
@@ -30,11 +34,13 @@ type UploadedFile = {
   tempFilePath?: string;
 };
 
+/** UploadReference type. */
 type UploadReference = {
   relationTo?: string;
   value?: string | number | { id?: string | number };
 };
 
+/** FormSubmission type. */
 type FormSubmission = {
   id?: number | string;
   submissionUploads?: Array<{
@@ -43,6 +49,7 @@ type FormSubmission = {
   }>;
 };
 
+/** FormEmailHookArgs type. */
 type FormEmailHookArgs = {
   data?: {
     form?: string | { id?: string };
@@ -55,12 +62,14 @@ type FormEmailHookArgs = {
   };
 };
 
+/** FormattedAttachment type. */
 type FormattedAttachment = {
   content: Buffer;
   contentType?: string;
   filename: string;
 };
 
+/** EmailWithAttachments type. */
 type EmailWithAttachments = FormattedEmail & {
   attachments?: FormattedAttachment[];
 };
@@ -84,6 +93,11 @@ Handlebars.registerHelper('now', () => {
 Handlebars.registerHelper('formatDate', formatEmailDate);
 Handlebars.registerHelper('formatTime', formatEmailTime);
 
+/**
+ * renderTemplate.
+ * @param template - The template parameter.
+ * @param fields - The fields parameter.
+ */
 function renderTemplate(template: string, fields: SubmissionField[]): string {
   if (!template) return '';
 

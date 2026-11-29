@@ -6,7 +6,18 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Added `MacroText` and Lexical `inlineBlocks.macro` rendering so macros with custom links render as links across rich text and footer contact details.
+- Added a `contact` rich-text field (with macro support) to the `Footer` global.
+- Added JSDoc documentation across `src/` modules, components, and helpers.
+
+### Changed
+
+- Reorganized `src/components/` and `src/lib/` into domain-grouped subdirectories and moved page layout components (`CmsPageLayout`, `DetailPage`) to `src/components/pages/` and `resolvePageContent` to `src/lib/cms/resolve-page.ts`.
+- Moved all seed-only helpers and constants into `src/payload/seed/lib/`.
+- Converted relative imports inside `src/` to `@/` path aliases.
+- Removed redundant `AutoLink` utilities and thin single-function modules (`map-attribution.ts`, `routing/routes.ts`, `http/email-address.ts`).
 
 ## [2026.11.27.0] - 2026-11-27
 

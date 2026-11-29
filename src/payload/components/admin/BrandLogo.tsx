@@ -1,3 +1,4 @@
+/** Module for brand logo (payload/components/admin/BrandLogo.tsx). */
 import Image from 'next/image';
 
 /**
@@ -12,6 +13,7 @@ const themeStyles = `
   html[data-theme='dark'] .ys-admin-logo-dark { display: block; }
 `;
 
+/** BrandLogo. */
 export function BrandLogo() {
   return (
     <>

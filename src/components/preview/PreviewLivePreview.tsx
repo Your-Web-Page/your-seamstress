@@ -1,9 +1,11 @@
 'use client';
 
+/** Module for preview live preview (components/preview/PreviewLivePreview.tsx). */
+
 import dynamic from 'next/dynamic';
 
 const PayloadLivePreview = dynamic(
-  () => import('./PayloadLivePreview').then((module) => module.PayloadLivePreview),
+  () => import('@/components/preview/PayloadLivePreview').then((module) => module.PayloadLivePreview),
   { ssr: false },
 );
 

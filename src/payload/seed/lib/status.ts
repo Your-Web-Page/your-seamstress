@@ -1,13 +1,14 @@
+/** Module for status (payload/seed/lib/status.ts). */
 import type { Payload } from 'payload';
-import { FAQ_GROUPS } from '../faqs';
-import { POST_CATEGORIES, POSTS } from '../posts';
-import { PROJECT_TYPES, PROJECTS } from '../projects';
-import { SERVICES } from '../services';
-import { TESTIMONIALS } from '../testimonials';
-import { FORM_COUNT } from '../forms';
-import { MACROS } from '../macros';
-import { PAGE_COUNT } from '../pages';
-import type { SeedStatus } from './types';
+import { FAQ_GROUPS } from '@/payload/seed/faqs';
+import { POST_CATEGORIES, POSTS } from '@/payload/seed/posts';
+import { PROJECT_TYPES, PROJECTS } from '@/payload/seed/projects';
+import { SERVICES } from '@/payload/seed/services';
+import { TESTIMONIALS } from '@/payload/seed/testimonials';
+import { FORM_COUNT } from '@/payload/seed/forms';
+import { MACROS } from '@/payload/seed/macros';
+import { PAGE_COUNT } from '@/payload/seed/pages';
+import type { SeedStatus } from '@/payload/seed/lib/types';
 
 /** Mirrors seedPostCategories: the standard list plus any seed category. */
 const POST_CATEGORY_COUNT = new Set([
@@ -15,6 +16,7 @@ const POST_CATEGORY_COUNT = new Set([
   ...POSTS.map((post) => post.category),
 ]).size;
 
+/** getPayloadSeedStatus. */
 export async function getPayloadSeedStatus(payload: Payload): Promise<SeedStatus> {
   const [services, projectTypes, projects, postCategories, posts, faqs, testimonials, macros, pages, forms] =
     await Promise.all([

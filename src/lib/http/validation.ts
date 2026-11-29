@@ -1,3 +1,7 @@
+/**
+ * Form payload validation and sanitization helpers for contact and project inquiry forms.
+ */
+/** Sanitized input shape for the contact form. */
 export interface ContactInput {
   name: string;
   email: string;
@@ -7,6 +11,7 @@ export interface ContactInput {
   company_website?: string;
 }
 
+/** Sanitized input shape for the start-project inquiry form. */
 export interface StartProjectInput {
   biz: string;
   yname: string;
@@ -22,6 +27,7 @@ export interface StartProjectInput {
   company_website?: string;
 }
 
+/** Result of validating and sanitizing a form submission payload. */
 export interface ValidationResult<T> {
   valid: boolean;
   honeypotTriggered: boolean;

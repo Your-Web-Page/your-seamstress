@@ -1,16 +1,20 @@
 "use client"
 
+/** Module for dropdown menu (components/ui/dropdown-menu.tsx). */
+
 import * as React from "react"
 import { cn } from "cn"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 
+/** DropdownMenu. */
 function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
+/** DropdownMenuPortal. */
 function DropdownMenuPortal({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
@@ -19,6 +23,7 @@ function DropdownMenuPortal({
   )
 }
 
+/** DropdownMenuTrigger. */
 function DropdownMenuTrigger({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
@@ -30,6 +35,7 @@ function DropdownMenuTrigger({
   )
 }
 
+/** DropdownMenuContent. */
 function DropdownMenuContent({
   className,
   align = "start",
@@ -49,6 +55,7 @@ function DropdownMenuContent({
   )
 }
 
+/** DropdownMenuGroup. */
 function DropdownMenuGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
@@ -57,6 +64,7 @@ function DropdownMenuGroup({
   )
 }
 
+/** DropdownMenuItem. */
 function DropdownMenuItem({
   className,
   inset,
@@ -80,6 +88,7 @@ function DropdownMenuItem({
   )
 }
 
+/** DropdownMenuCheckboxItem. */
 function DropdownMenuCheckboxItem({
   className,
   children,
@@ -114,6 +123,7 @@ function DropdownMenuCheckboxItem({
   )
 }
 
+/** DropdownMenuRadioGroup. */
 function DropdownMenuRadioGroup({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
@@ -125,6 +135,7 @@ function DropdownMenuRadioGroup({
   )
 }
 
+/** DropdownMenuRadioItem. */
 function DropdownMenuRadioItem({
   className,
   children,
@@ -157,6 +168,7 @@ function DropdownMenuRadioItem({
   )
 }
 
+/** DropdownMenuLabel. */
 function DropdownMenuLabel({
   className,
   inset,
@@ -177,6 +189,7 @@ function DropdownMenuLabel({
   )
 }
 
+/** DropdownMenuSeparator. */
 function DropdownMenuSeparator({
   className,
   ...props
@@ -190,6 +203,7 @@ function DropdownMenuSeparator({
   )
 }
 
+/** DropdownMenuShortcut. */
 function DropdownMenuShortcut({
   className,
   ...props
@@ -206,12 +220,14 @@ function DropdownMenuShortcut({
   )
 }
 
+/** DropdownMenuSub. */
 function DropdownMenuSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
   return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
 }
 
+/** DropdownMenuSubTrigger. */
 function DropdownMenuSubTrigger({
   className,
   inset,
@@ -236,6 +252,7 @@ function DropdownMenuSubTrigger({
   )
 }
 
+/** DropdownMenuSubContent. */
 function DropdownMenuSubContent({
   className,
   ...props

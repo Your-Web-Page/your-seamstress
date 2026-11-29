@@ -1,3 +1,5 @@
+/** Review invitation callout card with a dropdown of external review platform links. */
+
 import { ArrowUpRight, ChevronDown, Star } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';

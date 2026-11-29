@@ -1,3 +1,4 @@
+/** Module for robots (app/robots.ts). */
 import type { MetadataRoute } from 'next';
 import { getCmsSettings } from '@/lib/cms';
 import {
@@ -7,9 +8,12 @@ import {
 } from '@/lib/routing/content-routes';
 import { getBaseUrl } from '@/lib/seo/seo';
 
+/** dynamic. */
 export const dynamic = 'force-static';
+/** revalidate. */
 export const revalidate = false;
 
+/** robots. */
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = getBaseUrl();
   const settings = await getCmsSettings();

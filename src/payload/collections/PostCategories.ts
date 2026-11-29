@@ -1,8 +1,13 @@
-import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { makeSlugHook, slugField } from '../fields/slug';
+/**
+ * Payload CMS taxonomy collection for categorizing blog posts.
+ */
 
+import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { makeSlugHook, slugField } from '@/payload/fields/slug';
+
+/** Collection of blog post categories with auto-generated slugs. */
 export const PostCategories: CollectionConfig = {
   slug: 'post-categories',
   labels: { singular: 'Post Category', plural: 'Post Categories' },

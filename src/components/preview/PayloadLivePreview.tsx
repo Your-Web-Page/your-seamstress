@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for payload live preview (components/preview/PayloadLivePreview.tsx). */
+
 import { RefreshRouteOnSave } from '@payloadcms/live-preview-react';
 import { useRouter } from 'next/navigation';
 import { useSyncExternalStore } from 'react';

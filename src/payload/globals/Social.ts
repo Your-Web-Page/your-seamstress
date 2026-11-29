@@ -1,6 +1,8 @@
+/** Module for social (payload/globals/Social.ts). */
 import type { GlobalConfig } from 'payload';
-import { SUBSCRIBER_EMAIL_TOKEN_HELP } from '../../lib/posts/template';
+import { SUBSCRIBER_EMAIL_TOKEN_HELP } from '@/lib/posts/template';
 
+/** EmailData type. */
 type EmailData = {
   enabled?: boolean | null;
   fromEmail?: string | null;
@@ -9,6 +11,7 @@ type EmailData = {
   title?: string | null;
 };
 
+/** MetaAccountData type. */
 type MetaAccountData = {
   accessToken?: string | null;
   id?: string | null;
@@ -16,6 +19,7 @@ type MetaAccountData = {
   pageId?: string | null;
 };
 
+/** MetaChannelData type. */
 type MetaChannelData = {
   accessToken?: string | null;
   accountId?: string | null;
@@ -24,6 +28,7 @@ type MetaChannelData = {
   enabled?: boolean | null;
 };
 
+/** MetaData type. */
 type MetaData = {
   appId?: string | null;
   appSecret?: string | null;
@@ -32,6 +37,7 @@ type MetaData = {
   instagram?: MetaChannelData | null;
 };
 
+/** clearChannel. */
 function clearChannel(channel: MetaChannelData | null | undefined): MetaChannelData {
   return {
     ...(channel ?? {}),
@@ -43,6 +49,7 @@ function clearChannel(channel: MetaChannelData | null | undefined): MetaChannelD
   };
 }
 
+/** syncConnectedAccount. */
 function syncConnectedAccount(channel: MetaChannelData): MetaChannelData {
   const accounts = Array.isArray(channel.availableAccounts)
     ? channel.availableAccounts.filter(
@@ -70,11 +77,18 @@ function syncConnectedAccount(channel: MetaChannelData): MetaChannelData {
   };
 }
 
+/** NormalizedMetaData type. */
 type NormalizedMetaData = Omit<MetaData, 'facebook' | 'instagram'> & {
   facebook: MetaChannelData;
   instagram: MetaChannelData;
 };
 
+/**
+ * normalizeMetaChannels.
+ * @param meta - The meta parameter.
+ * @param appId - The app id parameter.
+ * @param appSecret - The app secret parameter.
+ */
 function normalizeMetaChannels(
   meta: MetaData,
   appId: string,
@@ -104,6 +118,7 @@ function normalizeMetaChannels(
   };
 }
 
+/** metaIsClean. */
 function metaIsClean(meta: MetaData): boolean {
   const appId = typeof meta.appId === 'string' ? meta.appId.trim() : '';
   const appSecret = typeof meta.appSecret === 'string' ? meta.appSecret.trim() : '';
@@ -135,6 +150,7 @@ function metaIsClean(meta: MetaData): boolean {
   );
 }
 
+/** Social. */
 export const Social: GlobalConfig = {
   slug: 'social',
   label: 'Social',

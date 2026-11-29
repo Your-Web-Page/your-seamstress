@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for social connection (payload/components/admin/SocialConnection.tsx). */
+
 import {
   Banner,
   Button,
@@ -13,8 +15,10 @@ import {
 } from '@payloadcms/ui';
 import { useEffect, useRef, useState } from 'react';
 
+/** Platform type. */
 type Platform = 'facebook' | 'instagram';
 
+/** MetaAccount type. */
 type MetaAccount = {
   accessToken: string;
   id: string;
@@ -29,6 +33,11 @@ const LABEL: Record<Platform, string> = {
 
 const SAVE_TIMEOUT_MS = 15_000;
 
+/**
+ * withTimeout.
+ * @param promise - The promise parameter.
+ * @param ms - The ms parameter.
+ */
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('SAVE_TIMEOUT')), ms);
@@ -45,6 +54,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
+/** readAccounts. */
 function readAccounts(value: unknown): MetaAccount[] {
   let raw = value;
 
@@ -74,6 +84,7 @@ function readAccounts(value: unknown): MetaAccount[] {
   });
 }
 
+/** ConnectionPanel. */
 function ConnectionPanel({ platform }: { platform: Platform }) {
   const { config } = useConfig();
   const { dispatchFields, submit } = useForm();
@@ -389,10 +400,12 @@ function ConnectionPanel({ platform }: { platform: Platform }) {
   );
 }
 
+/** FacebookConnection. */
 export function FacebookConnection() {
   return <ConnectionPanel platform="facebook" />;
 }
 
+/** InstagramConnection. */
 export function InstagramConnection() {
   return <ConnectionPanel platform="instagram" />;
 }

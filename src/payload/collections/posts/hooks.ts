@@ -1,7 +1,13 @@
+/**
+ * Payload CMS lifecycle hooks for blog posts, handling automatic publish
+ * date formatting in Atlantic time and default author assignment.
+ */
+
 import type { CollectionBeforeChangeHook } from 'payload';
 
 const ATLANTIC_TIMEZONE = 'America/Halifax';
 
+/** Formats a Date into an ISO date string and human-readable label in Atlantic time. */
 function atlanticDateParts(date: Date) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     day: '2-digit',
@@ -23,6 +29,7 @@ function atlanticDateParts(date: Date) {
   };
 }
 
+/** stampPublishDate. */
 export const stampPublishDate: CollectionBeforeChangeHook = ({
   data,
   operation,
@@ -44,6 +51,7 @@ export const stampPublishDate: CollectionBeforeChangeHook = ({
   return data;
 };
 
+/** stampPostAuthor. */
 export const stampPostAuthor: CollectionBeforeChangeHook = ({
   data,
   operation,

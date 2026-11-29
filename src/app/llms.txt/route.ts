@@ -1,3 +1,4 @@
+/** Module for route (app/llms.txt/route.ts). */
 import { buildLlmsTxt } from '@/lib/seo/llms';
 
 /**
@@ -5,8 +6,10 @@ import { buildLlmsTxt } from '@/lib/seo/llms';
  * a new deployment.
  */
 export const dynamic = 'force-static';
+/** revalidate. */
 export const revalidate = false;
 
+/** GET. */
 export async function GET() {
   return new Response(await buildLlmsTxt(), {
     headers: {

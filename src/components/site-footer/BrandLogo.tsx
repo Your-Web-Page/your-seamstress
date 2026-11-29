@@ -1,4 +1,8 @@
+/**
+ * Theme-aware brand wordmark component rendering light or dark logo variants.
+ */
 /* eslint-disable @next/next/no-img-element */
+/** Props for the `BrandLogo` component. */
 interface BrandLogoProps {
   className?: string;
 }

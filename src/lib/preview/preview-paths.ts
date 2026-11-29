@@ -1,6 +1,7 @@
 /** Base URL path prefix for draft preview routes. */
 export const PREVIEW_PATH = '/preview';
 
+/** asPath. */
 function asPath(pathname: string): string {
   const path = pathname.split(/[?#]/, 1)[0] || '/';
   return path.startsWith('/') ? path : `/${path}`;

@@ -1,6 +1,8 @@
+/** Module for textarea (components/ui/textarea.tsx). */
 import * as React from "react"
 import { cn } from "cn"
 
+/** Textarea. */
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea

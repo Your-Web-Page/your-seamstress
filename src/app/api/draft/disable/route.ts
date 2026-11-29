@@ -1,8 +1,10 @@
+/** Module for route (app/api/draft/disable/route.ts). */
 import { draftMode } from 'next/headers';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { getRequestOrigin } from '@/lib/http/request-origin';
 
+/** GET. */
 export async function GET(request: NextRequest): Promise<Response> {
   const path = request.nextUrl.searchParams.get('path') || '/';
   if (!path.startsWith('/') || path.startsWith('//')) {

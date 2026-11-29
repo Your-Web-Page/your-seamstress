@@ -1,3 +1,4 @@
+/** Module for page (app/(frontend)/[[...slug]]/page.tsx). */
 import type { Metadata } from 'next';
 import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
 import {
@@ -16,6 +17,7 @@ import { resolvePageContent } from '@/lib/cms/resolve-page';
  * deployment invalidates them. Draft previews live under /preview instead. */
 export const revalidate = false;
 
+/** configuredKeywords. */
 function configuredKeywords(settings: any): string[] {
   return Array.isArray(settings?.keywords)
     ? settings.keywords.flatMap((entry: { keyword?: unknown }) => {
@@ -25,6 +27,7 @@ function configuredKeywords(settings: any): string[] {
     : [];
 }
 
+/** locationKeywords. */
 function locationKeywords(settings: any): string[] {
   return [settings?.location?.city, settings?.location?.province, settings?.location?.country]
     .flatMap((value) => (typeof value === 'string' && value.trim() ? [value.trim()] : []));
@@ -75,6 +78,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   }
 }
 
+/** generateMetadata. */
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;
   const { page, routes, settings } = await resolvePageContent(slug, false);
@@ -151,6 +155,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   });
 }
 
+/** CatchAllPage. */
 export default async function CatchAllPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
   const { page, isHome } = await resolvePageContent(slug, false);

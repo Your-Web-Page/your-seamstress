@@ -1,9 +1,14 @@
+/**
+ * Shared link component for footer navigation, handling both internal Next.js routes and external URLs.
+ */
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 
+/** Shared Tailwind class string applied to all footer text links. */
 export const footerLinkClassName =
   'inline-block w-fit font-sans text-copy font-normal tracking-normal text-muted-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
+/** Props for the `FooterLink` component. */
 interface FooterLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'> {
   href: string;

@@ -1,3 +1,5 @@
+/** Dynamic sitemap index component built from published CMS pages, services, projects, and posts. */
+
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { TextLink } from '@/components/content/TextLink';
@@ -12,12 +14,14 @@ import {
   sectionSitemapPath,
 } from '@/lib/routing/content-routes';
 
+/** GroupLink type. */
 type GroupLink = {
   href: string;
   label: string;
   note?: string;
 };
 
+/** LinkGroup. */
 function LinkGroup({ index, title, links }: { index: string; title: string; links: GroupLink[] }) {
   if (!links.length) return null;
 

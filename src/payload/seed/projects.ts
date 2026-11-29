@@ -1,7 +1,11 @@
+/** PROJECT_TYPES. */
+/** Module for projects (payload/seed/projects.ts). */
 export const PROJECT_TYPES = ['Tailoring', 'Embroidery'] as const;
 
+/** ProjectType type. */
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
+/** Project interface. */
 export interface Project {
   slug: string;
   title: string;
@@ -16,6 +20,7 @@ export interface Project {
   outcomes: string[];
 }
 
+/** PROJECTS. */
 export const PROJECTS: Project[] = [
   {
     slug: 'custom-indian-bridal-wear',
@@ -145,10 +150,16 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** getProjectBySlug. */
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
 }
 
+/**
+ * getRelatedProjects.
+ * @param currentSlug - The current slug parameter.
+ * @param count - The count parameter.
+ */
 export function getRelatedProjects(currentSlug: string, count = 3): Project[] {
   const index = PROJECTS.findIndex((p) => p.slug === currentSlug);
   if (index === -1) return PROJECTS.slice(0, count);

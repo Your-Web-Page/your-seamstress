@@ -1,3 +1,4 @@
+/** Module for text (lib/lexical/text.ts). */
 const BLOCK_TYPES = new Set(['root', 'paragraph', 'heading', 'quote', 'list', 'listitem', 'block']);
 
 /** Returns a Lexical document, or null for any other value. */

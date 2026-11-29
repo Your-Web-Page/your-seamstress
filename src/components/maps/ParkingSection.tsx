@@ -1,8 +1,10 @@
+/** Contact page section displaying nearby parking locations alongside a fixed map. */
 import { ExternalLink, MapPin } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { ParkingMapCanvas } from '@/components/maps/ParkingMapCanvas';
 import { appleMapsPointUrl, googleMapsPointUrl, type ParkingLocation } from '@/lib/maps/map';
 
+/** Props for the {@link ParkingSection} component. */
 interface ParkingSectionProps {
   eyebrow?: string | null;
   heading?: string | null;

@@ -1,8 +1,10 @@
+/** Module for project types (payload/collections/ProjectTypes.ts). */
 import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { makeSlugHook, slugField } from '../fields/slug';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { makeSlugHook, slugField } from '@/payload/fields/slug';
 
+/** ProjectTypes. */
 export const ProjectTypes: CollectionConfig = {
   slug: 'project-types',
   labels: { singular: 'Project Type', plural: 'Project Types' },

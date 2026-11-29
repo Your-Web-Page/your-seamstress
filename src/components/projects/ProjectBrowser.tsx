@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for project browser (components/projects/ProjectBrowser.tsx). */
+
 import { useMemo, useRef, useState } from 'react';
 import type { Project } from '@/lib/cms';
 import { filterProjects, type ProjectFilter } from '@/lib/routing/filters';

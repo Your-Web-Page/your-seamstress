@@ -1,9 +1,12 @@
 'use client';
 
+/** Module for seed banner (components/payload/SeedBanner.tsx). */
+
 import { Button } from '@payloadcms/ui';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 
+/** SeedPostResponse interface. */
 interface SeedPostResponse {
   ok: boolean;
   error?: string;

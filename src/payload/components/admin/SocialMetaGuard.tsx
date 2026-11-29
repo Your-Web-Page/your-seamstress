@@ -1,8 +1,11 @@
 'use client';
 
+/** Module for social meta guard (payload/components/admin/SocialMetaGuard.tsx). */
+
 import { useForm, useFormFields } from '@payloadcms/ui';
 import { useEffect } from 'react';
 
+/** ChannelState type. */
 type ChannelState = {
   accountId: string;
   accountName: string;
@@ -11,6 +14,7 @@ type ChannelState = {
   token: string;
 };
 
+/** MetaGuardFields type. */
 type MetaGuardFields = {
   appId: string;
   appSecret: string;
@@ -19,6 +23,11 @@ type MetaGuardFields = {
   metaEnabled: boolean;
 };
 
+/**
+ * readChannel.
+ * @param fields - The fields parameter.
+ * @param platform - The platform parameter.
+ */
 function readChannel(fields: Record<string, { value?: unknown } | undefined>, platform: string): ChannelState {
   const token = fields[`meta.${platform}.accessToken`]?.value;
   const accountId = fields[`meta.${platform}.accountId`]?.value;

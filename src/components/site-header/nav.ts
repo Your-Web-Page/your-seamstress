@@ -1,17 +1,23 @@
+/**
+ * Navigation data transformation and active-section matching helpers for the site header.
+ */
 import type { ContentRoutes } from '@/lib/routing/content-routes';
 import { resolveItemLink, type CmsLink, type ResolvedLink } from '@/lib/routing/links';
 
+/** Resolved child link entry inside a navigation dropdown. */
 export type NavChild = {
   id?: string;
   link: ResolvedLink;
 };
 
+/** Optional metadata rendered in the left panel of a desktop nav dropdown. */
 export type NavDropdown = {
   ctaLabel?: string | null;
   eyebrow?: string | null;
   heading?: string | null;
 };
 
+/** Resolved top-level navigation item with optional child links and dropdown metadata. */
 export type NavItem = {
   children: NavChild[];
   dropdown: NavDropdown;
@@ -19,6 +25,7 @@ export type NavItem = {
   link: ResolvedLink;
 };
 
+/** Raw CMS navigation item shape before link resolution. */
 type SourceNavItem = {
   children?: SourceNavItem[];
   dropdownCtaLabel?: string | null;

@@ -1,3 +1,4 @@
+/** Module for layout (app/(frontend)/layout.tsx). */
 import type { Metadata, Viewport } from 'next';
 import { Alex_Brush, Archivo, JetBrains_Mono } from 'next/font/google';
 import { ScrollReset } from '@/components/layout/ScrollReset';
@@ -11,7 +12,7 @@ import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl
 import { organizationNode, websiteNode } from '@/lib/schema';
 import { JsonLd } from '@/components/content/JsonLd';
 import { AdminBarGate } from '@/components/preview/AdminBarGate';
-import './globals.css';
+import '@/app/(frontend)/globals.css';
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -38,6 +39,7 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
+/** viewport. */
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#fce6ef' },
@@ -45,6 +47,7 @@ export const viewport: Viewport = {
   ],
 };
 
+/** generateMetadata. */
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCmsSettings();
   const brand = settings?.brand?.trim() ?? '';
@@ -108,6 +111,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** RootLayout. */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, navigation, footer, services] = await Promise.all([
     getCmsSettings(),

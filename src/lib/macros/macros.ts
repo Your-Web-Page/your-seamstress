@@ -1,5 +1,7 @@
-import { telHref } from '../site/contact';
+/** Module for macros (lib/macros/macros.ts). */
+import { telHref } from '@/lib/site/contact';
 
+/** MacroDefinition interface. */
 export interface MacroDefinition {
   id?: string | number;
   key: string;
@@ -9,6 +11,7 @@ export interface MacroDefinition {
   newTab?: boolean;
 }
 
+/** MacroMap type. */
 export type MacroMap = Record<string, MacroDefinition>;
 
 /** Allowed pattern for CMS macro keys: lowercase alphanumeric with hyphens or underscores. */
@@ -59,12 +62,20 @@ export function macroHref(
   return url;
 }
 
+/** isPlainObject. */
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const prototype = Object.getPrototypeOf(value);
   return prototype === Object.prototype || prototype === null;
 }
 
+/**
+ * macroLinkNode.
+ * @param node - The node parameter.
+ * @param macro - The macro parameter.
+ * @param href - The href parameter.
+ * @param id - The id parameter.
+ */
 function macroLinkNode(
   node: Record<string, unknown>,
   macro: MacroDefinition,
@@ -97,6 +108,11 @@ function macroLinkNode(
   };
 }
 
+/**
+ * macroValueText.
+ * @param macro - The macro parameter.
+ * @param format - The format parameter.
+ */
 function macroValueText(macro: MacroDefinition, format = 0): Record<string, unknown> {
   return {
     type: 'text',
@@ -109,6 +125,11 @@ function macroValueText(macro: MacroDefinition, format = 0): Record<string, unkn
   };
 }
 
+/**
+ * macroFromReference.
+ * @param ref - The ref parameter.
+ * @param macros - The macros parameter.
+ */
 function macroFromReference(ref: unknown, macros: MacroMap): MacroDefinition | null {
   if (Array.isArray(ref)) {
     for (const item of ref) {
@@ -140,6 +161,13 @@ function macroFromReference(ref: unknown, macros: MacroMap): MacroDefinition | n
   return byId ?? null;
 }
 
+/**
+ * resolveInlineMacroBlock.
+ * @param node - The node parameter.
+ * @param macros - The macros parameter.
+ * @param insideLink - The inside link parameter.
+ * @param context - The context parameter.
+ */
 function resolveInlineMacroBlock(
   node: Record<string, unknown>,
   macros: MacroMap,
@@ -161,6 +189,13 @@ function resolveInlineMacroBlock(
   return macroValueText(macro, format);
 }
 
+/**
+ * resolveValue.
+ * @param value - The value parameter.
+ * @param macros - The macros parameter.
+ * @param insideLink - The inside link parameter.
+ * @param context - The context parameter.
+ */
 function resolveValue(
   value: unknown,
   macros: MacroMap,

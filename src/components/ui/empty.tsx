@@ -1,6 +1,8 @@
+/** Module for empty (components/ui/empty.tsx). */
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+/** Empty. */
 function Empty({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -14,6 +16,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** EmptyHeader. */
 function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -39,6 +42,7 @@ const emptyMediaVariants = cva(
   }
 )
 
+/** EmptyMedia. */
 function EmptyMedia({
   className,
   variant = "default",
@@ -54,6 +58,7 @@ function EmptyMedia({
   )
 }
 
+/** EmptyTitle. */
 function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -67,6 +72,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** EmptyDescription. */
 function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <div
@@ -80,6 +86,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** EmptyContent. */
 function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

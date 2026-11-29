@@ -1,7 +1,9 @@
+/** Module for media storage (payload/plugins/mediaStorage.ts). */
 import { s3Storage } from '@payloadcms/storage-s3';
 import type { Config, Plugin } from 'payload';
 import { requireEnv } from '@/lib/http/env';
 
+/** createMediaStoragePlugin. */
 export function createMediaStoragePlugin(): Plugin {
   const storageAdapter = s3Storage({
     bucket: requireEnv('S3_BUCKET'),

@@ -1,3 +1,6 @@
+/** Date and time formatting helpers for email templates. */
+
+/** Full English weekday names indexed by `Date.getDay()`. */
 const WEEKDAYS = [
   'Sunday',
   'Monday',
@@ -8,6 +11,7 @@ const WEEKDAYS = [
   'Saturday',
 ];
 
+/** Full English month names indexed by zero-based month number. */
 const MONTHS = [
   'January',
   'February',

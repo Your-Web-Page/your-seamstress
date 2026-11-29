@@ -1,9 +1,11 @@
+/** Module for pagination (components/ui/pagination.tsx). */
 import * as React from "react"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
+/** Pagination. */
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -16,6 +18,7 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
   )
 }
 
+/** PaginationContent. */
 function PaginationContent({
   className,
   ...props
@@ -29,15 +32,18 @@ function PaginationContent({
   )
 }
 
+/** PaginationItem. */
 function PaginationItem({ ...props }: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />
 }
 
+/** PaginationLinkProps type. */
 type PaginationLinkProps = {
   isActive?: boolean
 } & Pick<React.ComponentProps<typeof Button>, "size"> &
   React.ComponentProps<"a">
 
+/** PaginationLink. */
 function PaginationLink({
   className,
   isActive,
@@ -61,6 +67,7 @@ function PaginationLink({
   )
 }
 
+/** PaginationPrevious. */
 function PaginationPrevious({
   className,
   text = "Previous",
@@ -79,6 +86,7 @@ function PaginationPrevious({
   )
 }
 
+/** PaginationNext. */
 function PaginationNext({
   className,
   text = "Next",
@@ -97,6 +105,7 @@ function PaginationNext({
   )
 }
 
+/** PaginationEllipsis. */
 function PaginationEllipsis({
   className,
   ...props

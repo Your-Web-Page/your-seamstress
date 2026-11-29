@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for scroll reset (components/layout/ScrollReset.tsx). */
+
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 

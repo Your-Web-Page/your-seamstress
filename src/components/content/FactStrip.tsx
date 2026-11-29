@@ -1,8 +1,12 @@
+/** Opaque facts strip component used in hero and inner-page headers. */
+
+/** A single fact item displayed in the strip. */
 export interface Fact {
   id?: string;
   text: string;
 }
 
+/** Props for the {@link FactStrip} component. */
 interface FactStripProps {
   facts?: Fact[] | null;
   className?: string;

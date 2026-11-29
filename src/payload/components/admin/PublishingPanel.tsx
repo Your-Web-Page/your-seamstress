@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for publishing panel (payload/components/admin/PublishingPanel.tsx). */
+
 import {
   Banner,
   Button,
@@ -14,21 +16,26 @@ import {
 } from '@payloadcms/ui';
 import { useEffect, useRef, useState } from 'react';
 
+/** PublishChannel type. */
 type PublishChannel = 'email' | 'facebook' | 'instagram';
+/** PublishingMode type. */
 type PublishingMode = 'post' | 'gallery';
 
+/** ChannelStatus type. */
 type ChannelStatus = {
   accountName: string;
   connected: boolean;
   enabled: boolean;
 };
 
+/** SocialStatus type. */
 type SocialStatus = {
   email: { configured: boolean };
   facebook: ChannelStatus;
   instagram: ChannelStatus;
 };
 
+/** Notice type. */
 type Notice = {
   text: string;
   type: 'danger' | 'success' | 'warning';
@@ -36,6 +43,7 @@ type Notice = {
 
 const PUBLISH_TIMEOUT_MS = 90_000;
 
+/** formatWhen. */
 function formatWhen(value: string | null | undefined): string {
   if (!value) return '';
   const date = new Date(value);
@@ -43,26 +51,31 @@ function formatWhen(value: string | null | undefined): string {
   return `${date.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
 }
 
+/** channelLabel. */
 function channelLabel(channel: PublishChannel): string {
   if (channel === 'facebook') return 'Facebook';
   if (channel === 'instagram') return 'Instagram';
   return 'email';
 }
 
+/** joinChannels. */
 function joinChannels(channels: string[]): string {
   if (channels.length <= 1) return channels[0] || '';
   if (channels.length === 2) return `${channels[0]} and ${channels[1]}`;
   return `${channels.slice(0, -1).join(', ')}, and ${channels.at(-1)}`;
 }
 
+/** PublishingPanel. */
 export function PublishingPanel() {
   return <PublishingPanelFor mode="post" />;
 }
 
+/** GalleryPublishingPanel. */
 export function GalleryPublishingPanel() {
   return <PublishingPanelFor mode="gallery" />;
 }
 
+/** PublishingPanelFor. */
 function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const { hasPublishedDoc, id, unpublishedVersionCount } = useDocumentInfo();
   const { dispatchFields, setModified } = useForm();

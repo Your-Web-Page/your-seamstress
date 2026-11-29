@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Sticky site header component with skip-to-content link, brand logo,
+ * desktop/mobile navigation, theme switcher, and optional CTA button.
+ */
+
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
@@ -13,6 +18,7 @@ import { buildNavItems } from '@/components/site-header/nav';
 import type { ContentRoutes } from '@/lib/routing/content-routes';
 import { resolveLink, type CmsLink } from '@/lib/routing/links';
 
+/** Props for the `SiteHeader` component. */
 interface SiteHeaderProps {
   navigation: Parameters<typeof buildNavItems>[0] & { ctaLink?: CmsLink | null };
   routes: ContentRoutes;

@@ -1,9 +1,11 @@
+/** Module for macros (payload/seed/macros.ts). */
 import type { Payload } from 'payload';
-import { COMPANY } from './company';
+import { COMPANY } from '@/payload/seed/company';
 import { macrosFromDocs } from '@/lib/cms/macros';
-import { googleMapsSearchUrl } from './lib/map';
+import { googleMapsSearchUrl } from '@/payload/seed/lib/map';
 import type { MacroMap } from '@/lib/macros/macros';
 
+/** SeedMacro interface. */
 export interface SeedMacro {
   title: string;
   key: string;
@@ -11,6 +13,7 @@ export interface SeedMacro {
   link?: { url: string; newTab: boolean };
 }
 
+/** MACROS. */
 export const MACROS: SeedMacro[] = [
   {
     title: 'Phone',
@@ -37,6 +40,7 @@ export const MACROS: SeedMacro[] = [
   },
 ];
 
+/** getSeedMacroMap. */
 export async function getSeedMacroMap(payload: Payload): Promise<MacroMap> {
   const result = await payload.find({
     collection: 'macros',
@@ -48,6 +52,7 @@ export async function getSeedMacroMap(payload: Payload): Promise<MacroMap> {
   return macrosFromDocs(result.docs);
 }
 
+/** seedMacros. */
 export async function seedMacros(payload: Payload): Promise<number> {
   for (const macro of MACROS) {
     await payload.create({

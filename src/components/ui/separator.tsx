@@ -1,9 +1,12 @@
 "use client"
 
+/** Module for separator (components/ui/separator.tsx). */
+
 import * as React from "react"
 import { cn } from "cn"
 import { Separator as SeparatorPrimitive } from "radix-ui"
 
+/** Separator. */
 function Separator({
   className,
   orientation = "horizontal",

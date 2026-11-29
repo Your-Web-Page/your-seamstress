@@ -1,3 +1,5 @@
+/** SocialLinks interface. */
+/** Module for social links (lib/site/social-links.ts). */
 export interface SocialLinks {
   facebook: string;
   instagram: string;

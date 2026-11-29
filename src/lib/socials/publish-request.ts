@@ -1,3 +1,4 @@
+/** Module for publish request (lib/socials/publish-request.ts). */
 import type { Payload } from 'payload';
 import { cleanEmailText } from '@/lib/email/text';
 import { getServerSideURL } from '@/lib/http/get-url';
@@ -7,17 +8,21 @@ import { resolveEntryImage, type SocialImage } from '@/lib/media/post-image';
 import {
   publishFacebookPagePhoto,
   publishInstagramImage,
-} from './meta-publish';
+} from '@/lib/socials/meta-publish';
 
+/** SocialPublishChannel type. */
 export type SocialPublishChannel = 'facebook' | 'instagram';
+/** SocialCollection type. */
 export type SocialCollection = 'posts' | 'projects';
 
+/** SocialChannel type. */
 type SocialChannel = {
   accessToken?: string | null;
   accountId?: string | null;
   enabled?: boolean | null;
 } | null | undefined;
 
+/** SocialEntry type. */
 type SocialEntry = {
   collection: SocialCollection;
   excerpt: string;
@@ -30,6 +35,7 @@ type SocialEntry = {
   title: string;
 };
 
+/** SocialPublishResult type. */
 export type SocialPublishResult = {
   message: string;
   postId: string;
@@ -109,14 +115,17 @@ export function isPrivateUrl(url: string): boolean {
   }
 }
 
+/** isSocialPublishChannel. */
 function isSocialPublishChannel(value: unknown): value is SocialPublishChannel {
   return value === 'facebook' || value === 'instagram';
 }
 
+/** isSocialCollection. */
 function isSocialCollection(value: unknown): value is SocialCollection {
   return value === 'posts' || value === 'projects';
 }
 
+/** socialCaption. */
 function socialCaption({
   excerpt,
   title,
@@ -129,6 +138,11 @@ function socialCaption({
   return [title, excerpt, url].filter(Boolean).join('\n\n').slice(0, 2200);
 }
 
+/**
+ * facebookImageAccepted.
+ * @param image - The image parameter.
+ * @param base - The base parameter.
+ */
 function facebookImageAccepted(
   image: SocialImage,
   base: string,
@@ -140,6 +154,7 @@ function facebookImageAccepted(
   );
 }
 
+/** instagramImageAccepted. */
 function instagramImageAccepted(image: SocialImage): boolean {
   if (image.mimeType && image.mimeType !== 'image/jpeg') return false;
   if (image.filesize && image.filesize > INSTAGRAM_IMAGE_MAX_BYTES) return false;
@@ -152,6 +167,11 @@ function instagramImageAccepted(image: SocialImage): boolean {
   return true;
 }
 
+/**
+ * fetchImage.
+ * @param imageUrl - The image url parameter.
+ * @param imageLabel - The image label parameter.
+ */
 async function fetchImage(
   imageUrl: string,
   imageLabel: string,
@@ -202,6 +222,12 @@ async function fetchImage(
   return { bytes, contentType, filename };
 }
 
+/**
+ * loadEntry.
+ * @param payload - The payload parameter.
+ * @param collection - The collection parameter.
+ * @param id - The id parameter.
+ */
 async function loadEntry(
   payload: Payload,
   collection: SocialCollection,
@@ -273,6 +299,7 @@ async function loadEntry(
   };
 }
 
+/** saveSocialStatus. */
 async function saveSocialStatus({
   channel,
   collection,
@@ -358,10 +385,6 @@ export async function publishSocialEntry({
     overrideAccess: true,
   });
   const image = resolveEntryImage({
-    accept:
-      channel === 'facebook'
-        ? (candidate) => facebookImageAccepted(candidate, base)
-        : instagramImageAccepted,
     base,
     image: entry.image,
     metaImage: entry.metaImage,

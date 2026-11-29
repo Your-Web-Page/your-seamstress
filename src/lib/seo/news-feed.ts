@@ -1,7 +1,8 @@
+/** Module for news feed (lib/seo/news-feed.ts). */
 import { Readable } from 'node:stream';
 import { Feed } from 'feed';
 import { ErrorLevel, SitemapStream, streamToPromise } from 'sitemap';
-import type { PostEntry } from '../cms/types';
+import type { PostEntry } from '@/lib/cms/types';
 
 const DC_NAMESPACE = 'http://purl.org/dc/elements/1.1/';
 const DCTERMS_NAMESPACE = 'http://purl.org/dc/terms/';
@@ -13,6 +14,11 @@ export function getPostPublishedDate(isoDate: string): Date | undefined {
   return Number.isFinite(date.getTime()) ? date : undefined;
 }
 
+/**
+ * getImageUrl.
+ * @param entry - The entry parameter.
+ * @param base - The base parameter.
+ */
 function getImageUrl(entry: PostEntry, base: string): string | undefined {
   return entry.image?.url ? new URL(entry.image.url, base).toString() : undefined;
 }

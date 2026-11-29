@@ -1,3 +1,4 @@
+/** Module for route (app/api/draft/enable/route.ts). */
 
 import config from '@payload-config';
 import { getPayload } from 'payload';
@@ -7,6 +8,7 @@ import { NextResponse } from 'next/server';
 import { getPreviewSecret } from '@/lib/preview/live-preview';
 import { getRequestOrigin } from '@/lib/http/request-origin';
 
+/** GET. */
 export async function GET(request: NextRequest): Promise<Response> {
   const { searchParams } = request.nextUrl;
   const path = searchParams.get('path');

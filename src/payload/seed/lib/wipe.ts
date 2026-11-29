@@ -1,5 +1,7 @@
+/** Module for wipe (payload/seed/lib/wipe.ts). */
 import type { Payload } from 'payload';
 
+/** SeedableCollection type. */
 type SeedableCollection =
   | 'form-submissions'
   | 'forms'
@@ -29,6 +31,7 @@ const SEEDED_COLLECTIONS: SeedableCollection[] = [
   'forms',
 ];
 
+/** wipeSeedCollections. */
 export async function wipeSeedCollections(payload: Payload): Promise<void> {
   for (const collection of SEEDED_COLLECTIONS) {
     const existing = await payload.find({
@@ -44,6 +47,7 @@ export async function wipeSeedCollections(payload: Payload): Promise<void> {
   }
 }
 
+/** wipeSearchIndex. */
 export async function wipeSearchIndex(payload: Payload): Promise<void> {
   const results = await payload.find({
     collection: 'search',

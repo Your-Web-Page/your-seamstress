@@ -1,9 +1,11 @@
+/** Module for seo (lib/seo/seo.ts). */
 import type { Metadata } from 'next';
-import { getServerSideURL } from '../http/get-url';
+import { getServerSideURL } from '@/lib/http/get-url';
 
 /** 1200×630 branded card used when a page or article has no artwork of its own. */
 export const DEFAULT_OG_IMAGE_PATH = '/og-default.jpg';
 
+/** SeoImage interface. */
 export interface SeoImage {
   url?: string | null;
   alt?: string | null;

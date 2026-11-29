@@ -1,3 +1,4 @@
+/** Module for route (app/api/admin/resolve-document/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { headers } from 'next/headers';
@@ -8,6 +9,7 @@ import {
   sectionForSegment,
 } from '@/lib/routing/content-routes';
 
+/** GET. */
 export async function GET(request: NextRequest): Promise<Response> {
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: await headers() });

@@ -1,8 +1,11 @@
 'use client';
 
+/** Module for slug field (payload/components/SlugField.tsx). */
+
 import React, { useCallback, useEffect, useState } from 'react';
 import { useField, useFormFields, TextInput, FieldLabel } from '@payloadcms/ui';
 
+/** toSlug. */
 function toSlug(value: string): string {
   return value
     .toLowerCase()
@@ -13,6 +16,7 @@ function toSlug(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+/** SlugFieldProps type. */
 type SlugFieldProps = {
   path: string;
   fieldType?: string;
@@ -23,6 +27,7 @@ type SlugFieldProps = {
   allowNested?: boolean;
 };
 
+/** SlugField. */
 export const SlugField: React.FC<SlugFieldProps> = ({
   path,
   label = 'Slug',

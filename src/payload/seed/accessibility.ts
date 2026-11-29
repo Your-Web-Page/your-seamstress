@@ -1,4 +1,5 @@
-import type { LegalSection } from './page-content';
+/** Module for accessibility (payload/seed/accessibility.ts). */
+import type { LegalSection } from '@/payload/seed/page-content';
 
 /**
  * Accessibility statement copy.
@@ -15,6 +16,7 @@ export const ACCESSIBILITY_PAGE = {
   lead: 'We do not have accessibility certification or accreditation. We do try our best to make this site easier to use for people who need extra support, and we want to hear when it still falls short.',
 };
 
+/** ACCESSIBILITY_SECTIONS. */
 export const ACCESSIBILITY_SECTIONS: LegalSection[] = [
   {
     heading: 'Our commitment',

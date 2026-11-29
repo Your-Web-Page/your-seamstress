@@ -1,3 +1,4 @@
+/** Module for attachment (components/ui/attachment.tsx). */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -23,6 +24,7 @@ const attachmentVariants = cva(
   }
 )
 
+/** Attachment. */
 function Attachment({
   className,
   state = "done",
@@ -61,6 +63,7 @@ const attachmentMediaVariants = cva(
   }
 )
 
+/** AttachmentMedia. */
 function AttachmentMedia({
   className,
   variant = "icon",
@@ -76,6 +79,7 @@ function AttachmentMedia({
   )
 }
 
+/** AttachmentContent. */
 function AttachmentContent({
   className,
   ...props
@@ -92,6 +96,7 @@ function AttachmentContent({
   )
 }
 
+/** AttachmentTitle. */
 function AttachmentTitle({
   className,
   ...props
@@ -108,6 +113,7 @@ function AttachmentTitle({
   )
 }
 
+/** AttachmentDescription. */
 function AttachmentDescription({
   className,
   ...props
@@ -125,6 +131,7 @@ function AttachmentDescription({
   )
 }
 
+/** AttachmentActions. */
 function AttachmentActions({
   className,
   ...props
@@ -141,6 +148,7 @@ function AttachmentActions({
   )
 }
 
+/** AttachmentAction. */
 function AttachmentAction({
   className,
   variant,
@@ -158,6 +166,7 @@ function AttachmentAction({
   )
 }
 
+/** AttachmentTrigger. */
 function AttachmentTrigger({
   className,
   asChild = false,
@@ -178,6 +187,7 @@ function AttachmentTrigger({
   )
 }
 
+/** AttachmentGroup. */
 function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

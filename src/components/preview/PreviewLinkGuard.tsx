@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for preview link guard (components/preview/PreviewLinkGuard.tsx). */
+
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { isPreviewPath, toPreviewPath } from '@/lib/preview/preview-paths';
@@ -18,6 +20,7 @@ const APP_PATH_PATTERNS = [
   /^\/[a-z0-9-]+-news-sitemap\.xml$/,
 ];
 
+/** isAppPath. */
 function isAppPath(pathname: string): boolean {
   if (APP_PATHS.has(pathname)) return true;
   if (pathname === '/sitemaps' || pathname.startsWith('/sitemaps/')) return true;

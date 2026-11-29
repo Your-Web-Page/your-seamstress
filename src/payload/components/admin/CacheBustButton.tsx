@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for cache bust button (payload/components/admin/CacheBustButton.tsx). */
+
 import React, { useState } from 'react';
 import { NavGroup, RefreshIcon, toast } from '@payloadcms/ui';
 

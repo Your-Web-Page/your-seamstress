@@ -1,5 +1,7 @@
 'use client';
 
+/** Client-side confirmation form for unsubscribing from post notification emails. */
+
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 

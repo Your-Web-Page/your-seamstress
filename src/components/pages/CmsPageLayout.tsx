@@ -1,3 +1,4 @@
+/** Module for cms page layout (components/pages/CmsPageLayout.tsx). */
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -166,6 +167,7 @@ function HeroActionButton({
   );
 }
 
+/** SectionViewMore. */
 function SectionViewMore({ href, label }: { href: string; label: string }) {
   return (
     <Button asChild variant="outline" size="sm">
@@ -229,6 +231,11 @@ function selectedInOrder<T>(items: T[], ids: string[], getId: (item: T) => strin
   });
 }
 
+/**
+ * pageSchemaType.
+ * @param path - The path parameter.
+ * @param routes - The routes parameter.
+ */
 function pageSchemaType(
   path: string,
   routes: ContentRoutes,

@@ -1,3 +1,4 @@
+/** Module for button (components/ui/button.tsx). */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -40,6 +41,7 @@ const buttonVariants = cva(
   }
 )
 
+/** Button. */
 function Button({
   className,
   variant = "default",

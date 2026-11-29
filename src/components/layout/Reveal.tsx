@@ -1,6 +1,8 @@
+/** Module for reveal (components/layout/Reveal.tsx). */
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
+/** RevealProps interface. */
 interface RevealProps {
   children: ReactNode;
   className?: string;

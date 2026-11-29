@@ -1,5 +1,7 @@
+/** Module for company (payload/seed/company.ts). */
 import type { SocialLinks } from '@/lib/site/social-links';
 
+/** COMPANY. */
 export const COMPANY = {
   brand: 'Your Seamstress',
   // Full business name for meta titles, social cards and structured data. The

@@ -1,5 +1,8 @@
+/**
+ * Resolves the safe request origin for redirects and preview URLs.
+ */
 import type { NextRequest } from 'next/server';
-import { getAllowedOrigins, getServerSideURL } from './get-url';
+import { getAllowedOrigins, getServerSideURL } from '@/lib/http/get-url';
 
 /**
  * Return the origin the browser actually used, but never an origin that is not

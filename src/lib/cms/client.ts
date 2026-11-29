@@ -1,3 +1,7 @@
+/**
+ * Payload CMS client initialization helper.
+ */
+
 import config from '@payload-config';
 import { getPayload, type Payload } from 'payload';
 

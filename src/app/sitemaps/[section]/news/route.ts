@@ -1,3 +1,4 @@
+/** Module for route (app/sitemaps/[section]/news/route.ts). */
 import { getCmsPosts, getCmsSettings } from '@/lib/cms';
 import {
   contentRoutes,
@@ -7,8 +8,14 @@ import {
 import { buildNewsSitemap } from '@/lib/seo/news-feed';
 import { getBaseUrl } from '@/lib/seo/seo';
 
+/** dynamic. */
 export const dynamic = 'force-dynamic';
 
+/**
+ * GET.
+ * @param _request - The request parameter.
+ * @param props - The props parameter.
+ */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ section: string }> },

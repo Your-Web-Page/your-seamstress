@@ -1,3 +1,6 @@
+/**
+ * Helpers for resolving the public server URL and allowed CORS/CSRF origins.
+ */
 /** Trim whitespace and trailing slashes from a URL string. */
 const cleanUrl = (value?: string): string => value?.trim().replace(/\/+$/, '') || '';
 

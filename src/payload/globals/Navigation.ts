@@ -1,8 +1,10 @@
+/** Module for navigation (payload/globals/Navigation.ts). */
 import type { GlobalConfig } from 'payload';
-import { cmsGlobalCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { linkField } from '../fields/link';
+import { cmsGlobalCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { linkField } from '@/payload/fields/link';
 
+/** Navigation. */
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
   label: 'Navigation',

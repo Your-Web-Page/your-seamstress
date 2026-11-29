@@ -1,6 +1,11 @@
-import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
-import { type MediaAsset, type PostEntry, type Project, type Service } from './types';
+/**
+ * Mapper functions that transform raw Payload CMS documents into frontend domain types.
+ */
 
+import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
+import { type MediaAsset, type PostEntry, type Project, type Service } from '@/lib/cms/types';
+
+/** Extract an array of non-empty plain-text strings from Lexical text rows. */
 function textRows(rows: unknown): string[] {
   if (!Array.isArray(rows)) return [];
   return rows
@@ -12,6 +17,7 @@ function textRows(rows: unknown): string[] {
     .filter(Boolean);
 }
 
+/** tagRows. */
 function tagRows(rows: unknown): string[] {
   if (!Array.isArray(rows)) return [];
   return rows
@@ -23,6 +29,7 @@ function tagRows(rows: unknown): string[] {
     .filter(Boolean);
 }
 
+/** metaFields. */
 function metaFields(
   value: unknown,
 ): { title?: string | null; description?: string | null; image?: MediaAsset | null } | undefined {
@@ -36,6 +43,7 @@ function metaFields(
   };
 }
 
+/** mediaAsset. */
 function mediaAsset(value: unknown): MediaAsset | null {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
   const media = value as Record<string, unknown>;

@@ -1,3 +1,4 @@
+/** Module for project gallery (components/projects/ProjectGallery.tsx). */
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { Project } from '@/lib/cms';

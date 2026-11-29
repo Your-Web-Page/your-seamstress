@@ -1,6 +1,8 @@
+/** Module for macro editor (payload/fields/macroEditor.ts). */
 import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import type { Block, Field } from 'payload';
 
+/** MACRO_INLINE_BLOCK. */
 export const MACRO_INLINE_BLOCK: Block = {
   slug: 'macro',
   interfaceName: 'MacroInlineBlock',
@@ -29,6 +31,7 @@ export function macroEditor() {
   });
 }
 
+/** MacroRichTextOptions type. */
 type MacroRichTextOptions = {
   name: string;
   required?: boolean;

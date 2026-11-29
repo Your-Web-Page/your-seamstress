@@ -1,8 +1,10 @@
+/** Module for not found (app/(payload)/admin/[[...segments]]/not-found.tsx). */
 import config from '@payload-config';
 import { generatePageMetadata, NotFoundPage } from '@payloadcms/next/views';
 import type { Metadata } from 'next';
-import { importMap } from '../importMap.js';
+import { importMap } from '@/app/(payload)/admin/importMap.js';
 
+/** Args type. */
 type Args = {
   params: Promise<{
     segments: string[];
@@ -12,6 +14,7 @@ type Args = {
   }>;
 };
 
+/** generateMetadata. */
 export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
   generatePageMetadata({ config, params, searchParams });
 

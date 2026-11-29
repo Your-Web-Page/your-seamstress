@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Client-side floating Payload CMS toolbar for authenticated editors to
+ * inspect draft/published status, toggle preview mode, and jump to edit screens.
+ */
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,12 +13,14 @@ import { Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus } from 'lucide-reac
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
+/** Props for the `PayloadAdminBarClient` component. */
 interface PayloadAdminBarClientProps {
   adminUrl: string;
   draftEnabled: boolean;
   previewHref: string;
 }
 
+/** ResolvedDoc interface. */
 interface ResolvedDoc {
   collection: string | null;
   id: string | null;
@@ -21,6 +28,7 @@ interface ResolvedDoc {
   editUrl: string | null;
 }
 
+/** formatCollectionLabel. */
 function formatCollectionLabel(collection: string | null): string {
   switch (collection) {
     case 'pages':

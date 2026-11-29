@@ -1,3 +1,4 @@
+/** Module for map (payload/seed/lib/map.ts). */
 import type { MapLocation } from '@/lib/maps/map';
 
 /** The seeded shop pin for 44 Beach Grove Road Unit 3, Charlottetown. */

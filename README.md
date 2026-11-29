@@ -43,7 +43,7 @@ no code changes and no separate CMS deployment.
 ## CMS data and preview
 
 The public site reads its content and branding from Payload. Application code lives
-in `src/` and tests live in `test/`. The `src/seed/` directory contains the seed
+in `src/` and tests live in `test/`. The `src/payload/seed/` directory contains the seed
 content, company configuration, and seed routine; it is used only by the seed
 endpoint and is not a runtime content fallback. Published Payload reads use tagged
 Next.js caching, and Payload writes invalidate the related cache tags and routes.

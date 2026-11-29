@@ -1,3 +1,4 @@
+/** Module for mcp (payload/plugins/mcp.ts). */
 import { defineTool, mcpPlugin } from '@payloadcms/plugin-mcp';
 import type { PayloadRequest } from 'payload';
 import { getServerSideURL } from '@/lib/http/get-url';
@@ -158,6 +159,7 @@ alt is required and must be real alt text, not the filename.
 Canadian spelling (colour, centre, organisation), plain language, no exclamation
 marks, sentence case headings. Do not invent statistics, clients or quotes.`;
 
+/** createMcpPlugin. */
 export function createMcpPlugin() {
   return mcpPlugin({
     mcp: {

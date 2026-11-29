@@ -1,9 +1,11 @@
+/** Module for footer (payload/globals/Footer.ts). */
 import type { GlobalConfig } from 'payload';
-import { cmsGlobalCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { linkField } from '../fields/link';
-import { macroEditor } from '../fields/macroEditor';
+import { cmsGlobalCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { linkField } from '@/payload/fields/link';
+import { macroEditor } from '@/payload/fields/macroEditor';
 
+/** Footer. */
 export const Footer: GlobalConfig = {
   slug: 'footer',
   label: 'Footer',

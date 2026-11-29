@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for theme switcher (components/layout/ThemeSwitcher.tsx). */
+
 import { useEffect, useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
 import { Monitor, Moon, Sun } from 'lucide-react';

@@ -1,10 +1,15 @@
+/**
+ * CMS query helpers for site-wide globals (settings, navigation, and footer).
+ */
+
 import { unstable_cache } from 'next/cache';
 import { contentRoutesWithDefaults } from '@/lib/routing/content-routes';
 import { resolveContact } from '@/lib/site/contact';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
 
+/** Query the Settings global from Payload and merge resolved macros, contact info, and route defaults. */
 async function querySettings(draft = false): Promise<any> {
   const payload = await getPayloadClient();
   const [settings, macros] = await Promise.all([

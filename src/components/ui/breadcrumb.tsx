@@ -1,8 +1,10 @@
+/** Module for breadcrumb (components/ui/breadcrumb.tsx). */
 import * as React from "react"
 import { cn } from "cn"
 import { Slot } from "radix-ui"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 
+/** Breadcrumb. */
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
     <nav
@@ -14,6 +16,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   )
 }
 
+/** BreadcrumbList. */
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   return (
     <ol
@@ -27,6 +30,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
   )
 }
 
+/** BreadcrumbItem. */
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
@@ -37,6 +41,7 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+/** BreadcrumbLink. */
 function BreadcrumbLink({
   asChild,
   className,
@@ -55,6 +60,7 @@ function BreadcrumbLink({
   )
 }
 
+/** BreadcrumbPage. */
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
@@ -68,6 +74,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+/** BreadcrumbSeparator. */
 function BreadcrumbSeparator({
   children,
   className,
@@ -88,6 +95,7 @@ function BreadcrumbSeparator({
   )
 }
 
+/** BreadcrumbEllipsis. */
 function BreadcrumbEllipsis({
   className,
   ...props

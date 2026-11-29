@@ -1,3 +1,7 @@
+/**
+ * Next.js cache invalidation helpers and Payload CMS collection/global hooks.
+ * Ensures public pages, sitemaps, and metadata routes stay fresh after CMS edits.
+ */
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { request as httpRequest } from 'node:http';
 import type { CollectionConfig, GlobalConfig, Payload, PayloadRequest, Where } from 'payload';
@@ -54,6 +58,7 @@ function sendCacheRefresh(secret: string): Promise<void> {
   });
 }
 
+/** Debounce and trigger an HTTP cache-refresh request to the running server. */
 function requestCacheRefresh(): Promise<void> {
   if (cacheRefresh) return cacheRefresh;
 
@@ -134,7 +139,13 @@ const COLLECTION_BLOCK_SOURCES: Record<string, string[]> = {
   testimonials: ['testimonials'],
 };
 
-/** Every public path for a single document. */
+/**
+ * Return every public path for a single document.
+ *
+ * @param slug - The collection slug.
+ * @param doc - The document object.
+ * @param routes - The resolved content route configuration.
+ */
 function documentPaths(
   slug: string,
   doc: unknown,
@@ -162,6 +173,11 @@ function documentPaths(
  * page with a `cardGrid` whose source is `services`, plus the dedicated
  * testimonials block. These are the pages whose cached HTML must be refreshed
  * when a document in the collection changes.
+ *
+ * @param payload - The Payload instance.
+ * @param req - Optional Payload request context.
+ * @param slug - The collection slug.
+ * @param routes - The resolved content route configuration.
  */
 async function pagesUsingCollection(
   payload: Payload,
@@ -204,6 +220,12 @@ async function pagesUsingCollection(
  * Refreshes the cache for one collection change: its cache tag, the listing
  * page, the changed document's page, and every other page whose layout shows
  * that collection.
+ *
+ * @param payload - The Payload instance.
+ * @param slug - The collection slug.
+ * @param doc - The changed document, if available.
+ * @param req - Optional Payload request context.
+ * @param previousDoc - The document before the change, used to invalidate old slugs.
  */
 export async function revalidateCmsCollection(
   payload: Payload,

@@ -1,3 +1,4 @@
+/** Module for live preview (lib/preview/live-preview.ts). */
 import { createHmac } from 'node:crypto';
 import type { Payload } from 'payload';
 import {
@@ -6,9 +7,9 @@ import {
   pageSectionKey,
   sectionPath,
   type ContentRoutes,
-} from '../routing/content-routes';
-import { toPreviewPath } from './preview-paths';
-import { canonicalPagePath } from '../routing/links';
+} from '@/lib/routing/content-routes';
+import { toPreviewPath } from '@/lib/preview/preview-paths';
+import { canonicalPagePath } from '@/lib/routing/links';
 
 /** Derive the deterministic HMAC secret used to sign and verify live-preview enable requests. */
 export function getPreviewSecret(): string {
@@ -16,6 +17,7 @@ export function getPreviewSecret(): string {
   return createHmac('sha256', payloadSecret).update('payload-live-preview').digest('hex');
 }
 
+/** LivePreviewUrlArgs interface. */
 export interface LivePreviewUrlArgs {
   data?: Record<string, any> | null;
   collectionSlug?: string;
@@ -36,6 +38,7 @@ export function clearPreviewRouteCache(): void {
   cachedRoutes = null;
 }
 
+/** sectionRoutes. */
 async function sectionRoutes(payload?: Payload): Promise<ContentRoutes> {
   if (!payload) return DEFAULT_CONTENT_ROUTES;
 

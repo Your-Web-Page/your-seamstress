@@ -1,3 +1,4 @@
+/** Module for seo (payload/plugins/seo.ts). */
 import { seoPlugin } from '@payloadcms/plugin-seo';
 import type { PayloadRequest } from 'payload';
 import { getServerSideURL } from '@/lib/http/get-url';
@@ -15,6 +16,7 @@ const collectionPrefixes: Record<string, string> = {
   testimonials: '/testimonials/',
 };
 
+/** getBrandName. */
 async function getBrandName(req: PayloadRequest): Promise<string> {
   try {
     const settings = (await req.payload.findGlobal({ slug: 'settings', depth: 0 })) as
@@ -26,6 +28,7 @@ async function getBrandName(req: PayloadRequest): Promise<string> {
   }
 }
 
+/** createSeoPlugin. */
 export function createSeoPlugin() {
   return seoPlugin({
     collections: ['pages', 'services', 'projects', 'posts', 'testimonials'],

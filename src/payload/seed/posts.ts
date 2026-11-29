@@ -1,15 +1,19 @@
+/** PostCategory type. */
+/** Module for posts (payload/seed/posts.ts). */
 export type PostCategory =
   | 'Alterations'
   | 'Embroidery'
   | 'Care'
   | 'News';
 
+/** PostSection interface. */
 export interface PostSection {
   heading?: string;
   paragraphs?: string[];
   bullets?: string[];
 }
 
+/** PostEntry interface. */
 export interface PostEntry {
   slug: string;
   title: string;
@@ -24,6 +28,7 @@ export interface PostEntry {
   sections: PostSection[];
 }
 
+/** POST_CATEGORIES. */
 export const POST_CATEGORIES: readonly ('All' | PostCategory)[] = [
   'All',
   'Alterations',
@@ -32,6 +37,7 @@ export const POST_CATEGORIES: readonly ('All' | PostCategory)[] = [
   'News',
 ] as const;
 
+/** POSTS. */
 export const POSTS: PostEntry[] = [
   {
     slug: 'how-to-prepare-for-a-fitting',
@@ -1299,10 +1305,16 @@ export const POSTS: PostEntry[] = [
   },
 ];
 
+/** getPostBySlug. */
 export function getPostBySlug(slug: string): PostEntry | undefined {
   return POSTS.find((r) => r.slug === slug);
 }
 
+/**
+ * getRelatedPosts.
+ * @param currentSlug - The current slug parameter.
+ * @param count - The count parameter.
+ */
 export function getRelatedPosts(currentSlug: string, count = 3): PostEntry[] {
   const index = POSTS.findIndex((r) => r.slug === currentSlug);
   if (index === -1) return POSTS.slice(0, count);

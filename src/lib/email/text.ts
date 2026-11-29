@@ -1,3 +1,5 @@
+/** Text and HTML normalization helpers for email copy. */
+
 /**
  * Email copy reads as ordinary prose. Normalise typographic long dashes at
  * render time as well as in the seed source.
@@ -9,6 +11,7 @@ function replaceLongDashes(value: string): string {
     .replace(/\s+-\s+/g, ', ');
 }
 
+/** Collapse redundant spaces and repeated commas left by dash replacement. */
 function tidyPunctuation(value: string): string {
   return value
     .replace(/\s+,/g, ',')

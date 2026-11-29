@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for post form (components/posts/PostForm.tsx). */
+
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';

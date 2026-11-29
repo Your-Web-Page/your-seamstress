@@ -1,5 +1,7 @@
 "use client"
 
+/** Module for field (components/ui/field.tsx). */
+
 import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -7,6 +9,7 @@ import { cn } from "cn"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
+/** FieldSet. */
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset
@@ -20,6 +23,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   )
 }
 
+/** FieldLegend. */
 function FieldLegend({
   className,
   variant = "legend",
@@ -38,6 +42,7 @@ function FieldLegend({
   )
 }
 
+/** FieldGroup. */
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -69,6 +74,7 @@ const fieldVariants = cva(
   }
 )
 
+/** Field. */
 function Field({
   className,
   orientation = "vertical",
@@ -85,6 +91,7 @@ function Field({
   )
 }
 
+/** FieldContent. */
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -98,6 +105,7 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** FieldLabel. */
 function FieldLabel({
   className,
   ...props
@@ -115,6 +123,7 @@ function FieldLabel({
   )
 }
 
+/** FieldTitle. */
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -128,6 +137,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** FieldDescription. */
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -143,6 +153,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+/** FieldSeparator. */
 function FieldSeparator({
   children,
   className,
@@ -173,6 +184,7 @@ function FieldSeparator({
   )
 }
 
+/** FieldError. */
 function FieldError({
   className,
   children,

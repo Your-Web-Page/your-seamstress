@@ -1,13 +1,20 @@
+/** Module for route (app/api/socials/meta/[platform]/disconnect/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
 import { getServerSideURL } from '@/lib/http/get-url';
 import { isMetaPlatform, META_PLATFORM_LABEL } from '@/lib/socials/meta-oauth';
 
+/** RouteContext type. */
 type RouteContext = {
   params: Promise<{ platform: string }>;
 };
 
+/**
+ * POST.
+ * @param request - The request parameter.
+ * @param props - The props parameter.
+ */
 export async function POST(
   request: NextRequest,
   { params }: RouteContext,

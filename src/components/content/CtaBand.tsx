@@ -1,3 +1,5 @@
+/** Call-to-action band component with primary/secondary links and contact macros. */
+
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -8,6 +10,7 @@ import { resolveLink, type CmsLink } from '@/lib/routing/links';
 import { MacroText } from '@/components/content/MacroText';
 import { Reveal } from '@/components/layout/Reveal';
 
+/** Props for the {@link CtaBand} component. */
 interface CtaBandProps {
   title?: string;
   text?: string;

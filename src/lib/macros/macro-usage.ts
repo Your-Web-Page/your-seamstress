@@ -1,11 +1,14 @@
+/** Module for macro usage (lib/macros/macro-usage.ts). */
 import type { Payload } from 'payload';
-import { normalizeMacroKey } from './macros';
+import { normalizeMacroKey } from '@/lib/macros/macros';
 
+/** MacroReference interface. */
 export interface MacroReference {
   id: string | number;
   key: string;
 }
 
+/** MacroUsage interface. */
 export interface MacroUsage {
   location: string;
   occurrences: number;
@@ -21,6 +24,7 @@ const SKIPPED_COLLECTIONS = new Set([
   'search',
 ]);
 
+/** titleCase. */
 function titleCase(value: string): string {
   return value
     .split('-')
@@ -28,6 +32,11 @@ function titleCase(value: string): string {
     .join(' ');
 }
 
+/**
+ * relationMatches.
+ * @param ref - The ref parameter.
+ * @param macro - The macro parameter.
+ */
 function relationMatches(ref: unknown, macro: MacroReference): boolean {
   if (Array.isArray(ref)) return ref.some((item) => relationMatches(item, macro));
   if (ref === null || ref === undefined) return false;
@@ -46,6 +55,11 @@ function relationMatches(ref: unknown, macro: MacroReference): boolean {
   return false;
 }
 
+/**
+ * inlineBlockMatches.
+ * @param fields - The fields parameter.
+ * @param macro - The macro parameter.
+ */
 function inlineBlockMatches(fields: Record<string, unknown>, macro: MacroReference): boolean {
   return fields.blockType === 'macro' && relationMatches(fields.macro, macro);
 }
@@ -80,6 +94,7 @@ export function findMacroReferences(value: unknown, macro: MacroReference): stri
   return paths;
 }
 
+/** collectionLabel. */
 function collectionLabel(config: {
   labels?: unknown;
   slug: string;
@@ -93,12 +108,18 @@ function collectionLabel(config: {
   return titleCase(config.slug);
 }
 
+/**
+ * documentTitle.
+ * @param doc - The doc parameter.
+ * @param useAsTitle - The use as title parameter.
+ */
 function documentTitle(doc: Record<string, unknown>, useAsTitle?: string): string {
   const preferred = useAsTitle ? doc[useAsTitle] : undefined;
   const value = preferred ?? doc.title ?? doc.name ?? doc.question ?? doc.filename ?? doc.id;
   return typeof value === 'string' && value.trim() ? value.trim() : String(value ?? 'Untitled');
 }
 
+/** globalLabel. */
 function globalLabel(config: { label?: unknown; slug: string }): string {
   return typeof config.label === 'string' ? config.label : titleCase(config.slug);
 }

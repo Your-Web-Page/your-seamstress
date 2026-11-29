@@ -1,9 +1,14 @@
+/**
+ * CMS query helpers for fetching and caching blog post categories.
+ */
+
 import { unstable_cache } from 'next/cache';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
-import type { PostCategoryEntry } from './types';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
+import type { PostCategoryEntry } from '@/lib/cms/types';
 
+/** Query all post category documents from Payload and resolve inline macros. */
 async function queryPostCategories(): Promise<PostCategoryEntry[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({

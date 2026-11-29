@@ -1,8 +1,10 @@
+/** Module for route (app/api/posts/subscribe/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { randomBytes } from 'node:crypto';
 import { isValidEmail } from '@/lib/http/validation';
 
+/** POST. */
 export async function POST(request: Request) {
   let body: { email?: unknown };
   try { body = await request.json(); } catch { return Response.json({ message: 'Please enter a valid email address.' }, { status: 400 }); }

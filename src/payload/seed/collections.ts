@@ -1,14 +1,20 @@
+/** Module for collections (payload/seed/collections.ts). */
 import type { Payload } from 'payload';
 import type { Faq as FaqDoc, Project as ProjectDoc, Service as ServiceDoc } from '@/payload-types';
-import { FAQ_GROUPS } from './faqs';
-import { POST_CATEGORIES, POSTS } from './posts';
+import { FAQ_GROUPS } from '@/payload/seed/faqs';
+import { POST_CATEGORIES, POSTS } from '@/payload/seed/posts';
 import { toSlug } from '@/payload/fields/slug';
-import { PROJECT_TYPES, PROJECTS } from './projects';
-import { SERVICES } from './services';
-import { TESTIMONIALS, TESTIMONIAL_SOURCES } from './testimonials';
+import { PROJECT_TYPES, PROJECTS } from '@/payload/seed/projects';
+import { SERVICES } from '@/payload/seed/services';
+import { TESTIMONIALS, TESTIMONIAL_SOURCES } from '@/payload/seed/testimonials';
 import type { MacroMap } from '@/lib/macros/macros';
-import { sectionsToLexical, textToLexical } from './lib/lexical';
+import { sectionsToLexical, textToLexical } from '@/payload/seed/lib/lexical';
 
+/**
+ * seedServices.
+ * @param payload - The payload parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedServices(payload: Payload, macros?: MacroMap): Promise<number> {
   for (const [index, service] of SERVICES.entries()) {
     await payload.create({
@@ -66,6 +72,12 @@ export async function seedProjectTypes(
   return { count: PROJECT_TYPES.length, ids };
 }
 
+/**
+ * seedProjects.
+ * @param payload - The payload parameter.
+ * @param typeIds - The type ids parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedProjects(
   payload: Payload,
   typeIds: Map<string, string>,
@@ -133,6 +145,13 @@ export async function seedPostCategories(
   return { count: titles.length, ids };
 }
 
+/**
+ * seedPosts.
+ * @param payload - The payload parameter.
+ * @param authorId - The author id parameter.
+ * @param categoryIds - The category ids parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedPosts(
   payload: Payload,
   authorId: string,
@@ -165,6 +184,11 @@ export async function seedPosts(
   return POSTS.length;
 }
 
+/**
+ * seedFaqs.
+ * @param payload - The payload parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedFaqs(payload: Payload, macros?: MacroMap): Promise<number> {
   let sortOrder = 1;
 
@@ -214,6 +238,12 @@ export async function seedTestimonialSources(payload: Payload): Promise<Map<stri
   return ids;
 }
 
+/**
+ * seedTestimonials.
+ * @param payload - The payload parameter.
+ * @param sourceIds - The source ids parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedTestimonials(
   payload: Payload,
   sourceIds: Map<string, string>,

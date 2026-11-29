@@ -1,3 +1,5 @@
+/** JSON-LD structured data script renderer for Schema.org graphs. */
+
 /**
  * Renders one JSON-LD block that references every supplied schema node.
  * `<` is escaped so CMS text can never close the script tag early.

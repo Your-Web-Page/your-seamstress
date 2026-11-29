@@ -1,11 +1,17 @@
+/**
+ * Payload CMS upload collection for files submitted through public forms,
+ * with virus scanning enforced during validation.
+ */
+
 import { readFile } from 'node:fs/promises';
 import { APIError, type CollectionConfig } from 'payload';
-import { adminOnly } from '../access';
+import { adminOnly } from '@/payload/access';
 import {
   scanBuffer,
   VirusScanUnavailableError,
 } from '@/lib/security/scan-file';
 
+/** Collection storing form file uploads after virus-scan validation. */
 export const FormUploads: CollectionConfig = {
   slug: 'form-uploads',
   labels: { singular: 'Form upload', plural: 'Form uploads' },

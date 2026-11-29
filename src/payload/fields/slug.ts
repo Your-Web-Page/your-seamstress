@@ -1,6 +1,8 @@
+/** Module for slug (payload/fields/slug.ts). */
 import { ValidationError, type CollectionBeforeValidateHook, type TextField } from 'payload';
-import { configuredSectionSlugs, cleanSectionSlug } from '../../lib/routing/content-routes';
+import { configuredSectionSlugs, cleanSectionSlug } from '@/lib/routing/content-routes';
 
+/** SingleTextField type. */
 type SingleTextField = Extract<TextField, { hasMany?: false }>;
 
 /** Convert any string to a URL-safe slug */
@@ -19,6 +21,11 @@ export function toPageSlug(value: string): string {
   return value.trim().replace(/^\/+|\/+$/g, '').split('/').map(toSlug).join('/');
 }
 
+/**
+ * validatePageSlug.
+ * @param slug - The slug parameter.
+ * @param sectionSlugs - The section slugs parameter.
+ */
 export function validatePageSlug(slug: string, sectionSlugs: string[] = []): true | string {
   if (!slug || slug.split('/').some((segment) => !segment)) {
     return 'Enter a page slug with a non-empty name between each slash, such as test/more.';

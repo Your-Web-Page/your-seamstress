@@ -1,3 +1,4 @@
+/** Module for project card (components/projects/ProjectCard.tsx). */
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';

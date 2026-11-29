@@ -11,10 +11,12 @@
  *   og         1200x630 (crop center)
  */
 
-import { getServerSideURL } from '../http/get-url';
+import { getServerSideURL } from '@/lib/http/get-url';
 
+/** PayloadImageSize type. */
 export type PayloadImageSize = 'thumbnail' | 'square' | 'small' | 'medium' | 'large' | 'xlarge' | 'og';
 
+/** PayloadMediaObject interface. */
 export interface PayloadMediaObject {
   url?: string | null;
   alt?: string | null;

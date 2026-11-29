@@ -1,3 +1,4 @@
+/** Module for testimonial card (components/testimonials/TestimonialCard.tsx). */
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import type { Testimonial } from '@/lib/cms/types';

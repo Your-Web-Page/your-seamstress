@@ -1,5 +1,7 @@
-import type { SeedText } from './lib/types';
+/** Module for page content (payload/seed/page-content.ts). */
+import type { SeedText } from '@/payload/seed/lib/types';
 
+/** ProcessStage interface. */
 export interface ProcessStage {
   number: string;
   title: string;
@@ -8,18 +10,21 @@ export interface ProcessStage {
   whatYouGet: string;
 }
 
+/** ValueCard interface. */
 export interface ValueCard {
   number: string;
   title: string;
   description: string;
 }
 
+/** SectorItem interface. */
 export interface SectorItem {
   number: string;
   title: string;
   description: string;
 }
 
+/** RegionTier interface. */
 export interface RegionTier {
   number: string;
   title: string;
@@ -27,12 +32,14 @@ export interface RegionTier {
   description: string;
 }
 
+/** LegalSection interface. */
 export interface LegalSection {
   heading: string;
   paragraphs?: SeedText[];
   bullets?: SeedText[];
 }
 
+/** HOME_PROCESS_STEPS. */
 export const HOME_PROCESS_STEPS = [
   {
     number: '01',
@@ -56,6 +63,7 @@ export const HOME_PROCESS_STEPS = [
   },
 ];
 
+/** PROCESS_STAGES. */
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     number: '01',
@@ -99,6 +107,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
   },
 ];
 
+/** REGION_TIERS. */
 export const REGION_TIERS: RegionTier[] = [
   {
     number: '01',
@@ -123,6 +132,7 @@ export const REGION_TIERS: RegionTier[] = [
   },
 ];
 
+/** SECTORS. */
 export const SECTORS: SectorItem[] = [
   {
     number: '01',
@@ -162,6 +172,7 @@ export const SECTORS: SectorItem[] = [
   },
 ];
 
+/** REMOTE_PRACTICES. */
 export const REMOTE_PRACTICES: ValueCard[] = [
   {
     number: '01',
@@ -189,6 +200,7 @@ export const REMOTE_PRACTICES: ValueCard[] = [
   },
 ];
 
+/** PRIVACY_SECTIONS. */
 export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '1. Who we are',
@@ -264,6 +276,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   },
 ];
 
+/** TERMS_SECTIONS. */
 export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '1. Acceptance of terms',

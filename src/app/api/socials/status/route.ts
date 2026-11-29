@@ -1,13 +1,16 @@
+/** Module for route (app/api/socials/status/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
 
+/** ChannelStatus type. */
 type ChannelStatus = {
   accountName: string;
   connected: boolean;
   enabled: boolean;
 };
 
+/** channelStatus. */
 function channelStatus(channel: {
   accessToken?: string | null;
   accountId?: string | null;
@@ -24,6 +27,7 @@ function channelStatus(channel: {
   };
 }
 
+/** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: request.headers });

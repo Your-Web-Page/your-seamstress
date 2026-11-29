@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for typing title (components/layout/TypingTitle.tsx). */
+
 import { useEffect, useRef } from 'react';
 
 /** Progressive typewriter animation for hero display titles, respecting `prefers-reduced-motion`. */

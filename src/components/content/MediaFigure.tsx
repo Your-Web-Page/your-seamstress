@@ -1,3 +1,5 @@
+/** Responsive image figure wrapper for Payload media objects and flat asset URLs. */
+
 import Image from 'next/image';
 import { resolveImageUrl, resolveMediaForDisplay, type PayloadMediaObject } from '@/lib/media/media';
 
@@ -7,12 +9,15 @@ interface FlatMediaAsset {
   alt?: string;
 }
 
+/** MediaSource type. */
 type MediaSource = PayloadMediaObject | FlatMediaAsset | null | undefined;
 
+/** isFlatAsset. */
 function isFlatAsset(m: MediaSource): m is FlatMediaAsset {
   return !!m && !('sizes' in m) && 'url' in m && typeof (m as FlatMediaAsset).url === 'string';
 }
 
+/** MediaFigureProps interface. */
 interface MediaFigureProps {
   image?: MediaSource;
   alt: string;

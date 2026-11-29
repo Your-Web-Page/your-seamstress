@@ -11,11 +11,13 @@
  */
 export type CollectionLabelKey = 'posts' | 'projects' | 'services';
 
+/** CollectionLabels type. */
 export type CollectionLabels = {
   plural: string | (() => string);
   singular: string | (() => string);
 };
 
+/** ResolvedLabels type. */
 type ResolvedLabels = {
   plural: string;
   singular: string;

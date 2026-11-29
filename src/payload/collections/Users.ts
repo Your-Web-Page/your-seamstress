@@ -1,5 +1,7 @@
+/** Module for users (payload/collections/Users.ts). */
 import type { CollectionConfig } from 'payload';
 
+/** Users. */
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: { useAPIKey: true },

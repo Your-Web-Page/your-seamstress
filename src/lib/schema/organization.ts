@@ -1,11 +1,13 @@
+/** Module for organization (lib/schema/organization.ts). */
 import type { Service } from '@/lib/cms';
-import type { JsonLdNode } from './types';
+import type { JsonLdNode } from '@/lib/schema/types';
 import { getSocialLinks } from '@/lib/site/social-links';
-import { organizationId, websiteId } from './ids';
-import { normalizeEmailAddress } from '../site/contact';
-import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '../seo/seo';
-import { contentRoutes, sectionPath } from '../routing/content-routes';
+import { organizationId, websiteId } from '@/lib/schema/ids';
+import { normalizeEmailAddress } from '@/lib/site/contact';
+import { getBaseUrl, resolveOgImageUrl, type SeoImage } from '@/lib/seo/seo';
+import { contentRoutes, sectionPath } from '@/lib/routing/content-routes';
 
+/** postalAddress. */
 function postalAddress(settings: any): JsonLdNode | undefined {
   const location = settings?.location;
   if (!location?.city && !location?.country) return undefined;

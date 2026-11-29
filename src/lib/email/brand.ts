@@ -1,3 +1,5 @@
+/** Brand typography and wordmark rendering helpers for HTML emails. */
+
 /** Cursive font stack used for the script wordmark in HTML emails. */
 export const EMAIL_ALEX_BRUSH_STACK =
   "'Alex Brush', 'Brush Script MT', 'Segoe Script', 'Comic Sans MS', cursive";
@@ -7,6 +9,7 @@ export const EMAIL_ALEX_BRUSH_STACK =
 export const EMAIL_FONT_STYLE =
   "<style>@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap');</style>";
 
+/** Options for rendering the email wordmark HTML. */
 type EmailWordmarkOptions = {
   brand: string;
   href: string;

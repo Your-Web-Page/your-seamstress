@@ -1,3 +1,4 @@
+/** Module for post card (components/posts/PostCard.tsx). */
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';

@@ -1,3 +1,7 @@
+/**
+ * Barrel module re-exporting public CMS query helpers and domain types.
+ */
+
 export type {
   FaqGroup,
   FaqItem,
@@ -10,16 +14,16 @@ export type {
   ProjectType,
   Service,
   Testimonial,
-} from './cms/types';
+} from '@/lib/cms/types';
 
-export { getCmsFaqGroups, getCmsFeaturedFaqs } from './cms/faqs';
-export { getCmsFooter, getCmsNavigation, getCmsSettings } from './cms/globals';
-export { getCmsMacros } from './cms/macros';
-export { getCmsPostCategories } from './cms/postCategories';
-export { getCmsPostBySlug, getCmsPosts } from './cms/posts';
-export { getCmsPage, getCmsPages } from './cms/pages';
-export { getCmsProjectBySlug, getCmsProjects } from './cms/projects';
-export { getCmsServiceBySlug, getCmsServices } from './cms/services';
-export { getCmsApprovedTestimonials } from './cms/testimonials';
+export { getCmsFaqGroups, getCmsFeaturedFaqs } from '@/lib/cms/faqs';
+export { getCmsFooter, getCmsNavigation, getCmsSettings } from '@/lib/cms/globals';
+export { getCmsMacros } from '@/lib/cms/macros';
+export { getCmsPostCategories } from '@/lib/cms/postCategories';
+export { getCmsPostBySlug, getCmsPosts } from '@/lib/cms/posts';
+export { getCmsPage, getCmsPages } from '@/lib/cms/pages';
+export { getCmsProjectBySlug, getCmsProjects } from '@/lib/cms/projects';
+export { getCmsServiceBySlug, getCmsServices } from '@/lib/cms/services';
+export { getCmsApprovedTestimonials } from '@/lib/cms/testimonials';
 
-export { resolvePageContent, type ResolvedPage } from './cms/resolve-page';
+export { resolvePageContent, type ResolvedPage } from '@/lib/cms/resolve-page';

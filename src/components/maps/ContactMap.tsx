@@ -1,9 +1,11 @@
+/** Contact page section rendering an interactive MapLibre map and external map links. */
 import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { mapLinkUrl, resolveMapLocation } from '@/lib/maps/map';
 import { ContactMapCanvas } from '@/components/maps/ContactMapCanvas';
 
+/** Props for the {@link ContactMap} component. */
 interface ContactMapProps {
   brand?: string | null;
   address?: string | null;

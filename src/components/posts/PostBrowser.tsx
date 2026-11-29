@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for post browser (components/posts/PostBrowser.tsx). */
+
 import { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty';

@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for social oauth notice (payload/components/admin/SocialOAuthNotice.tsx). */
+
 import { Banner } from '@payloadcms/ui';
 import { useEffect, useState } from 'react';
 
@@ -8,11 +10,13 @@ const LABELS: Record<string, string> = {
   instagram: 'Instagram',
 };
 
+/** Notice type. */
 type Notice = {
   message: string;
   type: 'danger' | 'success';
 };
 
+/** SocialOAuthNotice. */
 export function SocialOAuthNotice() {
   const [notice, setNotice] = useState<Notice | null>(null);
 

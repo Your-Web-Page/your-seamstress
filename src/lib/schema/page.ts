@@ -1,7 +1,8 @@
+/** Module for page (lib/schema/page.ts). */
 import type { PostEntry } from '@/lib/cms';
-import type { JsonLdNode } from './types';
+import type { JsonLdNode } from '@/lib/schema/types';
 import { getSocialLinks } from '@/lib/site/social-links';
-import { organizationId, websiteId } from './ids';
+import { organizationId, websiteId } from '@/lib/schema/ids';
 import {
   absoluteUrl,
   DEFAULT_OG_IMAGE_PATH,
@@ -9,7 +10,7 @@ import {
   resolveOgImageUrl,
   resolveStructuredImageUrls,
   type SeoImage,
-} from '../seo/seo';
+} from '@/lib/seo/seo';
 
 /** Build a JSON-LD WebPage (or subtype) node for a public route. */
 export function webPageNode({

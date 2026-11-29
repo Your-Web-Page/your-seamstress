@@ -1,5 +1,7 @@
 "use client"
 
+/** Module for calendar (components/ui/calendar.tsx). */
+
 import * as React from "react"
 import { cn } from "cn"
 import {
@@ -12,6 +14,7 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from "lucide-react"
 
+/** Calendar. */
 function Calendar({
   className,
   classNames,
@@ -180,6 +183,7 @@ function Calendar({
   )
 }
 
+/** CalendarDayButton. */
 function CalendarDayButton({
   className,
   day,

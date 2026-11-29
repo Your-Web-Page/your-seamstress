@@ -1,3 +1,4 @@
+/** Module for seeder (payload/seed/Seeder.ts). */
 import type { Payload } from 'payload';
 import {
   seedFaqs,
@@ -8,15 +9,16 @@ import {
   seedServices,
   seedTestimonialSources,
   seedTestimonials,
-} from './collections';
-import { seedForms } from './forms';
-import { normalizeCmsLinks } from './lib/internal-links';
-import { seedNavigationAndFooter, seedSettings, seedSocial } from './globals';
-import { getSeedMacroMap, seedMacros } from './macros';
-import { seedPages } from './pages';
-import type { SeedReport } from './lib/types';
-import { wipeSearchIndex, wipeSeedCollections } from './lib/wipe';
+} from '@/payload/seed/collections';
+import { seedForms } from '@/payload/seed/forms';
+import { normalizeCmsLinks } from '@/payload/seed/lib/internal-links';
+import { seedNavigationAndFooter, seedSettings, seedSocial } from '@/payload/seed/globals';
+import { getSeedMacroMap, seedMacros } from '@/payload/seed/macros';
+import { seedPages } from '@/payload/seed/pages';
+import type { SeedReport } from '@/payload/seed/lib/types';
+import { wipeSearchIndex, wipeSeedCollections } from '@/payload/seed/lib/wipe';
 
+/** PayloadSeeder. */
 export class PayloadSeeder {
   private readonly report: SeedReport = {
     services: 0,
@@ -69,6 +71,11 @@ export class PayloadSeeder {
   }
 }
 
+/**
+ * seedAllPayloadData.
+ * @param payload - The payload parameter.
+ * @param authorId - The author id parameter.
+ */
 export function seedAllPayloadData(payload: Payload, authorId: string): Promise<SeedReport> {
   return new PayloadSeeder(payload, authorId).run();
 }

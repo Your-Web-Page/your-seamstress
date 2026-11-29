@@ -1,7 +1,10 @@
 'use client';
 
+/** Module for site background (components/layout/SiteBackground.tsx). */
+
 import { useEffect, useRef } from 'react';
 
+/** Particle interface. */
 interface Particle {
   x: number;
   y: number;

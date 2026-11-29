@@ -1,12 +1,16 @@
-﻿import type { CollectionConfig, Field } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { slugField, makeSlugHook } from '../fields/slug';
-import { linkField } from '../fields/link';
-import { macroEditor, macroRichText } from '../fields/macroEditor';
-import { urlField } from '../fields/urlField';
-import { mapLinkUrl } from '../../lib/maps/map';
+﻿/**
+ * Payload CMS collection configuration for block-based marketing and content pages.
+ */
+
+import type { CollectionConfig, Field } from 'payload';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { slugField, makeSlugHook } from '@/payload/fields/slug';
+import { linkField } from '@/payload/fields/link';
+import { macroEditor, macroRichText } from '@/payload/fields/macroEditor';
+import { urlField } from '@/payload/fields/urlField';
+import { mapLinkUrl } from '@/lib/maps/map';
 
 /** Fold secondary fields away so a page block opens with only its main controls. */
 const optionalSection = (
@@ -20,6 +24,7 @@ const optionalSection = (
   admin: { initCollapsed: true, ...admin },
 });
 
+/** Collection of block-based pages with draft, live-preview, and cache-invalidation support. */
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: 'Page', plural: 'Pages' },

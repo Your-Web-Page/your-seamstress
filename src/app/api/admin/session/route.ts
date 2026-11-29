@@ -1,3 +1,4 @@
+/** Module for route (app/api/admin/session/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';

@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for public admin bar (components/preview/PublicAdminBar.tsx). */
+
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {

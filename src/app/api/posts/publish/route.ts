@@ -1,7 +1,9 @@
+/** Module for route (app/api/posts/publish/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { handleSocialPublishRequest } from '@/lib/socials/publish-request';
 
+/** POST. */
 export async function POST(request: Request): Promise<Response> {
   const payload = await getPayload({ config });
 

@@ -1,4 +1,5 @@
-import type { MacroMap } from '../macros/macros';
+/** Module for contact (lib/site/contact.ts). */
+import type { MacroMap } from '@/lib/macros/macros';
 
 /** Trim and lowercase an email address, returning `''` for non-strings. */
 export function normalizeEmailAddress(value: unknown): string {
@@ -13,6 +14,7 @@ export function telHref(value: string): string {
   return national.length === 10 ? `tel:+1${national}` : `tel:${digits}`;
 }
 
+/** ResolvedContact interface. */
 export interface ResolvedContact {
   email: string;
   phone: string;

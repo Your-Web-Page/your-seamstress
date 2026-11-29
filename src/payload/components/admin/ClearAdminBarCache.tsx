@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for clear admin bar cache (payload/components/admin/ClearAdminBarCache.tsx). */
+
 import { useEffect } from 'react';
 import { forgetAnonymousAdminSession } from '@/lib/cache/admin-bar-cache';
 

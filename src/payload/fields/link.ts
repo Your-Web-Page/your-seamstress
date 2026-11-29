@@ -1,10 +1,13 @@
+/** Module for link (payload/fields/link.ts). */
 import type { CollectionSlug, Field, GroupField } from 'payload';
-import { coerceLexical } from '../../lib/lexical/text';
-import { validateLinkUrl } from '../../lib/routing/links';
-import { macroEditor } from './macroEditor';
+import { coerceLexical } from '@/lib/lexical/text';
+import { validateLinkUrl } from '@/lib/routing/links';
+import { macroEditor } from '@/payload/fields/macroEditor';
 
+/** LINK_COLLECTIONS. */
 export const LINK_COLLECTIONS: CollectionSlug[] = ['pages', 'services', 'projects', 'posts'];
 
+/** LinkFieldOptions interface. */
 interface LinkFieldOptions {
   /** Field name; defaults to `link`. */
   name?: string;

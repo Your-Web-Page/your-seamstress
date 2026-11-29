@@ -1,3 +1,5 @@
+/** ThreadRuleProps interface. */
+/** Module for thread rule (components/layout/ThreadRule.tsx). */
 interface ThreadRuleProps {
   className?: string;
 }

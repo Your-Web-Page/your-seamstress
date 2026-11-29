@@ -1,11 +1,14 @@
+/** Module for internal links (payload/seed/lib/internal-links.ts). */
 import type { Payload } from 'payload';
 import { getServerSideURL } from '@/lib/http/get-url';
 import { hasLexicalMacro } from '@/lib/lexical/text';
 import { linkUrl } from '@/lib/routing/links';
 import { canonicalPageSlug } from '@/lib/routing/links';
 
+/** InternalCollection type. */
 export type InternalCollection = 'pages' | 'services' | 'projects' | 'posts';
 
+/** InternalLinkTarget interface. */
 export interface InternalLinkTarget {
   relationTo: InternalCollection;
   id: string;
@@ -15,6 +18,7 @@ export interface InternalLinkTarget {
 /** Internal destinations keyed by their public path, e.g. `/contact`. */
 export type LinkTargets = Map<string, InternalLinkTarget>;
 
+/** LinkChange interface. */
 export interface LinkChange {
   collection: 'pages' | 'navigation' | 'footer' | 'posts';
   where: string;
@@ -24,6 +28,7 @@ export interface LinkChange {
   id: string;
 }
 
+/** NormalizeLinksReport interface. */
 export interface NormalizeLinksReport {
   scanned: number;
   changes: LinkChange[];

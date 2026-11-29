@@ -1,18 +1,22 @@
-import { META_GRAPH_VERSION } from './meta-oauth';
+/** Module for meta publish (lib/socials/meta-publish.ts). */
+import { META_GRAPH_VERSION } from '@/lib/socials/meta-oauth';
 
 const GRAPH_BASE = `https://graph.facebook.com/${META_GRAPH_VERSION}`;
 const META_PUBLISH_TIMEOUT_MS = 20_000;
 const INSTAGRAM_CONTAINER_ATTEMPTS = 12;
 const INSTAGRAM_CONTAINER_DELAY_MS = 1_500;
 
+/** GraphErrorPayload type. */
 type GraphErrorPayload = {
   error?: {
     message?: unknown;
   };
 };
 
+/** GraphResponse type. */
 type GraphResponse = Record<string, unknown> & GraphErrorPayload;
 
+/** graphError. */
 function graphError(result: GraphResponse): string {
   const message = result.error?.message;
   return typeof message === 'string' && message
@@ -20,6 +24,12 @@ function graphError(result: GraphResponse): string {
     : 'Meta rejected the publishing request.';
 }
 
+/**
+ * graphRequest.
+ * @param path - The path parameter.
+ * @param params - The params parameter.
+ * @param method - The method parameter.
+ */
 async function graphRequest(
   path: string,
   params: Record<string, string>,
@@ -42,6 +52,7 @@ async function graphRequest(
   return result;
 }
 
+/** readId. */
 function readId(result: GraphResponse): string {
   const id = typeof result.id === 'string' ? result.id : '';
   if (!id) throw new Error('Meta did not return a post ID.');
@@ -87,10 +98,12 @@ export async function publishFacebookPagePhoto({
   return postId || readId(result);
 }
 
+/** sleep. */
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** waitForInstagramContainer. */
 async function waitForInstagramContainer({
   accessToken,
   containerId,

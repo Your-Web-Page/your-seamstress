@@ -1,3 +1,4 @@
+/** Module for preview auth (lib/preview/preview-auth.ts). */
 import { cache } from 'react';
 import config from '@payload-config';
 import { headers } from 'next/headers';

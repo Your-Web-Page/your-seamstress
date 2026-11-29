@@ -1,3 +1,4 @@
+/** Module for route (app/api/revalidate-all/route.ts). */
 import { NextRequest, NextResponse } from 'next/server';
 import { getPayload } from 'payload';
 import config from '@payload-config';

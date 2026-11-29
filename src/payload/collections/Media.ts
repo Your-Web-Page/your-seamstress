@@ -1,7 +1,13 @@
-import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsMediaCacheHooks } from '../../lib/cache/cms-cache';
+/**
+ * Payload CMS upload collection for site images, including alt text, captions,
+ * and licensing metadata.
+ */
 
+import type { CollectionConfig } from 'payload';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsMediaCacheHooks } from '@/lib/cache/cms-cache';
+
+/** Collection storing uploaded and URL-pasted image assets. */
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: {

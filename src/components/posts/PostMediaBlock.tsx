@@ -1,7 +1,10 @@
+/** Module for post media block (components/posts/PostMediaBlock.tsx). */
 import { MediaFigure } from '@/components/content/MediaFigure';
 
+/** BlockSize type. */
 type BlockSize = 'full' | 'wide' | 'medium';
 
+/** PostMediaBlockProps interface. */
 interface PostMediaBlockProps {
   image: unknown;
   caption?: string | null;

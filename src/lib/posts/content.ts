@@ -1,3 +1,4 @@
+/** Module for content (lib/posts/content.ts). */
 import {
   convertLexicalToHTMLAsync,
   LinkHTMLConverterAsync,
@@ -14,8 +15,9 @@ import {
 } from '@/lib/routing/content-routes';
 import { resolveLink, type CmsLink } from '@/lib/routing/links';
 import { EMAIL_THEME } from '@/lib/email/layout';
-import { escapeHtml, safeUrl } from './html';
+import { escapeHtml, safeUrl } from '@/lib/posts/html';
 
+/** Arguments for rendering a post's Lexical content into email HTML. */
 type RenderContentArgs = {
   articleUrl: string;
   base: string;

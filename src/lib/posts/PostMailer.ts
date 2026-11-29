@@ -1,9 +1,12 @@
+/** Batch mailer that delivers published post announcements to active subscribers. */
+
 import type { Payload } from 'payload';
 import type { Post } from '@/payload-types';
 import { queryMacroMap } from '@/lib/cms/macros';
-import { PostEmail } from './PostEmail';
+import { PostEmail } from '@/lib/posts/PostEmail';
 import { normalizeEmailAddress } from '@/lib/site/contact';
 
+/** Summary counts of succeeded and failed subscriber email deliveries. */
 export interface PostDelivery {
   failed: number;
   sent: number;

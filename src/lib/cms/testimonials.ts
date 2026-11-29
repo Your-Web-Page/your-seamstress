@@ -1,9 +1,10 @@
+/** Module for testimonials (lib/cms/testimonials.ts). */
 import { unstable_cache } from 'next/cache';
 import { lexicalToPlainText } from '@/lib/lexical/text';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
-import type { Testimonial, TestimonialSource } from './types';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
+import type { Testimonial, TestimonialSource } from '@/lib/cms/types';
 
 /** Read the populated source relationship. */
 function testimonialSource(value: unknown): TestimonialSource | null {
@@ -23,6 +24,7 @@ function testimonialSource(value: unknown): TestimonialSource | null {
   };
 }
 
+/** queryApprovedTestimonials. */
 async function queryApprovedTestimonials(draft = false): Promise<Testimonial[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({

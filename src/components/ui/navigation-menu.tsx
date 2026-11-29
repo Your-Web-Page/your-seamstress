@@ -1,9 +1,11 @@
+/** Module for navigation menu (components/ui/navigation-menu.tsx). */
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
 import { ChevronDownIcon } from "lucide-react"
 
+/** NavigationMenu. */
 function NavigationMenu({
   className,
   children,
@@ -28,6 +30,7 @@ function NavigationMenu({
   )
 }
 
+/** NavigationMenuList. */
 function NavigationMenuList({
   className,
   ...props
@@ -44,6 +47,7 @@ function NavigationMenuList({
   )
 }
 
+/** NavigationMenuItem. */
 function NavigationMenuItem({
   className,
   ...props
@@ -61,6 +65,7 @@ const navigationMenuTriggerStyle = cva(
   "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
 )
 
+/** NavigationMenuTrigger. */
 function NavigationMenuTrigger({
   className,
   children,
@@ -78,6 +83,7 @@ function NavigationMenuTrigger({
   )
 }
 
+/** NavigationMenuContent. */
 function NavigationMenuContent({
   className,
   ...props
@@ -94,6 +100,7 @@ function NavigationMenuContent({
   )
 }
 
+/** NavigationMenuViewport. */
 function NavigationMenuViewport({
   className,
   ...props
@@ -116,6 +123,7 @@ function NavigationMenuViewport({
   )
 }
 
+/** NavigationMenuLink. */
 function NavigationMenuLink({
   className,
   ...props
@@ -132,6 +140,7 @@ function NavigationMenuLink({
   )
 }
 
+/** NavigationMenuIndicator. */
 function NavigationMenuIndicator({
   className,
   ...props

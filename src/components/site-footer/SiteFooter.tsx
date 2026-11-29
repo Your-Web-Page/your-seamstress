@@ -1,3 +1,7 @@
+/**
+ * Site-wide footer component displaying the brand wordmark, contact details,
+ * navigation columns, social media links, and legal/credit information.
+ */
 import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
 import { BrandLogo } from '@/components/site-footer/BrandLogo';
@@ -10,12 +14,14 @@ import { lexicalValue } from '@/lib/lexical/text';
 import { resolveLink } from '@/lib/routing/links';
 import { getSocialLinks } from '@/lib/site/social-links';
 
+/** Props for the `SiteFooter` component. */
 interface SiteFooterProps {
   settings: any;
   footer: any;
   routes: ContentRoutes;
 }
 
+/** Mapping of social platform keys to their icon components. */
 const socialIcons = {
   facebook: Facebook,
   instagram: Instagram,

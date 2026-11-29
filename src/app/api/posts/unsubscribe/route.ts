@@ -1,6 +1,8 @@
+/** Module for route (app/api/posts/unsubscribe/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 
+/** POST. */
 export async function POST(request: Request) {
   let token = '';
   try {

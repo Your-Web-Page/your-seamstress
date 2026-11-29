@@ -11,6 +11,7 @@
 const EXTENSION_MARKERS = ['bis_skin_checked', 'bis_register'] as const;
 const MARKER_SELECTOR = EXTENSION_MARKERS.map((attribute) => `[${attribute}]`).join(',');
 
+/** removeExtensionMarkers. */
 function removeExtensionMarkers(root: ParentNode): void {
   root.querySelectorAll<Element>(MARKER_SELECTOR).forEach((element) => {
     for (const attribute of EXTENSION_MARKERS) element.removeAttribute(attribute);

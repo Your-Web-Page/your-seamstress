@@ -1,3 +1,4 @@
+/** Module for route (app/api/socials/meta/[platform]/connect/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
@@ -12,10 +13,16 @@ import {
   META_PLATFORM_LABEL,
 } from '@/lib/socials/meta-oauth';
 
+/** RouteContext type. */
 type RouteContext = {
   params: Promise<{ platform: string }>;
 };
 
+/**
+ * redirectToSocial.
+ * @param baseUrl - The base url parameter.
+ * @param params - The params parameter.
+ */
 function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
   const url = new URL('/admin/globals/social', baseUrl);
   for (const [key, value] of Object.entries(params)) {
@@ -27,6 +34,11 @@ function redirectToSocial(baseUrl: string, params: Record<string, string>): Next
   return response;
 }
 
+/**
+ * GET.
+ * @param request - The request parameter.
+ * @param props - The props parameter.
+ */
 export async function GET(
   request: NextRequest,
   { params }: RouteContext,

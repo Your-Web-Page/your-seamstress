@@ -1,5 +1,10 @@
 'use client';
 
+/**
+ * Client-side renderer and submission handler for Payload Form Builder forms.
+ * Supports text, email, number, textarea, checkbox, select, date, time, and file upload fields.
+ */
+
 import { format } from 'date-fns';
 import { CalendarIcon, CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -20,23 +25,31 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Textarea } from '@/components/ui/textarea';
 import { Reveal } from '@/components/layout/Reveal';
 
+/** Props for the {@link PayloadForm} component. */
 interface PayloadFormProps {
   form: any;
 }
 
+/** Returns the trimmed display label for a form field, falling back to its name. */
 function fieldLabel(field: any): string {
   return typeof field.label === 'string' && field.label.trim()
     ? field.label.trim()
     : field.name;
 }
 
+/** Date string format expected by Payload form submissions. */
 const DATE_VALUE_FORMAT = 'yyyy-MM-dd';
+/** Hour options (1–12) for the time picker. */
 const HOURS = Array.from({ length: 12 }, (_, index) => String(index + 1));
+/** Five-minute increment options (00–55) for the time picker. */
 const MINUTES = Array.from({ length: 12 }, (_, index) => String(index * 5).padStart(2, '0'));
+/** Meridiem period options for the time picker. */
 const PERIODS = ['AM', 'PM'] as const;
 
+/** Meridiem period ('AM' | 'PM'). */
 type TimePeriod = (typeof PERIODS)[number];
 
+/** Parses a `YYYY-MM-DD` string into a local `Date`, or `undefined` if invalid. */
 function parseDateValue(value: unknown): Date | undefined {
   const match = String(value ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!match) return undefined;
@@ -45,6 +58,7 @@ function parseDateValue(value: unknown): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
+/** Parses a 12-hour or 24-hour time string into hour, minute, and period parts. */
 function parseTimeValue(value: unknown): { hour: string; minute: string; period: TimePeriod } | undefined {
   const match = String(value ?? '').trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?(?:\s*(AM|PM))?$/i);
   if (!match) return undefined;
@@ -60,11 +74,18 @@ function parseTimeValue(value: unknown): { hour: string; minute: string; period:
   };
 }
 
+/**
+ * Formats 12-hour time parts into a 24-hour `HH:mm` string.
+ * @param hour - Hour string ('1'–'12').
+ * @param minute - Two-digit minute string ('00'–'55').
+ * @param period - Meridiem period ('AM' or 'PM').
+ */
 function formatTimeValue(hour: string, minute: string, period: TimePeriod): string {
   const hour24 = (Number(hour) % 12) + (period === 'PM' ? 12 : 0);
   return `${String(hour24).padStart(2, '0')}:${minute}`;
 }
 
+/** Option item for {@link PickerSelect}. */
 type PickerOption = { label: string; value: string };
 
 /**
@@ -131,6 +152,10 @@ function PickerSelect({ ariaLabel, ariaRequired, id, onChange, options, placehol
   );
 }
 
+/**
+ * Renders a select field using {@link PickerSelect}.
+ * @param props - Component props including field config, id, label, and className.
+ */
 function SelectPickerField({ field, id, label, className }: {
   className: string;
   field: any;
@@ -167,6 +192,10 @@ function SelectPickerField({ field, id, label, className }: {
   );
 }
 
+/**
+ * Renders a date picker field using a popover calendar.
+ * @param props - Component props including field config, id, label, and className.
+ */
 function DatePickerField({ field, id, label, className }: {
   className: string;
   field: any;
@@ -213,6 +242,10 @@ function DatePickerField({ field, id, label, className }: {
   );
 }
 
+/**
+ * Renders a time picker field with hour, minute, and AM/PM selectors.
+ * @param props - Component props including field config, id, label, and className.
+ */
 function TimePickerField({ field, id, label, className }: {
   className: string;
   field: any;

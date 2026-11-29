@@ -1,3 +1,7 @@
+/**
+ * Helper for resolving catch-all Next.js route slugs to CMS page documents and route metadata.
+ */
+
 import { getCmsPage, getCmsSettings } from '@/lib/cms';
 import { contentRoutes, pageLookupSlug } from '@/lib/routing/content-routes';
 import type { ContentRoutes } from '@/lib/routing/content-routes';

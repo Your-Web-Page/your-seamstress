@@ -1,6 +1,8 @@
+/** Module for input (components/ui/input.tsx). */
 import * as React from "react"
 import { cn } from "cn"
 
+/** Input. */
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input

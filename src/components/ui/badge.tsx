@@ -1,3 +1,4 @@
+/** Module for badge (components/ui/badge.tsx). */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -26,6 +27,7 @@ const badgeVariants = cva(
   }
 )
 
+/** Badge. */
 function Badge({
   className,
   variant = "default",

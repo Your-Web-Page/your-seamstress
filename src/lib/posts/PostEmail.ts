@@ -1,3 +1,4 @@
+/** Module for post email (lib/posts/PostEmail.ts). */
 import type { Payload } from 'payload';
 import type { Post, Setting } from '@/payload-types';
 import type { MacroMap } from '@/lib/macros/macros';
@@ -5,13 +6,14 @@ import { contentRoutes, sectionPath } from '@/lib/routing/content-routes';
 import { resolvePostImage } from '@/lib/media/post-image';
 import { cleanEmailHtml, cleanEmailText } from '@/lib/email/text';
 import { lexicalToPlainText } from '@/lib/lexical/text';
-import { escapeHtml, safeUrl } from './html';
-import { renderPostContent } from './content';
+import { escapeHtml, safeUrl } from '@/lib/posts/html';
+import { renderPostContent } from '@/lib/posts/content';
 import {
   renderSubscriberEmailHtml,
   type SubscriberEmailTokens,
-} from './template';
+} from '@/lib/posts/template';
 
+/** Arguments for constructing a `PostEmail` instance. */
 type CreatePostEmailArgs = {
   base: string;
   macros: MacroMap;
@@ -21,6 +23,7 @@ type CreatePostEmailArgs = {
   template: string;
 };
 
+/** Pre-rendered fields and metadata used to populate a subscriber email template. */
 type PostEmailParts = {
   articleUrl: string;
   contentHtml: string;

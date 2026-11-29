@@ -1,5 +1,6 @@
+/** Module for forms (payload/seed/forms.ts). */
 import type { Payload } from 'payload';
-import { COMPANY } from './company';
+import { COMPANY } from '@/payload/seed/company';
 import { getSocialLinks } from '@/lib/site/social-links';
 import {
   EMAIL_THEME,
@@ -33,6 +34,7 @@ const footer = (note: string) =>
     note,
   });
 
+/** contactAdminHtml. */
 export const contactAdminHtml = emailDocument({
   title: 'New enquiry',
   preheader: 'New enquiry from {{name}}.',
@@ -59,6 +61,7 @@ export const contactAdminHtml = emailDocument({
       ${footer(`Sent from the contact form at <a href="${COMPANY.url}" style="color:${EMAIL_THEME.rose};text-decoration:underline;">${COMPANY.domain}</a>.`)}`,
 });
 
+/** contactCustomerHtml. */
 export const contactCustomerHtml = emailDocument({
   title: 'Thanks for getting in touch',
   preheader: 'We have your message and will reply within one business day.',
@@ -116,8 +119,10 @@ const FORM_DEFINITIONS = [
   },
 ];
 
+/** FORM_COUNT. */
 export const FORM_COUNT = FORM_DEFINITIONS.length;
 
+/** seedForms. */
 export async function seedForms(
   payload: Payload,
 ): Promise<{ contactFormId: string | number | null; count: number }> {

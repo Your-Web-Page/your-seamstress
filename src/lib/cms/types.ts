@@ -3,26 +3,31 @@ export type ProjectType = string;
 /** A category title from the post-categories collection. */
 export type PostCategory = string;
 
+/** PostCategoryEntry interface. */
 export interface PostCategoryEntry {
   id: string;
   title: string;
   slug: string;
 }
 
+/** MediaImageSize type. */
 export type MediaImageSize = 'square' | 'large' | 'og';
 
+/** MediaImageVariant interface. */
 export interface MediaImageVariant {
   url?: string | null;
   width?: number | null;
   height?: number | null;
 }
 
+/** MediaAsset interface. */
 export interface MediaAsset {
   url: string;
   alt: string;
   sizes?: Partial<Record<MediaImageSize, MediaImageVariant>>;
 }
 
+/** Service interface. */
 export interface Service {
   id: string;
   slug: string;
@@ -41,6 +46,7 @@ export interface Service {
   updatedAt?: string;
 }
 
+/** Project interface. */
 export interface Project {
   id: string;
   slug: string;
@@ -60,16 +66,19 @@ export interface Project {
   updatedAt?: string;
 }
 
+/** PostSection interface. */
 export interface PostSection {
   heading?: string;
   paragraphs?: string[];
   bullets?: string[];
 }
 
+/** PostAuthor interface. */
 export interface PostAuthor {
   name: string;
 }
 
+/** PostEntry interface. */
 export interface PostEntry {
   id: string;
   slug: string;
@@ -88,6 +97,7 @@ export interface PostEntry {
   updatedAt?: string;
 }
 
+/** FaqItem interface. */
 export interface FaqItem {
   id: string;
   /** The FAQ document id, used when a page block selects specific questions. */
@@ -99,17 +109,20 @@ export interface FaqItem {
   featuredOnHome?: boolean;
 }
 
+/** FaqGroup interface. */
 export interface FaqGroup {
   title: string;
   items: FaqItem[];
 }
 
+/** TestimonialSource interface. */
 export interface TestimonialSource {
   id: string;
   name: string;
   sortOrder: number;
 }
 
+/** Testimonial interface. */
 export interface Testimonial {
   id: string;
   /** The testimonial document id, used when a page block selects specific quotes. */

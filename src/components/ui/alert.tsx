@@ -1,3 +1,4 @@
+/** Module for alert (components/ui/alert.tsx). */
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -18,6 +19,7 @@ const alertVariants = cva(
   }
 )
 
+/** Alert. */
 function Alert({
   className,
   variant,
@@ -33,6 +35,7 @@ function Alert({
   )
 }
 
+/** AlertTitle. */
 function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -46,6 +49,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+/** AlertDescription. */
 function AlertDescription({
   className,
   ...props
@@ -62,6 +66,7 @@ function AlertDescription({
   )
 }
 
+/** AlertAction. */
 function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div

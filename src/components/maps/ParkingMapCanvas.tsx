@@ -1,8 +1,11 @@
 'use client';
 
+/** Non-interactive MapLibre GL canvas component for displaying numbered parking pins. */
+
 import type { ParkingLocation } from '@/lib/maps/map';
 import { MapStatusOverlay, useMapLibre } from '@/components/maps/useMapLibre';
 
+/** Props for the {@link ParkingMapCanvas} component. */
 interface ParkingMapCanvasProps {
   locations: ParkingLocation[];
 }

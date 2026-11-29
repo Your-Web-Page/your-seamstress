@@ -1,7 +1,9 @@
+/** Module for seed (payload/endpoints/seed.ts). */
 import type { Endpoint } from 'payload';
 import { revalidateAllCmsCaches } from '@/lib/cache/cms-cache';
-import { getPayloadSeedStatus, seedAllPayloadData } from '../seed';
+import { getPayloadSeedStatus, seedAllPayloadData } from '@/payload/seed';
 
+/** seedEndpoints. */
 export const seedEndpoints: Endpoint[] = [
   {
     path: '/seed',

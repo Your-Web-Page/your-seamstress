@@ -8,7 +8,7 @@ export async function register() {
 
   const [{ getPayload }, { default: config }] = await Promise.all([
     import('payload'),
-    import('./payload.config'),
+    import('@/payload.config'),
   ]);
 
   await getPayload({ config, cron: true });

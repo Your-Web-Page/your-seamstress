@@ -1,10 +1,15 @@
+/**
+ * CMS query helpers for fetching and caching FAQ groups and featured FAQ items.
+ */
+
 import { unstable_cache } from 'next/cache';
 import { lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
-import type { FaqGroup, FaqItem } from './types';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
+import type { FaqGroup, FaqItem } from '@/lib/cms/types';
 
+/** Query FAQ documents from Payload, resolve macros, and group them by title. */
 async function queryFaqGroups(draft = false): Promise<FaqGroup[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({

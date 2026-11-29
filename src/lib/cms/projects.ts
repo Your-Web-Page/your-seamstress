@@ -1,10 +1,15 @@
+/**
+ * CMS query helpers for fetching and caching portfolio projects.
+ */
+
 import { unstable_cache } from 'next/cache';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
-import { getPayloadClient } from './client';
-import { getCmsMacros } from './macros';
-import { toProject } from './mappers';
-import type { Project } from './types';
+import { getPayloadClient } from '@/lib/cms/client';
+import { getCmsMacros } from '@/lib/cms/macros';
+import { toProject } from '@/lib/cms/mappers';
+import type { Project } from '@/lib/cms/types';
 
+/** Query all project documents from Payload, sorted by `sortOrder`, with macros resolved. */
 async function queryProjects(draft = false): Promise<Project[]> {
   const payload = await getPayloadClient();
   const result = await payload.find({
@@ -30,6 +35,11 @@ export function getCmsProjects(draft = false): Promise<Project[]> {
   return draft ? queryProjects(true) : getCachedProjects();
 }
 
+/**
+ * queryProjectBySlug.
+ * @param slug - The slug parameter.
+ * @param draft - The draft parameter.
+ */
 async function queryProjectBySlug(slug: string, draft = false): Promise<Project | undefined> {
   const payload = await getPayloadClient();
   const result = await payload.find({

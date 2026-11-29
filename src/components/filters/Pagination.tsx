@@ -1,5 +1,7 @@
 'use client';
 
+/** Module for pagination (components/filters/Pagination.tsx). */
+
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,8 +11,14 @@ import {
   PaginationItem,
 } from '@/components/ui/pagination';
 
+/** PageEntry type. */
 type PageEntry = number | 'ellipsis';
 
+/**
+ * getPageEntries.
+ * @param currentPage - The current page parameter.
+ * @param pageCount - The page count parameter.
+ */
 function getPageEntries(currentPage: number, pageCount: number): PageEntry[] {
   if (pageCount <= 7) {
     return Array.from({ length: pageCount }, (_, index) => index + 1);
@@ -32,6 +40,7 @@ function getPageEntries(currentPage: number, pageCount: number): PageEntry[] {
   return entries;
 }
 
+/** PaginationProps interface. */
 interface PaginationProps {
   currentPage: number;
   itemLabel: string;

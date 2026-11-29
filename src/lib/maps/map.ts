@@ -1,8 +1,11 @@
+/** MapLocation interface. */
+/** Module for map (lib/maps/map.ts). */
 export interface MapLocation {
   latitude: number;
   longitude: number;
 }
 
+/** ParkingLocation interface. */
 export interface ParkingLocation extends MapLocation {
   id?: string | null;
   name: string;
@@ -28,6 +31,12 @@ export const MAP_STYLE_URLS = {
   dark: 'https://tiles.openfreemap.org/styles/dark',
 } as const;
 
+/**
+ * validCoordinate.
+ * @param value - The value parameter.
+ * @param min - The min parameter.
+ * @param max - The max parameter.
+ */
 function validCoordinate(value: unknown, min: number, max: number): number | null {
   const number = typeof value === 'number' ? value : Number(value);
   return Number.isFinite(number) && number >= min && number <= max ? number : null;

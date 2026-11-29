@@ -1,3 +1,6 @@
+/**
+ * Desktop navigation bar component with hover/click dropdown panels for sub-links.
+ */
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import {
@@ -9,8 +12,9 @@ import {
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
 import { cn } from '@/lib/utils';
-import { isSectionActive, type NavItem } from './nav';
+import { isSectionActive, type NavItem } from '@/components/site-header/nav';
 
+/** Props for the `DesktopNav` component. */
 type DesktopNavProps = {
   items: NavItem[];
   pathname: string;

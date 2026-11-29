@@ -1,11 +1,13 @@
+/** Module for services (payload/collections/Services.ts). */
 ﻿import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
-import { livePreviewBreakpoints, livePreviewUrl } from '../../lib/preview/live-preview';
-import { slugField, makeSlugHook } from '../fields/slug';
-import { macroEditor, macroRichText } from '../fields/macroEditor';
-import { collectionLabels } from '../../lib/site/collection-labels';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
+import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
+import { slugField, makeSlugHook } from '@/payload/fields/slug';
+import { macroEditor, macroRichText } from '@/payload/fields/macroEditor';
+import { collectionLabels } from '@/lib/site/collection-labels';
 
+/** Services. */
 export const Services: CollectionConfig = {
   slug: 'services',
   labels: collectionLabels('services'),

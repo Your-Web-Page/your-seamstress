@@ -1,14 +1,20 @@
+/**
+ * Payload CMS collection configuration for reusable text and link macros
+ * used across rich-text content and email templates.
+ */
+
 import { APIError, type CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { revalidateCmsMacros } from '../../lib/cache/cms-cache';
-import { findMacroUsages, type MacroUsage } from '../../lib/macros/macro-usage';
+import { publicReadAdminWrite } from '@/payload/access';
+import { revalidateCmsMacros } from '@/lib/cache/cms-cache';
+import { findMacroUsages, type MacroUsage } from '@/lib/macros/macro-usage';
 import {
   MACRO_KEY_PATTERN,
   isSafeMacroHref,
   macroHref,
   normalizeMacroKey,
-} from '../../lib/macros/macros';
+} from '@/lib/macros/macros';
 
+/** Collection of reusable key-value macros with usage checks before deletion. */
 export const Macros: CollectionConfig = {
   slug: 'macros',
   labels: { singular: 'Macro', plural: 'Macros' },

@@ -1,7 +1,8 @@
+/** Module for entities (lib/schema/entities.ts). */
 import type { FaqItem, Project, Service } from '@/lib/cms';
-import type { JsonLdNode } from './types';
-import { organizationId } from './ids';
-import { absoluteUrl, resolveOgImageUrl, type SeoImage } from '../seo/seo';
+import type { JsonLdNode } from '@/lib/schema/types';
+import { organizationId } from '@/lib/schema/ids';
+import { absoluteUrl, resolveOgImageUrl, type SeoImage } from '@/lib/seo/seo';
 
 /** Build a JSON-LD Service node for a service detail page. */
 export function serviceNode(service: Service, path: string): JsonLdNode {

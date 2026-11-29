@@ -1,5 +1,7 @@
-import type { SeedText } from './lib/types';
+/** Module for faqs (payload/seed/faqs.ts). */
+import type { SeedText } from '@/payload/seed/lib/types';
 
+/** FaqItem interface. */
 export interface FaqItem {
   id: string;
   question: string;
@@ -7,11 +9,13 @@ export interface FaqItem {
   featuredOnHome?: boolean;
 }
 
+/** FaqGroup interface. */
 export interface FaqGroup {
   title: string;
   items: FaqItem[];
 }
 
+/** FAQ_GROUPS. */
 export const FAQ_GROUPS: FaqGroup[] = [
   {
     title: 'General',
@@ -139,6 +143,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
 ];
 
+/** getFeaturedFaqs. */
 export function getFeaturedFaqs(): FaqItem[] {
   const featured: FaqItem[] = [];
   for (const group of FAQ_GROUPS) {

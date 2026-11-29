@@ -1,3 +1,4 @@
+/** Module for brand icon (payload/components/admin/BrandIcon.tsx). */
 import Image from 'next/image';
 
 /** Collapsed admin nav mark: the YS monogram on its brand plate. */

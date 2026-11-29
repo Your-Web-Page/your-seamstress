@@ -1,3 +1,8 @@
+/**
+ * Lexical rich-text editor configuration for blog post bodies, including
+ * formatting, media uploads, macros, and custom content blocks.
+ */
+
 import {
   AlignFeature,
   BlocksFeature,
@@ -20,9 +25,20 @@ import {
   UnorderedListFeature,
   UploadFeature,
 } from '@payloadcms/richtext-lexical';
-import { linkField } from '../../fields/link';
-import { MACRO_INLINE_BLOCK } from '../../fields/macroEditor';
+/**
+ * Lexical rich-text editor configuration for blog post bodies, including
+ * formatting, media uploads, macros, and custom content blocks.
+ */
 
+import { linkField } from '@/payload/fields/link';
+/**
+ * Lexical rich-text editor configuration for blog post bodies, including
+ * formatting, media uploads, macros, and custom content blocks.
+ */
+
+import { MACRO_INLINE_BLOCK } from '@/payload/fields/macroEditor';
+
+/** Builds the Lexical editor configuration used by the Posts collection. */
 export function postsEditor() {
   return lexicalEditor({
     features: () => [

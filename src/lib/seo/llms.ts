@@ -1,3 +1,4 @@
+/** Module for llms (lib/seo/llms.ts). */
 import {
   getCmsPosts,
   getCmsPages,
@@ -26,6 +27,12 @@ const oneLine = (value: unknown, max = 220): string => {
 
 const label = (value: unknown): string => oneLine(value).replace(/[[\]]/g, '');
 
+/**
+ * entry.
+ * @param title - The title parameter.
+ * @param path - The path parameter.
+ * @param note - The note parameter.
+ */
 function entry(title: string, path: string, note?: string): string {
   const suffix = note ? `: ${note}` : '';
   return `- [${label(title)}](${path})${suffix}`;

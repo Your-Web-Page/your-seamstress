@@ -1,6 +1,7 @@
+/** Module for testimonial sources (payload/collections/TestimonialSources.ts). */
 import type { CollectionConfig } from 'payload';
-import { publicReadAdminWrite } from '../access';
-import { cmsCollectionCacheHooks } from '../../lib/cache/cms-cache';
+import { publicReadAdminWrite } from '@/payload/access';
+import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
 
 /**
  * Where a client review was published. Keeping this separate from the quote

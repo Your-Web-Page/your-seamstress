@@ -1,8 +1,11 @@
+/** ServiceStep interface. */
+/** Module for services (payload/seed/services.ts). */
 export interface ServiceStep {
   title: string;
   description: string;
 }
 
+/** Service interface. */
 export interface Service {
   slug: string;
   title: string;
@@ -17,12 +20,14 @@ export interface Service {
   content?: ServiceContentSection[];
 }
 
+/** ServiceContentSection interface. */
 export interface ServiceContentSection {
   heading?: string;
   paragraphs?: string[];
   bullets?: string[];
 }
 
+/** SERVICES. */
 export const SERVICES: Service[] = [
   {
     slug: 'tailoring',
@@ -227,10 +232,16 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** getServiceBySlug. */
 export function getServiceBySlug(slug: string): Service | undefined {
   return SERVICES.find((s) => s.slug === slug);
 }
 
+/**
+ * getRelatedServices.
+ * @param currentSlug - The current slug parameter.
+ * @param count - The count parameter.
+ */
 export function getRelatedServices(currentSlug: string, count = 3): Service[] {
   const index = SERVICES.findIndex((s) => s.slug === currentSlug);
   if (index === -1) return SERVICES.slice(0, count);

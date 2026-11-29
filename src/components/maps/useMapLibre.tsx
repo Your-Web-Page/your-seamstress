@@ -1,14 +1,19 @@
 'use client';
 
+/** Shared MapLibre GL initialization hook and status overlay component with theme syncing. */
+
 import { useEffect, useRef, useState, type DependencyList, type RefObject } from 'react';
 import { useTheme } from 'next-themes';
 import type { Map as MapLibreMap } from 'maplibre-gl';
 import { MAP_STYLE_URLS } from '@/lib/maps/map';
 
+/** Lifecycle status of a MapLibre GL map instance. */
 export type MapStatus = 'loading' | 'ready' | 'error';
 
+/** Dynamically imported `maplibre-gl` module type. */
 type MapLibreModule = typeof import('maplibre-gl');
 
+/** Configuration options for {@link useMapLibre}. */
 interface UseMapLibreOptions {
   /** Skip initialization (e.g. when no coordinates are available). */
   enabled?: boolean;

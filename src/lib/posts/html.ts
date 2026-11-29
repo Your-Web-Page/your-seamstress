@@ -1,3 +1,6 @@
+/** HTML escaping and URL sanitization helpers for post email rendering. */
+
+/** Map of reserved HTML characters to their entity equivalents. */
 const entities: Record<string, string> = {
   '&': '&amp;',
   '<': '&lt;',
@@ -11,7 +14,11 @@ export function escapeHtml(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, (character) => entities[character] || character);
 }
 
-/** Resolve a URL against `base`, allowing only http(s), mailto, and tel schemes. */
+/**
+ * Resolve a URL against `base`, allowing only http(s), mailto, and tel schemes.
+ * @param value - Raw URL string to validate.
+ * @param base - Fallback base URL for relative paths or invalid values.
+ */
 export function safeUrl(value: unknown, base: string): string {
   const raw = String(value || '');
   if (!raw.trim()) return base;

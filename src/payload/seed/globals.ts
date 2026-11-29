@@ -1,16 +1,19 @@
+/** Module for globals (payload/seed/globals.ts). */
 import type { Payload } from 'payload';
-import { COMPANY } from './company';
-import { SERVICES } from './services';
-import { SUBSCRIBER_EMAIL_HTML } from './email';
-import { sectionsToLexical, textToLexical } from './lib/lexical';
+import { COMPANY } from '@/payload/seed/company';
+import { SERVICES } from '@/payload/seed/services';
+import { SUBSCRIBER_EMAIL_HTML } from '@/payload/seed/email';
+import { sectionsToLexical, textToLexical } from '@/payload/seed/lib/lexical';
 import type { MacroMap } from '@/lib/macros/macros';
 
+/** SETTINGS_SEO. */
 export const SETTINGS_SEO = {
   title: 'Tailoring and Custom Embroidery | Your Seamstress and Embroidery',
   description:
     `Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open ${COMPANY.hours}.`,
 };
 
+/** SETTINGS_KEYWORDS. */
 export const SETTINGS_KEYWORDS = [
   'tailoring Charlottetown',
   'embroidery Prince Edward Island',
@@ -21,6 +24,7 @@ export const SETTINGS_KEYWORDS = [
   'seamstress Charlottetown',
 ];
 
+/** SocialSeedState type. */
 type SocialSeedState = {
   meta?: {
     appId?: string | null;
@@ -28,6 +32,7 @@ type SocialSeedState = {
   } | null;
 };
 
+/** seedSocial. */
 export async function seedSocial(payload: Payload): Promise<void> {
   const current = (await payload.findGlobal({
     slug: 'social',
@@ -68,6 +73,7 @@ export async function seedSocial(payload: Payload): Promise<void> {
   });
 }
 
+/** seedSettings. */
 export async function seedSettings(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'settings',
@@ -122,6 +128,11 @@ export async function seedSettings(payload: Payload): Promise<void> {
   });
 }
 
+/**
+ * seedNavigationAndFooter.
+ * @param payload - The payload parameter.
+ * @param macros - The macros parameter.
+ */
 export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMap): Promise<void> {
   const [pageDocs, serviceDocs] = await Promise.all([
     payload.find({ collection: 'pages', limit: 1000, pagination: false, overrideAccess: true }),

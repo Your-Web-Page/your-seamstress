@@ -1,10 +1,13 @@
 "use client"
 
+/** Module for accordion (components/ui/accordion.tsx). */
+
 import * as React from "react"
 import { cn } from "cn"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
 
+/** Accordion. */
 function Accordion({
   className,
   ...props
@@ -18,6 +21,7 @@ function Accordion({
   )
 }
 
+/** AccordionItem. */
 function AccordionItem({
   className,
   ...props
@@ -31,6 +35,7 @@ function AccordionItem({
   )
 }
 
+/** AccordionTrigger. */
 function AccordionTrigger({
   className,
   children,
@@ -54,6 +59,7 @@ function AccordionTrigger({
   )
 }
 
+/** AccordionContent. */
 function AccordionContent({
   className,
   children,

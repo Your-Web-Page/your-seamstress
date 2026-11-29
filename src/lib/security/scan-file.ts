@@ -1,8 +1,10 @@
+/** Module for scan file (lib/security/scan-file.ts). */
 import net from 'node:net';
 
 const DEFAULT_PORT = 3310;
 const SCAN_TIMEOUT_MS = 30_000;
 
+/** VirusScanResult type. */
 export type VirusScanResult =
   | { clean: true }
   | { clean: false; signature: string };
@@ -15,6 +17,7 @@ export class VirusScanUnavailableError extends Error {
   }
 }
 
+/** getScannerConfig. */
 function getScannerConfig(): { host: string; port: number } {
   const host = process.env.CLAMAV_HOST?.trim() || '127.0.0.1';
   const port = Number(process.env.CLAMAV_PORT || DEFAULT_PORT);

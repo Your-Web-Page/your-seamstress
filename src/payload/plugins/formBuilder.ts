@@ -1,13 +1,16 @@
+/** Module for form builder (payload/plugins/formBuilder.ts). */
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder';
 import { APIError, type CollectionBeforeValidateHook, type Field } from 'payload';
 import { formEmailService } from '@/lib/email/FormEmailService';
 
+/** MutableBlock type. */
 type MutableBlock = {
   fields?: MutableField[];
   slug?: string;
   [key: string]: unknown;
 };
 
+/** MutableField type. */
 type MutableField = {
   admin?: Record<string, unknown>;
   blocks?: MutableBlock[];
@@ -16,6 +19,7 @@ type MutableField = {
   [key: string]: unknown;
 };
 
+/** UploadFormField type. */
 type UploadFormField = {
   blockType?: string;
   label?: string;
@@ -59,6 +63,7 @@ const TIME_BLOCK: MutableBlock = {
   ],
 };
 
+/** extendUploadField. */
 function extendUploadField(field: MutableField): MutableField {
   if (field.name !== 'fields' || !Array.isArray(field.blocks)) return field;
 
@@ -97,6 +102,7 @@ function extendUploadField(field: MutableField): MutableField {
   };
 }
 
+/** extendEmailsField. */
 function extendEmailsField(field: MutableField): MutableField {
   if (field.name !== 'emails') return field;
 
@@ -139,6 +145,7 @@ function extendEmailsField(field: MutableField): MutableField {
   };
 }
 
+/** extendTimeField. */
 function extendTimeField(field: MutableField): MutableField {
   if (field.name !== 'fields' || !Array.isArray(field.blocks)) return field;
   if (field.blocks.some((block) => block.slug === 'time')) return field;
@@ -188,6 +195,7 @@ const validateUploadCount: CollectionBeforeValidateHook = async ({ data, req }) 
   return data;
 };
 
+/** createFormBuilderPlugin. */
 export function createFormBuilderPlugin() {
   return formBuilderPlugin({
     defaultToEmail: process.env.EMAIL_TO,

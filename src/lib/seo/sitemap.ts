@@ -1,3 +1,4 @@
+/** Module for sitemap (lib/seo/sitemap.ts). */
 import { Readable } from 'node:stream';
 import type { MetadataRoute } from 'next';
 import { ErrorLevel, SitemapStream, streamToPromise } from 'sitemap';
@@ -17,10 +18,16 @@ import {
 import { resolveImageUrl, type PayloadMediaObject } from '@/lib/media/media';
 import { getBaseUrl } from '@/lib/seo/seo';
 
+/** SitemapEntry type. */
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
 const SECTION_KEYS: ContentSectionKey[] = ['services', 'projects', 'posts'];
 
+/**
+ * absoluteImage.
+ * @param image - The image parameter.
+ * @param base - The base parameter.
+ */
 function absoluteImage(
   image: PayloadMediaObject | null | undefined,
   base: string,
