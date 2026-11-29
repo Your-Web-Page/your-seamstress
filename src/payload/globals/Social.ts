@@ -600,30 +600,46 @@ export const Social: GlobalConfig = {
                   },
                 },
                 {
-                  name: 'accountId',
-                  type: 'text',
-                  label: 'Location Resource Name',
+                  name: 'connection',
+                  type: 'ui',
                   admin: {
                     condition: (_data, siblingData) => siblingData?.enabled === true,
-                    description:
-                      'Google Business Profile resource path, e.g. accounts/123456/locations/789012.',
+                    components: {
+                      Field: '@/payload/components/admin/GoogleConnection#GoogleConnection',
+                    },
+                  },
+                },
+                {
+                  name: 'accountId',
+                  type: 'text',
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
                   },
                 },
                 {
                   name: 'accountName',
                   type: 'text',
-                  label: 'Business Name',
-                  admin: {
-                    condition: (_data, siblingData) => siblingData?.enabled === true,
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
+                  },
+                },
+                {
+                  name: 'availableAccounts',
+                  type: 'json',
+                  admin: { hidden: true },
+                  access: {
+                    read: ({ req }) => Boolean(req.user),
+                    update: ({ req }) => Boolean(req.user),
                   },
                 },
                 {
                   name: 'accessToken',
                   type: 'text',
-                  label: 'Access Token',
-                  admin: {
-                    condition: (_data, siblingData) => siblingData?.enabled === true,
-                  },
+                  admin: { hidden: true },
                   access: {
                     read: ({ req }) => Boolean(req.user),
                     update: ({ req }) => Boolean(req.user),
@@ -632,10 +648,7 @@ export const Social: GlobalConfig = {
                 {
                   name: 'refreshToken',
                   type: 'text',
-                  label: 'Refresh Token',
-                  admin: {
-                    condition: (_data, siblingData) => siblingData?.enabled === true,
-                  },
+                  admin: { hidden: true },
                   access: {
                     read: ({ req }) => Boolean(req.user),
                     update: ({ req }) => Boolean(req.user),

@@ -1,0 +1,39 @@
+/** Module for Google Business Profile disconnect route (app/api/socials/google/disconnect/route.ts). */
+import config from '@payload-config';
+import { getPayload } from 'payload';
+import { type NextRequest, NextResponse } from 'next/server';
+
+/** POST. */
+export async function POST(request: NextRequest): Promise<NextResponse> {
+  const payload = await getPayload({ config });
+  const { user } = await payload.auth({ headers: request.headers });
+
+  if (!user) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+
+  const social = await payload.findGlobal({
+    slug: 'social',
+    depth: 0,
+    overrideAccess: true,
+    showHiddenFields: true,
+  });
+
+  await payload.updateGlobal({
+    slug: 'social',
+    data: {
+      googleProfile: {
+        ...social.googleProfile,
+        accessToken: '',
+        accountId: '',
+        accountName: '',
+        availableAccounts: [],
+        refreshToken: '',
+      },
+    },
+    depth: 0,
+    overrideAccess: true,
+  });
+
+  return NextResponse.json({ ok: true });
+}

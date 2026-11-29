@@ -26,6 +26,8 @@ export function SocialOAuthNotice() {
     const error = url.searchParams.get('metaError');
     const linkedinConnected = url.searchParams.get('linkedinConnected');
     const linkedinError = url.searchParams.get('linkedinError');
+    const googleConnected = url.searchParams.get('googleConnected');
+    const googleError = url.searchParams.get('googleError');
 
     const nextNotice: Notice | null = connected
       ? { message: `${LABELS[connected] ?? 'Channel'} connected.`, type: 'success' }
@@ -35,7 +37,11 @@ export function SocialOAuthNotice() {
           ? { message: 'LinkedIn connected.', type: 'success' }
           : linkedinError
             ? { message: linkedinError, type: 'danger' }
-            : null;
+            : googleConnected
+              ? { message: 'Google Business Profile connected.', type: 'success' }
+              : googleError
+                ? { message: googleError, type: 'danger' }
+                : null;
 
     if (!nextNotice) return;
 
@@ -43,6 +49,8 @@ export function SocialOAuthNotice() {
     url.searchParams.delete('metaError');
     url.searchParams.delete('linkedinConnected');
     url.searchParams.delete('linkedinError');
+    url.searchParams.delete('googleConnected');
+    url.searchParams.delete('googleError');
     window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
 
     const timer = window.setTimeout(() => setNotice(nextNotice), 0);

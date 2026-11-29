@@ -20,6 +20,15 @@ import {
   handleSocialPublishRequest,
   isPrivateUrl,
 } from '../src/lib/socials/publish-request';
+import {
+  buildGoogleAuthorizationUrl,
+  createGoogleOAuthState,
+  exchangeGoogleCode,
+  googleCallbackUrl,
+  googleStateCookieName,
+  googleStateCookiePath,
+  listGoogleLocations,
+} from '../src/lib/socials/google-oauth';
 
 function jsonResponse(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -542,4 +551,107 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
     if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
     else process.env.NEXT_PUBLIC_SERVER_URL = previous;
   }
+});
+
+test('Google OAuth helpers expose the Business Profile endpoints', () => {
+  assert.equal(
+    googleCallbackUrl('https://example.com/'),
+    'https://example.com/api/socials/google/callback',
+  );
+  assert.equal(googleStateCookieName(), 'google_oauth_state');
+  assert.equal(googleStateCookiePath(), '/api/socials/google');
+
+  const first = createGoogleOAuthState();
+  const second = createGoogleOAuthState();
+  assert.notEqual(first, second);
+  assert.match(first, /^[A-Za-z0-9_-]+$/);
+});
+
+test('Google authorization URL requests offline business access', () => {
+  const url = new URL(
+    buildGoogleAuthorizationUrl({
+      clientId: 'client-1',
+      callbackUrl: 'https://example.com/callback',
+      state: 'state-token',
+    }),
+  );
+
+  assert.equal(url.hostname, 'accounts.google.com');
+  assert.equal(url.searchParams.get('client_id'), 'client-1');
+  assert.equal(url.searchParams.get('redirect_uri'), 'https://example.com/callback');
+  assert.equal(url.searchParams.get('response_type'), 'code');
+  assert.equal(url.searchParams.get('access_type'), 'offline');
+  assert.equal(url.searchParams.get('prompt'), 'consent');
+  assert.equal(url.searchParams.get('state'), 'state-token');
+  assert.match(url.searchParams.get('scope') ?? '', /business\.manage/);
+});
+
+test('Google code exchange returns access and refresh tokens', async () => {
+  await withFetch(
+    (url, init) => {
+      assert.equal(url.hostname, 'oauth2.googleapis.com');
+      assert.equal(init?.method, 'POST');
+      const body = new URLSearchParams(String(init?.body));
+      assert.equal(body.get('code'), 'auth-code');
+      assert.equal(body.get('grant_type'), 'authorization_code');
+      return jsonResponse({ access_token: 'access-1', refresh_token: 'refresh-1' });
+    },
+    async () => {
+      const tokens = await exchangeGoogleCode({
+        clientId: 'client-1',
+        clientSecret: 'secret-1',
+        code: 'auth-code',
+        redirectUri: 'https://example.com/callback',
+      });
+
+      assert.deepEqual(tokens, { accessToken: 'access-1', refreshToken: 'refresh-1' });
+    },
+  );
+});
+
+test('Google code exchange surfaces provider errors', async () => {
+  await withFetch(
+    () => jsonResponse({ error: 'invalid_grant' }, 400),
+    async () => {
+      await assert.rejects(
+        exchangeGoogleCode({
+          clientId: 'client-1',
+          clientSecret: 'secret-1',
+          code: 'used-code',
+          redirectUri: 'https://example.com/callback',
+        }),
+        /invalid_grant/,
+      );
+    },
+  );
+});
+
+test('Google location listing flattens accounts into publishing resources', async () => {
+  await withFetch(
+    (url) => {
+      if (url.hostname === 'mybusinessaccountmanagement.googleapis.com') {
+        return jsonResponse({
+          accounts: [{ name: 'accounts/111', accountName: 'Seamstress' }],
+        });
+      }
+      if (url.hostname === 'mybusinessbusinessinformation.googleapis.com') {
+        assert.equal(url.pathname, '/v1/accounts/111/locations');
+        return jsonResponse({
+          locations: [
+            { name: 'locations/222', title: 'Charlottetown' },
+            { name: 'locations/333', title: '' },
+          ],
+        });
+      }
+      throw new Error(`Unexpected URL: ${url}`);
+    },
+    async () => {
+      const locations = await listGoogleLocations('access-1');
+
+      assert.deepEqual(locations, [
+        { id: 'accounts/111/locations/222', name: 'Charlottetown' },
+        { id: 'accounts/111/locations/333', name: 'Seamstress' },
+      ]);
+    },
+  );
 });

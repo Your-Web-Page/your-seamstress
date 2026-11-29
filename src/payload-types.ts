@@ -3228,11 +3228,17 @@ export interface Social {
     enabled?: boolean | null;
     clientId?: string | null;
     clientSecret?: string | null;
-    /**
-     * Google Business Profile resource path, e.g. accounts/123456/locations/789012.
-     */
     accountId?: string | null;
     accountName?: string | null;
+    availableAccounts?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
     accessToken?: string | null;
     refreshToken?: string | null;
   };
@@ -3524,6 +3530,7 @@ export interface SocialSelect<T extends boolean = true> {
         clientSecret?: T;
         accountId?: T;
         accountName?: T;
+        availableAccounts?: T;
         accessToken?: T;
         refreshToken?: T;
       };

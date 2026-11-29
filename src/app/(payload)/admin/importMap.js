@@ -44,6 +44,7 @@ import { SocialMetaGuard as SocialMetaGuard_4219fa76bf67063673e1d31edcf4192d } f
 import { FacebookConnection as FacebookConnection_895bd417ae1e08c1deb49f6fb6af1293 } from '@/payload/components/admin/SocialConnection'
 import { InstagramConnection as InstagramConnection_895bd417ae1e08c1deb49f6fb6af1293 } from '@/payload/components/admin/SocialConnection'
 import { LinkedInConnection as LinkedInConnection_bfffd4c585fb18484d3fadaa91fe486e } from '@/payload/components/admin/LinkedInConnection'
+import { GoogleConnection as GoogleConnection_53f3e2a2d8da8c2535c81781a9bcd52e } from '@/payload/components/admin/GoogleConnection'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
 import { ClearAdminBarCache as ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718 } from '@/payload/components/admin/ClearAdminBarCache'
@@ -109,6 +110,7 @@ export const importMap = {
   "@/payload/components/admin/SocialConnection#FacebookConnection": FacebookConnection_895bd417ae1e08c1deb49f6fb6af1293,
   "@/payload/components/admin/SocialConnection#InstagramConnection": InstagramConnection_895bd417ae1e08c1deb49f6fb6af1293,
   "@/payload/components/admin/LinkedInConnection#LinkedInConnection": LinkedInConnection_bfffd4c585fb18484d3fadaa91fe486e,
+  "@/payload/components/admin/GoogleConnection#GoogleConnection": GoogleConnection_53f3e2a2d8da8c2535c81781a9bcd52e,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
   "@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718,
