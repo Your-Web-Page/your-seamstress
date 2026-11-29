@@ -73,6 +73,28 @@ export async function seedSocial(payload: Payload): Promise<void> {
   });
 }
 
+/** The section labels and public segments written by the seed. */
+export const SEED_CONTENT_ROUTES = {
+  projects: {
+    label: 'Our Work',
+    singularLabel: 'Our Work',
+    pluralLabel: 'Our Work',
+    slug: 'our-work',
+  },
+  posts: {
+    label: 'Threads',
+    singularLabel: 'Thread',
+    pluralLabel: 'Threads',
+    slug: 'threads',
+  },
+  services: {
+    label: 'Services',
+    singularLabel: 'Service',
+    pluralLabel: 'Services',
+    slug: 'services',
+  },
+};
+
 /** seedSettings. */
 export async function seedSettings(payload: Payload): Promise<void> {
   await payload.updateGlobal({
@@ -104,26 +126,7 @@ export async function seedSettings(payload: Payload): Promise<void> {
       keywords: SETTINGS_KEYWORDS.map((keyword) => ({ keyword })),
       social: COMPANY.social,
       postsEnabled: true,
-      contentRoutes: {
-        projects: {
-          label: 'Our Work',
-          singularLabel: 'Our Work',
-          pluralLabel: 'Our Work',
-          slug: 'our-work',
-        },
-        posts: {
-          label: 'Threads',
-          singularLabel: 'Thread',
-          pluralLabel: 'Threads',
-          slug: 'threads',
-        },
-        services: {
-          label: 'Services',
-          singularLabel: 'Service',
-          pluralLabel: 'Services',
-          slug: 'services',
-        },
-      },
+      contentRoutes: SEED_CONTENT_ROUTES,
     },
     overrideAccess: true,
   });
@@ -154,9 +157,17 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
       : null;
   };
 
+  const sectionItem = (section: 'projects' | 'posts' | 'services', label?: string) => ({
+    link: {
+      type: 'section' as const,
+      section,
+      label: textToLexical(label ?? SEED_CONTENT_ROUTES[section].label),
+    },
+  });
+
   const present = <T,>(items: (T | null)[]): T[] => items.filter((item): item is T => Boolean(item));
 
-  const servicesNavItem = pageItem('services', 'Services');
+  const servicesNavItem = sectionItem('services', SEED_CONTENT_ROUTES.services.label);
   const servicesDropdownItems = present(
     SERVICES.map((service) => serviceItem(service.slug, service.title)),
   );
@@ -185,11 +196,11 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
               children: servicesDropdownItems,
             }
           : null,
-        pageItem('our-work', 'Our Work'),
+        sectionItem('projects', SEED_CONTENT_ROUTES.projects.label),
         pageItem('about', 'About'),
         pageItem('process', 'Our Process'),
         pageItem('testimonials', 'Testimonials'),
-        pageItem('posts', 'Threads'),
+        sectionItem('posts', SEED_CONTENT_ROUTES.posts.label),
         pageItem('faq', 'FAQ'),
       ]),
       ...(headerCta ? { ctaLink: headerCta } : {}),
@@ -207,7 +218,18 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
       ),
       columns: [
         { label: 'Services', items: present(SERVICES.map((service) => serviceItem(service.slug, service.title))) },
-        { label: 'Explore', items: present(['where-we-work', 'about', 'gallery', 'process', 'testimonials', 'posts', 'faq'].map((slug) => pageItem(slug))) },
+        {
+          label: 'Explore',
+          items: present([
+            pageItem('where-we-work'),
+            pageItem('about'),
+            sectionItem('projects'),
+            pageItem('process'),
+            pageItem('testimonials'),
+            sectionItem('posts'),
+            pageItem('faq'),
+          ]),
+        },
         { label: 'Get in touch', items: present(['contact', 'privacy', 'terms'].map((slug) => pageItem(slug))) },
       ],
       bottomLinks: present([

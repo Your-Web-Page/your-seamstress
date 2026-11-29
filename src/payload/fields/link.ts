@@ -71,6 +71,7 @@ export function linkField({
       required: requiredType,
       options: [
         { label: 'A page or entry', value: 'internal' },
+        { label: 'A section page', value: 'section' },
         { label: 'A custom URL', value: 'external' },
       ],
       admin: { condition: visible() },
@@ -81,7 +82,20 @@ export function linkField({
       label: 'Page or entry',
       relationTo: LINK_COLLECTIONS,
       admin: {
-        condition: visible((_, siblingData: any) => siblingData?.type !== 'external'),
+        condition: visible((_, siblingData: any) => siblingData?.type === 'internal'),
+      },
+    },
+    {
+      name: 'section',
+      type: 'select',
+      label: 'Section',
+      options: [
+        { label: 'Projects', value: 'projects' },
+        { label: 'Posts', value: 'posts' },
+        { label: 'Services', value: 'services' },
+      ],
+      admin: {
+        condition: visible((_, siblingData: any) => siblingData?.type === 'section'),
       },
     },
     {

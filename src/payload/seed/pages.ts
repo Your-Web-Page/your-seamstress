@@ -14,6 +14,7 @@ import {
 import { sectionsToLexical, textToLexical } from '@/payload/seed/lib/lexical';
 import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from '@/payload/seed/lib/map';
 import { PAGE_RICH_TEXT_FIELDS } from '@/lib/lexical/fields';
+import { SECTION_PAGE_GLOBALS } from '@/payload/globals/SectionPages';
 import type { MacroMap } from '@/lib/macros/macros';
 
 /** PageBlueprint type. */
@@ -69,10 +70,10 @@ function parkingBlock() {
 /** PAGE_BLUEPRINTS. */
 export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', meta: { title: 'Tailoring & Embroidery in Charlottetown | Your Seamstress and Embroidery', description: 'Alterations, custom sewing and machine embroidery from a small shop on Beach Grove Road in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: 'Your Seamstress', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'external', url: '/gallery', label: 'See the gallery' }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal sewing' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
+      { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: 'Your Seamstress', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'section', section: 'projects', label: 'See our work' }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal sewing' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
       { blockType: 'content', eyebrow: 'Studio update', heading: 'Tailoring is paused. Embroidery is open.', content: sectionsToLexical([{ paragraphs: ['Tailoring and alteration appointments are paused while Sana is on maternity leave. Embroidery orders remain open, with pricing and turnaround confirmed after we review your design, and delivery across Canada. Tailoring will resume as soon as appointments reopen.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Services', heading: 'Tailoring and embroidery', source: 'services', limit: 3 },
-      { blockType: 'cardGrid', eyebrow: 'Gallery', heading: 'Recent pieces', source: 'projects', limit: 3 },
+      { blockType: 'cardGrid', eyebrow: 'Our Work', heading: 'Recent pieces', source: 'projects', limit: 3 },
       { blockType: 'cardGrid', eyebrow: 'The process', heading: 'What a fitting involves', source: 'custom', cards: HOME_PROCESS_STEPS.map((step) => ({ number: step.number, title: step.title, description: step.description })) },
       { blockType: 'content', eyebrow: 'Appointments', heading: 'What to expect at a fitting.', content: sectionsToLexical([{ paragraphs: ['A fitting is a dedicated appointment, not a counter drop-off. The shop stays quiet, the piece goes on more than once, and there is time to talk through the details without rushing.', 'For weddings, proms and other fixed dates, book one to two weeks ahead. Custom pieces and gowns with several fittings need more time.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Customer feedback', heading: 'In their words', source: 'testimonials', limit: 3 },
@@ -145,24 +146,6 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'testimonials', eyebrow: 'Customer reviews', heading: 'In their words', limit: 12 },
       { blockType: 'cta', eyebrow: 'Book a fitting', title: 'See the pieces in person.', text: 'Book a fitting and judge the finish for yourself.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
     ] },
-  { slug: 'services', title: 'Services', meta: { title: 'Tailoring and Embroidery Services | Your Seamstress and Embroidery', description: 'Tailoring, alterations, custom sewing and machine embroidery from a Charlottetown shop. Pricing confirmed after assessment, before we begin.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Services', title: 'Tailoring and embroidery, under one roof.', lead: 'From a hem to a fully custom piece, every job starts with a fitting and a price you approve before we begin.' },
-      { blockType: 'cardGrid', source: 'services', limit: 50 },
-      { blockType: 'cardGrid', eyebrow: 'Perfect for', heading: 'Who we serve', source: 'custom', cards: SECTORS.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
-      { blockType: 'content', eyebrow: 'Not sure where to start?', heading: 'Send a photo first.', content: sectionsToLexical([
-        { paragraphs: ['A photo of the piece, the label and the area that bothers you is enough to start. We will tell you whether it is a straightforward alteration, a rebuild or an embroidery job, and what the change involves.'] },
-      ]), columns: 'two' },
-      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Tell us about the piece.', text: 'Send a photo and the date you need it. We will assess the piece, confirm the right service and book the next fitting.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
-    ] },
-  { slug: 'gallery', title: 'Gallery', meta: { title: 'Gallery of Custom Pieces | Your Seamstress and Embroidery in PEI', description: 'Browse a gallery of custom garments, bridal alterations and embroidery projects made by Your Seamstress and Embroidery in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Gallery', title: 'Pieces made to fit.', lead: 'A selection of custom garments, alterations and finished pieces from the shop.' },
-      { blockType: 'cardGrid', source: 'projects', limit: 50 },
-      { blockType: 'cta', eyebrow: 'Your piece next', title: 'Have something in mind?', text: 'Bring a photo, a fabric or a garment that almost fits. We will take it from there.', primaryLink: { type: 'external', url: '/contact', label: 'Start a piece' } },
-    ] },
-  { slug: 'posts', title: 'Threads', meta: { title: 'Threads | Fitting Notes from Your Seamstress and Embroidery in PEI', description: 'Read Threads from Your Seamstress and Embroidery for practical notes on fittings, alterations, embroidery and caring for the pieces you love.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Threads', title: 'Notes from the shop.', lead: 'Practical guides on fittings, alterations, embroidery and caring for the pieces you love.' },
-      { blockType: 'posts', showSubscribe: true },
-    ] },
   { slug: 'faq', title: 'FAQ', meta: { title: 'Tailoring FAQs | Your Seamstress and Embroidery in Charlottetown, PEI', description: 'Find answers about booking, fittings, alterations, embroidery, turnaround times and pricing at Your Seamstress and Embroidery in Charlottetown, PEI.' }, layout: [
       { blockType: 'hero', eyebrow: 'FAQ', title: 'Questions, answered.', lead: ['Open ', { macro: 'hours' }, '. Booking, pricing and what to expect at your fitting.'] },
       { blockType: 'cardGrid', source: 'faqs', limit: 100 },
@@ -188,8 +171,8 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       shopMapBlock(),
       parkingBlock(),
     ] },
-  { slug: 'sitemap', title: 'Sitemap', meta: { title: 'Sitemap | Your Seamstress and Embroidery', description: 'A visual sitemap of Your Seamstress and Embroidery: every page, service, gallery piece and Threads note in one place.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Sitemap', title: 'Every page, in one place.', lead: 'A visual index of the shop website: pages, services, gallery pieces and notes from the shop.' },
+  { slug: 'sitemap', title: 'Sitemap', meta: { title: 'Sitemap | Your Seamstress and Embroidery', description: 'A visual sitemap of Your Seamstress and Embroidery: every page, service, project and Threads note in one place.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Sitemap', title: 'Every page, in one place.', lead: 'A visual index of the shop website: pages, services, projects and notes from the shop.' },
       { blockType: 'sitemap', showXmlLink: true },
     ] },
   { slug: 'privacy', title: 'Privacy Policy', meta: { title: 'Privacy Policy | Your Seamstress and Embroidery in Charlottetown, PEI', description: 'Learn how Your Seamstress and Embroidery collects, uses and protects personal information when you visit the website, book a fitting or place an order.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled at Your Seamstress and Embroidery.' }, { blockType: 'content', content: PRIVACY_SECTIONS, columns: 'one' }] },
@@ -200,6 +183,29 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
     ] },
   ];
 
+
+/** Layout and SEO copy for the three section landing page globals. */
+export const SECTION_PAGE_BLUEPRINTS = {
+  projects: { meta: { title: 'Our Work | Your Seamstress and Embroidery in PEI', description: 'Browse our work: custom garments, bridal alterations and embroidery projects made by Your Seamstress and Embroidery in Charlottetown, PEI.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Our Work', title: 'Pieces made to fit.', lead: 'A selection of custom garments, alterations and finished pieces from the shop.' },
+      { blockType: 'cardGrid', source: 'projects', limit: 50 },
+      { blockType: 'cta', eyebrow: 'Your piece next', title: 'Have something in mind?', text: 'Bring a photo, a fabric or a garment that almost fits. We will take it from there.', primaryLink: { type: 'external', url: '/contact', label: 'Start a piece' } },
+    ] },
+  posts: { meta: { title: 'Threads | Fitting Notes from Your Seamstress and Embroidery in PEI', description: 'Read Threads from Your Seamstress and Embroidery for practical notes on fittings, alterations, embroidery and caring for the pieces you love.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Threads', title: 'Notes from the shop.', lead: 'Practical guides on fittings, alterations, embroidery and caring for the pieces you love.' },
+      { blockType: 'posts', showSubscribe: true },
+    ] },
+  services: { meta: { title: 'Tailoring and Embroidery Services | Your Seamstress and Embroidery', description: 'Tailoring, alterations, custom sewing and machine embroidery from a Charlottetown shop. Pricing confirmed after assessment, before we begin.' }, layout: [
+      { blockType: 'hero', eyebrow: 'Services', title: 'Tailoring and embroidery, under one roof.', lead: 'From a hem to a fully custom piece, every job starts with a fitting and a price you approve before we begin.' },
+      { blockType: 'cardGrid', source: 'services', limit: 50 },
+      { blockType: 'cardGrid', eyebrow: 'Perfect for', heading: 'Who we serve', source: 'custom', cards: SECTORS.map((item) => ({ number: item.number, title: item.title, description: item.description })) },
+      { blockType: 'content', eyebrow: 'Not sure where to start?', heading: 'Send a photo first.', content: sectionsToLexical([
+        { paragraphs: ['A photo of the piece, the label and the area that bothers you is enough to start. We will tell you whether it is a straightforward alteration, a rebuild or an embroidery job, and what the change involves.'] },
+      ]), columns: 'two' },
+      { blockType: 'cta', eyebrow: 'Book a fitting', title: 'Tell us about the piece.', text: 'Send a photo and the date you need it. We will assess the piece, confirm the right service and book the next fitting.', primaryLink: { type: 'external', url: '/contact', label: 'Request a fitting' } },
+    ] },
+};
+
 /** PAGE_COUNT. */
 export const PAGE_COUNT = PAGE_BLUEPRINTS.length;
 
@@ -209,7 +215,7 @@ function isLinkObject(value: any): boolean {
     value &&
       typeof value === 'object' &&
       !Array.isArray(value) &&
-      (value.type === 'internal' || value.type === 'external') &&
+      (value.type === 'internal' || value.type === 'section' || value.type === 'external') &&
       ('url' in value || 'internal' in value),
   );
 }
@@ -282,5 +288,29 @@ export async function seedPages(
     count += 1;
   }
 
+  return count;
+}
+
+/**
+ * Seed the three section landing page globals. Their public name and URL come
+ * from Settings, so only the page content and SEO copy live here.
+ */
+export async function seedSectionPages(
+  payload: Payload,
+  macros?: MacroMap,
+): Promise<number> {
+  let count = 0;
+  for (const section of ['projects', 'posts', 'services'] as const) {
+    const blueprint = SECTION_PAGE_BLUEPRINTS[section];
+    const layout = blueprint.layout.map((block: any) =>
+      withPageRichText(block, undefined, macros),
+    );
+    await payload.updateGlobal({
+      slug: SECTION_PAGE_GLOBALS[section] as any,
+      data: { meta: blueprint.meta, layout },
+      overrideAccess: true,
+    });
+    count += 1;
+  }
   return count;
 }

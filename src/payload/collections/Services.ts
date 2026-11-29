@@ -12,7 +12,7 @@ export const Services: CollectionConfig = {
   slug: 'services',
   labels: collectionLabels('services'),
   admin: {
-    group: 'Content',
+    group: 'Services',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'sortOrder'],
     livePreview: {

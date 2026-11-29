@@ -6,6 +6,7 @@ import {
   getCmsPages,
   getCmsPosts,
   getCmsProjects,
+  getCmsSectionPage,
   getCmsServices,
   getCmsSettings,
 } from '@/lib/cms';
@@ -46,12 +47,13 @@ export async function buildSitemapEntries(
   section?: ContentSectionKey,
 ): Promise<SitemapEntry[]> {
   const base = getBaseUrl();
-  const [pages, services, projects, posts, settings] = await Promise.all([
+  const [pages, services, projects, posts, settings, sectionPages] = await Promise.all([
     getCmsPages(),
     getCmsServices(),
     getCmsProjects(),
     getCmsPosts(),
     getCmsSettings(),
+    Promise.all(SECTION_KEYS.map((key) => getCmsSectionPage(key))),
   ]);
   const routes = contentRoutes(settings);
   const entries: SitemapEntry[] = [];
@@ -81,29 +83,18 @@ export async function buildSitemapEntries(
     add('/', home?.updatedAt, 'daily', 1);
   }
 
-  const sectionPages = new Map<ContentSectionKey, any>();
-  for (const page of pages as any[]) {
-    const pageSection = pageSectionKey(page.slug);
-    if (pageSection && !sectionPages.has(pageSection)) {
-      sectionPages.set(pageSection, page);
-    }
-  }
-
-  // Only list a section landing page when its published CMS page exists;
-  // otherwise the sitemap would advertise a URL that renders a 404.
-  for (const key of SECTION_KEYS) {
-    if (section && section !== key) continue;
-    // A switched-off section has no public pages to list.
-    if (routes[key].enabled === false) continue;
-    const page = sectionPages.get(key);
-    if (!page) continue;
+  // Each enabled section owns a landing page global, so its URL exists even
+  // though the Pages collection no longer holds a document for it.
+  SECTION_KEYS.forEach((key, index) => {
+    if (section && section !== key) return;
+    if (routes[key].enabled === false) return;
     add(
       sectionPath(key, routes),
-      page.updatedAt,
+      (sectionPages[index] as any)?.updatedAt,
       key === 'posts' ? 'daily' : 'weekly',
       0.8,
     );
-  }
+  });
 
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';

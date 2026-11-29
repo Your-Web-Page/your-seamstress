@@ -9,7 +9,7 @@ import { macroRichText } from '@/payload/fields/macroEditor';
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   admin: {
-    group: 'Content',
+    group: 'Testimonials',
     useAsTitle: 'authorName',
     defaultColumns: ['authorName', 'source', 'location', 'approved'],
     livePreview: {

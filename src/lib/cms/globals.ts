@@ -3,7 +3,9 @@
  */
 
 import { unstable_cache } from 'next/cache';
+import type { ContentSectionKey } from '@/lib/routing/content-routes';
 import { contentRoutesWithDefaults } from '@/lib/routing/content-routes';
+import { SECTION_PAGE_GLOBALS } from '@/payload/globals/SectionPages';
 import { resolveContact } from '@/lib/site/contact';
 import { resolveMacrosInValue } from '@/lib/macros/macros';
 import { getPayloadClient } from '@/lib/cms/client';
@@ -46,10 +48,10 @@ export function getCmsSettings(draft = false): Promise<any> {
 }
 
 /** Query a Payload global at depth 2 and resolve any inline macros. */
-async function queryGlobalWithMacros(slug: 'navigation' | 'footer', draft = false): Promise<any> {
+async function queryGlobalWithMacros(slug: string, draft = false): Promise<any> {
   const payload = await getPayloadClient();
   const [doc, macros] = await Promise.all([
-    payload.findGlobal({ slug, draft, depth: 2, overrideAccess: draft }),
+    payload.findGlobal({ slug, draft, depth: 2, overrideAccess: draft } as any),
     getCmsMacros(),
   ]);
   return resolveMacrosInValue(doc, macros);
@@ -75,4 +77,36 @@ const getCachedFooter = unstable_cache(
 /** Fetch the site Footer global (with macros resolved) from the CMS or cache. */
 export function getCmsFooter(draft = false): Promise<any> {
   return draft ? queryGlobalWithMacros('footer', true) : getCachedFooter();
+}
+
+/**
+ * One cached reader per section landing page global. Its cache tag matches
+ * the tag the global's afterChange hook revalidates.
+ */
+const cachedSectionPages: Record<ContentSectionKey, () => Promise<any>> = {
+  projects: unstable_cache(
+    () => queryGlobalWithMacros(SECTION_PAGE_GLOBALS.projects, false),
+    ['cms-global-projects-page'],
+    { tags: [`global-${SECTION_PAGE_GLOBALS.projects}`], revalidate: false },
+  ),
+  posts: unstable_cache(
+    () => queryGlobalWithMacros(SECTION_PAGE_GLOBALS.posts, false),
+    ['cms-global-posts-page'],
+    { tags: [`global-${SECTION_PAGE_GLOBALS.posts}`], revalidate: false },
+  ),
+  services: unstable_cache(
+    () => queryGlobalWithMacros(SECTION_PAGE_GLOBALS.services, false),
+    ['cms-global-services-page'],
+    { tags: [`global-${SECTION_PAGE_GLOBALS.services}`], revalidate: false },
+  ),
+};
+
+/** Fetch one section landing page global (with macros resolved). */
+export function getCmsSectionPage(
+  section: ContentSectionKey,
+  draft = false,
+): Promise<any> {
+  return draft
+    ? queryGlobalWithMacros(SECTION_PAGE_GLOBALS[section], true)
+    : cachedSectionPages[section]();
 }

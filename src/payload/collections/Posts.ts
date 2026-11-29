@@ -19,7 +19,7 @@ export const Post: CollectionConfig = {
   slug: 'posts',
   labels: collectionLabels('posts'),
   admin: {
-    group: 'Content',
+    group: 'Posts',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishDate', 'readTime'],
     livePreview: {

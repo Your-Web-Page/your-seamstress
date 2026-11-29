@@ -3,11 +3,8 @@ import config from '@payload-config';
 import { getPayload } from 'payload';
 import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
-import {
-  CONTENT_SECTION_PAGE_SLUGS,
-  contentRoutes,
-  sectionForSegment,
-} from '@/lib/routing/content-routes';
+import { contentRoutes, sectionForSegment } from '@/lib/routing/content-routes';
+import { SECTION_PAGE_GLOBALS } from '@/payload/globals/SectionPages';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<Response> {
@@ -27,6 +24,16 @@ export async function GET(request: NextRequest): Promise<Response> {
     .catch(() => null);
   const routes = contentRoutes(settings);
   const section = segments[0] ? sectionForSegment(segments[0], routes) : null;
+
+  // Section roots are globals, not Pages documents.
+  if (segments.length === 1 && section) {
+    return NextResponse.json({
+      collection: null,
+      id: null,
+      title: routes[section].label,
+      editUrl: `/admin/globals/${SECTION_PAGE_GLOBALS[section]}`,
+    });
+  }
 
   let targetCollection = 'pages';
   let targetSlug = 'home';
@@ -50,9 +57,7 @@ export async function GET(request: NextRequest): Promise<Response> {
     }
   } else if (segments.length === 1) {
     targetCollection = 'pages';
-    targetSlug = section
-      ? CONTENT_SECTION_PAGE_SLUGS[section]
-      : segments[0];
+    targetSlug = segments[0];
   } else {
     targetCollection = 'pages';
     targetSlug = segments.join('/');

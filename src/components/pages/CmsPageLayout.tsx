@@ -45,6 +45,7 @@ import {
   publicPagePath,
   sectionPath,
   type ContentRoutes,
+  type ContentSectionKey,
 } from '@/lib/routing/content-routes';
 import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
 import { resolveLink, type ResolvedLink } from '@/lib/routing/links';
@@ -261,14 +262,17 @@ export async function CmsPageLayout({
   page,
   isHome,
   draft,
+  section,
 }: {
   page: any;
   isHome: boolean;
   draft: boolean;
+  /** Set when this is one of the three section landing pages from a global. */
+  section?: ContentSectionKey;
 }) {
   const settings = await getCmsSettings(draft);
   const routes = contentRoutes(settings);
-  const pageSection = pageSectionKey(page.slug);
+  const pageSection = section ?? pageSectionKey(page.slug);
   const layout = Array.isArray(page.layout) ? page.layout : [];
   const pagePath = isHome
     ? '/'

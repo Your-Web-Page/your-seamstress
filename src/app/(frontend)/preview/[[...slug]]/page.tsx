@@ -41,12 +41,12 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug?:
   const { isEnabled: draft } = await draftMode();
   if (!draft) redirect(publicPath);
 
-  const { page, isHome } = await resolvePageContent(slug, true);
+  const { page, isHome, section } = await resolvePageContent(slug, true);
 
   return (
     <>
       {page ? (
-        <CmsPageLayout page={page} isHome={isHome} draft />
+        <CmsPageLayout page={page} isHome={isHome} section={section} draft />
       ) : (
         <DetailPage slug={slug} draft />
       )}

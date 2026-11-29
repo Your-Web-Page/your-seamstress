@@ -12,7 +12,7 @@ import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { Button } from '@/components/ui/button';
 import { disabledSectionForPath, type ContentRoutes } from '@/lib/routing/content-routes';
 import { lexicalValue } from '@/lib/lexical/text';
-import { resolveLink, type ResolvedLink } from '@/lib/routing/links';
+import { resolveItemLink, resolveLink, type ResolvedLink } from '@/lib/routing/links';
 import { getSocialLinks } from '@/lib/site/social-links';
 
 /** Props for the `SiteFooter` component. */
@@ -102,7 +102,9 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
               <h2 className="mb-4 border-l-4 border-primary pl-3 font-mono text-label font-bold uppercase leading-5 tracking-[0.12em] text-foreground">{column.label}</h2>
               <ul className="m-0 grid list-none gap-2 p-0">
                 {(column.items || []).map((item: any) => {
-                  const link = resolveLink(item.link ?? item, '', routes);
+                  const link = item.link
+                    ? resolveItemLink(item, routes)
+                    : resolveLink(item, '', routes);
                   if (!link || disabledSectionForPath(link.href, routes)) return null;
                   return (
                     <li key={item.id || link.href}>

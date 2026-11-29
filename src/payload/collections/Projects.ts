@@ -12,7 +12,7 @@ export const Projects: CollectionConfig = {
   slug: 'projects',
   labels: collectionLabels('projects'),
   admin: {
-    group: 'Content',
+    group: 'Projects',
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'sortOrder'],
     livePreview: {

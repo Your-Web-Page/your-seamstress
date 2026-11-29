@@ -3,6 +3,7 @@ import {
   getCmsPosts,
   getCmsPages,
   getCmsProjects,
+  getCmsSectionPage,
   getCmsServices,
   getCmsSettings,
 } from '@/lib/cms';
@@ -44,12 +45,17 @@ function entry(title: string, path: string, note?: string): string {
  */
 export async function buildLlmsTxt(): Promise<string> {
   const base = getBaseUrl();
-  const [settings, pages, services, projects, posts] = await Promise.all([
+  const [settings, pages, services, projects, posts, sectionPages] = await Promise.all([
     getCmsSettings(),
     getCmsPages(),
     getCmsServices(),
     getCmsProjects(),
     getCmsPosts(),
+    Promise.all(
+      (['projects', 'posts', 'services'] as const).map((section) =>
+        getCmsSectionPage(section),
+      ),
+    ),
   ]);
 
   const routes = contentRoutes(settings);
@@ -116,22 +122,29 @@ export async function buildLlmsTxt(): Promise<string> {
     lines.push('');
   }
 
+  const sectionLinks = (['projects', 'posts', 'services'] as const).flatMap(
+    (section, index) =>
+      routes[section].enabled === false
+        ? []
+        : [
+            {
+              note: oneLine((sectionPages[index] as any)?.meta?.description),
+              path: sectionPath(section, routes),
+              title: routes[section].label,
+            },
+          ],
+  );
+
   const listed = (pages as any[])
     .filter((page) => typeof page?.slug === 'string' && page.slug !== 'home')
-    .filter((page) => {
-      const section = pageSectionKey(page.slug);
-      return !section || routes[section].enabled !== false;
-    })
-    .map((page) => {
-      const pageSection = pageSectionKey(page.slug);
-      return {
-        note: oneLine(page.meta?.description),
-        path: publicPagePath(page.slug, routes),
-        title: pageSection
-          ? routes[pageSection].label
-          : clean(page.title) || page.slug,
-      };
-    });
+    // Section landing pages are globals now; ignore any legacy page document.
+    .filter((page) => !pageSectionKey(page.slug))
+    .map((page) => ({
+      note: oneLine(page.meta?.description),
+      path: publicPagePath(page.slug, routes),
+      title: clean(page.title) || page.slug,
+    }))
+    .concat(sectionLinks as any);
 
   if (listed.length) {
     lines.push('## Pages', '');

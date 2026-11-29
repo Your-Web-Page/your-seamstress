@@ -24,7 +24,9 @@ export interface CmsLink {
   link?: CmsLink | null;
   /** Link labels are Lexical so the editor can hold Macro inline blocks. */
   label?: unknown;
-  type?: 'internal' | 'external' | string | null;
+  type?: 'internal' | 'section' | 'external' | string | null;
+  /** Which section landing page to link to when `type` is `section`. */
+  section?: 'projects' | 'posts' | 'services' | string | null;
   internal?: {
     relationTo?: string | null;
     value?: string | { slug?: string | null; title?: string | null } | null;
@@ -212,6 +214,18 @@ export function resolveLink(
 ): ResolvedLink | null {
   if (!link || link.enabled === false) return null;
 
+  if (link.type === 'section') {
+    const section = link.section;
+    if (!routes || (section !== 'projects' && section !== 'posts' && section !== 'services')) {
+      return null;
+    }
+    return {
+      href: sectionPath(section, routes),
+      label: linkLabelText(link.label) || routes[section].label,
+      newTab: Boolean(link.newTab),
+    };
+  }
+
   if (link.type === 'external') {
     const legacyMacro = link.urlSource === 'macro' ? macroLink(link.macro, routes) : null;
     const resolved = legacyMacro ?? urlDetails(link.url, routes);
@@ -280,5 +294,18 @@ export function resolveItemLink(
   routes: ContentRoutes,
 ): ResolvedLink | null {
   if (!item?.link) return null;
-  return resolveLink(item.link, linkLabelText(item.label), routes);
+  const resolved = resolveLink(item.link, linkLabelText(item.label), routes);
+  if (!resolved) return null;
+
+  // Navigation and footer entries for a section follow its Settings label, so
+  // renaming a section does not leave an old label in either menu.
+  const section = item.link.section;
+  if (
+    item.link.type === 'section' &&
+    (section === 'projects' || section === 'posts' || section === 'services')
+  ) {
+    return { ...resolved, label: routes[section].label };
+  }
+
+  return resolved;
 }

@@ -9,7 +9,7 @@ export const ProjectTypes: CollectionConfig = {
   slug: 'project-types',
   labels: { singular: 'Project Type', plural: 'Project Types' },
   admin: {
-    group: 'Taxonomy',
+    group: 'Projects',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'sortOrder'],
   },

@@ -2,6 +2,7 @@
 import type { Payload } from 'payload';
 import { getServerSideURL } from '@/lib/http/get-url';
 import { hasLexicalMacro } from '@/lib/lexical/text';
+import { contentRoutesWithDefaults, publicPagePath, sectionPath } from '@/lib/routing/content-routes';
 import { linkUrl } from '@/lib/routing/links';
 import { canonicalPageSlug } from '@/lib/routing/links';
 
@@ -80,12 +81,16 @@ export async function getLinkTargets(payload: Payload): Promise<LinkTargets> {
   const query = (collection: InternalCollection) =>
     payload.find({ collection, limit: 1000, pagination: false, depth: 0, overrideAccess: true });
 
-  const [pages, services, projects, posts] = await Promise.all([
+  const [settings, pages, services, projects, posts] = await Promise.all([
+    payload
+      .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
+      .catch(() => null),
     query('pages'),
     query('services'),
     query('projects'),
     query('posts'),
   ]);
+  const routes = contentRoutesWithDefaults(settings);
 
   const targets: LinkTargets = new Map();
   const add = (path: string, relationTo: InternalCollection, id: string) => {
@@ -94,23 +99,31 @@ export async function getLinkTargets(payload: Payload): Promise<LinkTargets> {
 
   for (const page of pages.docs) {
     const slug = canonicalPageSlug(String(page.slug ?? ''));
-    if (slug) add(slug === 'home' ? '/' : `/${slug}`, 'pages', String(page.id));
+    if (!slug) continue;
+    // Accept the public path the page is served at as well as its stored slug
+    // (e.g. `/our-work` and `/gallery` both point at the projects page).
+    add(publicPagePath(slug, routes), 'pages', String(page.id));
+    add(slug === 'home' ? '/' : `/${slug}`, 'pages', String(page.id));
   }
 
   const sectionCollections: Array<{
     prefix: string;
+    /** Pre-Settings root, kept so older seeded links still resolve. */
+    legacyPrefix: string;
     relationTo: InternalCollection;
     docs: Array<{ id: string | number; slug?: unknown }>;
   }> = [
-    { prefix: '/services', relationTo: 'services', docs: services.docs },
-    { prefix: '/gallery', relationTo: 'projects', docs: projects.docs },
-    { prefix: '/posts', relationTo: 'posts', docs: posts.docs },
+    { prefix: sectionPath('services', routes), legacyPrefix: '/services', relationTo: 'services', docs: services.docs },
+    { prefix: sectionPath('projects', routes), legacyPrefix: '/gallery', relationTo: 'projects', docs: projects.docs },
+    { prefix: sectionPath('posts', routes), legacyPrefix: '/posts', relationTo: 'posts', docs: posts.docs },
   ];
 
-  for (const { prefix, relationTo, docs } of sectionCollections) {
+  for (const { prefix, legacyPrefix, relationTo, docs } of sectionCollections) {
     for (const doc of docs) {
       const slug = String(doc.slug ?? '').replace(/^\/+|\/+$/g, '');
-      if (slug) add(`${prefix}/${slug}`, relationTo, String(doc.id));
+      if (!slug) continue;
+      add(`${prefix}/${slug}`, relationTo, String(doc.id));
+      add(`${legacyPrefix}/${slug}`, relationTo, String(doc.id));
     }
   }
 

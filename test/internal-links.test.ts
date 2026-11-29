@@ -8,6 +8,12 @@ import {
 } from '../src/payload/seed/lib/internal-links';
 import { coerceLexical } from '../src/lib/lexical/text';
 
+const seededRoutes = {
+  projects: { label: 'Our Work', singularLabel: 'Our Work', pluralLabel: 'Our Work', slug: 'our-work' },
+  posts: { label: 'Threads', singularLabel: 'Thread', pluralLabel: 'Threads', slug: 'threads' },
+  services: { label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
+};
+
 function fakePayload({
   footer = {},
   navigation = {},
@@ -16,6 +22,7 @@ function fakePayload({
   projects = [],
   services = [],
   macros = [],
+  routes = seededRoutes,
 }: any = {}) {
   const updates: any[] = [];
   const globals: any[] = [];
@@ -40,8 +47,11 @@ function fakePayload({
           return { docs: [] };
       }
     },
-    findGlobal: async ({ slug }: { slug: string }) =>
-      slug === 'navigation' ? navigation : footer,
+    findGlobal: async ({ slug }: { slug: string }) => {
+      if (slug === 'navigation') return navigation;
+      if (slug === 'settings') return { contentRoutes: routes };
+      return footer;
+    },
     update: async (args: any) => {
       updates.push(args);
       if (args.collection === 'pages') pageDocs = pageDocs.map((page: any) => (page.id === args.id ? { ...page, ...args.data } : page));
@@ -140,16 +150,28 @@ test('getLinkTargets indexes pages, services, projects and Posts', async () => {
 
   const targets = await getLinkTargets(payload);
   assert.deepEqual(targets.get('/'), { relationTo: 'pages', id: '1', path: '/' });
+  // The page is served at the Settings slug, and its stored slug still resolves.
+  assert.deepEqual(targets.get('/our-work'), { relationTo: 'pages', id: '2', path: '/our-work' });
   assert.deepEqual(targets.get('/gallery'), { relationTo: 'pages', id: '2', path: '/gallery' });
   assert.deepEqual(targets.get('/services/tailoring'), {
     relationTo: 'services',
     id: '4',
     path: '/services/tailoring',
   });
+  assert.deepEqual(targets.get('/our-work/dress'), {
+    relationTo: 'projects',
+    id: '5',
+    path: '/our-work/dress',
+  });
   assert.deepEqual(targets.get('/gallery/dress'), {
     relationTo: 'projects',
     id: '5',
     path: '/gallery/dress',
+  });
+  assert.deepEqual(targets.get('/threads/spring'), {
+    relationTo: 'posts',
+    id: '6',
+    path: '/threads/spring',
   });
   assert.deepEqual(targets.get('/posts/spring'), {
     relationTo: 'posts',

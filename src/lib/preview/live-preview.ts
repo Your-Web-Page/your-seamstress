@@ -102,6 +102,15 @@ export const livePreviewUrl = async (args: LivePreviewUrlArgs = {}): Promise<str
     }
   } else if (globSlug) {
     switch (globSlug) {
+      case 'projects-page':
+        route = sectionPath('projects', routes);
+        break;
+      case 'posts-page':
+        route = sectionPath('posts', routes);
+        break;
+      case 'services-page':
+        route = sectionPath('services', routes);
+        break;
       case 'footer':
       case 'navigation':
       case 'settings':

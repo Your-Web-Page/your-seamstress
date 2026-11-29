@@ -89,6 +89,15 @@ export async function SitemapLinks({
   const pageLinks: GroupLink[] = [{ href: '/', label: 'Home' }];
   const seenPages = new Set(pageLinks.map((link) => link.href));
 
+  // Section landing pages are globals; their labels and URLs come from Settings.
+  for (const section of ['projects', 'posts', 'services'] as const) {
+    if (routes[section].enabled === false) continue;
+    const href = sectionPath(section, routes);
+    if (seenPages.has(href)) continue;
+    seenPages.add(href);
+    pageLinks.push({ href, label: routes[section].label });
+  }
+
   for (const page of pages as any[]) {
     const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
     if (!slug || slug === 'home' || slug === 'sitemap' || slug === 'privacy' || slug === 'terms' || slug === 'accessibility') continue;

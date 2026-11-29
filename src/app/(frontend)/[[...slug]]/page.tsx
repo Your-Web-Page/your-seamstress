@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
 import {
   contentRoutes,
-  pageSectionKey,
   sectionForSegment,
   sectionPath,
 } from '@/lib/routing/content-routes';
@@ -57,10 +56,15 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
     for (const page of pages) {
       const s = String((page as { slug?: unknown }).slug ?? '');
       if (!s || s === 'home') continue;
-      const section = pageSectionKey(s);
-      if (section && routes[section].enabled === false) continue;
-      params.push({ slug: section ? [routes[section].slug] : s.split('/') });
+      params.push({ slug: s.split('/') });
     }
+
+    // The three section landing pages are globals rendered at the segment
+    // configured in Settings, so their params come from the routes.
+    for (const section of ['projects', 'posts', 'services'] as const) {
+      if (routes[section].enabled !== false) params.push({ slug: [routes[section].slug] });
+    }
+
     for (const service of services) {
       params.push({ slug: [routes.services.slug, service.slug] });
     }
@@ -83,7 +87,7 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
 /** generateMetadata. */
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug = [] } = await params;
-  const { page, routes, settings } = await resolvePageContent(slug, false);
+  const { page, section, routes, settings } = await resolvePageContent(slug, false);
   const requestedSection = slug.length ? sectionForSegment(slug[0], routes) : null;
   if (requestedSection && routes[requestedSection].enabled === false) return {};
   const settingsMeta = settings?.meta;
@@ -142,9 +146,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
   const hero = Array.isArray(page.layout)
     ? page.layout.find((block: { blockType?: string }) => block.blockType === 'hero')
     : undefined;
-  const section = pageSectionKey(page.slug);
-  const path = section ? sectionPath(section, routes) : slug.length ? `/${slug.join('/')}` : '/';
-  const isPosts = section === 'posts';
+  const pageSection = section;
+  const path = pageSection
+    ? sectionPath(pageSection, routes)
+    : slug.length
+      ? `/${slug.join('/')}`
+      : '/';
+  const isPosts = pageSection === 'posts';
   return buildPageMetadata({
     title: meta?.title || settingsMeta?.title || page.title,
     brand: settings?.seoName,
@@ -162,17 +170,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
 /** CatchAllPage. */
 export default async function CatchAllPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug = [] } = await params;
-  const { page, isHome, routes } = await resolvePageContent(slug, false);
+  const { page, isHome, routes, section } = await resolvePageContent(slug, false);
 
   // A section switched off in Settings has no public pages, even though its
-  // documents and route values are kept for when it is switched back on.
+  // content and route values are kept for when it is switched back on.
   const requestedSection = slug.length ? sectionForSegment(slug[0], routes) : null;
   if (requestedSection && routes[requestedSection].enabled === false) notFound();
 
   if (!page) return <DetailPage slug={slug} draft={false} />;
 
-  const pageSection = pageSectionKey(String((page as { slug?: unknown }).slug ?? ''));
-  if (pageSection && routes[pageSection].enabled === false) notFound();
-
-  return <CmsPageLayout page={page} isHome={isHome} draft={false} />;
+  return <CmsPageLayout page={page} isHome={isHome} section={section} draft={false} />;
 }

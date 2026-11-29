@@ -17,7 +17,7 @@ export type {
 } from '@/lib/cms/types';
 
 export { getCmsFaqGroups, getCmsFeaturedFaqs } from '@/lib/cms/faqs';
-export { getCmsFooter, getCmsNavigation, getCmsSettings } from '@/lib/cms/globals';
+export { getCmsFooter, getCmsNavigation, getCmsSectionPage, getCmsSettings } from '@/lib/cms/globals';
 export { getCmsMacros } from '@/lib/cms/macros';
 export { getCmsPostCategories } from '@/lib/cms/postCategories';
 export { getCmsPostBySlug, getCmsPosts } from '@/lib/cms/posts';

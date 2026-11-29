@@ -12,7 +12,7 @@ export const PostCategories: CollectionConfig = {
   slug: 'post-categories',
   labels: { singular: 'Post Category', plural: 'Post Categories' },
   admin: {
-    group: 'Taxonomy',
+    group: 'Posts',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'sortOrder'],
   },

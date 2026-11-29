@@ -236,6 +236,9 @@ export interface Config {
     footer: Footer;
     settings: Setting;
     social: Social;
+    'projects-page': ProjectsPage;
+    'posts-page': PostsPage;
+    'services-page': ServicesPage;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -243,6 +246,9 @@ export interface Config {
     footer: FooterSelect<false> | FooterSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
     social: SocialSelect<false> | SocialSelect<true>;
+    'projects-page': ProjectsPageSelect<false> | ProjectsPageSelect<true>;
+    'posts-page': PostsPageSelect<false> | PostsPageSelect<true>;
+    'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -346,7 +352,7 @@ export interface HeroBlock {
   primaryLink?: {
     enabled?: boolean | null;
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -364,13 +370,14 @@ export interface HeroBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
     enabled?: boolean | null;
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -388,6 +395,7 @@ export interface HeroBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
@@ -785,7 +793,7 @@ export interface CtaBlock {
   primaryLink?: {
     enabled?: boolean | null;
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -803,13 +811,14 @@ export interface CtaBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
     enabled?: boolean | null;
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -827,6 +836,7 @@ export interface CtaBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
@@ -856,7 +866,7 @@ export interface CardGridBlock {
         description?: LexicalRichText<LexicalNodes_E1190D20> | null;
         link?: {
           enabled?: boolean | null;
-          type?: ('internal' | 'external') | null;
+          type?: ('internal' | 'section' | 'external') | null;
           internal?:
             | ({
                 relationTo: 'pages';
@@ -874,6 +884,7 @@ export interface CardGridBlock {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
+          section?: ('projects' | 'posts' | 'services') | null;
           url?: LexicalRichText<LexicalNodes_E1190D20> | null;
           newTab?: boolean | null;
         };
@@ -1045,7 +1056,7 @@ export interface ReviewInviteBlock {
   links: {
     link: {
       label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-      type: 'internal' | 'external';
+      type: 'internal' | 'section' | 'external';
       internal?:
         | ({
             relationTo: 'pages';
@@ -1063,6 +1074,7 @@ export interface ReviewInviteBlock {
             relationTo: 'posts';
             value: string | Post;
           } | null);
+      section?: ('projects' | 'posts' | 'services') | null;
       url?: LexicalRichText<LexicalNodes_E1190D20> | null;
       newTab?: boolean | null;
     };
@@ -1073,7 +1085,7 @@ export interface ReviewInviteBlock {
   secondaryLink?: {
     enabled?: boolean | null;
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -1091,6 +1103,7 @@ export interface ReviewInviteBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
@@ -1347,7 +1360,7 @@ export interface Macro {
    * Pick a page or entry, or enter a custom URL. It is used wherever the macro appears as a link, and resolves to the full site URL.
    */
   link?: {
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -1365,6 +1378,7 @@ export interface Macro {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
@@ -1879,6 +1893,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -1889,6 +1904,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -1922,6 +1938,7 @@ export interface CtaBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -1932,6 +1949,7 @@ export interface CtaBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -1965,6 +1983,7 @@ export interface CardGridBlockSelect<T extends boolean = true> {
               enabled?: T;
               type?: T;
               internal?: T;
+              section?: T;
               url?: T;
               newTab?: T;
             };
@@ -2060,6 +2079,7 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
               label?: T;
               type?: T;
               internal?: T;
+              section?: T;
               url?: T;
               newTab?: T;
             };
@@ -2074,6 +2094,7 @@ export interface ReviewInviteBlockSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -2284,6 +2305,7 @@ export interface MacrosSelect<T extends boolean = true> {
     | {
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -2888,7 +2910,7 @@ export interface Navigation {
     | {
         link: {
           label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-          type: 'internal' | 'external';
+          type: 'internal' | 'section' | 'external';
           internal?:
             | ({
                 relationTo: 'pages';
@@ -2906,6 +2928,7 @@ export interface Navigation {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
+          section?: ('projects' | 'posts' | 'services') | null;
           url?: LexicalRichText<LexicalNodes_E1190D20> | null;
           newTab?: boolean | null;
         };
@@ -2913,7 +2936,7 @@ export interface Navigation {
           | {
               link: {
                 label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-                type: 'internal' | 'external';
+                type: 'internal' | 'section' | 'external';
                 internal?:
                   | ({
                       relationTo: 'pages';
@@ -2931,6 +2954,7 @@ export interface Navigation {
                       relationTo: 'posts';
                       value: string | Post;
                     } | null);
+                section?: ('projects' | 'posts' | 'services') | null;
                 url?: LexicalRichText<LexicalNodes_E1190D20> | null;
                 newTab?: boolean | null;
               };
@@ -2946,7 +2970,7 @@ export interface Navigation {
   ctaLink?: {
     enabled?: boolean | null;
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type?: ('internal' | 'external') | null;
+    type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
           relationTo: 'pages';
@@ -2964,6 +2988,7 @@ export interface Navigation {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };
@@ -2994,7 +3019,7 @@ export interface Footer {
           | {
               link: {
                 label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-                type: 'internal' | 'external';
+                type: 'internal' | 'section' | 'external';
                 internal?:
                   | ({
                       relationTo: 'pages';
@@ -3012,6 +3037,7 @@ export interface Footer {
                       relationTo: 'posts';
                       value: string | Post;
                     } | null);
+                section?: ('projects' | 'posts' | 'services') | null;
                 url?: LexicalRichText<LexicalNodes_E1190D20> | null;
                 newTab?: boolean | null;
               };
@@ -3025,7 +3051,7 @@ export interface Footer {
     | {
         link: {
           label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-          type: 'internal' | 'external';
+          type: 'internal' | 'section' | 'external';
           internal?:
             | ({
                 relationTo: 'pages';
@@ -3043,6 +3069,7 @@ export interface Footer {
                 relationTo: 'posts';
                 value: string | Post;
               } | null);
+          section?: ('projects' | 'posts' | 'services') | null;
           url?: LexicalRichText<LexicalNodes_E1190D20> | null;
           newTab?: boolean | null;
         };
@@ -3268,6 +3295,111 @@ export interface Social {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects-page".
+ */
+export interface ProjectsPage {
+  id: string;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  layout: (
+    | HeroBlock
+    | ContentBlock
+    | CtaBlock
+    | CardGridBlock
+    | PostsBlock
+    | SitemapBlock
+    | MapBlock
+    | ParkingBlock
+    | TestimonialsBlock
+    | ReviewInviteBlock
+    | FormBlock
+  )[];
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts-page".
+ */
+export interface PostsPage {
+  id: string;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  layout: (
+    | HeroBlock
+    | ContentBlock
+    | CtaBlock
+    | CardGridBlock
+    | PostsBlock
+    | SitemapBlock
+    | MapBlock
+    | ParkingBlock
+    | TestimonialsBlock
+    | ReviewInviteBlock
+    | FormBlock
+  )[];
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page".
+ */
+export interface ServicesPage {
+  id: string;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    image?: (string | null) | Media;
+  };
+  layout: (
+    | HeroBlock
+    | ContentBlock
+    | CtaBlock
+    | CardGridBlock
+    | PostsBlock
+    | SitemapBlock
+    | MapBlock
+    | ParkingBlock
+    | TestimonialsBlock
+    | ReviewInviteBlock
+    | FormBlock
+  )[];
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
 export interface PayloadJobsStat {
@@ -3298,6 +3430,7 @@ export interface NavigationSelect<T extends boolean = true> {
               label?: T;
               type?: T;
               internal?: T;
+              section?: T;
               url?: T;
               newTab?: T;
             };
@@ -3310,6 +3443,7 @@ export interface NavigationSelect<T extends boolean = true> {
                     label?: T;
                     type?: T;
                     internal?: T;
+                    section?: T;
                     url?: T;
                     newTab?: T;
                   };
@@ -3327,6 +3461,7 @@ export interface NavigationSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         internal?: T;
+        section?: T;
         url?: T;
         newTab?: T;
       };
@@ -3357,6 +3492,7 @@ export interface FooterSelect<T extends boolean = true> {
                     label?: T;
                     type?: T;
                     internal?: T;
+                    section?: T;
                     url?: T;
                     newTab?: T;
                   };
@@ -3373,6 +3509,7 @@ export interface FooterSelect<T extends boolean = true> {
               label?: T;
               type?: T;
               internal?: T;
+              section?: T;
               url?: T;
               newTab?: T;
             };
@@ -3557,6 +3694,105 @@ export interface SocialSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects-page_select".
+ */
+export interface ProjectsPageSelect<T extends boolean = true> {
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        content?: T | ContentBlockSelect<T>;
+        cta?: T | CtaBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        posts?: T | PostsBlockSelect<T>;
+        sitemap?: T | SitemapBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
+        parking?: T | ParkingBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        reviewInvite?: T | ReviewInviteBlockSelect<T>;
+        form?: T | FormBlockSelect<T>;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts-page_select".
+ */
+export interface PostsPageSelect<T extends boolean = true> {
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        content?: T | ContentBlockSelect<T>;
+        cta?: T | CtaBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        posts?: T | PostsBlockSelect<T>;
+        sitemap?: T | SitemapBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
+        parking?: T | ParkingBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        reviewInvite?: T | ReviewInviteBlockSelect<T>;
+        form?: T | FormBlockSelect<T>;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page_select".
+ */
+export interface ServicesPageSelect<T extends boolean = true> {
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  layout?:
+    | T
+    | {
+        hero?: T | HeroBlockSelect<T>;
+        content?: T | ContentBlockSelect<T>;
+        cta?: T | CtaBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        posts?: T | PostsBlockSelect<T>;
+        sitemap?: T | SitemapBlockSelect<T>;
+        map?: T | MapBlockSelect<T>;
+        parking?: T | ParkingBlockSelect<T>;
+        testimonials?: T | TestimonialsBlockSelect<T>;
+        reviewInvite?: T | ReviewInviteBlockSelect<T>;
+        form?: T | FormBlockSelect<T>;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats_select".
  */
 export interface PayloadJobsStatsSelect<T extends boolean = true> {
@@ -3717,7 +3953,7 @@ export interface PostLinkBlock {
   blockType: 'linkBlock';
   link: {
     label?: LexicalRichText<LexicalNodes_E1190D20> | null;
-    type: 'internal' | 'external';
+    type: 'internal' | 'section' | 'external';
     internal?:
       | ({
           relationTo: 'pages';
@@ -3735,6 +3971,7 @@ export interface PostLinkBlock {
           relationTo: 'posts';
           value: string | Post;
         } | null);
+    section?: ('projects' | 'posts' | 'services') | null;
     url?: LexicalRichText<LexicalNodes_E1190D20> | null;
     newTab?: boolean | null;
   };

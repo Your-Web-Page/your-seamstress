@@ -19,6 +19,8 @@ import {
 } from '../src/lib/routing/content-routes';
 import { resolveLink } from '../src/lib/routing/links';
 import { seedSettings } from '../src/payload/seed/globals';
+import { textToLexical } from '../src/payload/seed/lib/lexical';
+import { lexicalToPlainText } from '../src/lib/lexical/text';
 
 const custom = contentRoutes({
   contentRoutes: {

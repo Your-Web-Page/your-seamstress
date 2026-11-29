@@ -11,7 +11,7 @@ import { cmsCollectionCacheHooks } from '@/lib/cache/cms-cache';
 export const TestimonialSources: CollectionConfig = {
   slug: 'testimonial-sources',
   admin: {
-    group: 'Taxonomy',
+    group: 'Testimonials',
     useAsTitle: 'name',
     defaultColumns: ['name', 'sortOrder', 'updatedAt'],
   },

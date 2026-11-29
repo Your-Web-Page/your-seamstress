@@ -14,7 +14,7 @@ import { seedForms } from '@/payload/seed/forms';
 import { normalizeCmsLinks } from '@/payload/seed/lib/internal-links';
 import { seedNavigationAndFooter, seedSettings, seedSocial } from '@/payload/seed/globals';
 import { getSeedMacroMap, seedMacros } from '@/payload/seed/macros';
-import { seedPages } from '@/payload/seed/pages';
+import { seedPages, seedSectionPages } from '@/payload/seed/pages';
 import type { SeedReport } from '@/payload/seed/lib/types';
 import { wipeSearchIndex, wipeSeedCollections } from '@/payload/seed/lib/wipe';
 
@@ -51,6 +51,7 @@ export class PayloadSeeder {
     this.report.forms = forms.count;
 
     this.report.pages = await seedPages(this.payload, forms.contactFormId, macros);
+    await seedSectionPages(this.payload, macros);
     this.report.services = await seedServices(this.payload, macros);
     const projectTypes = await seedProjectTypes(this.payload);
     this.report.projectTypes = projectTypes.count;

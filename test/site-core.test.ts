@@ -208,6 +208,26 @@ test('nested navigation links resolve from the item group', () => {
   );
 });
 
+test('navigation section labels follow the Settings label', () => {
+  const renamed = {
+    ...seededRoutes,
+    projects: { ...seededRoutes.projects, label: 'Portfolio' },
+  };
+  assert.deepEqual(
+    resolveItemLink(
+      {
+        link: {
+          type: 'section',
+          section: 'projects',
+          label: textToLexical('Old gallery name'),
+        },
+      },
+      renamed,
+    ),
+    { href: '/gallery', label: 'Portfolio', newTab: false },
+  );
+});
+
 test('postal addresses use structured Settings fields with fallbacks', () => {
   assert.equal(
     formatPostalAddress({
