@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.29.2] - 2026-11-29
+
 ### Added
 
 - **Read-only full-site verifier** — `pnpm test:e2e` checks `robots.txt`, every advertised section and news sitemap, the full sitemap, the HTML sitemap, the RSS feed, `llms.txt`, every indexable URL and the 404 routes. It accepts `SITE_URL` and never signs in or writes CMS data.
@@ -132,7 +136,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.29.1...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.29.2...HEAD
+[2026.11.29.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.2
 [2026.11.29.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.1
 [2026.11.29.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.0
 [2026.11.27.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.27.0
