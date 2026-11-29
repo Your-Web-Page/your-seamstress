@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.29.1] - 2026-11-29
+
 ### Added
 
 - **MCP `publishToSocial` tool** — agents can now publish a Post (Thread) or Gallery entry to Facebook, Instagram or Google Business Profile directly via MCP, using `loadEntry` + `publishSocialEntry` from `publish-request.ts`. No HTTP round-trip or origin check required.
@@ -99,7 +103,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.29.0...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.29.1...HEAD
+[2026.11.29.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.1
 [2026.11.29.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.0
 [2026.11.27.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.27.0
 [2026.11.26.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.2
