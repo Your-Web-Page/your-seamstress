@@ -27,6 +27,17 @@ export const Media: CollectionConfig = {
         { protocol: 'https', hostname: 'picsum.photos' },
         { protocol: 'https', hostname: 'fastly.picsum.photos' },
         { protocol: 'https', hostname: 'images.unsplash.com' },
+        // ChatGPT / DALL-E attachment CDNs
+        { protocol: 'https', hostname: 'oaidalleapiprodscus.blob.core.windows.net' },
+        { protocol: 'https', hostname: 'cdn.openai.com' },
+        { protocol: 'https', hostname: 'files.oaiusercontent.com' },
+        // Claude / Anthropic attachment CDNs
+        { protocol: 'https', hostname: 'files.anthropic.com' },
+        { protocol: 'https', hostname: 'upload.cdn.anthropic.com' },
+        // Common stock/image CDNs agents reference
+        { protocol: 'https', hostname: 'images.pexels.com' },
+        { protocol: 'https', hostname: 'images.stockcake.com' },
+        { protocol: 'https', hostname: 'upload.wikimedia.org' },
       ],
     },
   },

@@ -230,32 +230,30 @@ Settings meta.image → /og-default.jpg.
 Prefix with the site origin. The SEO plugin derives the canonical URL the same way.
 
 ## Media uploads
-Chat clients (such as ChatGPT and Claude) vary in how they handle images:
-some cannot read raw bytes from an attached image, and some reject or truncate
-large base64 strings in tool calls. Choose the method that fits what the client
-can access, and never invent or re-draw image bytes from vision alone.
+Chat clients (such as ChatGPT and Claude) vary in how they handle images.
+Choose the first method that applies — do not fall back to a later one if an
+earlier one is available, and never invent or redraw image bytes from vision alone.
 
-1. **Hosted image URL (easiest when base64 is unavailable or too large):**
+1. **Upload from a URL — use this first (\`uploadMediaFromUrl\`):**
+   Call \`uploadMediaFromUrl\` with \`{ url, alt }\`. The server fetches the image
+   itself, so the URL does not need to be pre-approved. Use this whenever you
+   have a direct \`https://\` link to the image — including chat attachment URLs
+   from ChatGPT, Claude, DALL-E, or any other hosted source.
+
+2. **Hosted image URL via createDocuments (fallback if uploadMediaFromUrl fails):**
    Call \`createDocuments\` on \`media\` with:
    \`{ slug: "media", documents: [{ data: { alt }, file: { source: "externalURL", url } }] }\`.
-   Use this whenever the image is already online at an \`https://\` URL.
+   This routes through Payload's allowList; prefer \`uploadMediaFromUrl\` instead.
 
-2. **Direct base64 upload (\`uploadMedia\`):**
-   Use when the client has the file bytes (for example via a local file tool or
-   code interpreter) and cannot send an HTTP \`PUT\` request. Pass
+3. **Direct base64 upload (\`uploadMedia\`):**
+   Use only when the client has the file bytes (for example via a local file tool or
+   code interpreter) and \`uploadMediaFromUrl\` is not possible. Pass
    \`{ filename, mimeType, data, alt }\`. Raw base64 bytes are preferred (a
    \`data:...;base64,\` prefix is also stripped automatically if included).
    If the client cannot extract base64 from a chat attachment or the base64
    string exceeds the client's tool-call size limit, do not retry with broken
    base64 — ask the user to provide a public URL or upload the image in the
    Payload admin panel (\`Media\`) and give you the document id.
-
-3. **Staged HTTP upload (\`getUploadInstructions\`):**
-   Use only when the client can send an HTTP \`PUT\` request directly to
-   \`NEXT_PUBLIC_SERVER_URL\` (which may be localhost in development). Call
-   \`getUploadInstructions\`, \`PUT\` the binary bytes to the returned target, then
-   call \`createDocuments\` on \`media\` with
-   \`file: { source: "uploadReference", file: instructions.file }\`.
 
 Rules for all uploads:
 - \`alt\` is required and must be real, descriptive alt text, not the filename.
@@ -313,7 +311,13 @@ export function createMcpPlugin() {
       },
       media: {
         description:
-          'Image library with required alt text and optional licence metadata. Three upload paths: (1) createDocuments with file { source: "externalURL", url } for hosted images; (2) uploadMedia with base64 bytes when the client has raw bytes and cannot HTTP PUT; (3) getUploadInstructions + HTTP PUT + createDocuments with uploadReference. If a chat client cannot access raw bytes or base64 fails size limits, ask the user for a URL or an admin upload. Social publishing reads images from this collection via the entry image → SEO image → Settings SEO image → /og-default.jpg fallback chain.',
+          'Image library with required alt text and optional licence metadata. ' +
+          'Three upload paths: ' +
+          '(1) uploadMediaFromUrl — preferred for any https:// URL including ChatGPT/Claude attachments; ' +
+          '(2) uploadMedia with base64 bytes when only file bytes are available; ' +
+          '(3) createDocuments with file { source: "externalURL", url } for pre-approved domains. ' +
+          'If all fail, ask the user for a URL or an admin upload. ' +
+          'Social publishing reads images from this collection via the entry image → SEO image → Settings SEO image → /og-default.jpg fallback chain.',
       },
       'post-categories': {
         description:
@@ -481,6 +485,115 @@ export function createMcpPlugin() {
       },
     },
     tools: {
+      uploadMediaFromUrl: defineTool({
+        description:
+          'Fetch an image from any https:// URL and upload it to the media collection. ' +
+          'Use this as the FIRST option when you have a direct image URL (from a chat attachment, ' +
+          'a generated image, or any hosted file). The server fetches the image bytes itself, so ' +
+          'the URL does not need to be on a pre-approved list. ' +
+          'Falls back to uploadMedia (base64) only if you cannot supply a URL.',
+        annotations: { destructiveHint: false, idempotentHint: false, openWorldHint: true },
+        input: {
+          type: 'object',
+          properties: {
+            url: {
+              type: 'string',
+              description: 'The full https:// URL of the image to fetch and upload.',
+            },
+            filename: {
+              type: 'string',
+              description:
+                'Optional filename to store (e.g. "hero.jpg"). Inferred from the URL if omitted.',
+            },
+            alt: {
+              type: 'string',
+              description: 'Accurate, concise alt text describing the image.',
+            },
+          },
+          required: ['url', 'alt'],
+          additionalProperties: false,
+        },
+      }).handler(async ({ input, req, authorizedMCP }) => {
+        const fail = (text: string) => ({ content: [{ type: 'text' as const, text }], isError: true });
+
+        const rawUrl = typeof input.url === 'string' ? input.url.trim() : '';
+        const alt = typeof input.alt === 'string' ? input.alt.trim() : '';
+        const givenFilename = typeof input.filename === 'string' ? input.filename.trim() : '';
+
+        if (!rawUrl) return fail('A URL is required.');
+        if (!/^https:\/\//i.test(rawUrl)) return fail('Only https:// URLs are supported.');
+        if (!alt) return fail('Alt text is required and must describe the image.');
+
+        let parsed: URL;
+        try {
+          parsed = new URL(rawUrl);
+        } catch {
+          return fail(`The URL "${rawUrl}" is not valid.`);
+        }
+
+        // Derive a sensible filename: prefer what the caller provided, then
+        // the last path segment, then a timestamped fallback.
+        const pathSegment = parsed.pathname.split('/').filter(Boolean).pop() ?? '';
+        const filename = givenFilename || (pathSegment.includes('.') ? pathSegment : `upload-${Date.now()}.jpg`);
+
+        let res: Response;
+        try {
+          res = await fetch(rawUrl, {
+            headers: { Accept: 'image/*' },
+            // Keep a reasonable timeout — Next.js uses the global fetch which
+            // respects the signal option in Node 18+.
+            signal: AbortSignal.timeout(30_000),
+          });
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return fail(`Could not fetch the image: ${msg}`);
+        }
+
+        if (!res.ok) {
+          return fail(`The image URL returned HTTP ${res.status}. Make sure the URL is publicly accessible.`);
+        }
+
+        const contentType = res.headers.get('content-type') ?? '';
+        const mimeType = contentType.split(';')[0].trim();
+        if (!mimeType.startsWith('image/')) {
+          return fail(`The URL returned "${mimeType}" which is not an image. Provide a direct image URL.`);
+        }
+
+        let buffer: Buffer;
+        try {
+          buffer = Buffer.from(await res.arrayBuffer());
+        } catch (err: unknown) {
+          const msg = err instanceof Error ? err.message : String(err);
+          return fail(`Failed to read image data: ${msg}`);
+        }
+
+        if (buffer.length === 0) return fail('The fetched image was empty.');
+
+        const maxFileSize = req.payload.config.upload.limits?.fileSize;
+        if (maxFileSize !== undefined && Number.isFinite(maxFileSize) && buffer.length > maxFileSize) {
+          return fail(`The image (${buffer.length} bytes) exceeds the upload limit of ${maxFileSize} bytes.`);
+        }
+
+        const media = await req.payload.create({
+          collection: 'media',
+          data: { alt },
+          file: { name: filename, data: buffer, mimetype: mimeType, size: buffer.length },
+          overrideAccess: authorizedMCP.overrideAccess,
+          req,
+          depth: 0,
+        });
+
+        return {
+          content: [
+            {
+              type: 'text' as const,
+              text: `Fetched and uploaded "${filename}" as media document ${media.id}.`,
+            },
+          ],
+          structuredContent: { id: media.id, filename: media.filename, alt: media.alt },
+        };
+      }),
+
       uploadMedia: defineTool({
         description:
           'Upload an image directly to the media collection from base64-encoded bytes. Use this when the client has raw file bytes and cannot send an HTTP PUT request. If the client cannot read raw bytes from a chat attachment or the base64 string is too large for a tool call, use createDocuments with file { source: "externalURL", url } instead, or ask the user to upload in the admin panel.',
