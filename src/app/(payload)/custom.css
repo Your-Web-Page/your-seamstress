@@ -68,6 +68,11 @@
   --color-icon-oninverse: #fce6ef;
 
   --scrollbar-color: var(--color-bg-secondary-pressed);
+
+  /* Canvas motifs, adapted from the site's fabric bands. */
+  --admin-canvas-glow: rgba(177, 24, 82, 0.14);
+  --admin-canvas-line: rgba(177, 24, 82, 0.045);
+  --admin-canvas-stitch: rgba(177, 24, 82, 0.22);
 }
 
 :host([data-theme='dark']),
@@ -130,4 +135,58 @@
   --color-icon-oninverse: #1c040e;
 
   --scrollbar-color: var(--color-bg-secondary-pressed);
+
+  /* Canvas motifs, adapted from the site's fabric bands. */
+  --admin-canvas-glow: rgba(252, 230, 239, 0.13);
+  --admin-canvas-line: rgba(252, 230, 239, 0.04);
+  --admin-canvas-stitch: rgba(12, 0, 6, 0.18);
+}
+
+/*
+ * The admin canvas gets the site's layered fabric treatment: a soft radial
+ * glow in the top corner, faint warp threads running down the page, and
+ * hairline weft lines. Surfaces (cards, modals, dropdowns) stay solid so the
+ * pattern never sits behind body text.
+ */
+body {
+  background-color: var(--color-bg);
+}
+
+.template-default,
+.template-default__wrap,
+.template-minimal,
+.template-minimal__wrap {
+  background-color: var(--color-bg);
+}
+
+.template-default__wrap,
+.template-minimal__wrap {
+  background-image:
+    radial-gradient(ellipse at 88% -8%, var(--admin-canvas-glow) 0%, transparent 56%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 47px,
+      var(--admin-canvas-line) 47px 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 47px,
+      var(--admin-canvas-line) 47px 48px
+    );
+}
+
+/* A single stitched seam under the header keeps the top edge from reading flat. */
+.app-header__wrapper {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0,
+    var(--admin-canvas-stitch) 12%,
+    transparent 26%,
+    transparent 74%,
+    var(--admin-canvas-stitch) 88%,
+    transparent 100%
+  );
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
 }
