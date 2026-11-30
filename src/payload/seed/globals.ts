@@ -205,9 +205,6 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
   await payload.updateGlobal({
     slug: 'navigation',
     data: {
-      // Header matches live yourseamstress.ca exactly: Services and Visit Us
-      // are dropdowns; From the Shop, Kind Words, Threads and FAQs are plain
-      // section links that follow their Settings slugs.
       items: present([
         servicesNavItem
           ? {
@@ -228,7 +225,6 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
               dropdownHeading: 'Come by the shop in Charlottetown, PEI.',
               dropdownCtaLabel: 'Visit Us',
               children: present([
-                pageItem('where-we-work', 'Visit'),
                 pageItem('about', 'About'),
                 pageItem('process', 'Our Process'),
               ]),
