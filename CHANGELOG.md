@@ -6,7 +6,9 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core 0.8.3 public search contract** — non-post search now returns only the public result fields, resolves FAQ and project category labels, and drops raw Payload fields and internal ids. The FAQ smoke check enforces that exact shape.
 
 ## [2026.11.30.4] - 2026-11-30
 
@@ -20,7 +22,7 @@ No unreleased changes yet.
 
 ### Changed
 
-- **Organization migration** — the repository and the shared package now live under the `Your-Web-Page` organization. Install the public `@your-web-page/yourweb-core` 0.8.2 package (GitHub Packages still requires a registry token); the source imports, import map, CI registry scope and Docker package auth all use the new scope. The Payload admin login remains at `/admin/login` and uses the existing database users.
+- **Organization migration** — the repository and the shared package now live under the `Your-Web-Page` organization. Install the public `@your-web-page/yourweb-core` 0.8.1 package (GitHub Packages still requires a registry token); the source imports, import map, CI registry scope and Docker package auth all use the new scope. The Payload admin login remains at `/admin/login` and uses the existing database users.
 - **Shared admin UI moved into core** — `@abdulmalik813/yourweb-core` 0.6.0 now owns the slug field, publishing panels, social OAuth panels, HTML preview, seed/cache tools and default sidebar links. This repository keeps only `BrandLogo`, `BrandIcon`, `BrandNav` and the site configuration, so the site no longer carries copies of generic Payload admin components.
 - **Backend route group** — Payload admin/API and the custom API now live together under `src/app/(core)`, with Payload in `(core)/(payload)` and custom endpoints in `(core)/api/core`. Route groups keep `/admin`, `/api` and `/api/core` unchanged. The admin layout and `custom.css` remain site-owned and editable.
 - **Backend moved to `@abdulmalik813/yourweb-core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the hosted `@abdulmalik813/yourweb-core` 0.5.0 package on GitHub Packages. This repository keeps the site override, content seed pack, branded admin TSX, frontend components and thin Next bindings.

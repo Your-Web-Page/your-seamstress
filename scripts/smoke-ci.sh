@@ -50,10 +50,13 @@ CORE_FAQ_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/faq-search.json" -w '%{h
   "$BASE/api/core/search?collection=faqs")"
 [ "$CORE_FAQ_STATUS" = "200" ] || fail "/api/core/search?collection=faqs returned $CORE_FAQ_STATUS."
 jq -e '(.docs | length > 0) and ([.docs[] | select(
+  ((keys | sort) != ["category", "excerpt", "id", "publishDate", "readTime", "sections", "slug", "tags", "title"]) or
   (.title | type != "string") or (.title | length == 0) or
-  (.slug | type != "string") or (.slug | length == 0)
+  (.slug | type != "string") or (.slug | length == 0) or
+  (.category | type != "string") or (.category | length == 0) or
+  (.category | test("^[0-9a-f]{24}$"))
 )] | length == 0)' "$WORK_DIR/faq-search.json" >/dev/null \
-  || fail "the FAQ search response has an unusable title or slug."
+  || fail "the FAQ search response has an unusable field, a category id, or an internal key."
 
 CORE_SESSION_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/session.json" -w '%{http_code}' \
   "$BASE/api/core/admin/session")"
