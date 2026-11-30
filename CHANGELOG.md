@@ -6,7 +6,9 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **Google Business Profile sign-in, disconnect and publishing** — the Google consent screen now asks which account to use on every connect, so signing in with one email no longer blocks a second one; a connected Google panel can reconnect without disconnecting first; disconnecting revokes the grant at Google and reloads the panel, so the connection really clears; and an account without a Business Profile location now reports a clear error instead of saving a connection that leaves Posts and Projects without a **Publish to Google Profile** option. Ships with the next core release.
 
 ## [2026.11.30.12] - 2026-11-30
 

@@ -38,6 +38,7 @@ import {
   googleStateCookieName,
   googleStateCookiePath,
   listGoogleLocations,
+  revokeGoogleToken,
 } from '@your-web-page/yourweb-core/lib/socials/google-oauth';
 
 function jsonResponse(data: unknown, status = 200) {
@@ -735,9 +736,35 @@ test('Google authorization URL requests offline business access', () => {
   assert.equal(url.searchParams.get('redirect_uri'), 'https://example.com/callback');
   assert.equal(url.searchParams.get('response_type'), 'code');
   assert.equal(url.searchParams.get('access_type'), 'offline');
-  assert.equal(url.searchParams.get('prompt'), 'consent');
+  // The account chooser must appear on every connect, otherwise Google reuses
+  // the browser's account and a second email can never be connected.
+  assert.equal(url.searchParams.get('prompt'), 'select_account consent');
   assert.equal(url.searchParams.get('state'), 'state-token');
   assert.match(url.searchParams.get('scope') ?? '', /business\.manage/);
+});
+
+test('Google disconnect revokes the stored grant and tolerates failures', async () => {
+  await withFetch(
+    (url, init) => {
+      assert.equal(url.hostname, 'oauth2.googleapis.com');
+      assert.equal(url.pathname, '/revoke');
+      assert.equal(init?.method, 'POST');
+      assert.equal(new URLSearchParams(String(init?.body)).get('token'), 'refresh-1');
+      return new Response('', { status: 200 });
+    },
+    async () => {
+      assert.equal(await revokeGoogleToken('refresh-1'), true);
+    },
+  );
+
+  await withFetch(
+    () => new Response('invalid_token', { status: 400 }),
+    async () => {
+      assert.equal(await revokeGoogleToken('expired-token'), false);
+    },
+  );
+
+  assert.equal(await revokeGoogleToken(''), false);
 });
 
 test('Google code exchange returns access and refresh tokens', async () => {
