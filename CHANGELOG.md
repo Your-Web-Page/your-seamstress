@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.8] - 2026-11-30
+
 ### Changed
 
 - **Core 0.8.6 search hardening** — post category filters are case-insensitive, non-post search scans the full index instead of a fixed page, and Payload initialization failures return the generic search error.
@@ -200,7 +204,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.7...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.8...HEAD
+[2026.11.30.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.8
 [2026.11.30.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.7
 [2026.11.30.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.6
 [2026.11.30.5]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.5
