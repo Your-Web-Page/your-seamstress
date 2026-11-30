@@ -105,9 +105,9 @@ export const SEED_CONTENT_ROUTES = {
   },
   faqs: {
     enabled: true,
-    label: 'Frequently Asked Questions',
-    singularLabel: 'Frequently Asked Question',
-    pluralLabel: 'Frequently Asked Questions',
+    label: 'FAQs',
+    singularLabel: 'FAQ',
+    pluralLabel: 'FAQs',
     slug: 'faqs',
   },
 };
@@ -190,6 +190,7 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
   const servicesDropdownItems = present(
     SERVICES.map((service) => serviceItem(service.slug, service.title)),
   );
+  const visitNavItem = pageItem('where-we-work', 'Visit Us');
   const contactPage = pageDocs.docs.find((candidate: any) => candidate.slug === 'contact');
   const headerCta = contactPage
     ? {
@@ -204,8 +205,10 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
   await payload.updateGlobal({
     slug: 'navigation',
     data: {
+      // Header matches live yourseamstress.ca exactly: Services and Visit Us
+      // are dropdowns; From the Shop, Kind Words, Threads and FAQs are plain
+      // section links that follow their Settings slugs.
       items: present([
-        pageItem('where-we-work', 'Visit'),
         servicesNavItem
           ? {
               ...servicesNavItem,
@@ -217,8 +220,20 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
             }
           : null,
         sectionItem('projects', SEED_CONTENT_ROUTES.projects.label),
-        pageItem('about', 'About'),
-        pageItem('process', 'Our Process'),
+        visitNavItem
+          ? {
+              ...visitNavItem,
+              dropdownEnabled: true,
+              dropdownEyebrow: 'Visit Us',
+              dropdownHeading: 'Come by the shop in Charlottetown, PEI.',
+              dropdownCtaLabel: 'Visit Us',
+              children: present([
+                pageItem('where-we-work', 'Visit'),
+                pageItem('about', 'About'),
+                pageItem('process', 'Our Process'),
+              ]),
+            }
+          : null,
         sectionItem('testimonials', SEED_CONTENT_ROUTES.testimonials.label),
         sectionItem('posts', SEED_CONTENT_ROUTES.posts.label),
         sectionItem('faqs', SEED_CONTENT_ROUTES.faqs.label),

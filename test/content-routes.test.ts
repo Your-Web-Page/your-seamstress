@@ -238,6 +238,13 @@ test('section slugs are normalised and reserved routes are rejected', () => {
   assert.equal(validateSectionSlug('posts', ['posts']), true);
   assert.equal(validateSectionSlug('services', ['services']), true);
   assert.equal(validateSectionSlug('testimonials', ['testimonials']), true);
+  // The FAQs section's own default slug is /faq, which is also reserved as a
+  // legacy route, so Settings whitelists it for that section only.
+  assert.match(String(validateSectionSlug('faq')), /already used/);
+  assert.equal(
+    validateSectionSlug('faq', ['faqs', DEFAULT_CONTENT_ROUTES.faqs.slug]),
+    true,
+  );
 });
 
 test('reserved section slugs include configured and derived sitemap routes', () => {

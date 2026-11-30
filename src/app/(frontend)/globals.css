@@ -358,7 +358,11 @@ video {
   margin-left: 0.06em;
   vertical-align: 0.02em;
   background: currentColor;
-  animation: hero-caret 1s steps(1, end) infinite;
+  /* Blink only while the wordmark is being revealed, then stay hidden. Two
+     0.9s blinks match the 1.8s reveal (same 0.25s delay), and `forwards`
+     leaves the caret on its final invisible frame instead of blinking on. */
+  opacity: 0;
+  animation: hero-caret 0.9s steps(1, end) 0.25s 2 forwards;
 }
 
 @keyframes hero-typewriter {
@@ -368,7 +372,11 @@ video {
 }
 
 @keyframes hero-caret {
-  50% {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
     opacity: 0;
   }
 }
@@ -862,8 +870,9 @@ a.group:hover > [data-slot="card"] {
 }
 
 .site-nav-details[open] > summary {
-  background: color-mix(in srgb, var(--muted) 70%, transparent);
-  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  background: var(--card);
+  color: var(--primary-strong);
 }
 
 .site-nav-details[open] > summary.site-nav-item-active {
@@ -871,77 +880,93 @@ a.group:hover > [data-slot="card"] {
   color: var(--primary-foreground);
 }
 
+/* Compact dropdown card: a stitched header, single-column links and a footer
+   action, instead of the old two-column mega-menu. */
 .site-nav-content {
   left: 0;
   top: 100%;
-  width: min(72vw, 54rem);
-  min-width: 40rem;
-  max-height: 75vh;
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
+  max-height: min(70vh, 32rem);
   margin-top: 0.75rem;
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) * 1.75);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  border-radius: calc(var(--radius) * 1.5);
   background: var(--popover);
   padding: 0;
   color: var(--popover-foreground);
-  box-shadow: none;
+  box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.55);
+}
+
+.site-nav-details[open] .site-nav-content {
+  animation: site-nav-drop 160ms ease-out both;
+}
+
+@keyframes site-nav-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-details[open] .site-nav-content {
+    animation: none;
+  }
 }
 
 .site-nav-cta {
   display: flex;
-  min-height: 2.75rem;
-  margin-top: 1.25rem;
+  min-height: 2.5rem;
+  margin-top: 0.25rem;
   border-radius: var(--radius);
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border: 1px solid var(--border);
-  background: var(--background);
-  padding: 0.5rem 0.75rem;
-  color: var(--foreground);
-  font-size: 0.875rem;
+  padding: 0.5rem 0.625rem;
+  color: var(--primary-strong);
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition:
-    border-color 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .site-nav-cta:hover,
 .site-nav-cta[aria-current="page"] {
-  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
-  background: var(--card);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
   color: var(--primary-strong);
 }
 
 .site-nav-child {
   display: flex;
   width: 100%;
-  height: 100%;
-  min-height: 4rem;
+  min-height: 2.5rem;
   min-width: 0;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--popover);
-  padding: 0.75rem 1rem;
-  color: var(--muted-foreground);
+  padding: 0.5rem 0.625rem;
+  color: var(--foreground);
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
   transition:
     color 180ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
+    background-color 180ms ease;
 }
 
 .site-nav-child:hover,
 .site-nav-child[aria-current="page"] {
-  border-color: color-mix(in srgb, var(--border) 60%, transparent);
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: color-mix(in srgb, var(--primary) 9%, transparent);
+  color: var(--primary-strong);
 }
 
 .mobile-nav-sheet {

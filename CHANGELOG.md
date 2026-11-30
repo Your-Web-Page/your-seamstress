@@ -6,7 +6,10 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Seed header navigation** — a fresh seed now matches the live site's header exactly: a Services dropdown (Tailoring & Alterations, Custom Sewing, Embroidery), From the Shop, a Visit Us dropdown (Visit, About, Our Process), Kind Words, Threads and FAQs, with a Book now button to Contact.
+- **Seed section names and routes** — a fresh seed now labels Projects as From the Shop at `/from-the-shop` and gives FAQs the alias FAQs (singular FAQ, plural FAQs) at `/faqs`. Existing CMS data and URLs are unchanged until the seed is rerun.
 
 ## [2026.11.30.1] - 2026-11-30
 

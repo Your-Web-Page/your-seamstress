@@ -5,6 +5,7 @@ import { clearPreviewRouteCache, livePreviewBreakpoints, livePreviewUrl } from '
 import {
   CONTENT_SECTION_KEYS,
   contentRoutesWithDefaults,
+  DEFAULT_CONTENT_ROUTES,
   validateSectionSlug,
   type ContentSectionKey,
 } from '@/lib/routing/content-routes';
@@ -92,7 +93,9 @@ function sectionRouteFields(section: SectionKey, label: string) {
         label: 'Slug',
         required: true,
         admin: { condition: enabledSectionField },
-        validate: routeSlugValidator(section, [section]),
+        // A section may always keep its own natural slug, even when that slug
+        // is a reserved legacy route such as the FAQs default /faq.
+        validate: routeSlugValidator(section, [section, DEFAULT_CONTENT_ROUTES[section].slug]),
       },
     ],
   };

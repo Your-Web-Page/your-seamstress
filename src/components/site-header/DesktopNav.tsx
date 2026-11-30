@@ -1,9 +1,10 @@
 /**
  * Desktop navigation bar component with dropdown panels for sub-links.
  *
- * The single Services dropdown is a native `<details>` element, which keeps
- * keyboard support and the open state without shipping a navigation-menu
- * primitive. A small document listener closes it on outside interaction.
+ * Each dropdown is a native `<details>` element, which keeps keyboard support
+ * and the open state without shipping a navigation-menu primitive. Small
+ * listeners close the other dropdowns when one opens and close everything on
+ * outside interaction.
  */
 'use client';
 
@@ -24,15 +25,31 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
   const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const nav = navRef.current;
+
     const closeMenus = (event: PointerEvent) => {
-      if (navRef.current?.contains(event.target as Node)) return;
-      navRef.current?.querySelectorAll('details[open]').forEach((details) => {
+      if (nav?.contains(event.target as Node)) return;
+      nav?.querySelectorAll('details[open]').forEach((details) => {
         details.removeAttribute('open');
       });
     };
 
+    // `toggle` does not bubble, so listen in the capture phase on the nav.
+    // Opening one dropdown closes any other that is still open.
+    const closeOtherMenus = (event: Event) => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open) return;
+      nav?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((details) => {
+        if (details !== opened) details.removeAttribute('open');
+      });
+    };
+
     document.addEventListener('pointerdown', closeMenus);
-    return () => document.removeEventListener('pointerdown', closeMenus);
+    nav?.addEventListener('toggle', closeOtherMenus, true);
+    return () => {
+      document.removeEventListener('pointerdown', closeMenus);
+      nav?.removeEventListener('toggle', closeOtherMenus, true);
+    };
   }, []);
 
   return (
@@ -70,37 +87,21 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                     />
                   </summary>
                   <div className="site-nav-content absolute left-0 top-full z-50">
-                    <div className="grid sm:grid-cols-[minmax(12rem,0.72fr)_minmax(0,1.28fr)]">
-                      <div className="border-b border-border bg-muted/40 p-5 sm:border-b-0 sm:border-r sm:p-6">
-                        <p className="font-mono text-label font-semibold uppercase tracking-[0.1em] text-primary-strong">{eyebrow}</p>
+                    <div className="p-2">
+                      <div className="px-2.5 pb-2.5 pt-1.5">
+                        <p className="font-mono text-label font-semibold uppercase tracking-[0.12em] text-primary-strong">{eyebrow}</p>
                         {heading ? (
-                          <p className="mt-3 max-w-[25ch] font-heading text-2xl leading-tight tracking-tight text-foreground">{heading}</p>
+                          <p className="mt-1.5 max-w-[26ch] font-heading text-lg leading-snug tracking-tight text-foreground">{heading}</p>
                         ) : null}
-                        <Link
-                          className="site-nav-cta"
-                          href={link.href}
-                          target={link.newTab ? '_blank' : undefined}
-                          rel={link.newTab ? 'noopener noreferrer' : undefined}
-                          aria-current={pathname === link.href ? 'page' : undefined}
-                          onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
-                        >
-                          <span>{ctaLabel}</span>
-                          <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                        </Link>
                       </div>
-                      <ul className="m-0 grid list-none gap-2 bg-popover p-3 sm:grid-cols-2">
-                        {children.map(({ id: childId, link: child }, index) => {
+                      <div className="mx-1 border-t border-dashed border-border/80" aria-hidden="true" />
+                      <ul className="m-0 mt-1 grid list-none gap-0.5 p-0">
+                        {children.map(({ id: childId, link: child }) => {
                           const childIsActive = pathname === child.href;
                           return (
-                            <li
-                              className={cn(
-                                'min-w-0 bg-popover',
-                                children.length % 2 === 1 && index === children.length - 1 && 'sm:col-span-2',
-                              )}
-                              key={childId || child.href}
-                            >
+                            <li key={childId || child.href}>
                               <Link
-                                className="site-nav-child"
+                                className="site-nav-child group/child"
                                 href={child.href}
                                 target={child.newTab ? '_blank' : undefined}
                                 rel={child.newTab ? 'noopener noreferrer' : undefined}
@@ -108,12 +109,27 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
                                 onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
                               >
                                 <span className="min-w-0 whitespace-normal break-normal">{child.label}</span>
-                                <ArrowRight className="size-4 shrink-0 opacity-50" aria-hidden="true" />
+                                <ArrowRight
+                                  className="size-3.5 shrink-0 text-primary/50 transition-transform duration-200 group-hover/child:translate-x-0.5"
+                                  aria-hidden="true"
+                                />
                               </Link>
                             </li>
                           );
                         })}
                       </ul>
+                      <div className="mx-1 mt-1 border-t border-dashed border-border/80" aria-hidden="true" />
+                      <Link
+                        className="site-nav-cta"
+                        href={link.href}
+                        target={link.newTab ? '_blank' : undefined}
+                        rel={link.newTab ? 'noopener noreferrer' : undefined}
+                        aria-current={pathname === link.href ? 'page' : undefined}
+                        onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
+                      >
+                        <span>{ctaLabel}</span>
+                        <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 </details>

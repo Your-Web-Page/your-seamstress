@@ -114,7 +114,7 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
       projects: ['From the Shop', 'From the Shop'],
       services: ['Service', 'Services'],
       testimonials: ['Kind Word', 'Kind Words'],
-      faqs: ['Frequently Asked Question', 'Frequently Asked Questions'],
+      faqs: ['FAQ', 'FAQs'],
     },
   );
   assert.deepEqual(

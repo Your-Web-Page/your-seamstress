@@ -4,7 +4,7 @@
  * Slide-over mobile navigation drawer with native exclusive sub-menus.
  *
  * The drawer uses the native `<dialog>` element (top layer, focus trap,
- * Escape handling) instead of a Radix dialog, and `<details>` for the Services
+ * Escape handling) instead of a Radix dialog, and `<details>` for each
  * sub-menu. Both keep the header's initial JavaScript small.
  */
 
@@ -40,6 +40,25 @@ export function MobileNav({
   pathname,
 }: MobileNavProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Opening one sub-menu closes the others. `toggle` does not bubble, so the
+  // listener sits in the capture phase on the list that holds every <details>.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const closeOtherMenus = (event: Event) => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open) return;
+      list.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((details) => {
+        if (details !== opened) details.removeAttribute('open');
+      });
+    };
+
+    list.addEventListener('toggle', closeOtherMenus, true);
+    return () => list.removeEventListener('toggle', closeOtherMenus, true);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -120,7 +139,7 @@ export function MobileNav({
           </div>
 
           <nav aria-label="Mobile primary" className="min-h-0 overflow-y-auto px-3 py-3">
-            <ul className="m-0 grid list-none gap-2 p-0">
+            <ul ref={listRef} className="m-0 grid list-none gap-2 p-0">
               {items.map(({ id, link, children, dropdown }) => {
                 const active = isSectionActive(pathname, link.href);
                 const ctaLabel = dropdown.ctaLabel?.trim() || link.label;
