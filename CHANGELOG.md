@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.9] - 2026-11-30
+
 ### Fixed
 
 - **Build cache is kept on boot** — core 0.8.7 suppresses cache invalidation while Next prerenders and while startup migrations run. The Docker build already generates the route cache, so the container no longer logs `revalidation skipped outside a request` or `ECONNREFUSED 127.0.0.1:3001` and no longer clears the pages it just built. Saves made after startup still revalidate normally.
@@ -207,7 +211,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.8...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.9...HEAD
+[2026.11.30.9]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.9
 [2026.11.30.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.8
 [2026.11.30.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.7
 [2026.11.30.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.6
