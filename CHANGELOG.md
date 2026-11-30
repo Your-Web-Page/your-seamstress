@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.4] - 2026-11-30
+
 ### Changed
 
 - **Core 0.8.2 search resolution** — legacy FAQ search-index rows now resolve to their published document, using the question and key id as the title and slug. Drafts and rows without a usable title or slug are omitted instead of returning an id as a slug.
@@ -176,7 +180,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.3...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.4...HEAD
+[2026.11.30.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.4
 [2026.11.30.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.3
 [2026.11.30.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.2
 [2026.11.30.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.1
