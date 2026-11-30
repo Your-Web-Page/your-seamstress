@@ -157,6 +157,7 @@ export function MobileNav({
                           className={cn(
                             buttonVariants({ variant: 'outline' }),
                             'mobile-nav-button flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden',
+                            'group-open/mobile-sub:border-primary/35 group-open/mobile-sub:bg-muted/55 group-open/mobile-sub:text-primary-strong',
                           )}
                         >
                           {link.label}
@@ -165,7 +166,7 @@ export function MobileNav({
                             className="size-4 shrink-0 transition-transform group-open/mobile-sub:rotate-180"
                           />
                         </summary>
-                        <div className="mobile-nav-submenu">
+                        <div className="mt-2 ml-2.5 rounded-lg border border-border/80 border-l-2 border-l-primary/45 bg-muted/40 p-2">
                           {panelEyebrow || panelHeading ? (
                             <div className="px-1.5 pb-2 pt-1">
                               {panelEyebrow ? (

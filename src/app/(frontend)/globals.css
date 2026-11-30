@@ -651,27 +651,11 @@ main > section:last-of-type {
   white-space: normal;
 }
 
-/* An opened mobile sub-menu reads as a nested card hanging off its summary, not
-   as more rows in the top-level list: indented, tinted, framed and with the same
-   dashed dividers and footer action as the desktop dropdown. */
-.mobile-nav-submenu {
-  margin: 0.5rem 0 0.25rem 0.65rem;
-  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
-  border-left: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
-  border-radius: calc(var(--radius) * 1.25);
-  background: color-mix(in srgb, var(--muted) 42%, var(--background));
-  padding: 0.5rem;
-}
-
+/* Payload rows inside a mobile dropdown use the desktop `.site-nav-child`
+   padding, so they opt back up to a full touch target. */
 .mobile-nav-sublink {
   min-height: 2.75rem;
   white-space: normal;
-}
-
-.mobile-nav-details[open] > summary {
-  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
-  background: color-mix(in srgb, var(--muted) 55%, transparent);
-  color: var(--primary-strong);
 }
 
 [data-slot="input"] {
