@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.5] - 2026-11-30
+
 ### Changed
 
 - **Core 0.8.3 public search contract** — non-post search now returns only the public result fields, resolves FAQ and project category labels, and drops raw Payload fields and internal ids. The FAQ smoke check enforces that exact shape.
@@ -182,7 +186,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.4...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.5...HEAD
+[2026.11.30.5]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.5
 [2026.11.30.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.4
 [2026.11.30.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.3
 [2026.11.30.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.2
