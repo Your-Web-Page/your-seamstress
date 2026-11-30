@@ -4,7 +4,7 @@
  * Client-side renderer and submission handler for Payload Form Builder forms.
  * Supports text, email, number, textarea, checkbox, select, date, time, and file upload fields.
  *
- * Validation rules come from `src/lib/forms/validation.ts`, the same module the
+ * Validation rules come from `@yourweb/core/lib/forms/validation`, the same module the
  * Payload `beforeValidate` hook uses, so the browser and the API agree on what
  * a valid submission is.
  */

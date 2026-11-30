@@ -8,7 +8,7 @@ versions.
 
 ### Changed
 
-- **Backend moved to `@yourweb/core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the vendored `@yourweb/core` 0.2.0 package. This repository keeps the site override, branded admin TSX, frontend components and thin Next route bindings.
+- **Backend moved to `@yourweb/core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the vendored `@yourweb/core` 0.2.1 package. Every API route is a thin binding over a core handler. This repository keeps the site override, branded admin TSX, frontend components and thin Next route bindings.
 
 ## [2026.11.30.2] - 2026-11-30
 

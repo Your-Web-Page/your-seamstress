@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createMcpPlugin } from '@yourweb/core/payload/plugins/mcp';
+import { seamstressContentGuide } from '@/content/mcp-guide';
 
-const plugin = createMcpPlugin() as any;
+const plugin = createMcpPlugin({
+  contentGuide: seamstressContentGuide,
+  serverName: 'yourseamstress.ca CMS',
+}) as any;
 const options = plugin.options;
 
 /** Read the markdown content guide exactly as an MCP client receives it. */

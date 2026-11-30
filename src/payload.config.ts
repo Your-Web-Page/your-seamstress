@@ -26,6 +26,7 @@ import { createMcpPlugin } from '@yourweb/core/payload/plugins/mcp';
 import { createMediaStoragePlugin } from '@yourweb/core/payload/plugins/mediaStorage';
 import { createSearchPlugin } from '@yourweb/core/payload/plugins/search';
 import { createSeoPlugin } from '@yourweb/core/payload/plugins/seo';
+import { seamstressContentGuide } from '@/content/mcp-guide';
 import { macroEditor } from '@yourweb/core/payload/fields/macroEditor';
 import { FaqCategories } from '@yourweb/core/payload/collections/FaqCategories';
 import { Faqs } from '@yourweb/core/payload/collections/Faqs';
@@ -134,8 +135,10 @@ export default createPayloadConfig(
     },
     globals: [Navigation, Footer, Settings, Social, ...SECTION_PAGES],
     editor: macroEditor(),
+    // Keep Payload's generated schema out of the repository; core owns the
+    // canonical types at @yourweb/core/payload-types.
+    typescript: { outputFile: path.resolve(dirname, '../node_modules/.cache/payload-types.ts') },
     secret: requireEnv('PAYLOAD_SECRET'),
-    typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
     db: mongooseAdapter({ url: requireEnv('DATABASE_URI') }),
     upload: {
       transformers: [
@@ -167,7 +170,10 @@ export default createPayloadConfig(
       createSearchPlugin(),
       createSeoPlugin(),
       createFormBuilderPlugin(),
-      createMcpPlugin(),
+      createMcpPlugin({
+        contentGuide: seamstressContentGuide,
+        serverName: 'yourseamstress.ca CMS',
+      }),
     ],
     onInit: async (payload) => {
       try {

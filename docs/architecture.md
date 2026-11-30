@@ -50,9 +50,14 @@ path, `robots.txt` entry and test is updated with that change.
 ## CMS layers
 
 The backend implementation is owned by `@yourweb/core`. This repository keeps
-the site override, the admin TSX components and the Next route bindings; it does
-not keep a second copy of the schema, read layer, cache policy, seed engine or
-provider integrations.
+the site override, the admin TSX components, the editorial MCP guide and the
+Next route bindings; it does not keep a second copy of the schema, read layer,
+cache policy, seed engine, API behavior or provider integrations.
+
+Every file under `src/app/api/` is a thin binding that re-exports a handler from
+`@yourweb/core/lib/http/routes`. Search, admin session/document lookup, draft
+mode, post subscription/sending, cache invalidation, social OAuth and image
+conversion are implemented and tested in core.
 
 - `src/payload.config.ts` binds core's collections, globals, plugins, upload
   variants and startup migrations to this site's admin panel and adapters. It
