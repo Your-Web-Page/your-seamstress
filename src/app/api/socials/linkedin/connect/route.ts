@@ -2,7 +2,12 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getServerSideURL } from '@/lib/http/get-url';
+import {
+  getSocialBaseUrl,
+  setSocialStateCookie,
+  socialLoginRedirect,
+  socialSettingsRedirect,
+} from '@/lib/socials/oauth-route';
 import {
   buildLinkedInAuthorizationUrl,
   createLinkedInOAuthState,
@@ -11,31 +16,14 @@ import {
   linkedinStateCookiePath,
 } from '@/lib/socials/linkedin';
 
-/** redirectToSocial. */
-function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
-  const url = new URL('/admin/globals/social-integration', baseUrl);
-  for (const [key, value] of Object.entries(params)) {
-    url.searchParams.set(key, value);
-  }
-  const response = NextResponse.redirect(url);
-  response.headers.set('Cache-Control', 'no-store');
-  return response;
-}
-
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {
-  const baseUrl = getServerSideURL() || request.nextUrl.origin;
+  const baseUrl = getSocialBaseUrl(request);
 
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: request.headers });
 
-  if (!user) {
-    const loginUrl = new URL('/admin/login', baseUrl);
-    loginUrl.searchParams.set('redirect', '/admin/globals/social-integration');
-    const response = NextResponse.redirect(loginUrl);
-    response.headers.set('Cache-Control', 'no-store');
-    return response;
-  }
+  if (!user) return socialLoginRedirect(baseUrl);
 
   const social = await payload.findGlobal({
     slug: 'social-integration',
@@ -50,13 +38,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     typeof linkedin?.clientSecret === 'string' ? linkedin.clientSecret.trim() : '';
 
   if (linkedin?.enabled !== true) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       linkedinError: 'Enable LinkedIn and save the Social Integration settings before connecting.',
     });
   }
 
   if (!clientId || !clientSecret) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       linkedinError: 'Add your LinkedIn Client ID and Client Secret, then save before connecting.',
     });
   }
@@ -65,16 +53,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const state = createLinkedInOAuthState();
   const authorizationUrl = buildLinkedInAuthorizationUrl({ clientId, callbackUrl, state });
 
-  const response = NextResponse.redirect(authorizationUrl);
-  response.cookies.set({
+  return setSocialStateCookie(NextResponse.redirect(authorizationUrl), {
     name: linkedinStateCookieName(),
-    value: state,
-    httpOnly: true,
-    maxAge: 60 * 10,
     path: linkedinStateCookiePath(),
-    sameSite: 'lax',
     secure: callbackUrl.startsWith('https://'),
+    value: state,
   });
-  response.headers.set('Cache-Control', 'no-store');
-  return response;
 }

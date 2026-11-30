@@ -2,7 +2,12 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getServerSideURL } from '@/lib/http/get-url';
+import {
+  getSocialBaseUrl,
+  setSocialStateCookie,
+  socialLoginRedirect,
+  socialSettingsRedirect,
+} from '@/lib/socials/oauth-route';
 import {
   buildMetaAuthorizationUrl,
   createMetaOAuthState,
@@ -19,22 +24,6 @@ type RouteContext = {
 };
 
 /**
- * redirectToSocial.
- * @param baseUrl - The base url parameter.
- * @param params - The params parameter.
- */
-function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
-  const url = new URL('/admin/globals/social-integration', baseUrl);
-  for (const [key, value] of Object.entries(params)) {
-    url.searchParams.set(key, value);
-  }
-
-  const response = NextResponse.redirect(url);
-  response.headers.set('Cache-Control', 'no-store');
-  return response;
-}
-
-/**
  * GET.
  * @param request - The request parameter.
  * @param props - The props parameter.
@@ -44,7 +33,7 @@ export async function GET(
   { params }: RouteContext,
 ): Promise<NextResponse> {
   const { platform } = await params;
-  const baseUrl = getServerSideURL() || request.nextUrl.origin;
+  const baseUrl = getSocialBaseUrl(request);
 
   if (!isMetaPlatform(platform)) {
     return NextResponse.json({ error: 'Unsupported social platform.' }, { status: 404 });
@@ -53,13 +42,7 @@ export async function GET(
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: request.headers });
 
-  if (!user) {
-    const loginUrl = new URL('/admin/login', baseUrl);
-    loginUrl.searchParams.set('redirect', '/admin/globals/social-integration');
-    const response = NextResponse.redirect(loginUrl);
-    response.headers.set('Cache-Control', 'no-store');
-    return response;
-  }
+  if (!user) return socialLoginRedirect(baseUrl);
 
   const social = await payload.findGlobal({
     slug: 'social-integration',
@@ -72,19 +55,19 @@ export async function GET(
   const label = META_PLATFORM_LABEL[platform];
 
   if (meta?.enabled !== true) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       metaError: 'Enable Meta and save the Social Integration settings before connecting a channel.',
     });
   }
 
   if (!appId || !appSecret) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       metaError: `Add the Meta app ID and app secret, then save before connecting ${label}.`,
     });
   }
 
   if (meta[platform]?.enabled !== true) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       metaError: `Enable ${label} and save the Social Integration settings before connecting.`,
     });
   }
@@ -98,17 +81,10 @@ export async function GET(
     state,
   });
 
-  const response = NextResponse.redirect(authorizationUrl);
-  response.cookies.set({
+  return setSocialStateCookie(NextResponse.redirect(authorizationUrl), {
     name: metaStateCookieName(platform),
-    value: state,
-    httpOnly: true,
-    maxAge: 60 * 10,
     path: metaStateCookiePath(platform),
-    sameSite: 'lax',
     secure: callbackUrl.startsWith('https://'),
+    value: state,
   });
-  response.headers.set('Cache-Control', 'no-store');
-
-  return response;
 }

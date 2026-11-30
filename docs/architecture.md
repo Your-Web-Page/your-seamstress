@@ -1,0 +1,178 @@
+# Architecture
+
+Your Seamstress is one Next.js 16 App Router application with Payload 4 mounted
+at `/admin` and `/api`. The public site, admin, APIs, sitemaps and generated
+metadata all share one origin and one deployment.
+
+## Runtime shape
+
+- Public pages are rendered from the optional catch-all route at
+  `src/app/(frontend)/[[...slug]]/page.tsx`.
+- Payload's admin and API routes live under `src/app/(payload)/`.
+- Small public APIs live under `src/app/api/`.
+- XML and text endpoints (`/sitemap.xml`, `/feed.xml`, `/llms.txt`, robots and
+  section sitemaps) are route handlers or Next metadata routes.
+- Production is a standalone Next.js image. The image build reads CMS content to
+  prerender public pages, then Dokploy runs it on port `3001`.
+
+## Request routing
+
+| Public URL | Implementation |
+| --- | --- |
+| `/` and ordinary pages | `(frontend)/[[...slug]]/page.tsx` via `resolvePageContent` |
+| `/{section}` | Section landing-page global, using the slug in Settings |
+| `/{section}/{slug}` | Service, project or Post detail page |
+| `/preview/...` | Draft-mode preview route |
+| `/sitemap.xml` | `src/app/sitemap.ts` |
+| `/{section}-sitemap.xml` | Rewrite to `/sitemaps/[section]` |
+| `/{posts}-news-sitemap.xml` | Rewrite to `/sitemaps/[section]/news` |
+| `/feed.xml` | RSS route handler |
+| `/llms.txt` | LLM summary route handler |
+| `/robots.txt` | `src/app/robots.ts` |
+| `/admin` | Payload admin |
+| `/api/*` | Payload, forms, social, search, draft and cache routes |
+
+### Why the sitemap rewrites exist
+
+Section and news sitemaps are named after the URLs configured in Settings, so
+the public paths look like `/threads-sitemap.xml` and
+`/threads-news-sitemap.xml`. The actual XML builders are shared handlers at
+`/sitemaps/[section]` and `/sitemaps/[section]/news`.
+
+The root `[[...slug]]` optional catch-all owns the frontend URL space. Adding a
+parallel root dynamic route for sitemap filenames would conflict with that
+catch-all, and moving sitemap handling into middleware would add a runtime hop
+for every request. The two rewrites in `next.config.ts` are therefore the
+smallest correct implementation. Do not remove them unless the public sitemap
+URLs are intentionally changed to `/sitemaps/...` and every consumer, cache
+path, `robots.txt` entry and test is updated with that change.
+
+## CMS layers
+
+- `src/payload.config.ts` registers collections, globals, plugins, upload
+  variants and startup migrations.
+- `src/payload/collections/` and `src/payload/globals/` define the editing
+  schema.
+- `src/lib/cms/` is the public read layer. It maps Payload documents into the
+  shapes used by pages and wraps published reads in tagged caching.
+- `src/lib/site/` contains cross-cutting settings: section visibility, labels,
+  migrations and social-link parsing.
+- `src/payload/seed/` is seed data and the seed routine. It is used by the seed
+  endpoint, not as a runtime fallback for missing CMS content.
+
+Code should not read raw Payload collections from components. Add or extend a
+`getCms*` helper so caching, draft handling and mapping stay in one place.
+
+## Settings-driven routes
+
+`src/lib/routing/content-routes.ts` is the single source of truth for section
+slugs, labels, visibility, detail paths, sitemap paths and section-to-document
+resolution. Do not hardcode `/projects`, `/posts`, `/services`, `/testimonials`
+or `/faq` in new code. Use `contentRoutes`, `sectionPath`,
+`sectionSitemapPath` and `newsSitemapPath`.
+
+A disabled section still exists in the CMS, but the public site must hide its
+pages, links, feed entries, sitemap entries and search results. Pages return 404
+when their owning section is disabled.
+
+## Caching and invalidation
+
+Public pages and metadata routes are prerendered and have no time-based TTL.
+Published CMS reads use cache tags. Each collection and global has a tag such as
+`collection-posts` or `global-settings`.
+
+`src/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
+
+- the changed collection/global tag;
+- the changed document's route and its previous route after a rename;
+- listing and section landing pages;
+- every page whose layout renders that collection;
+- every section sitemap, news sitemap, the full sitemap, RSS, `llms.txt` and
+  `robots.txt`.
+
+Settings and macro changes clear every cache that can contain a resolved macro
+or a Settings-owned section URL. Deletes also clear the root layout because a
+delete can leave an old slug, listing entry or generated metadata behind.
+
+Payload jobs run outside a Next.js request, where `revalidateTag` and
+`revalidatePath` are unavailable. The cache module debounces those writes and
+calls the authenticated `/api/revalidate-all` endpoint on the running server.
+
+When adding a collection, global, public page source or metadata route, update
+the cache plan and its tests in `test/cache-policy.test.ts`.
+
+## Social publishing
+
+`social-integration` is a Payload global. Its read/update access is admin-only,
+and its fields hold provider credentials and connected-account state.
+
+- Connect/callback routes implement OAuth for Meta, LinkedIn and Google.
+  Shared redirect, cookie and origin behavior lives in
+  `src/lib/socials/oauth-route.ts`.
+- `src/lib/socials/publish-request.ts` loads and validates the entry, resolves
+  the image, calls the provider adapter, and records the published post ID and
+  timestamp on the document.
+- `src/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
+  media containers. Meta transient failures are retried with bounded backoff.
+  Instagram waits for media processing, and recreates an unpublished container
+  once if processing fails before giving up.
+- `src/app/api/socials/instagram-image/route.ts` converts media into an
+  Instagram-compliant JPEG when the source image is not already acceptable.
+
+Do not retry a network-ambiguous publish blindly; it can create a duplicate
+social post. Retry only errors the provider reports as transient.
+
+## Forms, email and uploads
+
+- Form definitions and submissions use Payload's form-builder plugin.
+- `src/lib/forms/validation.ts` validates public payloads before submission.
+- `src/lib/email/FormEmailService.ts` renders form notifications through the
+  branded email shell and resolves CMS macros.
+- Uploaded files pass through `src/lib/security/scan-file.ts` (ClamAV) before
+  storage. Form upload limits are enforced in both the browser and the API.
+- Subscriber email is separate from form email: `PostMailer` sends only when an
+  editor explicitly requests it.
+
+## Security boundaries
+
+- Social credentials and OAuth refresh tokens are admin-only. MCP may report
+  connection state but must never return secrets.
+- Public mutation routes validate same-origin requests and authenticate with
+  Payload. MCP uses its own bearer token and inherits Payload permissions.
+- Media URLs passed to social providers must be public. `isPrivateUrl` rejects
+  loopback, private IP ranges and local hostnames.
+- `NEXT_PUBLIC_SERVER_URL`, `PAYLOAD_SECRET`, database credentials, S3 keys and
+  provider secrets stay in server-side environment variables.
+
+`getServerSideURL()` returns an optional configured URL;
+`getBaseUrl()` is the throwing variant used where a canonical public URL is
+mandatory. Keep that distinction.
+
+## Verification
+
+```bash
+pnpm typecheck            # types
+pnpm lint                # eslint
+pnpm test                # unit and contract tests
+pnpm test:e2e            # read-only checks against a running site
+pnpm exec next build     # production build; needs CMS/database access
+```
+
+`pnpm test:e2e` accepts `SITE_URL` and checks `robots.txt`, every advertised
+section and news sitemap, the full sitemap, the HTML sitemap, RSS, `llms.txt`,
+every indexable URL and the 404 routes. It never writes CMS data.
+
+Social publishing against real provider accounts is an integration test that
+cannot run in CI without credentials. Cover request/response behavior with
+mocked provider responses and verify the final connection manually in the
+admin.
+
+## Change checklist
+
+1. Put shared domain logic in `src/lib`, not in a route or component.
+2. Read section routes from Settings; never hardcode configured slugs.
+3. Add cache tags/paths and a regression test for every new public data source.
+4. Keep admin-only secrets out of client components, logs and MCP responses.
+5. Add tests for new provider error paths, not only the success path.
+6. Run typecheck, lint, unit tests, the production build, and the full-site
+   verifier when routing or metadata changes.

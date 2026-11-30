@@ -333,7 +333,7 @@ export function sectionPath(
   return `/${routes[section].slug}${clean ? `/${clean}` : ''}`;
 }
 
-/** XML sitemap for one configured section, such as /posts-sitemap.xml. */
+/** XML sitemap for one configured section, such as /threads-sitemap.xml. */
 export function sectionSitemapPath(
   section: ContentSectionKey,
   routes: ContentRoutes,

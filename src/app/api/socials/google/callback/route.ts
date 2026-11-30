@@ -2,7 +2,11 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getServerSideURL } from '@/lib/http/get-url';
+import {
+  clearSocialStateCookie,
+  getSocialBaseUrl,
+  socialSettingsRedirect,
+} from '@/lib/socials/oauth-route';
 import {
   exchangeGoogleCode,
   googleCallbackUrl,
@@ -11,65 +15,46 @@ import {
   listGoogleLocations,
 } from '@/lib/socials/google-oauth';
 
-const MAX_ERROR_LENGTH = 300;
-
-/** redirectToSocial. */
-function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
-  const url = new URL('/admin/globals/social-integration', baseUrl);
-  for (const [key, value] of Object.entries(params)) {
-    url.searchParams.set(key, value.slice(0, MAX_ERROR_LENGTH));
-  }
-  const response = NextResponse.redirect(url);
-  response.headers.set('Cache-Control', 'no-store');
-  return response;
-}
-
-/** clearStateCookie. */
-function clearStateCookie(response: NextResponse, secure: boolean): NextResponse {
-  response.cookies.set({
-    name: googleStateCookieName(),
-    value: '',
-    httpOnly: true,
-    maxAge: 0,
-    path: googleStateCookiePath(),
-    sameSite: 'lax',
-    secure,
-  });
-  return response;
-}
-
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {
-  const baseUrl = getServerSideURL() || request.nextUrl.origin;
+  const baseUrl = getSocialBaseUrl(request);
   const secure = baseUrl.startsWith('https://');
+  const stateCookie = {
+    name: googleStateCookieName(),
+    path: googleStateCookiePath(),
+    secure,
+  };
 
   const state = request.nextUrl.searchParams.get('state');
-  const expectedState = request.cookies.get(googleStateCookieName())?.value;
+  const expectedState = request.cookies.get(stateCookie.name)?.value;
   const providerError =
     request.nextUrl.searchParams.get('error_description') ||
     request.nextUrl.searchParams.get('error');
 
   if (providerError) {
-    return clearStateCookie(redirectToSocial(baseUrl, { googleError: providerError }), secure);
+    return clearSocialStateCookie(
+      socialSettingsRedirect(baseUrl, { googleError: providerError }),
+      stateCookie,
+    );
   }
 
   if (!state || !expectedState || state !== expectedState) {
-    return clearStateCookie(
-      redirectToSocial(baseUrl, {
+    return clearSocialStateCookie(
+      socialSettingsRedirect(baseUrl, {
         googleError:
           'The connection request expired or could not be verified. Try connecting again.',
       }),
-      secure,
+      stateCookie,
     );
   }
 
   const code = request.nextUrl.searchParams.get('code');
   if (!code) {
-    return clearStateCookie(
-      redirectToSocial(baseUrl, {
+    return clearSocialStateCookie(
+      socialSettingsRedirect(baseUrl, {
         googleError: 'Google did not return an authorization code. Try connecting again.',
       }),
-      secure,
+      stateCookie,
     );
   }
 
@@ -124,9 +109,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       overrideAccess: true,
     });
 
-    return clearStateCookie(
-      redirectToSocial(baseUrl, { googleConnected: 'true' }),
-      secure,
+    return clearSocialStateCookie(
+      socialSettingsRedirect(baseUrl, { googleConnected: 'true' }),
+      stateCookie,
     );
   } catch (error) {
     const message =
@@ -134,6 +119,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const payload = await getPayload({ config });
     payload.logger.error({ err: error, msg: 'Google OAuth callback failed.' });
 
-    return clearStateCookie(redirectToSocial(baseUrl, { googleError: message }), secure);
+    return clearSocialStateCookie(
+      socialSettingsRedirect(baseUrl, { googleError: message }),
+      stateCookie,
+    );
   }
 }

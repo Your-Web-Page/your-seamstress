@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Section and news sitemaps are named after the slugs configured in
-    // Settings, so /posts-sitemap.xml maps to the shared route handler.
+    // Settings, so /threads-sitemap.xml maps to the shared route handler. Keep
+    // these as rewrites: the optional catch-all (frontend)/[[...slug]] owns
+    // arbitrary public URLs, so sibling root routes for these filenames would
+    // conflict with it.
     return [
       {
         source: '/:section([a-z0-9-]+)-news-sitemap.xml',

@@ -2,7 +2,12 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getServerSideURL } from '@/lib/http/get-url';
+import {
+  getSocialBaseUrl,
+  setSocialStateCookie,
+  socialLoginRedirect,
+  socialSettingsRedirect,
+} from '@/lib/socials/oauth-route';
 import {
   buildGoogleAuthorizationUrl,
   createGoogleOAuthState,
@@ -11,31 +16,14 @@ import {
   googleStateCookiePath,
 } from '@/lib/socials/google-oauth';
 
-/** redirectToSocial. */
-function redirectToSocial(baseUrl: string, params: Record<string, string>): NextResponse {
-  const url = new URL('/admin/globals/social-integration', baseUrl);
-  for (const [key, value] of Object.entries(params)) {
-    url.searchParams.set(key, value);
-  }
-  const response = NextResponse.redirect(url);
-  response.headers.set('Cache-Control', 'no-store');
-  return response;
-}
-
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {
-  const baseUrl = getServerSideURL() || request.nextUrl.origin;
+  const baseUrl = getSocialBaseUrl(request);
 
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: request.headers });
 
-  if (!user) {
-    const loginUrl = new URL('/admin/login', baseUrl);
-    loginUrl.searchParams.set('redirect', '/admin/globals/social-integration');
-    const response = NextResponse.redirect(loginUrl);
-    response.headers.set('Cache-Control', 'no-store');
-    return response;
-  }
+  if (!user) return socialLoginRedirect(baseUrl);
 
   const social = await payload.findGlobal({
     slug: 'social-integration',
@@ -50,13 +38,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     typeof googleProfile?.clientSecret === 'string' ? googleProfile.clientSecret.trim() : '';
 
   if (googleProfile?.enabled !== true) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       googleError: 'Enable Google Profile and save the Social Integration settings before connecting.',
     });
   }
 
   if (!clientId || !clientSecret) {
-    return redirectToSocial(baseUrl, {
+    return socialSettingsRedirect(baseUrl, {
       googleError:
         'Add your Google OAuth Client ID and Client Secret, then save before connecting.',
     });
@@ -66,16 +54,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const state = createGoogleOAuthState();
   const authorizationUrl = buildGoogleAuthorizationUrl({ clientId, callbackUrl, state });
 
-  const response = NextResponse.redirect(authorizationUrl);
-  response.cookies.set({
+  return setSocialStateCookie(NextResponse.redirect(authorizationUrl), {
     name: googleStateCookieName(),
-    value: state,
-    httpOnly: true,
-    maxAge: 60 * 10,
     path: googleStateCookiePath(),
-    sameSite: 'lax',
     secure: callbackUrl.startsWith('https://'),
+    value: state,
   });
-  response.headers.set('Cache-Control', 'no-store');
-  return response;
 }

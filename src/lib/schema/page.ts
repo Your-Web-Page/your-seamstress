@@ -4,7 +4,7 @@ import type { JsonLdNode } from '@/lib/schema/types';
 import { getSocialLinks } from '@/lib/site/social-links';
 import { organizationId, websiteId } from '@/lib/schema/ids';
 import {
-  absoluteUrl,
+  buildCanonicalUrl,
   DEFAULT_OG_IMAGE_PATH,
   getBaseUrl,
   resolveOgImageUrl,
@@ -36,7 +36,7 @@ export function webPageNode({
   keywords?: string[];
   mainEntity?: JsonLdNode | JsonLdNode[];
 }): JsonLdNode {
-  const url = absoluteUrl(path);
+  const url = buildCanonicalUrl(path);
   return {
     '@type': type,
     '@id': `${url}#seamstress`,
@@ -63,7 +63,7 @@ export function breadcrumbNode(
 ): JsonLdNode {
   return {
     '@type': 'BreadcrumbList',
-    '@id': `${absoluteUrl(path)}#breadcrumb`,
+    '@id': `${buildCanonicalUrl(path)}#breadcrumb`,
     itemListElement: items.map((item, index) => {
       // Google's breadcrumb examples include the page's own URL on the final item.
       const href = item.href ?? (index === items.length - 1 ? path : undefined);
@@ -71,7 +71,7 @@ export function breadcrumbNode(
         '@type': 'ListItem',
         position: index + 1,
         name: item.label,
-        ...(href ? { item: absoluteUrl(href) } : {}),
+        ...(href ? { item: buildCanonicalUrl(href) } : {}),
       };
     }),
   };
@@ -87,7 +87,7 @@ export function articleNode({
   settings: any;
   path: string;
 }): JsonLdNode {
-  const url = absoluteUrl(path);
+  const url = buildCanonicalUrl(path);
   const base = getBaseUrl();
   const images = resolveStructuredImageUrls(entry.image);
   if (!images.length) images.push(`${base}${DEFAULT_OG_IMAGE_PATH}`);

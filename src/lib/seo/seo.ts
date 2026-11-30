@@ -167,8 +167,3 @@ export function buildPageMetadata({
     },
   };
 }
-
-/** Alias for `buildCanonicalUrl` to convert a relative path into an absolute URL. */
-export function absoluteUrl(path: string): string {
-  return buildCanonicalUrl(path);
-}

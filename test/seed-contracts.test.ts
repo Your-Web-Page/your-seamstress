@@ -110,11 +110,25 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
       faqs: [routes.faqs.singularLabel, routes.faqs.pluralLabel],
     },
     {
-      posts: ['Post', 'Posts'],
-      projects: ['Project', 'Projects'],
+      posts: ['Thread', 'Threads'],
+      projects: ['Our Craft', 'Our Crafts'],
       services: ['Service', 'Services'],
-      testimonials: ['Testimonial', 'Testimonials'],
-      faqs: ['FAQ', 'FAQs'],
+      testimonials: ['Kind Word', 'Kind Words'],
+      faqs: ['Good to Know', 'Good to Knows'],
+    },
+  );
+  assert.deepEqual(
+    {
+      projects: routes.projects.slug,
+      posts: routes.posts.slug,
+      testimonials: routes.testimonials.slug,
+      faqs: routes.faqs.slug,
+    },
+    {
+      projects: 'our-crafts',
+      posts: 'threads',
+      testimonials: 'kind-words',
+      faqs: 'good-to-knows',
     },
   );
   const routeSlugs = Object.values(routes).map((route: any) => route.slug);

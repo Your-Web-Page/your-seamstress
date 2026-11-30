@@ -6,7 +6,16 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Documentation and cleanup** — added an architecture guide, corrected the README release and deployment instructions, added a `pnpm typecheck` CI step, consolidated social OAuth redirect/cookie/origin handling and channel-status mapping, and removed the redundant `absoluteUrl` SEO alias.
+- **Seed section names and routes** — a fresh seed now labels Projects as Our Crafts, Posts as Threads, Testimonials as Kind Words, and FAQs as Good to Knows at `/our-crafts`, `/threads`, `/kind-words` and `/good-to-knows`. Existing CMS data and URLs are unchanged until the seed is rerun.
+- **Subscriber email section tokens** — emails now receive the configured display name, singular label, plural label and slug for every content section (`project-*`, `post-*`, `service-*`, `testimonial-*` and `faq-*`), so the seeded header, button and footer no longer hard-code section names.
+
+### Fixed
+
+- **Meta publishing retries** — Facebook and Instagram publishing now retries temporary Graph API and network failures, waits longer for Instagram media processing, and recreates a failed Instagram container once before giving up.
+- **Maintenance scripts and assets** — `pnpm clean` now works on every platform, and the unused tracked `hero-typewriter-fix.png` screenshot was removed.
 
 ## [2026.11.29.2] - 2026-11-29
 

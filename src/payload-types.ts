@@ -3295,7 +3295,7 @@ export interface SocialIntegration {
     fromName?: string | null;
     fromEmail?: string | null;
     /**
-     * Tokens: {{articleUrl}}, {{content}}, {{excerpt}}, {{heroAlt}}, {{heroUrl}}, {{publishDate}}, {{title}}, {{unsubscribeUrl}}, plus {{macros-key}}.
+     * Tokens: {{articleUrl}}, {{content}}, {{excerpt}}, {{heroAlt}}, {{heroUrl}}, {{project-display-name}}, {{project-plural}}, {{project-singular}}, {{project-slug}}, {{post-display-name}}, {{post-plural}}, {{post-singular}}, {{post-slug}}, {{service-display-name}}, {{service-plural}}, {{service-singular}}, {{service-slug}}, {{testimonial-display-name}}, {{testimonial-plural}}, {{testimonial-singular}}, {{testimonial-slug}}, {{faq-display-name}}, {{faq-plural}}, {{faq-singular}}, {{faq-slug}}, {{publishDate}}, {{title}}, {{unsubscribeUrl}}, plus {{macros-key}}.
      */
     template?: string | null;
   };

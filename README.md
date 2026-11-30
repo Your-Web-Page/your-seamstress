@@ -52,13 +52,13 @@ no code changes and no separate CMS deployment.
 The public site reads its content and branding from Payload. Application code lives
 in `src/` and tests live in `test/`. The `src/payload/seed/` directory contains the seed
 content, company configuration, and seed routine; it is used by the seed endpoint
-and the one-time reset script, and is not a runtime content fallback. Published Payload reads use tagged
+and is not a runtime content fallback. Published Payload reads use tagged
 Next.js caching, and Payload writes invalidate the related cache tags and routes.
 Settings changes additionally clear cached macro links and every section-page
 global, because section routes are resolved into those cached values.
 
-Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an authenticated Payload
-session on the same origin. Preview links enable Next.js Draft Mode through
+Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an
+authenticated Payload session on the same origin. Preview links enable Next.js Draft Mode through
 `/api/draft/enable`; use `/api/draft/disable` to leave preview. Pages, services,
 projects, Posts, FAQs, and testimonials support draft versions, so apply the
 corresponding Payload database schema changes before deploying.
@@ -99,7 +99,7 @@ are used as substitutes.
 
 ## Docker and CI
 
-GitHub Actions runs lint and tests on pushes and pull requests. Pushes to
+GitHub Actions runs typecheck, lint and tests on pushes and pull requests. Pushes to
 `main` also build and publish the Docker image to GitHub Container Registry,
 then trigger Dokploy. The image build connects to MongoDB through the configured
 SSH tunnel; the connection URI and server-side build environment are passed to
@@ -112,9 +112,11 @@ signatures are downloaded during the image build; if they are unavailable then,
 the entrypoint downloads them on first start. Set `CLAMAV_EMBEDDED=false` and
 point `CLAMAV_HOST`/`CLAMAV_PORT` at an external clamd to use that instead.
 
-See [CHANGELOG.md](./CHANGELOG.md) for notable changes. To publish a release,
-update the changelog and push a `vMAJOR.MINOR.PATCH` tag. The release workflow
-runs lint and tests first, then creates a GitHub Release with generated notes.
+See [CHANGELOG.md](./CHANGELOG.md) for notable changes. Pushes to `main` run
+typecheck, lint and tests first. When the Unreleased section has entries, the release job
+moves them into a dated version, commits the changelog with `[skip ci]`, and
+creates a GitHub Release with those notes. Pull that changelog commit after the
+deployment.
 
 Configure a `prod` GitHub environment with an `ENV` secret containing a JSON
 object of the production environment variables. It must include `NEXT_PUBLIC_SERVER_URL`,
@@ -153,6 +155,16 @@ indexable URL and checks the 404 routes. It defaults to
 `http://127.0.0.1:3001`; set `SITE_URL` to check a preview or production origin.
 It never signs in or writes CMS data.
 
+## Documentation
+
+- [Architecture and request flow](./docs/architecture.md) covers routing, CMS
+  layers, caching, social publishing, security boundaries, and verification.
+- [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.
+
 ## Build
 
 `pnpm build`
+
+A production build reads CMS content to prerender public pages, so the build
+environment needs valid Payload and database configuration. Use `pnpm clean` to
+remove the generated `.next` directory.

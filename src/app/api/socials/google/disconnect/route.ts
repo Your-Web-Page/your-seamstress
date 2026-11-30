@@ -2,9 +2,17 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
+import {
+  getSocialBaseUrl,
+  socialRequestOriginAllowed,
+} from '@/lib/socials/oauth-route';
 
 /** POST. */
 export async function POST(request: NextRequest): Promise<NextResponse> {
+  if (!socialRequestOriginAllowed(request, getSocialBaseUrl(request))) {
+    return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+  }
+
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: request.headers });
 

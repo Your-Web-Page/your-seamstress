@@ -9,7 +9,9 @@ import { lexicalToPlainText } from '@/lib/lexical/text';
 import { escapeHtml, safeUrl } from '@/lib/posts/html';
 import { renderPostContent } from '@/lib/posts/content';
 import {
+  buildSectionEmailTokens,
   renderSubscriberEmailHtml,
+  type SectionEmailToken,
   type SubscriberEmailTokens,
 } from '@/lib/posts/template';
 
@@ -32,6 +34,7 @@ type PostEmailParts = {
   heroUrl: string;
   macros: MacroMap;
   publishDate: string;
+  sectionTokens: Record<SectionEmailToken, string>;
   template: string;
   title: string;
 };
@@ -82,6 +85,7 @@ export class PostEmail {
       heroUrl: escapeHtml(heroUrl),
       macros,
       publishDate: escapeHtml(cleanEmailText(posts.publishDate)),
+      sectionTokens: buildSectionEmailTokens(routes),
       template,
       title: escapeHtml(cleanEmailText(posts.title)),
     });
@@ -96,17 +100,22 @@ export class PostEmail {
       heroUrl,
       macros,
       publishDate,
+      sectionTokens,
       template,
       title,
     } = this.parts;
     const href = escapeHtml(articleUrl);
     const optOut = escapeHtml(unsubscribeUrl);
+    const escapedSectionTokens = Object.fromEntries(
+      Object.entries(sectionTokens).map(([name, value]) => [name, escapeHtml(value)]),
+    ) as Record<SectionEmailToken, string>;
     const tokens: SubscriberEmailTokens = {
       articleUrl: href,
       content: contentHtml,
       excerpt,
       heroAlt,
       heroUrl,
+      ...escapedSectionTokens,
       publishDate,
       title,
       unsubscribeUrl: optOut,

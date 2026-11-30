@@ -2,30 +2,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-
-/** ChannelStatus type. */
-type ChannelStatus = {
-  accountName: string;
-  connected: boolean;
-  enabled: boolean;
-};
-
-/** channelStatus. */
-function channelStatus(channel: {
-  accessToken?: string | null;
-  accountId?: string | null;
-  accountName?: string | null;
-  enabled?: boolean | null;
-} | null | undefined): ChannelStatus {
-  const enabled = channel?.enabled === true;
-
-  return {
-    accountName:
-      typeof channel?.accountName === 'string' ? channel.accountName : '',
-    connected: Boolean(enabled && channel?.accessToken && channel?.accountId),
-    enabled,
-  };
-}
+import { buildSocialStatus } from '@/lib/socials/status';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {
@@ -42,24 +19,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     overrideAccess: true,
     showHiddenFields: true,
   });
-  const meta = social.meta;
-  const googleProfile = social.googleProfile;
-  const linkedin = social.linkedin;
 
-  const response = NextResponse.json({
-    email: {
-      configured: Boolean(process.env.SMTP_HOST),
-    },
-    facebook: channelStatus(meta?.facebook),
-    instagram: channelStatus(meta?.instagram),
-    linkedin: channelStatus(linkedin),
-    googleProfile: channelStatus({
-      accessToken: googleProfile?.accessToken || googleProfile?.refreshToken,
-      accountId: googleProfile?.accountId,
-      accountName: googleProfile?.accountName,
-      enabled: googleProfile?.enabled,
-    }),
-  });
+  const response = NextResponse.json(
+    buildSocialStatus(social, Boolean(process.env.SMTP_HOST)),
+  );
   response.headers.set('Cache-Control', 'no-store');
 
   return response;

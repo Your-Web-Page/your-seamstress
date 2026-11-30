@@ -1,6 +1,27 @@
 /** Module for template (lib/posts/template.ts). */
 import { renderEmailMacros } from '@/lib/email/macros';
 import type { MacroMap } from '@/lib/macros/macros';
+import type { ContentRoutes } from '@/lib/routing/content-routes';
+
+/** Token prefixes for the configurable content sections. */
+export const SECTION_EMAIL_TOKEN_PREFIXES = {
+  projects: 'project',
+  posts: 'post',
+  services: 'service',
+  testimonials: 'testimonial',
+  faqs: 'faq',
+} as const satisfies Record<keyof ContentRoutes, string>;
+
+const SECTION_EMAIL_TOKEN_SUFFIXES = ['display-name', 'plural', 'singular', 'slug'] as const;
+
+/** Every section metadata token available to the subscriber email. */
+export type SectionEmailToken = `${(typeof SECTION_EMAIL_TOKEN_PREFIXES)[keyof typeof SECTION_EMAIL_TOKEN_PREFIXES]}-${(typeof SECTION_EMAIL_TOKEN_SUFFIXES)[number]}`;
+
+/** Generated tokens for each section's display name, labels, plural and slug. */
+export const SECTION_EMAIL_TOKENS = Object.entries(SECTION_EMAIL_TOKEN_PREFIXES).flatMap(
+  ([, prefix]) =>
+    SECTION_EMAIL_TOKEN_SUFFIXES.map((suffix) => `${prefix}-${suffix}` as SectionEmailToken),
+);
 
 /**
  * Dynamic values an admin can drop into the subscriber email HTML. These are
@@ -14,6 +35,7 @@ export const SUBSCRIBER_EMAIL_TOKENS = [
   'excerpt',
   'heroAlt',
   'heroUrl',
+  ...SECTION_EMAIL_TOKENS,
   'publishDate',
   'title',
   'unsubscribeUrl',
@@ -29,6 +51,23 @@ export type SubscriberEmailToken = (typeof SUBSCRIBER_EMAIL_TOKENS)[number];
 /** SubscriberEmailTokens type. */
 export type SubscriberEmailTokens = Record<SubscriberEmailToken, string>;
 
+/** Build the current section labels and routes for subscriber email tokens. */
+export function buildSectionEmailTokens(
+  routes: ContentRoutes,
+): Record<SectionEmailToken, string> {
+  const tokens = {} as Record<SectionEmailToken, string>;
+  for (const [section, prefix] of Object.entries(SECTION_EMAIL_TOKEN_PREFIXES) as Array<
+    [keyof ContentRoutes, string]
+  >) {
+    const route = routes[section];
+    tokens[`${prefix}-display-name` as SectionEmailToken] = route.label;
+    tokens[`${prefix}-plural` as SectionEmailToken] = route.pluralLabel;
+    tokens[`${prefix}-singular` as SectionEmailToken] = route.singularLabel;
+    tokens[`${prefix}-slug` as SectionEmailToken] = route.slug;
+  }
+  return tokens;
+}
+
 /**
  * Fill the editable subscriber email. A blank template renders nothing; the
  * complete document is seeded in `seed/email.ts`.
@@ -40,7 +79,7 @@ export function renderSubscriberEmailHtml(
 ): string {
   const source = template?.trim() ?? '';
   const html = source.replace(
-    /\{\{\s*([a-zA-Z][a-zA-Z0-9]*)\s*\}\}/g,
+    /\{\{\s*([a-zA-Z][a-zA-Z0-9-]*)\s*\}\}/g,
     (match, name: string) => (tokens as Record<string, string>)[name] ?? match,
   );
 

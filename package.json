@@ -17,7 +17,8 @@
     "lint": "eslint .",
     "test": "tsx --test test/*.test.ts",
     "test:e2e": "tsx scripts/verify-site.ts",
-    "clean": "next clean"
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

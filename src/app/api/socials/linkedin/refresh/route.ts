@@ -2,16 +2,15 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { getServerSideURL } from '@/lib/http/get-url';
+import {
+  getSocialBaseUrl,
+  socialRequestOriginAllowed,
+} from '@/lib/socials/oauth-route';
 import { fetchLinkedInOrganizations } from '@/lib/socials/linkedin';
 
 /** POST. */
 export async function POST(request: NextRequest): Promise<NextResponse> {
-  const baseUrl = getServerSideURL() || request.nextUrl.origin;
-  const origin = request.headers.get('origin');
-  const allowedOrigins = new Set([baseUrl, request.nextUrl.origin]);
-
-  if (origin && !allowedOrigins.has(origin)) {
+  if (!socialRequestOriginAllowed(request, getSocialBaseUrl(request))) {
     return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
   }
 

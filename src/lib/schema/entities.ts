@@ -2,11 +2,11 @@
 import type { FaqItem, Project, Service } from '@/lib/cms';
 import type { JsonLdNode } from '@/lib/schema/types';
 import { organizationId } from '@/lib/schema/ids';
-import { absoluteUrl, resolveOgImageUrl, type SeoImage } from '@/lib/seo/seo';
+import { buildCanonicalUrl, resolveOgImageUrl, type SeoImage } from '@/lib/seo/seo';
 
 /** Build a JSON-LD Service node for a service detail page. */
 export function serviceNode(service: Service, path: string): JsonLdNode {
-  const url = absoluteUrl(path);
+  const url = buildCanonicalUrl(path);
   const image = resolveOgImageUrl(service.image as SeoImage | undefined);
   return {
     '@type': 'Service',
@@ -36,7 +36,7 @@ export function serviceNode(service: Service, path: string): JsonLdNode {
 
 /** Build a JSON-LD CreativeWork node for a project detail page. */
 export function projectNode(project: Project, path: string): JsonLdNode {
-  const url = absoluteUrl(path);
+  const url = buildCanonicalUrl(path);
   const image = resolveOgImageUrl(project.image as SeoImage | undefined);
   return {
     '@type': 'CreativeWork',
@@ -65,7 +65,7 @@ export function faqQuestions(items: FaqItem[]): JsonLdNode[] {
 
 /** Build a JSON-LD FAQPage node from a list of FAQ items. */
 export function faqNode(items: FaqItem[], path?: string): JsonLdNode {
-  const url = path ? absoluteUrl(path) : undefined;
+  const url = path ? buildCanonicalUrl(path) : undefined;
   return {
     '@type': 'FAQPage',
     ...(url
@@ -92,8 +92,8 @@ export function itemListNode({
 }): JsonLdNode {
   return {
     '@type': 'ItemList',
-    '@id': `${absoluteUrl(path)}#items`,
-    url: absoluteUrl(path),
+    '@id': `${buildCanonicalUrl(path)}#items`,
+    url: buildCanonicalUrl(path),
     name,
     numberOfItems: items.length,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
@@ -101,7 +101,7 @@ export function itemListNode({
       '@type': 'ListItem',
       position: index + 1,
       name: item.title,
-      url: absoluteUrl(`${path.replace(/\/$/, '')}/${item.slug}`),
+      url: buildCanonicalUrl(`${path.replace(/\/$/, '')}/${item.slug}`),
     })),
   };
 }

@@ -302,8 +302,8 @@ type LinkedInUGCResponse = {
 };
 
 /**
- * Publish a text + optional image/article post to a member's LinkedIn feed using
- * the UGC Posts API.
+ * Publish a text + optional image/article update as a LinkedIn company page
+ * using the UGC Posts API.
  */
 export async function publishLinkedInPost({
   accessToken,

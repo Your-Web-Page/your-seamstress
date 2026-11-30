@@ -3,11 +3,46 @@ import test from 'node:test';
 import { MACROS } from '../src/payload/seed/macros';
 import { SUBSCRIBER_EMAIL_HTML } from '../src/payload/seed/email';
 import {
+  buildSectionEmailTokens,
   renderSubscriberEmailHtml,
   type SubscriberEmailTokens,
 } from '../src/lib/posts/template';
 
+const sectionTokens = buildSectionEmailTokens({
+  projects: {
+    label: 'Our Crafts',
+    singularLabel: 'Our Craft',
+    pluralLabel: 'Our Crafts',
+    slug: 'our-crafts',
+  },
+  posts: {
+    label: 'Threads',
+    singularLabel: 'Thread',
+    pluralLabel: 'Threads',
+    slug: 'threads',
+  },
+  services: {
+    label: 'Services',
+    singularLabel: 'Service',
+    pluralLabel: 'Services',
+    slug: 'services',
+  },
+  testimonials: {
+    label: 'Testimonials',
+    singularLabel: 'Testimonial',
+    pluralLabel: 'Testimonials',
+    slug: 'testimonials',
+  },
+  faqs: {
+    label: 'Good to Knows',
+    singularLabel: 'Good to Know',
+    pluralLabel: 'Good to Knows',
+    slug: 'good-to-knows',
+  },
+});
+
 const tokens: SubscriberEmailTokens = {
+  ...sectionTokens,
   articleUrl: 'https://example.com/posts/a-new-issue',
   content: '<p>Issue body</p>',
   excerpt: 'A short issue excerpt',
@@ -28,6 +63,11 @@ test('the seeded subscriber email is a complete document with Post tokens', () =
   assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{title\}\}/);
   assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{content\}\}/);
   assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{unsubscribeUrl\}\}/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{post-display-name\}\}/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{post-plural\}\}/);
+  assert.match(SUBSCRIBER_EMAIL_HTML, /\{\{post-singular\}\}/);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, />Threads \//);
+  assert.doesNotMatch(SUBSCRIBER_EMAIL_HTML, /subscribed to Threads/);
   for (const macro of MACROS) {
     assert.ok(
       SUBSCRIBER_EMAIL_HTML.includes(`{{macros-${macro.key}}}`),
@@ -65,6 +105,24 @@ test('subscriber email tokens are replaced', () => {
   const html = renderSubscriberEmailHtml('<h1>{{title}}</h1>{{content}}', tokens);
 
   assert.equal(html, '<h1>A new issue</h1><p>Issue body</p>');
+});
+
+test('subscriber email replaces Post section metadata tokens', () => {
+  const html = renderSubscriberEmailHtml(
+    '<p>{{post-display-name}} / {{post-singular}} / {{post-plural}} / {{post-slug}}</p>',
+    tokens,
+  );
+
+  assert.equal(html, '<p>Threads / Thread / Threads / threads</p>');
+});
+
+test('subscriber email replaces Testimonials section metadata tokens', () => {
+  const html = renderSubscriberEmailHtml(
+    '<p>{{testimonial-display-name}} / {{testimonial-singular}} / {{testimonial-plural}} / {{testimonial-slug}}</p>',
+    tokens,
+  );
+
+  assert.equal(html, '<p>Testimonials / Testimonial / Testimonials / testimonials</p>');
 });
 
 test('subscriber email does not add a footer automatically', () => {

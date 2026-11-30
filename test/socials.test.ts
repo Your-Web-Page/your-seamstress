@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { NextRequest } from 'next/server';
 import {
   META_PLATFORMS,
   buildMetaAuthorizationUrl,
@@ -24,6 +25,11 @@ import {
   fetchLinkedInOrganizations,
   publishLinkedInPost,
 } from '../src/lib/socials/linkedin';
+import {
+  socialLoginRedirect,
+  socialRequestOriginAllowed,
+  socialSettingsRedirect,
+} from '../src/lib/socials/oauth-route';
 import {
   buildGoogleAuthorizationUrl,
   createGoogleOAuthState,
@@ -103,6 +109,40 @@ function fakePayload(overrides: Record<string, unknown> = {}) {
   };
   return payload;
 }
+
+test('shared social OAuth helpers keep redirects bounded and reject foreign origins', () => {
+  const response = socialSettingsRedirect('https://yourseamstress.ca', {
+    metaError: 'x'.repeat(500),
+  });
+  const location = new URL(response.headers.get('location') || '');
+
+  assert.equal(response.status, 307);
+  assert.equal(location.origin, 'https://yourseamstress.ca');
+  assert.equal(location.pathname, '/admin/globals/social-integration');
+  assert.equal(location.searchParams.get('metaError')?.length, 300);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+
+  const login = new URL(
+    socialLoginRedirect('https://yourseamstress.ca').headers.get('location') || '',
+  );
+  assert.equal(login.pathname, '/admin/login');
+  assert.equal(login.searchParams.get('redirect'), '/admin/globals/social-integration');
+
+  const request = (origin?: string) =>
+    new NextRequest('https://yourseamstress.ca/api/socials/google/disconnect', {
+      method: 'POST',
+      ...(origin ? { headers: { origin } } : {}),
+    });
+  assert.equal(
+    socialRequestOriginAllowed(request('https://evil.example'), 'https://yourseamstress.ca'),
+    false,
+  );
+  assert.equal(
+    socialRequestOriginAllowed(request('https://yourseamstress.ca'), 'https://yourseamstress.ca'),
+    true,
+  );
+  assert.equal(socialRequestOriginAllowed(request(), 'https://yourseamstress.ca'), true);
+});
 
 test('Meta platform helpers expose the supported channels', () => {
   assert.deepEqual([...META_PLATFORMS], ['facebook', 'instagram']);
@@ -333,10 +373,14 @@ test('Facebook photo publishing returns the post id', async () => {
   assert.equal(result, 'post-1');
 });
 
-test('Facebook photo publishing surfaces Graph errors', async () => {
+test('Facebook photo publishing surfaces Graph errors without retrying permanent failures', async () => {
+  let calls = 0;
   await assert.rejects(
     withFetch(
-      () => jsonResponse({ error: { message: 'Page token expired' } }, 400),
+      () => {
+        calls += 1;
+        return jsonResponse({ error: { message: 'Page token expired' } }, 400);
+      },
       () =>
         publishFacebookPagePhoto({
           accessToken: 'token',
@@ -349,6 +393,103 @@ test('Facebook photo publishing surfaces Graph errors', async () => {
     ),
     /Page token expired/,
   );
+  assert.equal(calls, 1);
+});
+
+test('Facebook photo publishing retries transient Graph failures', async () => {
+  let calls = 0;
+  const result = await withFetch(
+    () => {
+      calls += 1;
+      return calls === 1
+        ? jsonResponse(
+            {
+              error: {
+                message: 'An unknown error occurred',
+                code: 1,
+                is_transient: true,
+              },
+            },
+            500,
+          )
+        : jsonResponse({ post_id: 'post-2' });
+    },
+    () =>
+      publishFacebookPagePhoto({
+        accessToken: 'token',
+        bytes: new Uint8Array([1, 2, 3]),
+        caption: 'Caption',
+        contentType: 'image/jpeg',
+        filename: 'photo.jpg',
+        pageId: 'page-one',
+      }),
+  );
+
+  assert.equal(result, 'post-2');
+  assert.equal(calls, 2);
+});
+
+test('Instagram publishing retries a transient container creation failure', async () => {
+  let mediaCalls = 0;
+  const result = await withFetch(
+    (url) => {
+      if (url.pathname.endsWith('/ig-one/media')) {
+        mediaCalls += 1;
+        return mediaCalls === 1
+          ? jsonResponse(
+              { error: { message: 'An unexpected error has occurred', code: 2 } },
+              500,
+            )
+          : jsonResponse({ id: 'container-1' });
+      }
+      if (url.pathname.endsWith('/container-1')) {
+        return jsonResponse({ status_code: 'FINISHED' });
+      }
+      if (url.pathname.endsWith('/ig-one/media_publish')) {
+        return jsonResponse({ id: 'post-1' });
+      }
+      throw new Error(`Unexpected URL ${url}`);
+    },
+    () =>
+      publishInstagramImage({
+        accessToken: 'token',
+        caption: 'Caption',
+        imageUrl: 'https://example.com/image.jpg',
+        instagramUserId: 'ig-one',
+      }),
+  );
+
+  assert.equal(result, 'post-1');
+  assert.equal(mediaCalls, 2);
+});
+
+test('Instagram publishing waits while Meta is still processing the image', async () => {
+  let statusCalls = 0;
+  const result = await withFetch(
+    (url) => {
+      if (url.pathname.endsWith('/ig-one/media')) return jsonResponse({ id: 'container-1' });
+      if (url.pathname.endsWith('/container-1')) {
+        statusCalls += 1;
+        return jsonResponse({
+          status_code: statusCalls === 1 ? 'IN_PROGRESS' : 'FINISHED',
+        });
+      }
+      if (url.pathname.endsWith('/ig-one/media_publish')) {
+        return jsonResponse({ id: 'post-1' });
+      }
+      throw new Error(`Unexpected URL ${url}`);
+    },
+    () =>
+      publishInstagramImage({
+        accessToken: 'token',
+        caption: 'Caption',
+        imageUrl: 'https://example.com/image.jpg',
+        instagramUserId: 'ig-one',
+      }),
+  );
+
+  assert.equal(result, 'post-1');
+  assert.equal(statusCalls, 2);
 });
 
 test('Instagram publishing waits for a finished container then publishes it', async () => {
@@ -380,11 +521,15 @@ test('Instagram publishing waits for a finished container then publishes it', as
   ]);
 });
 
-test('Instagram publishing reports processing failures', async () => {
+test('Instagram publishing recreates a container that fails processing once', async () => {
+  let mediaCalls = 0;
   await assert.rejects(
     withFetch(
       (url) => {
-        if (url.pathname.endsWith('/ig-one/media')) return jsonResponse({ id: 'container-1' });
+        if (url.pathname.endsWith('/ig-one/media')) {
+          mediaCalls += 1;
+          return jsonResponse({ id: `container-${mediaCalls}` });
+        }
         return jsonResponse({ status_code: 'ERROR', status: 'Media processing failed' });
       },
       () =>
@@ -397,6 +542,7 @@ test('Instagram publishing reports processing failures', async () => {
     ),
     /Media processing failed/,
   );
+  assert.equal(mediaCalls, 2);
 });
 
 test('social publishing rejects foreign origins, anonymous callers and bad bodies', async () => {

@@ -34,7 +34,7 @@ import {
 } from '@/lib/routing/content-routes';
 import { resolveLink } from '@/lib/routing/links';
 import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@/lib/schema';
-import { absoluteUrl } from '@/lib/seo/seo';
+import { buildCanonicalUrl } from '@/lib/seo/seo';
 
 const SECTION_CLASS =
   'theme-band-wine relative overflow-x-clip border-b border-border py-8 md:py-10 lg:py-14';
@@ -139,7 +139,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
               title: item.title,
               description: item.meta?.description || item.short,
               breadcrumb: true,
-              mainEntity: { '@id': `${absoluteUrl(serviceHref)}#service` },
+              mainEntity: { '@id': `${buildCanonicalUrl(serviceHref)}#service` },
             }),
             breadcrumbNode(serviceCrumbs, serviceHref),
             serviceNode(item, serviceHref),
@@ -277,7 +277,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
               title: item.title,
               description: item.summary,
               breadcrumb: true,
-              mainEntity: { '@id': `${absoluteUrl(projectHref)}#project` },
+              mainEntity: { '@id': `${buildCanonicalUrl(projectHref)}#project` },
             }),
             breadcrumbNode(projectCrumbs, projectHref),
             projectNode(item, projectHref),
@@ -367,7 +367,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
               datePublished: new Date(`${item.isoDate}T09:00:00-04:00`).toISOString(),
               dateModified: item.updatedAt,
               breadcrumb: true,
-              mainEntity: { '@id': `${absoluteUrl(articlePath)}#article` },
+              mainEntity: { '@id': `${buildCanonicalUrl(articlePath)}#article` },
             }),
             breadcrumbNode(articleCrumbs, articlePath),
             articleNode({ entry: item, settings, path: articlePath }),

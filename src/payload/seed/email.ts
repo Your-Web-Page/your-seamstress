@@ -44,7 +44,7 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
           <tr>
             <td class="email-pad" style="padding:46px 36px 0;">
               <p style="margin:0 0 18px;color:#a3124a;font-family:'Courier New',monospace;font-size:10px;font-weight:700;letter-spacing:0.22em;line-height:1.5;text-transform:uppercase;">
-                <span style="display:inline-block;width:22px;height:1px;background:#a3124a;vertical-align:middle;margin-right:10px;"></span>Posts / {{publishDate}}
+                <span style="display:inline-block;width:22px;height:1px;background:#a3124a;vertical-align:middle;margin-right:10px;"></span>{{post-display-name}} / {{publishDate}}
               </p>
               <h1 class="email-title" style="margin:0 0 20px;color:#6f0d31;font-family:'Iowan Old Style',Baskerville,'Palatino Linotype',Georgia,serif;font-size:46px;font-weight:400;letter-spacing:-0.025em;line-height:1.04;">{{title}}</h1>
               <p style="margin:0;color:#4b2a39;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.7;">{{excerpt}}</p>
@@ -61,7 +61,7 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
               <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:30px 0 0;">
                 <tr>
                   <td style="background:#4a0b23;border-radius:2px;">
-                    <a href="{{articleUrl}}" style="display:inline-block;color:#fffbf8;font-family:'Courier New',monospace;font-size:11px;font-weight:700;letter-spacing:0.16em;line-height:1.2;text-decoration:none;text-transform:uppercase;padding:17px 28px;">Read the full thread</a>
+                    <a href="{{articleUrl}}" style="display:inline-block;color:#fffbf8;font-family:'Courier New',monospace;font-size:11px;font-weight:700;letter-spacing:0.16em;line-height:1.2;text-decoration:none;text-transform:uppercase;padding:17px 28px;">Read the full {{post-singular}}</a>
                   </td>
                 </tr>
               </table>
@@ -83,7 +83,7 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
               <p style="margin:18px 0 0;text-align:center;">
                 <a href="{{unsubscribeUrl}}" style="color:#d5a8b9;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.6;text-decoration:underline;">Unsubscribe</a>
               </p>
-              <p style="margin:12px 0 0;text-align:center;color:#b98da0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.7;">You are receiving this because you subscribed to Posts.</p>
+              <p style="margin:12px 0 0;text-align:center;color:#b98da0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.7;">You are receiving this because you subscribed to {{post-plural}}.</p>
             </td>
           </tr>
         </table>

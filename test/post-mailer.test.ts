@@ -27,7 +27,7 @@ function fakePayload({
     meta: {},
     contentRoutes: {
       projects: { label: 'Projects', slug: 'projects' },
-      posts: { label: 'Posts', slug: 'posts' },
+      posts: { label: 'Threads', singularLabel: 'Thread', pluralLabel: 'Threads', slug: 'threads' },
       services: { label: 'Services', slug: 'services' },
       testimonials: { label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
       faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
@@ -35,7 +35,7 @@ function fakePayload({
   },
   social = {
     email: {
-      template: '<p>{{title}}</p>{{content}}<p>{{macros-phone}}</p><a href="{{unsubscribeUrl}}">Unsubscribe</a>',
+      template: '<p>{{title}}</p>{{content}}<p>{{post-display-name}} / {{post-singular}} / {{post-plural}} / {{post-slug}}</p><p>{{macros-phone}}</p><a href="{{unsubscribeUrl}}">Unsubscribe</a>',
     },
   },
   subscriberPages,
@@ -108,6 +108,7 @@ test('posts mailer pages subscribers and builds unsubscribe headers', async () =
   assert.equal(sent[0].replyTo, 'reply@example.ca');
   assert.match(sent[0].html, /Spring notes/);
   assert.match(sent[0].html, /The full spring note/);
+  assert.match(sent[0].html, /Threads \/ Thread \/ Threads \/ threads/);
   assert.match(sent[0].html, /902-555-0100/);
   assert.match(sent[0].html, /https:\/\/yourseamstress\.ca\/unsubscribe\?token=a{64}/);
   assert.equal(sent[0].headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');

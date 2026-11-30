@@ -43,7 +43,7 @@ type Notice = {
   type: 'danger' | 'success' | 'warning';
 };
 
-const PUBLISH_TIMEOUT_MS = 90_000;
+const PUBLISH_TIMEOUT_MS = 120_000;
 
 /** formatWhen. */
 function formatWhen(value: string | null | undefined): string {

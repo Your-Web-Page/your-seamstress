@@ -8,6 +8,7 @@ import {
   loadEntry,
   publishSocialEntry,
 } from '@/lib/socials/publish-request';
+import { buildSocialStatus } from '@/lib/socials/status';
 
 /**
  * Instructions MCP clients read before writing content. Kept in one place so the
@@ -103,7 +104,7 @@ All of these are required except image and slug:
     from the title and excerpt. Each platform records its own postId and
     publishedAt on the document (facebookPostId, facebookPublishedAt,
     instagramPostId, instagramPublishedAt).
-  - LinkedIn: published as a public member feed post (with uploaded image when
+  - LinkedIn: published as a company-page update (with uploaded image when
     available, or article link share) and records linkedinPostId and
     linkedinPublishedAt.
   - Google Business Profile: published as a Local Post update (topicType:
@@ -115,11 +116,11 @@ Projects: type (relationship to project-types), tags, role, summary,
 challenge, approach, outcomes. Each entry has an image field.
 - Social publishing: call publishToSocial with collection "projects".
   - Facebook and Instagram: the project image is uploaded as a photo.
-  - LinkedIn: published as a public member feed post with the project image
-    and link. Records linkedinPostId and linkedinPublishedAt.
-  - Google Business Profile: the image is uploaded to the business photo
-    photos (POST /v4/{location}/media with mediaFormat PHOTO) rather than
-    as a Local Post. Records googleProfilePostId and googleProfilePublishedAt.
+  - LinkedIn: published as a company-page update with the project image and
+    link. Records linkedinPostId and linkedinPublishedAt.
+  - Google Business Profile: the image is uploaded to the business photos
+    (POST /v4/{location}/media with mediaFormat PHOTO) rather than as a Local
+    Post. Records googleProfilePostId and googleProfilePublishedAt.
 - The Publishing tab in the admin panel shows channel status and a
   publish button for each connected platform. Clicking it calls
   POST /api/socials/publish with { id, collection: "projects", channel }.
@@ -156,27 +157,32 @@ The endpoint:
 
 ### Facebook
 - Requires Social Integration › Meta › Facebook: enabled + accessToken + accountId.
-- Calls POST https://graph.facebook.com/v18.0/{pageId}/photos with
-  url (the image URL) and message (title + excerpt + site URL).
-- Returns { id } which is stored as facebookPostId.
+- Calls POST https://graph.facebook.com/v27.0/{pageId}/photos as a multipart
+  upload with the image bytes, caption (title + excerpt + site URL), and
+  published=true. Transient Graph and network failures are retried with
+  bounded backoff; a permanent error is returned immediately.
+- Returns post_id (or id), stored as facebookPostId.
 
 ### Instagram
 - Requires Social Integration › Meta › Instagram: enabled + accessToken + accountId.
 - Two-step: POST .../media to create a container, then POST .../media_publish
-  to publish it. Polls until the container status is FINISHED.
+  to publish it. Polls the container for up to 60 seconds until FINISHED. A
+  container that reports ERROR or EXPIRED is recreated once before the publish
+  fails.
 - The image URL must be publicly reachable (not localhost). In development,
   use a tunnel (e.g. ngrok) so Instagram can fetch the image.
 - Non-JPEG media assets (PNG, WebP, etc.), files over 8 MB, or images outside
   4:5–1.91:1 are automatically converted to JPEG via
   /api/socials/instagram-image?id=<mediaId> when NEXT_PUBLIC_SERVER_URL is public.
+- Transient container-creation failures are retried with bounded backoff.
 - Returns { id } stored as instagramPostId.
 
 ### LinkedIn
 - Requires Social Integration › LinkedIn: enabled + accessToken + accountId (company page ID).
 - If an image is resolved, registers and uploads the image via the LinkedIn Assets
   API (POST /v2/assets?action=registerUpload) and publishes a public ugcPosts
-  feed update (POST /v2/ugcPosts); otherwise falls back to an ARTICLE or text
-  share.
+  company-page update (POST /v2/ugcPosts); otherwise falls back to an ARTICLE
+  or text share.
 - Returns the post URN/ID stored as linkedinPostId.
 
 ### Google Business Profile
@@ -213,7 +219,10 @@ LinkedIn uses an OAuth 2.0 flow:
 Do not attempt to connect social channels through MCP or the publishToSocial tool;
 direct the user to Social Integration in the admin panel instead
 (/admin/globals/social-integration).
-Google Business Profile tokens must be pasted manually into Social Integration.
+Google Business Profile uses OAuth:
+  GET /api/socials/google/connect  → redirects to Google
+  GET /api/socials/google/callback → exchanges the code and refreshes the token
+Tokens can also be pasted manually into Social Integration.
 
 ## Link groups
 - type is required: "internal" or "external".
@@ -321,7 +330,7 @@ export function createMcpPlugin() {
       },
       posts: {
         description:
-          'Posts: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Each post can be emailed to subscribers via sendPost, and published to Facebook, Instagram or Google Business Profile via publishToSocial. Drafts and scheduled publish are supported.',
+          'Posts: title, excerpt, category, tags, publishDate/isoDate, readTime and lexical rich-text content. Each post can be emailed to subscribers via sendPost, and published to Facebook, Instagram, LinkedIn or Google Business Profile via publishToSocial. Drafts and scheduled publish are supported.',
       },
       services: {
         description:
@@ -329,7 +338,7 @@ export function createMcpPlugin() {
       },
       projects: {
         description:
-          'Projects: type (relationship to project-types), tags, role, summary, challenge, approach and outcomes. Each entry can be published to Facebook, Instagram, or the Google Business photos via publishToSocial. The Publishing tab in the admin shows channel status.',
+          'Projects: type (relationship to project-types), tags, role, summary, challenge, approach and outcomes. Each entry can be published to Facebook, Instagram, LinkedIn or the Google Business photos via publishToSocial. The Publishing tab in the admin shows channel status.',
       },
       'project-types': {
         description:
@@ -424,7 +433,7 @@ export function createMcpPlugin() {
       contentGuide: {
         title: 'Content model, social publishing, and house rules',
         description:
-          'Read before creating or editing anything: required fields per collection, allowed select values, draft rules, how Facebook/Instagram/Google Business Profile publishing works, how the email send flow works, and tone.',
+          'Read before creating or editing anything: required fields per collection, allowed select values, draft rules, how Facebook/Instagram/LinkedIn/Google Business Profile publishing works, how the email send flow works, and tone.',
         uri: 'payload://content-guide',
         mimeType: 'text/markdown',
         handler: () => ({
@@ -516,39 +525,13 @@ export function createMcpPlugin() {
             .findGlobal({ slug: 'social-integration', depth: 0, overrideAccess: true, showHiddenFields: true })
             .catch(() => null);
 
-          const meta = (social as any)?.meta;
-          const linkedin = (social as any)?.linkedin;
-          const googleProfile = (social as any)?.googleProfile;
-
-          const channelStatus = (ch: {
-            accessToken?: string | null;
-            accountId?: string | null;
-            accountName?: string | null;
-            enabled?: boolean | null;
-          } | null | undefined) => ({
-            enabled: ch?.enabled === true,
-            connected: Boolean(ch?.enabled && ch?.accessToken && ch?.accountId),
-            accountName: typeof ch?.accountName === 'string' ? ch.accountName : '',
-          });
-
           return {
             contents: [
               {
                 uri: 'payload://social-status',
                 mimeType: 'application/json',
                 text: JSON.stringify(
-                  {
-                    email: { configured: Boolean(process.env.SMTP_HOST) },
-                    facebook: channelStatus(meta?.facebook),
-                    instagram: channelStatus(meta?.instagram),
-                    linkedin: channelStatus(linkedin),
-                    googleProfile: channelStatus({
-                      accessToken: googleProfile?.accessToken || googleProfile?.refreshToken,
-                      accountId: googleProfile?.accountId,
-                      accountName: googleProfile?.accountName,
-                      enabled: googleProfile?.enabled,
-                    }),
-                  },
+                  buildSocialStatus(social, Boolean(process.env.SMTP_HOST)),
                   null,
                   2,
                 ),
