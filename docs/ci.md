@@ -9,17 +9,31 @@ the repositories: deployment credentials are repository secrets, and local
 
 ## Workflows
 
-### Build and Deploy (`build-and-deploy.yml`)
+### CI (`build-and-deploy.yml`)
 
 - `Validate` runs on every push and pull request: authenticated frozen install,
   typecheck, lint and unit tests.
-- On `main`, `Docker smoke` runs first and `Build and Deploy` needs it. A
-  failing smoke test therefore blocks the image push and Dokploy deployment.
-  Feature branches and pull requests never deploy.
-- A manual `workflow_dispatch` of `Build and Deploy` on any branch runs the
-  same reusable smoke gate without deploying, so the gate can be exercised
-  before merging.
+- On `main`, `Docker smoke` runs as a gate. A failing smoke test leaves the run
+  unsuccessful, which blocks the deploy workflow. Feature branches and pull
+  requests never deploy.
+- A manual `workflow_dispatch` on any branch runs the same reusable smoke gate
+  without deploying, so the gate can be exercised before merging.
 - `Publish Release` records changelog entries on `main`.
+
+CI holds no deployment credentials: it never pushes an image, never reads the
+production `ENV` secret and never calls Dokploy.
+
+### Deploy (`deploy.yml`)
+
+- Started by `workflow_run` once `CI` completes successfully on `main`, for the
+  exact commit CI validated (`workflow_run.head_sha`). A failed or cancelled CI
+  run deploys nothing. It can also be dispatched manually on `main`.
+- Loads the production `ENV` secret, validates it and masks its values, then
+  rebuilds the image against the production database and S3 configuration.
+- The image build reads CMS content while prerendering, so the workflow opens
+  the database tunnel on the runner for the length of the build.
+- Pushes `latest` and the commit SHA to GHCR, triggers the Dokploy deployment
+  hook, then closes the tunnel and removes every credential.
 
 ### Docker smoke (`docker-smoke.yml`)
 
@@ -132,7 +146,7 @@ interpolation is ignored by pnpm):
 Then run `NODE_AUTH_TOKEN=... pnpm install`. In GitHub Actions,
 `actions/setup-node` with `registry-url`, `scope: '@your-web-page'` and
 `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` provides this authentication;
-grant `packages: read` (the production workflow already has `packages: write`).
+grant `packages: read` (the deploy workflow has `packages: write`).
 The package is public, so no package-specific Actions access grant is needed.
 Docker receives the token as a BuildKit secret named `NODE_AUTH_TOKEN`, so it is
 not copied into the image or the build context. No token is committed.
