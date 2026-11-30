@@ -10,6 +10,7 @@
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { seedAllPayloadData } from '@yourweb/core/payload/seed';
+import { seamstressSeedPack } from '../src/content/seed';
 
 if (process.env.CI_SEED !== '1') {
   throw new Error('Refusing to seed: set CI_SEED=1 to confirm a disposable database.');
@@ -58,7 +59,7 @@ try {
         overrideAccess: true,
       });
 
-  const report = await seedAllPayloadData(payload, String(user.id));
+  const report = await seedAllPayloadData(payload, String(user.id), seamstressSeedPack);
   console.log('Seeded the CI database:', report);
 } finally {
   await payload.destroy();

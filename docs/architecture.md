@@ -8,8 +8,10 @@ metadata all share one origin and one deployment.
 
 - Public pages are rendered from the optional catch-all route at
   `src/app/(frontend)/[[...slug]]/page.tsx`.
-- Payload's admin and API routes live under `src/app/(payload)/`.
-- Small public APIs live under `src/app/api/`.
+- Payload's admin and API routes live under `src/app/(payload)/`. The REST
+  and GraphQL API share one `(payload)/api/[[...slug]]` binding.
+- The site's custom APIs live under `src/app/api/core/[[...slug]]` and share
+  one core dispatcher.
 - XML and text endpoints (`/sitemap.xml`, `/feed.xml`, `/llms.txt`, robots and
   section sitemaps) are route handlers or Next metadata routes.
 - Production is a standalone Next.js image. The image build reads CMS content to
@@ -30,7 +32,8 @@ metadata all share one origin and one deployment.
 | `/llms.txt` | LLM summary route handler |
 | `/robots.txt` | `src/app/robots.ts` |
 | `/admin` | Payload admin |
-| `/api/*` | Payload, forms, social, search, draft and cache routes |
+| `/api/*` | Payload REST/GraphQL through `(payload)/api/[[...slug]]` |
+| `/api/core/*` | Forms, social, search, draft and cache routes through one core dispatcher |
 
 ### Why the sitemap rewrites exist
 
@@ -54,10 +57,14 @@ the site override, the admin TSX components, the editorial MCP guide and the
 Next route bindings; it does not keep a second copy of the schema, read layer,
 cache policy, seed engine, API behavior or provider integrations.
 
-Every file under `src/app/api/` is a thin binding that re-exports a handler from
-`@yourweb/core/lib/http/routes`. Search, admin session/document lookup, draft
-mode, post subscription/sending, cache invalidation, social OAuth and image
-conversion are implemented and tested in core.
+`src/app/api/core/[[...slug]]/route.ts` is the only custom API file. It
+delegates to `@yourweb/core/lib/http/api`, which owns the route table and calls
+the handlers in `@yourweb/core/lib/http/routes`. Search, admin
+session/document lookup, draft mode, post subscription/sending, cache
+invalidation, social OAuth and image conversion are implemented and tested in
+core. Payload's own REST and GraphQL traffic uses one separate
+`(payload)/api/[[...slug]]` binding backed by
+`@yourweb/core/payload/api`.
 
 - `src/payload.config.ts` binds core's collections, globals, plugins, upload
   variants and startup migrations to this site's admin panel and adapters. It
@@ -69,11 +76,16 @@ conversion are implemented and tested in core.
 - `@yourweb/core/lib/site` contains cross-cutting settings: section visibility,
   labels, migrations and social-link parsing.
 - `@yourweb/core/cache` owns the cache tags and revalidation plans.
-- `@yourweb/core/payload/seed` contains the seed engine and the default content
-  pack. It is used by the seed endpoint, not as a runtime fallback for missing
-  CMS content.
+- `@yourweb/core/payload/seed` contains the generic seed engine. This site's
+  content pack lives in `src/content/seed` and is passed to the seed endpoint.
+  It is never a runtime fallback for missing CMS content.
 - Admin TSX in `src/payload/components` and `src/components/payload` is the site
   extension point for branded controls.
+- `src/app/(payload)/custom.css` is deliberately site-owned. It overrides the
+  Payload admin palette and canvas. The sibling `layout.tsx` stays here too:
+  Next requires its server action to be compiled in the app, and the layout is
+  what imports the stylesheet. The admin page, not-found page and API behavior
+  themselves come from core.
 
 Code should not read raw Payload collections from components. Add or extend a
 `getCms*` helper in core so caching, draft handling and mapping stay in one
@@ -112,7 +124,7 @@ delete can leave an old slug, listing entry or generated metadata behind.
 
 Payload jobs run outside a Next.js request, where `revalidateTag` and
 `revalidatePath` are unavailable. The cache module debounces those writes and
-calls the authenticated `/api/revalidate-all` endpoint on the running server.
+calls the authenticated `/api/core/revalidate-all` endpoint on the running server.
 
 When adding a collection, global, public page source or metadata route, update
 the cache plan and its tests in `test/cache-policy.test.ts`.
@@ -132,8 +144,9 @@ and its fields hold provider credentials and connected-account state.
   media containers. Meta transient failures are retried with bounded backoff.
   Instagram waits for media processing, and recreates an unpublished container
   once if processing fails before giving up.
-- `src/app/api/socials/instagram-image/route.ts` converts media into an
-  Instagram-compliant JPEG when the source image is not already acceptable.
+- `@yourweb/core/lib/http/routes/socials-instagram-image.ts` converts media
+  into an Instagram-compliant JPEG when the source image is not already
+  acceptable.
 
 Do not retry a network-ambiguous publish blindly; it can create a duplicate
 social post. Retry only errors the provider reports as transient.

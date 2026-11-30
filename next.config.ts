@@ -28,6 +28,17 @@ const nextConfig: NextConfig = {
         source: '/:section([a-z0-9-]+)-sitemap.xml',
         destination: '/sitemaps/:section',
       },
+      // Keep the old custom API URLs working for existing OAuth redirect URIs
+      // and open tabs. Payload's own `/api/*` routes are untouched.
+      { source: '/api/search', destination: '/api/core/search' },
+      { source: '/api/admin/:path*', destination: '/api/core/admin/:path*' },
+      { source: '/api/draft/:path*', destination: '/api/core/draft/:path*' },
+      { source: '/api/posts/publish', destination: '/api/core/posts/publish' },
+      { source: '/api/posts/send', destination: '/api/core/posts/send' },
+      { source: '/api/posts/subscribe', destination: '/api/core/posts/subscribe' },
+      { source: '/api/posts/unsubscribe', destination: '/api/core/posts/unsubscribe' },
+      { source: '/api/revalidate-all', destination: '/api/core/revalidate-all' },
+      { source: '/api/socials/:path*', destination: '/api/core/socials/:path*' },
     ];
   },
   async headers() {

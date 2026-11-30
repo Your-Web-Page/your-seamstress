@@ -11,12 +11,12 @@ export function GoogleConnection() {
       accountHint="The Google Business Profile location used when publishing."
       callbackHint="Add this exact URL to the authorised redirect URIs of your Google Cloud OAuth client."
       callbackPath="/api/socials/google/callback"
-      connectPath="/api/socials/google/connect"
-      disconnectPath="/api/socials/google/disconnect"
+      connectPath="/api/core/socials/google/connect"
+      disconnectPath="/api/core/socials/google/disconnect"
       extraClearFields={['googleProfile.refreshToken']}
       fieldPrefix="googleProfile"
       label="Google Business Profile"
-      verifyPath="/api/socials/google/refresh"
+      verifyPath="/api/core/socials/google/refresh"
       withAccounts
     />
   );

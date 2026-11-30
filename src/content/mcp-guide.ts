@@ -111,7 +111,7 @@ challenge, approach, outcomes. Each entry has an image field.
     Post. Records googleProfilePostId and googleProfilePublishedAt.
 - The Publishing tab in the admin panel shows channel status and a
   publish button for each connected platform. Clicking it calls
-  POST /api/socials/publish with { id, collection: "projects", channel }.
+  POST /api/core/socials/publish with { id, collection: "projects", channel }.
 
 ## Services, FAQs, testimonials
 - services: title, short, intro, overview[], included[], forWho[],
@@ -131,7 +131,7 @@ challenge, approach, outcomes. Each entry has an image field.
   one approved testimonial appear as public tabs.
 
 ## Social publishing — how it works
-The endpoint is POST /api/socials/publish with a JSON body:
+The endpoint is POST /api/core/socials/publish with a JSON body:
   { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "linkedin" | "googleProfile" }
 
 The endpoint:
@@ -161,7 +161,7 @@ The endpoint:
   use a tunnel (e.g. ngrok) so Instagram can fetch the image.
 - Non-JPEG media assets (PNG, WebP, etc.), files over 8 MB, or images outside
   4:5–1.91:1 are automatically converted to JPEG via
-  /api/socials/instagram-image?id=<mediaId> when NEXT_PUBLIC_SERVER_URL is public.
+  /api/core/socials/instagram-image?id=<mediaId> when NEXT_PUBLIC_SERVER_URL is public.
 - Transient container-creation failures are retried with bounded backoff.
 - Returns { id } stored as instagramPostId.
 
@@ -185,7 +185,7 @@ The endpoint:
   a Local Post.
 
 ## Receiving data — Social status API
-GET /api/socials/status (authenticated) returns:
+GET /api/core/socials/status (authenticated) returns:
   {
     email: { configured: boolean },
     facebook: { connected, enabled, accountName },
@@ -199,17 +199,17 @@ valid accessToken and accountId set.
 
 ## Connecting channels (not via MCP)
 Meta (Facebook and Instagram) uses an OAuth 2.0 flow:
-  GET /api/socials/meta/{facebook|instagram}/connect  → redirects to Facebook
-  GET /api/socials/meta/{facebook|instagram}/callback → exchanges code, saves tokens
+  GET /api/core/socials/meta/{facebook|instagram}/connect  → redirects to Facebook
+  GET /api/core/socials/meta/{facebook|instagram}/callback → exchanges code, saves tokens
 LinkedIn uses an OAuth 2.0 flow:
-  GET /api/socials/linkedin/connect  → redirects to LinkedIn
-  GET /api/socials/linkedin/callback → exchanges code, saves member token & profile
+  GET /api/core/socials/linkedin/connect  → redirects to LinkedIn
+  GET /api/core/socials/linkedin/callback → exchanges code, saves member token & profile
 Do not attempt to connect social channels through MCP or the publishToSocial tool;
 direct the user to Social Integration in the admin panel instead
 (/admin/globals/social-integration).
 Google Business Profile uses OAuth:
-  GET /api/socials/google/connect  → redirects to Google
-  GET /api/socials/google/callback → exchanges the code and refreshes the token
+  GET /api/core/socials/google/connect  → redirects to Google
+  GET /api/core/socials/google/callback → exchanges the code and refreshes the token
 Tokens can also be pasted manually into Social Integration.
 
 ## Link groups

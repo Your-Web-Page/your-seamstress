@@ -85,7 +85,7 @@ jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.en
 sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
 
 pnpm install --frozen-lockfile
-sha256sum -c vendor/yourweb-core-0.2.1.tgz.sha256
+sha256sum -c vendor/yourweb-core-0.2.2.tgz.sha256
 
 set -a
 . /tmp/seed.env

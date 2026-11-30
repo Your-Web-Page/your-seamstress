@@ -34,7 +34,7 @@ export function PublicAdminBar() {
       };
     }
 
-    fetch(`/api/admin/session?path=${encodeURIComponent(publicPath)}`, {
+    fetch(`/api/core/admin/session?path=${encodeURIComponent(publicPath)}`, {
       cache: 'no-store',
       credentials: 'same-origin',
       signal: controller.signal,

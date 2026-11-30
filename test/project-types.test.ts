@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { seedProjects, seedProjectTypes } from '@yourweb/core/payload/seed/collections';
-import { PROJECT_TYPES, PROJECTS } from '@yourweb/core/payload/seed/projects';
+import { seedProjects, seedProjectTypes } from '@/content/seed/collections';
+import { PROJECT_TYPES, PROJECTS } from '@/content/seed/projects';
 
 test('project types are seeded before projects and projects reference their ids', async () => {
   const created: { args: any; doc: any }[] = [];

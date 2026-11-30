@@ -108,14 +108,14 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
   const isProject = mode === 'project';
   const noun = isProject ? 'project' : 'post';
   const sendTarget = isProject ? 'sharing it to social' : 'sending it to email or social';
-  const endpoint = isProject ? '/api/socials/publish' : '/api/posts/publish';
+  const endpoint = isProject ? '/api/core/socials/publish' : '/api/core/posts/publish';
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadStatus() {
       try {
-        const response = await fetch('/api/socials/status', { cache: 'no-store' });
+        const response = await fetch('/api/core/socials/status', { cache: 'no-store' });
         if (!response.ok) throw new Error('status-request-failed');
         const result = (await response.json()) as SocialStatus;
         if (!cancelled) setStatus(result);
@@ -224,7 +224,7 @@ function PublishingPanelFor({ mode }: { mode: PublishingMode }) {
 
     try {
       if (channel === 'email') {
-        const { response, result } = await postJson('/api/posts/send', { id });
+        const { response, result } = await postJson('/api/core/posts/send', { id });
         const message =
           typeof result.message === 'string'
             ? result.message

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { POST_CATEGORIES, POSTS } from '@yourweb/core/payload/seed/posts';
+import { POST_CATEGORIES, POSTS } from '@/content/seed/posts';
 import { lexicalToPlainText } from '@yourweb/core/lib/lexical/text';
 import { sectionsToLexical } from '@yourweb/core/payload/seed/lib/lexical';
 

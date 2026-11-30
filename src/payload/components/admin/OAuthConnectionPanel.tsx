@@ -85,7 +85,7 @@ export interface OAuthConnectionPanelProps {
   label: string;
   /** Social group path, e.g. `meta.facebook`, `linkedin`, `googleProfile`. */
   fieldPrefix: string;
-  /** Absolute callback path, e.g. `/api/socials/linkedin/callback`. */
+  /** Absolute callback path, e.g. `/api/core/socials/linkedin/callback`. */
   callbackPath: string;
   /** Provider-specific hint under the callback URL. */
   callbackHint: string;

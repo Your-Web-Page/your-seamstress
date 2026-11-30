@@ -21,11 +21,11 @@ function ConnectionPanel({ platform }: { platform: Platform }) {
       accountHint={`The ${label} account used when publishing.`}
       callbackHint="Add this exact URL to the Meta app's valid OAuth redirect URIs."
       callbackPath={`/api/socials/meta/${platform}/callback`}
-      connectPath={`/api/socials/meta/${platform}/connect`}
-      disconnectPath={`/api/socials/meta/${platform}/disconnect`}
+      connectPath={`/api/core/socials/meta/${platform}/connect`}
+      disconnectPath={`/api/core/socials/meta/${platform}/disconnect`}
       fieldPrefix={`meta.${platform}`}
       label={label}
-      verifyPath={`/api/socials/meta/${platform}/refresh`}
+      verifyPath={`/api/core/socials/meta/${platform}/refresh`}
       withAccounts
     />
   );

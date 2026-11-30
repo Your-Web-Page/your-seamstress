@@ -6,7 +6,7 @@ import { Button } from '@payloadcms/ui';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-/** Payload endpoint replies (`/api/seed`, `/api/revalidate-all`). */
+/** Payload endpoint replies (`/api/seed`, `/api/core/revalidate-all`). */
 interface ActionResponse {
   error?: string;
   message?: string;
@@ -60,7 +60,7 @@ export const SeedBanner = () => {
     setBusting(true);
     setStatus(null);
     try {
-      const response = await fetch('/api/revalidate-all', {
+      const response = await fetch('/api/core/revalidate-all', {
         method: 'POST',
         credentials: 'include',
       });
@@ -77,7 +77,7 @@ export const SeedBanner = () => {
       });
       router.refresh();
     } catch {
-      setStatus({ text: 'Network error. Could not reach /api/revalidate-all.', type: 'error' });
+      setStatus({ text: 'Network error. Could not reach /api/core/revalidate-all.', type: 'error' });
     } finally {
       setBusting(false);
     }

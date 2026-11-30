@@ -25,7 +25,7 @@ export function PostForm({
     setLoading(true);
     setMessage('');
     try {
-      const response = await fetch('/api/posts/subscribe', {
+      const response = await fetch('/api/core/posts/subscribe', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }),
       });
       const result = await response.json();

@@ -15,7 +15,7 @@ import {
 import { getRequestOrigin } from '@yourweb/core/lib/http/request-origin';
 import { canonicalPagePath, canonicalPageSlug } from '@yourweb/core/lib/routing/links';
 import { isValidEmail, isValidOptionalUrl } from '@yourweb/core/lib/http/validation';
-import { COMPANY } from '@yourweb/core/payload/seed/company';
+import { COMPANY } from '@/content/seed/company';
 import { textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
 
 function restoreEnv(name: string, value: string | undefined) {

@@ -71,7 +71,7 @@ function requestWithOrigin(
   origin = 'https://yourseamstress.ca',
   contentType = 'application/json',
 ) {
-  return new Request('https://yourseamstress.ca/api/socials/publish', {
+  return new Request('https://yourseamstress.ca/api/core/socials/publish', {
     method: 'POST',
     headers: { origin, 'content-type': contentType },
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -675,7 +675,7 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
         if (url.pathname.endsWith('/media')) {
           assert.equal(
             url.searchParams.get('image_url'),
-            'https://yourseamstress.ca/api/socials/instagram-image?id=media-png-1',
+            'https://yourseamstress.ca/api/core/socials/instagram-image?id=media-png-1',
           );
           return jsonResponse({ id: 'container-1' });
         }

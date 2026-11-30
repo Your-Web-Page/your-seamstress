@@ -94,7 +94,7 @@ test('social metadata appends the company name to the page title', () => {
 
 test('livePreviewUrl stays on the current origin', async () => {
   const previewUrl = await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'contact' } });
-  assert.ok(previewUrl.startsWith('/api/draft/enable?'));
+  assert.ok(previewUrl.startsWith('/api/core/draft/enable?'));
   assert.ok(previewUrl.includes('path=%2Fpreview%2Fcontact'));
   assert.ok((await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'home' } })).includes('path=%2Fpreview'));
 });

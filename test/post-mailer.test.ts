@@ -114,7 +114,7 @@ test('posts mailer pages subscribers and builds unsubscribe headers', async () =
   assert.equal(sent[0].headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   assert.match(
     sent[0].headers['List-Unsubscribe'],
-    /https:\/\/yourseamstress\.ca\/api\/posts\/unsubscribe\?token=a{64}/,
+    /https:\/\/yourseamstress\.ca\/api\/core\/posts\/unsubscribe\?token=a{64}/,
   );
 });
 

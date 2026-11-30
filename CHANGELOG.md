@@ -8,7 +8,8 @@ versions.
 
 ### Changed
 
-- **Backend moved to `@yourweb/core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the vendored `@yourweb/core` 0.2.1 package. Every API route is a thin binding over a core handler. This repository keeps the site override, branded admin TSX, frontend components and thin Next route bindings.
+- **Backend moved to `@yourweb/core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the vendored `@yourweb/core` 0.2.2 package. This repository keeps the site override, content seed pack, branded admin TSX, frontend components and thin Next bindings.
+- **One catch-all for each API family** — every custom endpoint is served by `src/app/api/core/[[...slug]]`, and Payload REST + GraphQL share `src/app/(payload)/api/[[...slug]]`. The old custom URLs remain available through exact rewrites. `src/app/(payload)/custom.css` and the admin layout stay site-owned so the CMS stylesheet remains editable here.
 
 ## [2026.11.30.2] - 2026-11-30
 

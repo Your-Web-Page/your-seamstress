@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { COMPANY } from '@yourweb/core/payload/seed/company';
-import { MACROS } from '@yourweb/core/payload/seed/macros';
-import { PAGE_BLUEPRINTS, seedPages } from '@yourweb/core/payload/seed/pages';
+import { COMPANY } from '@/content/seed/company';
+import { MACROS } from '@/content/seed/macros';
+import { PAGE_BLUEPRINTS, seedPages } from '@/content/seed/pages';
 import { sectionsToLexical, textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
 import { lexicalToPlainText } from '@yourweb/core/lib/lexical/text';
 import { resolveLink } from '@yourweb/core/lib/routing/links';

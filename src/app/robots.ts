@@ -34,7 +34,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           '/api/form-submissions',
           '/api/posts/',
           '/api/seed',
-          '/api/draft/',
+          '/api/core/draft/',
           '/unsubscribe',
         ],
       },

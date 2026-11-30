@@ -11,11 +11,11 @@ export function LinkedInConnection() {
       accountHint="The LinkedIn company page used when publishing."
       callbackHint="Add this exact URL to your LinkedIn app's Authorized Redirect URLs."
       callbackPath="/api/socials/linkedin/callback"
-      connectPath="/api/socials/linkedin/connect"
-      disconnectPath="/api/socials/linkedin/disconnect"
+      connectPath="/api/core/socials/linkedin/connect"
+      disconnectPath="/api/core/socials/linkedin/disconnect"
       fieldPrefix="linkedin"
       label="LinkedIn"
-      verifyPath="/api/socials/linkedin/refresh"
+      verifyPath="/api/core/socials/linkedin/refresh"
       withAccounts
     />
   );

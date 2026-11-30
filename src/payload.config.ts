@@ -23,6 +23,7 @@ import { seedEndpoints } from '@yourweb/core/payload/endpoints/seed';
 import { createEmailAdapter } from '@yourweb/core/payload/plugins/email';
 import { createFormBuilderPlugin } from '@yourweb/core/payload/plugins/formBuilder';
 import { createMcpPlugin } from '@yourweb/core/payload/plugins/mcp';
+import { seamstressSeedPack } from '@/content/seed';
 import { createMediaStoragePlugin } from '@yourweb/core/payload/plugins/mediaStorage';
 import { createSearchPlugin } from '@yourweb/core/payload/plugins/search';
 import { createSeoPlugin } from '@yourweb/core/payload/plugins/seo';
@@ -193,6 +194,6 @@ export default createPayloadConfig(
       syncCollectionLabels(settings);
       syncSectionFlags(settings);
     },
-    endpoints: seedEndpoints,
+    endpoints: seedEndpoints(seamstressSeedPack),
   }),
 );

@@ -3,7 +3,7 @@ import test from 'node:test';
 import Handlebars from 'handlebars';
 import { renderEmailMacros, renderEmailMacrosText } from '@yourweb/core/lib/email/macros';
 import type { MacroMap } from '@yourweb/core/lib/macros/macros';
-import { contactCustomerHtml } from '@yourweb/core/payload/seed/forms';
+import { contactCustomerHtml } from '@/content/seed/forms';
 
 const macros: MacroMap = {
   email: {

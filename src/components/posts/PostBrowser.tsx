@@ -50,7 +50,7 @@ export function PostBrowser({
         category: activeCategory,
       });
 
-      fetch(`/api/search?${params.toString()}`)
+      fetch(`/api/core/search?${params.toString()}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (!isCancelled) {
