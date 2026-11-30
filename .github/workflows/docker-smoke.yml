@@ -172,7 +172,8 @@ jobs:
 
           INVALIDATED=0
           for _ in $(seq 1 30); do
-            if curl -fsS --max-time 10 "$BASE/$PAGE_SLUG" | grep -q "$MARKER"; then
+            curl -fsS --max-time 10 "$BASE/$PAGE_SLUG" -o /tmp/public.html || true
+            if grep -q "$MARKER" /tmp/public.html; then
               INVALIDATED=1
               break
             fi
