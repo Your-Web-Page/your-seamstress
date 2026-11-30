@@ -6,7 +6,9 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core 0.8.4 project search fields** — project types resolve to category labels and project tag strings survive the public search projection.
 
 ## [2026.11.30.5] - 2026-11-30
 
