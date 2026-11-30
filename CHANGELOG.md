@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.3] - 2026-11-30
+
 ### Changed
 
 - **Organization migration** — the repository and the shared package now live under the `Your-Web-Page` organization. Install the public `@your-web-page/yourweb-core` 0.8.1 package; the source imports, import map, CI registry scope and Docker package auth all use the new scope. The Payload admin login remains at `/admin/login` and uses the existing database users.
@@ -168,7 +172,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.2...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.3...HEAD
+[2026.11.30.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.3
 [2026.11.30.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.2
 [2026.11.30.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.1
 [2026.11.30.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.0
