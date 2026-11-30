@@ -11,8 +11,6 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { createPayloadConfig, defineSite } from '@yourweb/core';
 import { requireEnv } from '@yourweb/core/lib/http/env';
-import { livePreviewBreakpoints, livePreviewUrl } from '@yourweb/core/lib/preview/live-preview';
-import { Users } from '@yourweb/core/payload/collections/Users';
 import { seamstressSeedPack } from '@/content/seed';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 
@@ -22,7 +20,6 @@ export default createPayloadConfig(
   defineSite({
     brand: 'Your Seamstress',
     admin: {
-      user: Users.slug,
       importMap: {
         baseDir: path.resolve(dirname),
         // The admin route group now lives under the shared (core) backend group.
@@ -32,9 +29,9 @@ export default createPayloadConfig(
         ),
       },
       meta: {
-        titleSuffix: '- Your Seamstress CMS',
         // Payload falls back to its own favicons unless `icons` is provided, so
-        // point the admin tab at the site's icons.
+        // point the admin tab at the site's icons. The title suffix comes from
+        // the brand above.
         icons: {
           icon: [
             { url: '/icons/android-chrome-192x192.png', type: 'image/png', sizes: '192x192' },
@@ -42,24 +39,6 @@ export default createPayloadConfig(
           ],
           apple: [{ url: '/icons/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
         },
-      },
-      timezones: {
-        defaultTimezone: 'America/Halifax',
-        supportedTimezones: [
-          { label: 'Atlantic (Halifax)', value: 'America/Halifax' },
-          { label: 'Newfoundland (St. John’s)', value: 'America/St_Johns' },
-          { label: 'Eastern (Toronto)', value: 'America/Toronto' },
-          { label: 'Central (Winnipeg)', value: 'America/Winnipeg' },
-          { label: 'Mountain (Edmonton)', value: 'America/Edmonton' },
-          { label: 'Pacific (Vancouver)', value: 'America/Vancouver' },
-          { label: 'UTC', value: 'UTC' },
-        ],
-      },
-      livePreview: {
-        url: ({ data, collectionConfig, globalConfig, req }) =>
-          livePreviewUrl({ data, collectionConfig, globalConfig, payload: req.payload }),
-        breakpoints: livePreviewBreakpoints,
-        openByDefault: true,
       },
       components: {
         graphics: {
