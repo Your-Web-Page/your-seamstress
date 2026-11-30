@@ -133,5 +133,6 @@ Then run `NODE_AUTH_TOKEN=... pnpm install`. In GitHub Actions,
 `actions/setup-node` with `registry-url`, `scope: '@your-web-page'` and
 `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` provides this authentication;
 grant `packages: read` (the production workflow already has `packages: write`).
+The package is public, so no package-specific Actions access grant is needed.
 Docker receives the token as a BuildKit secret named `NODE_AUTH_TOKEN`, so it is
 not copied into the image or the build context. No token is committed.

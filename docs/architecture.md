@@ -66,6 +66,10 @@ core. Payload's own REST and GraphQL traffic uses one separate
 `src/app/(core)/(payload)/api/[[...slug]]` binding backed by
 `@your-web-page/yourweb-core/payload/api`.
 
+The legacy custom API aliases are intentionally not mounted. `/api/*` is
+Payload-only; all site-owned APIs use `/api/core/*`. OAuth provider redirect
+URIs must point at `/api/core/socials/{provider}/callback`.
+
 - `src/payload.config.ts` supplies only this site's brand, admin panel,
   database adapter, content pack and MCP copy. Core supplies the collections,
   globals, plugin stack, upload variants, jobs, generated-types path and startup
@@ -138,9 +142,12 @@ the cache plan and its tests in `test/cache-policy.test.ts`.
 `social-integration` is a Payload global. Its read/update access is admin-only,
 and its fields hold provider credentials and connected-account state.
 
-- Connect/callback routes implement OAuth for Meta, LinkedIn and Google.
-  Shared redirect, cookie and origin behavior lives in
-  `@your-web-page/yourweb-core/lib/socials/oauth-route.ts`.
+- Connect/callback routes implement OAuth for Meta, LinkedIn and Google at
+  `/api/core/socials/...`. Shared redirect, cookie and origin behavior lives in
+  `@your-web-page/yourweb-core/lib/socials/oauth-route.ts`. The exact provider
+  redirect URIs are `/api/core/socials/google/callback`,
+  `/api/core/socials/linkedin/callback` and
+  `/api/core/socials/meta/{facebook|instagram}/callback`.
 - `@your-web-page/yourweb-core/lib/socials/publish-request.ts` loads and validates the entry, resolves
   the image, calls the provider adapter, and records the published post ID and
   timestamp on the document.
