@@ -148,6 +148,23 @@ export const PROJECTS: Project[] = [
       'A two-piece outfit that works together or separately',
     ],
   },
+  {
+    slug: 'little-lady',
+    title: 'Little Lady',
+    metaTitle: 'Little Lady Baby Onesie | Your Seamstress and Embroidery PEI',
+    metaDescription:
+      'A personalised baby onesie embroidered with ‘Little Lady’ in purple thread and small hearts, made at the Charlottetown shop.',
+    type: 'Embroidery',
+    tags: ['Embroidery', 'Baby', 'Personalised embroidery'],
+    role: 'Design and embroidery of a personalised baby onesie, made for my daughter.',
+    summary:
+      'A striped baby onesie embroidered with ‘Little Lady’ in purple thread with small hearts, made for my daughter.',
+    challenge:
+      'Embroidering small, soft baby clothing neatly without puckering the fabric.',
+    approach:
+      'Stabilised the onesie, stitched the lettering and hearts in purple thread, and finished it cleanly.',
+    outcomes: ['A finished onesie, made for my daughter.'],
+  },
 ];
 
 /** getProjectBySlug. */
