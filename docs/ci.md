@@ -33,7 +33,7 @@ This workflow runs on feature branches and pull requests, and is also called by
    seed data.
 4. Builds the image with the same `BUILD_ENV` and `NODE_AUTH_TOKEN` secret
    contract as production.
-6. Runs the standalone server and runs `scripts/smoke-ci.sh`, which checks:
+5. Runs the standalone server and runs `scripts/smoke-ci.sh`, which checks:
    - `/` renders seeded content,
    - `/admin/login` and `/admin` render the CMS,
    - `/api/pages` contains the seeded Accessibility page,
@@ -84,7 +84,8 @@ cp .github/ci.env.json /tmp/build-env.json
 jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.env
 sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
 
-NODE_AUTH_TOKEN=... pnpm install --frozen-lockfile
+export NODE_AUTH_TOKEN=...
+pnpm install --frozen-lockfile
 printf '%s' "$NODE_AUTH_TOKEN" > /tmp/node-auth-token
 
 set -a
