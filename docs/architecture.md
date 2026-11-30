@@ -66,9 +66,10 @@ core. Payload's own REST and GraphQL traffic uses one separate
 `src/app/(core)/(payload)/api/[[...slug]]` binding backed by
 `@yourweb/core/payload/api`.
 
-- `src/payload.config.ts` binds core's collections, globals, plugins, upload
-  variants and startup migrations to this site's admin panel and adapters. It
-  imports the implementation from core.
+- `src/payload.config.ts` supplies only this site's brand, admin panel,
+  database adapter, content pack and MCP copy. Core supplies the collections,
+  globals, plugin stack, upload variants, jobs, generated-types path and startup
+  migrations through `createPayloadConfig`.
 - `@yourweb/core/payload/collections` and
   `@yourweb/core/payload/globals` define the editing schema.
 - `@yourweb/core/lib/cms` is the public read layer. It maps Payload documents

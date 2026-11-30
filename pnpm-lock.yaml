@@ -90,8 +90,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@yourweb/core':
-        specifier: file:vendor/yourweb-core-0.2.2.tgz
-        version: file:vendor/yourweb-core-0.2.2.tgz(e85958103962517ca852039e34660137)
+        specifier: file:vendor/yourweb-core-0.4.0.tgz
+        version: file:vendor/yourweb-core-0.4.0.tgz(0beb9d058019832b750c998001e507cc)
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.34)
@@ -3047,18 +3047,20 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@yourweb/core@file:vendor/yourweb-core-0.2.2.tgz':
-    resolution: {integrity: sha512-g1bUjZRCBXYqsF6MkeNZyqnf9pltBdyfigClt12UEUi+9eCkzdzq4DVCOd4d3fMR5uRzMJ/sJD4QuJ3Pjibjsg==, tarball: file:vendor/yourweb-core-0.2.2.tgz}
-    version: 0.2.2
+  '@yourweb/core@file:vendor/yourweb-core-0.4.0.tgz':
+    resolution: {integrity: sha512-CNYpiZIlnqoNAUEbRgedBvNKEvAZGEz1PGb6daqc/MtmE036qsbj9CdlNeT/IZgZYHP/GQpu4cozWQUtVQheow==, tarball: file:vendor/yourweb-core-0.4.0.tgz}
+    version: 0.4.0
     peerDependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10
       '@payloadcms/next': 4.0.0-beta.10
       '@payloadcms/plugin-form-builder': 4.0.0-beta.10
       '@payloadcms/plugin-mcp': 4.0.0-beta.10
+      '@payloadcms/plugin-redirects': 4.0.0-beta.10
       '@payloadcms/plugin-search': 4.0.0-beta.10
       '@payloadcms/plugin-seo': 4.0.0-beta.10
       '@payloadcms/richtext-lexical': 4.0.0-beta.10
       '@payloadcms/storage-s3': 4.0.0-beta.10
+      '@payloadcms/transformer-sharp': 4.0.0-beta.10
       next: ^16.4.6
       payload: 4.0.0-beta.10
       react: ^19.3.1
@@ -10766,16 +10768,18 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@yourweb/core@file:vendor/yourweb-core-0.2.2.tgz(e85958103962517ca852039e34660137)':
+  '@yourweb/core@file:vendor/yourweb-core-0.4.0.tgz(0beb9d058019832b750c998001e507cc)':
     dependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
       '@payloadcms/next': 4.0.0-beta.10(@types/react@19.3.3)(graphql@17.1.0)(monaco-editor@0.57.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
       '@payloadcms/plugin-form-builder': 4.0.0-beta.10(@types/react@19.3.3)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
       '@payloadcms/plugin-mcp': 4.0.0-beta.10(@payloadcms/ui@4.0.0-beta.10(@types/react@19.3.3)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3))(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
+      '@payloadcms/plugin-redirects': 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
       '@payloadcms/plugin-search': 4.0.0-beta.10(@types/react@19.3.3)(graphql@17.1.0)(monaco-editor@0.57.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
       '@payloadcms/plugin-seo': 4.0.0-beta.10(@types/react@19.3.3)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
       '@payloadcms/richtext-lexical': 4.0.0-beta.10(@faceless-ui/modal@3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@faceless-ui/scroll-info@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)(yjs@13.6.33)
       '@payloadcms/storage-s3': 4.0.0-beta.10(@types/react@19.3.3)(monaco-editor@0.57.0)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)
+      '@payloadcms/transformer-sharp': 4.0.0-beta.10(@types/node@20.19.43)(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
       cn: 0.5.2
       feed: 6.0.0
       handlebars: 4.7.10
