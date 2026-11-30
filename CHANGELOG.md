@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.2] - 2026-11-30
+
 ### Changed
 
 - **Seed header navigation** — a fresh seed now matches the live site's header exactly: a Services dropdown (Tailoring & Alterations, Custom Sewing, Embroidery), From the Shop, a Visit Us dropdown (Visit, About, Our Process), Kind Words, Threads and FAQs, with a Book now button to Contact.
@@ -157,7 +161,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.30.1...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.30.2...HEAD
+[2026.11.30.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.2
 [2026.11.30.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.1
 [2026.11.30.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.0
 [2026.11.29.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.2
