@@ -28,26 +28,35 @@ if (!process.env.CI_SEED_DATABASE || target[2] !== process.env.CI_SEED_DATABASE)
   );
 }
 
+const email = process.env.CI_EDITOR_EMAIL;
+const password = process.env.CI_EDITOR_PASSWORD;
+if (!email || !password) {
+  throw new Error('Refusing to seed: set CI_EDITOR_EMAIL and CI_EDITOR_PASSWORD.');
+}
+
 const payload = await getPayload({ config });
 
 try {
   const existing = await payload.find({
     collection: 'users',
+    where: { email: { equals: email } },
     limit: 1,
     overrideAccess: true,
   });
 
-  const user =
-    existing.docs[0] ??
-    (await payload.create({
-      collection: 'users',
-      data: {
-        email: 'ci@example.com',
-        password: 'ci-not-a-real-password',
-        name: 'CI Editor',
-      },
-      overrideAccess: true,
-    }));
+  const found = existing.docs[0];
+  const user = found
+    ? await payload.update({
+        collection: 'users',
+        id: found.id,
+        data: { password, name: 'CI Editor' },
+        overrideAccess: true,
+      })
+    : await payload.create({
+        collection: 'users',
+        data: { email, password, name: 'CI Editor' },
+        overrideAccess: true,
+      });
 
   const report = await seedAllPayloadData(payload, String(user.id));
   console.log('Seeded the CI database:', report);

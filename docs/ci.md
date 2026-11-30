@@ -16,6 +16,9 @@ the repositories: deployment credentials are repository secrets, and local
 - On `main`, `Docker smoke` runs first and `Build and Deploy` needs it. A
   failing smoke test therefore blocks the image push and Dokploy deployment.
   Feature branches and pull requests never deploy.
+- A manual `workflow_dispatch` of `Build and Deploy` on any branch runs the
+  same reusable smoke gate without deploying, so the gate can be exercised
+  before merging.
 - `Publish Release` records changelog entries on `main`.
 
 ### Docker smoke (`docker-smoke.yml`)
@@ -62,6 +65,13 @@ package manager's jq package).
 ```bash
 docker rm -f smoke ci-mongo >/dev/null 2>&1 || true
 docker run -d --name ci-mongo -p 27017:27017 mongo:8
+
+for _ in $(seq 1 30); do
+  docker exec ci-mongo mongosh --quiet --eval 'db.runCommand({ ping: 1 })' \
+    >/dev/null 2>&1 && break
+  sleep 1
+done
+docker exec ci-mongo mongosh --quiet --eval 'db.runCommand({ ping: 1 })' >/dev/null
 
 cp .github/ci.env.json /tmp/build-env.json
 jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.env

@@ -12,12 +12,20 @@ set -euo pipefail
 
 BASE="${SMOKE_BASE_URL:-http://127.0.0.1:3001}"
 WORK_DIR="${SMOKE_WORK_DIR:-/tmp/your-seamstress-smoke}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="${SMOKE_ENV_FILE:-$ROOT/.github/ci.env.json}"
 mkdir -p "$WORK_DIR"
 
 fail() {
   echo "ERROR: $*" >&2
   exit 1
 }
+
+CI_EDITOR_EMAIL="$(jq -r '.CI_EDITOR_EMAIL // empty' "$ENV_FILE")"
+CI_EDITOR_PASSWORD="$(jq -r '.CI_EDITOR_PASSWORD // empty' "$ENV_FILE")"
+PAGE_SLUG="$(jq -r '.CI_SMOKE_PAGE_SLUG // empty' "$ENV_FILE")"
+[ -n "$CI_EDITOR_EMAIL" ] && [ -n "$CI_EDITOR_PASSWORD" ] && [ -n "$PAGE_SLUG" ] \
+  || fail "the CI fixture is missing from $ENV_FILE."
 
 READY=0
 for _ in $(seq 1 90); do
@@ -38,11 +46,10 @@ ADMIN_STATUS="$(curl -sL --max-time 10 -o "$WORK_DIR/admin.html" -w '%{http_code
 grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin.html" || fail "the admin page did not render."
 
 curl -fsS --max-time 10 "$BASE/api/pages?limit=100&depth=0" -o "$WORK_DIR/pages.json"
-jq -e '.totalDocs > 0 and ([.docs[] | select(.slug == "accessibility")] | length == 1)' \
-  "$WORK_DIR/pages.json" >/dev/null || fail "the seeded Accessibility page is missing."
+jq -e --arg slug "$PAGE_SLUG" '.totalDocs > 0 and ([.docs[] | select(.slug == $slug)] | length == 1)' \
+  "$WORK_DIR/pages.json" >/dev/null || fail "the seeded $PAGE_SLUG page is missing."
 
-PAGE_ID="$(jq -r '.docs[] | select(.slug == "accessibility") | .id' "$WORK_DIR/pages.json")"
-PAGE_SLUG="$(jq -r '.docs[] | select(.slug == "accessibility") | .slug' "$WORK_DIR/pages.json")"
+PAGE_ID="$(jq -r --arg slug "$PAGE_SLUG" '.docs[] | select(.slug == $slug) | .id' "$WORK_DIR/pages.json")"
 
 curl -fsS --max-time 10 "$BASE/api/globals/settings?depth=0" -o "$WORK_DIR/settings.json"
 jq -e '.globalType == "settings"' "$WORK_DIR/settings.json" >/dev/null || fail "the settings global is unavailable."
@@ -61,7 +68,7 @@ printf '%s' "$GRAPHQL" | jq -e '.data.Pages.totalDocs > 0' >/dev/null \
 LOGIN="$(curl -fsS --max-time 10 \
   -X POST \
   -H 'content-type: application/json' \
-  -d '{"email":"ci@example.com","password":"ci-not-a-real-password"}' \
+  -d "{\"email\":\"$CI_EDITOR_EMAIL\",\"password\":\"$CI_EDITOR_PASSWORD\"}" \
   "$BASE/api/users/login")"
 TOKEN="$(printf '%s' "$LOGIN" | jq -r '.token // empty')"
 [ -n "$TOKEN" ] || fail "the seeded CI editor could not log in."
@@ -69,7 +76,7 @@ TOKEN="$(printf '%s' "$LOGIN" | jq -r '.token // empty')"
 curl -fsS --max-time 10 \
   -H "Authorization: JWT $TOKEN" \
   "$BASE/api/users/me" \
-  | jq -e '.user.email == "ci@example.com"' >/dev/null \
+  | jq -e --arg email "$CI_EDITOR_EMAIL" '.user.email == $email' >/dev/null \
   || fail "the authenticated user is not the seeded CI editor."
 
 # The page must be served from the prerender cache before the write, otherwise

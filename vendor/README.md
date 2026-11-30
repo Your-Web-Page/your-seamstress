@@ -6,8 +6,9 @@ at commit `3f812f7` (the tarball build and CI commit). It is committed because
 the package is not published to a registry yet, so clean CI checkouts and the
 Docker build do not need the sibling repository.
 
-`yourweb-core-0.1.0.tgz.sha256` pins the exact file. CI, `pnpm validate` and
-the Docker dependency stage verify it with `sha256sum -c`.
+`yourweb-core-0.1.0.tgz.sha256` pins the exact file. CI's `Validate` and
+`Docker smoke` workflows and the Docker dependency stage verify it with
+`sha256sum -c`.
 
 Because a checksum proves integrity rather than freshness, record the source
 commit above whenever the tarball is refreshed. A source-level comparison is

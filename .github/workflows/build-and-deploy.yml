@@ -54,7 +54,9 @@ jobs:
 
   smoke:
     name: Docker smoke
-    if: github.ref == 'refs/heads/main'
+    # workflow_dispatch lets a feature branch run this non-deploying gate as a
+    # dry run; pushes and pull requests only run the standalone smoke workflow.
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
     uses: ./.github/workflows/docker-smoke.yml
 
   build-and-deploy:
