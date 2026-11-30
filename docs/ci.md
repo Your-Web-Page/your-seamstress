@@ -49,7 +49,14 @@ This workflow runs on feature branches and pull requests, and is also called by
      server-action boundary errors.
 
 Fake S3 and SMTP values let the build initialize without external services.
-Uploads and email delivery are not exercised.
+Uploads and email delivery are not exercised. The smoke signs in through the
+REST API and renders `/admin`, but it does not drive an authenticated admin UI
+save, draft preview or media upload.
+
+The production deployment rebuilds the image against the production database
+and S3 configuration, so a failure that only occurs with production content is
+not caught by this gate. The gate proves the code, container and core content
+paths before that production build runs.
 
 `scripts/seed-ci.ts` refuses to run unless `CI_SEED=1`,
 `CI_SEED_DATABASE` equals the database name in `DATABASE_URI`, and the URI
