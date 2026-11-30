@@ -3,7 +3,9 @@
  * container have real content to prerender and serve.
  *
  * Usage (CI or a local throwaway database):
- *   DATABASE_URI=mongodb://127.0.0.1:27017/site_ci pnpm exec tsx scripts/seed-ci.ts
+ *   CI_SEED=1 CI_SEED_DATABASE=site_ci \
+ *     DATABASE_URI=mongodb://127.0.0.1:27017/site_ci \
+ *     pnpm exec tsx scripts/seed-ci.ts
  */
 import { getPayload } from 'payload';
 import config from '@payload-config';
@@ -14,8 +16,16 @@ if (process.env.CI_SEED !== '1') {
 }
 
 const databaseURI = process.env.DATABASE_URI ?? '';
-if (!/^mongodb:\/\/(127\.0\.0\.1|localhost|host\.docker\.internal)(:\d+)?\//.test(databaseURI)) {
+const target = /^mongodb:\/\/(?:[^@/]+@)?(127\.0\.0\.1|localhost|host\.docker\.internal)(?::\d+)?\/([^?/]+)(?:\?.*)?$/.exec(
+  databaseURI,
+);
+if (!target) {
   throw new Error('Refusing to seed: DATABASE_URI must point at a local or CI database.');
+}
+if (!process.env.CI_SEED_DATABASE || target[2] !== process.env.CI_SEED_DATABASE) {
+  throw new Error(
+    'Refusing to seed: set CI_SEED_DATABASE to the database name to confirm it is disposable.',
+  );
 }
 
 const payload = await getPayload({ config });

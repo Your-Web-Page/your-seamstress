@@ -1,0 +1,117 @@
+#!/usr/bin/env bash
+#
+# Probe a running production image. CI and docs/ci.md both use this script.
+#
+#   SMOKE_BASE_URL=http://127.0.0.1:3001 \
+#   SMOKE_CONTAINER=smoke \
+#   bash scripts/smoke-ci.sh
+#
+# SMOKE_CONTAINER is optional; when set, the container must still be running
+# and its log must be free of unhandled errors.
+set -euo pipefail
+
+BASE="${SMOKE_BASE_URL:-http://127.0.0.1:3001}"
+WORK_DIR="${SMOKE_WORK_DIR:-/tmp/your-seamstress-smoke}"
+mkdir -p "$WORK_DIR"
+
+fail() {
+  echo "ERROR: $*" >&2
+  exit 1
+}
+
+READY=0
+for _ in $(seq 1 90); do
+  if curl -fsS --max-time 5 -o "$WORK_DIR/home.html" "$BASE/"; then
+    READY=1
+    break
+  fi
+  sleep 2
+done
+[ "$READY" -eq 1 ] || fail "the app did not become ready."
+grep -qi 'Your Seamstress' "$WORK_DIR/home.html" || fail "the home page is missing the site name."
+
+curl -fsS --max-time 10 "$BASE/admin/login" -o "$WORK_DIR/admin-login.html"
+grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin-login.html" || fail "the admin login page did not render."
+
+ADMIN_STATUS="$(curl -sL --max-time 10 -o "$WORK_DIR/admin.html" -w '%{http_code}' "$BASE/admin")"
+[ "$ADMIN_STATUS" = "200" ] || fail "/admin returned $ADMIN_STATUS."
+grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin.html" || fail "the admin page did not render."
+
+curl -fsS --max-time 10 "$BASE/api/pages?limit=100&depth=0" -o "$WORK_DIR/pages.json"
+jq -e '.totalDocs > 0 and ([.docs[] | select(.slug == "accessibility")] | length == 1)' \
+  "$WORK_DIR/pages.json" >/dev/null || fail "the seeded Accessibility page is missing."
+
+PAGE_ID="$(jq -r '.docs[] | select(.slug == "accessibility") | .id' "$WORK_DIR/pages.json")"
+PAGE_SLUG="$(jq -r '.docs[] | select(.slug == "accessibility") | .slug' "$WORK_DIR/pages.json")"
+
+curl -fsS --max-time 10 "$BASE/api/globals/settings?depth=0" -o "$WORK_DIR/settings.json"
+jq -e '.globalType == "settings"' "$WORK_DIR/settings.json" >/dev/null || fail "the settings global is unavailable."
+
+curl -fsS --max-time 10 "$BASE/sitemap.xml" -o "$WORK_DIR/sitemap.xml"
+grep -q '<loc>' "$WORK_DIR/sitemap.xml" || fail "the sitemap has no URLs."
+
+GRAPHQL="$(curl -fsS --max-time 10 \
+  -X POST \
+  -H 'content-type: application/json' \
+  -d '{"query":"{ Pages(limit: 1) { totalDocs } }"}' \
+  "$BASE/api/graphql")"
+printf '%s' "$GRAPHQL" | jq -e '.data.Pages.totalDocs > 0' >/dev/null \
+  || fail "the GraphQL API returned no pages."
+
+LOGIN="$(curl -fsS --max-time 10 \
+  -X POST \
+  -H 'content-type: application/json' \
+  -d '{"email":"ci@example.com","password":"ci-not-a-real-password"}' \
+  "$BASE/api/users/login")"
+TOKEN="$(printf '%s' "$LOGIN" | jq -r '.token // empty')"
+[ -n "$TOKEN" ] || fail "the seeded CI editor could not log in."
+
+curl -fsS --max-time 10 \
+  -H "Authorization: JWT $TOKEN" \
+  "$BASE/api/users/me" \
+  | jq -e '.user.email == "ci@example.com"' >/dev/null \
+  || fail "the authenticated user is not the seeded CI editor."
+
+# The page must be served from the prerender cache before the write, otherwise
+# the test would not prove invalidation.
+for _ in 1 2; do
+  curl -fsS --max-time 10 "$BASE/$PAGE_SLUG" -o "$WORK_DIR/public.html" -D "$WORK_DIR/headers.txt"
+done
+grep -qi '^x-nextjs-cache: HIT' "$WORK_DIR/headers.txt" \
+  || fail "the public page was not cached before the write; cache invalidation is untested."
+
+MARKER="CI-smoke-$(date +%s)"
+curl -fsS --max-time 10 \
+  -X PATCH \
+  -H "Authorization: JWT $TOKEN" \
+  -H 'content-type: application/json' \
+  -d "{\"title\":\"$MARKER\"}" \
+  "$BASE/api/pages/$PAGE_ID" \
+  | jq -e --arg marker "$MARKER" '.doc.title == $marker' >/dev/null \
+  || fail "the authenticated page write failed."
+
+INVALIDATED=0
+for _ in $(seq 1 30); do
+  curl -fsS --max-time 10 "$BASE/$PAGE_SLUG" -o "$WORK_DIR/public.html" || true
+  if grep -q "$MARKER" "$WORK_DIR/public.html"; then
+    INVALIDATED=1
+    break
+  fi
+  sleep 2
+done
+[ "$INVALIDATED" -eq 1 ] || fail "the public page did not reflect the CMS write; cache invalidation failed."
+
+if [ -n "${SMOKE_CONTAINER:-}" ]; then
+  [ "$(docker inspect -f '{{.State.Running}}' "$SMOKE_CONTAINER")" = "true" ] \
+    || fail "the container stopped during the smoke test."
+
+  docker logs "$SMOKE_CONTAINER" > "$WORK_DIR/container.log" 2>&1
+  if grep -q 'Functions cannot be passed directly to Client Components' "$WORK_DIR/container.log"; then
+    fail "the admin server-action boundary regressed."
+  fi
+  if grep -qE '(^|[[:space:]])⨯' "$WORK_DIR/container.log"; then
+    fail "the runtime logged an unhandled error."
+  fi
+fi
+
+echo "All smoke checks passed."

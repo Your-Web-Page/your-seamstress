@@ -26,6 +26,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
+      - name: Verify vendored core artifact
+        run: sha256sum -c vendor/yourweb-core-0.1.0.tgz.sha256
+
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
@@ -49,10 +52,17 @@ jobs:
       - name: Test
         run: pnpm test
 
+  smoke:
+    name: Docker smoke
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/docker-smoke.yml
+
   build-and-deploy:
     name: Build and Deploy
     if: github.ref == 'refs/heads/main'
-    needs: validate
+    needs:
+      - validate
+      - smoke
     runs-on: ubuntu-latest
     environment: prod
 

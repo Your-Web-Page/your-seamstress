@@ -100,13 +100,14 @@ are used as substitutes.
 ## Docker and CI
 
 Both `your-seamstress` and `your-web-core` are public repositories, so GitHub
-Actions minutes are free. GitHub Actions runs typecheck, lint and tests on
-pushes and pull requests. A separate Docker smoke workflow builds the image,
-starts a MongoDB service, runs the container and probes the site, admin, REST
-API, settings global and sitemap. Pushes to `main` also build and publish the
-Docker image to GitHub Container Registry, then trigger Dokploy. See
-[docs/ci.md](./docs/ci.md) for the workflow details and how to run the same
-checks locally. The image build connects to MongoDB through the configured
+Actions minutes are free. GitHub Actions runs checksum verification, typecheck,
+lint and tests on pushes and pull requests. A Docker smoke workflow builds the
+image, starts and seeds a MongoDB service, runs the container, and verifies the
+site, admin, REST API, settings global, sitemap, GraphQL, editor login, an
+authenticated write and public cache invalidation. On `main` the smoke test is
+required before the image is pushed to GitHub Container Registry or Dokploy is
+triggered. See [docs/ci.md](./docs/ci.md) for the workflow details and how to run
+the same checks locally. The image build connects to MongoDB through the configured
 SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
 variables. The runtime image uses Next.js standalone output, packaging only

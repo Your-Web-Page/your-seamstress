@@ -2,8 +2,11 @@ name: Docker smoke
 
 on:
   push:
+    branches-ignore:
+      - main
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -37,27 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          jq -n \
-            --arg databaseUri 'mongodb://host.docker.internal:27017/site' \
-            '{
-              NEXT_PUBLIC_SERVER_URL: "http://127.0.0.1:3001",
-              PAYLOAD_SECRET: "ci-only-payload-secret-0123456789abcdef",
-              DATABASE_URI: $databaseUri,
-              EMAIL_FROM: "ci@example.com",
-              EMAIL_FROM_NAME: "CI",
-              EMAIL_TO: "ci@example.com",
-              SMTP_HOST: "127.0.0.1",
-              SMTP_PORT: "1025",
-              SMTP_SECURE: "false",
-              SMTP_USER: "ci",
-              SMTP_PASS: "ci",
-              S3_ACCESS_KEY_ID: "ci",
-              S3_SECRET_ACCESS_KEY: "ci",
-              S3_BUCKET: "ci",
-              S3_ENDPOINT: "https://s3.example.com",
-              S3_REGION: "us-east-1"
-            }' > /tmp/build-env.json
-
+          cp .github/ci.env.json /tmp/build-env.json
           jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.env
           sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
 
@@ -72,11 +55,11 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
       - name: Verify the vendored core artifact
         run: sha256sum -c vendor/yourweb-core-0.1.0.tgz.sha256
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Seed the CI database
         run: |
@@ -107,103 +90,9 @@ jobs:
             your-seamstress:ci
 
       - name: Probe the running app
-        run: |
-          set -euo pipefail
-          BASE=http://127.0.0.1:3001
-
-          READY=0
-          for _ in $(seq 1 90); do
-            if curl -fsS --max-time 5 -o /tmp/home.html "$BASE/"; then
-              READY=1
-              break
-            fi
-            sleep 2
-          done
-          if [ "$READY" -ne 1 ]; then
-            echo "ERROR: the app did not become ready."
-            exit 1
-          fi
-
-          grep -qi 'Your Seamstress' /tmp/home.html
-
-          curl -fsS --max-time 10 "$BASE/admin/login" -o /tmp/admin-login.html
-          grep -qi 'Your Seamstress CMS' /tmp/admin-login.html
-
-          ADMIN_STATUS="$(curl -sL --max-time 10 -o /tmp/admin.html -w '%{http_code}' "$BASE/admin")"
-          if [ "$ADMIN_STATUS" != "200" ]; then
-            echo "ERROR: /admin returned $ADMIN_STATUS."
-            exit 1
-          fi
-          grep -qi 'Your Seamstress CMS' /tmp/admin.html
-
-          curl -fsS --max-time 10 "$BASE/api/pages?limit=100&depth=0" -o /tmp/pages.json
-          jq -e '.totalDocs > 0 and ([.docs[] | select(.slug == "accessibility")] | length == 1)' \
-            /tmp/pages.json >/dev/null
-          PAGE_ID="$(jq -r '.docs[] | select(.slug == "accessibility") | .id' /tmp/pages.json)"
-          PAGE_SLUG="$(jq -r '.docs[] | select(.slug == "accessibility") | .slug' /tmp/pages.json)"
-
-          curl -fsS --max-time 10 "$BASE/api/globals/settings?depth=0" \
-            | jq -e '.globalType == "settings"' >/dev/null
-
-          LOGIN="$(curl -fsS --max-time 10 \
-            -X POST \
-            -H 'content-type: application/json' \
-            -d '{"email":"ci@example.com","password":"ci-not-a-real-password"}' \
-            "$BASE/api/users/login")"
-          TOKEN="$(printf '%s' "$LOGIN" | jq -r '.token // empty')"
-          if [ -z "$TOKEN" ]; then
-            echo "ERROR: the seeded CI editor could not log in."
-            exit 1
-          fi
-
-          curl -fsS --max-time 10 \
-            -H "Authorization: JWT $TOKEN" \
-            "$BASE/api/users/me" \
-            | jq -e '.user.email == "ci@example.com"' >/dev/null
-
-          MARKER="CI-smoke-$(date +%s)"
-          curl -fsS --max-time 10 \
-            -X PATCH \
-            -H "Authorization: JWT $TOKEN" \
-            -H 'content-type: application/json' \
-            -d "{\"title\":\"$MARKER\"}" \
-            "$BASE/api/pages/$PAGE_ID" \
-            | jq -e --arg marker "$MARKER" '.doc.title == $marker' >/dev/null
-
-          INVALIDATED=0
-          for _ in $(seq 1 30); do
-            curl -fsS --max-time 10 "$BASE/$PAGE_SLUG" -o /tmp/public.html || true
-            if grep -q "$MARKER" /tmp/public.html; then
-              INVALIDATED=1
-              break
-            fi
-            sleep 2
-          done
-          if [ "$INVALIDATED" -ne 1 ]; then
-            echo "ERROR: the public page did not reflect the CMS write; cache invalidation failed."
-            exit 1
-          fi
-
-          if [ "$(docker inspect -f '{{.State.Running}}' smoke)" != "true" ]; then
-            echo "ERROR: the container stopped during the smoke test."
-            exit 1
-          fi
-
-          echo "All smoke checks passed."
-
-      - name: Check the runtime log
-        run: |
-          set -euo pipefail
-          docker logs smoke > /tmp/container.log 2>&1
-          if grep -q 'Functions cannot be passed directly to Client Components' /tmp/container.log; then
-            echo "ERROR: the admin server-action boundary regressed."
-            exit 1
-          fi
-          if grep -qE '(^|[[:space:]])⨯' /tmp/container.log; then
-            echo "ERROR: the runtime logged an unhandled error."
-            exit 1
-          fi
-          echo "Runtime log is clean."
+        env:
+          SMOKE_CONTAINER: smoke
+        run: bash scripts/smoke-ci.sh
 
       - name: Show container logs on failure
         if: failure()
