@@ -9,7 +9,7 @@
  */
 
 import Link from 'next/link';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { BrandLogo } from '@/components/site-footer/BrandLogo';
@@ -143,6 +143,10 @@ export function MobileNav({
               {items.map(({ id, link, children, dropdown }) => {
                 const active = isSectionActive(pathname, link.href);
                 const ctaLabel = dropdown.ctaLabel?.trim() || link.label;
+                // Only editor-supplied copy becomes the panel header; the eyebrow
+                // defaults to the section name, which the summary already shows.
+                const panelEyebrow = dropdown.eyebrow?.trim();
+                const panelHeading = dropdown.heading?.trim();
 
                 if (children.length > 0) {
                   return (
@@ -161,47 +165,55 @@ export function MobileNav({
                             className="size-4 shrink-0 transition-transform group-open/mobile-sub:rotate-180"
                           />
                         </summary>
-                        <ul className="grid list-none gap-1 p-0 pt-3">
-                          <li>
-                            <Button
-                              asChild
-                              variant="outline"
-                              className="mobile-nav-button"
-                              aria-current={pathname === link.href ? 'page' : undefined}
-                            >
-                              <Link
-                                href={link.href}
-                                target={link.newTab ? '_blank' : undefined}
-                                rel={link.newTab ? 'noopener noreferrer' : undefined}
-                                onClick={() => onNavigate()}
-                              >
-                                {ctaLabel}
-                              </Link>
-                            </Button>
-                          </li>
-                          {children.map(({ id: childId, link: child }) => {
-                            const childIsActive = pathname === child.href;
-                            return (
-                              <li key={childId || child.href}>
-                                <Button
-                                  asChild
-                                  variant="outline"
-                                  className="mobile-nav-button"
-                                  aria-current={childIsActive ? 'page' : undefined}
-                                >
+                        <div className="mobile-nav-submenu">
+                          {panelEyebrow || panelHeading ? (
+                            <div className="px-1.5 pb-2 pt-1">
+                              {panelEyebrow ? (
+                                <p className="font-mono text-label font-semibold uppercase tracking-[0.12em] text-primary-strong">
+                                  {panelEyebrow}
+                                </p>
+                              ) : null}
+                              {panelHeading ? (
+                                <p className="mt-1 font-heading text-base leading-snug tracking-tight text-foreground">
+                                  {panelHeading}
+                                </p>
+                              ) : null}
+                            </div>
+                          ) : null}
+                          <div className="mx-1 border-t border-dashed border-border/80" aria-hidden="true" />
+                          <ul className="m-0 mt-1 grid list-none gap-0.5 p-0">
+                            {children.map(({ id: childId, link: child }) => {
+                              const childIsActive = pathname === child.href;
+                              return (
+                                <li key={childId || child.href}>
                                   <Link
+                                    className="site-nav-child mobile-nav-sublink"
                                     href={child.href}
                                     target={child.newTab ? '_blank' : undefined}
                                     rel={child.newTab ? 'noopener noreferrer' : undefined}
+                                    aria-current={childIsActive ? 'page' : undefined}
                                     onClick={() => onNavigate()}
                                   >
-                                    {child.label}
+                                    <span className="min-w-0 whitespace-normal break-normal">{child.label}</span>
+                                    <ArrowRight className="size-3.5 shrink-0 text-primary/50" aria-hidden="true" />
                                   </Link>
-                                </Button>
-                              </li>
-                            );
-                          })}
-                        </ul>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                          <div className="mx-1 mt-1 border-t border-dashed border-border/80" aria-hidden="true" />
+                          <Link
+                            className="site-nav-cta mobile-nav-sublink"
+                            href={link.href}
+                            target={link.newTab ? '_blank' : undefined}
+                            rel={link.newTab ? 'noopener noreferrer' : undefined}
+                            aria-current={pathname === link.href ? 'page' : undefined}
+                            onClick={() => onNavigate()}
+                          >
+                            <span>{ctaLabel}</span>
+                            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                          </Link>
+                        </div>
                       </details>
                     </li>
                   );
