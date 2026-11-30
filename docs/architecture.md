@@ -151,16 +151,20 @@ the cache plan and its tests in
 
 Media is stored in the S3-compatible bucket under the `media/` prefix. Payload's
 S3 adapter serves `/api/media/file/*` through the app, so browser requests never
-need bucket credentials. A missing object can come back from S3 as a 403 (the
-app credentials cannot list the bucket) and the adapter turns that into a 500.
-Core wraps the adapter handler and, after a failed variant request, tries the
-original and then the largest remaining stored variants. A document that lists
-a size whose object is missing therefore still displays when any copy of the
-image exists. Browser requests from `_next/image` omit the `prefix` query, so
-Payload does not attach the document; the wrapper looks it up by primary,
-original or variant filename using the caller's access rules. Transform
-requests and explicit original requests bypass the fallback so image processing
-always gets the exact source it asked for.
+need bucket credentials. The bucket intermittently answers a read for an object
+that exists with a 403, which the adapter turns into a 500; a page that asks for
+a dozen images at once can therefore show a broken image until it is refreshed.
+Core wraps the adapter handler and retries the same object with a bounded,
+jittered backoff before giving up, which recovers that transient failure without
+changing which image is served. If every attempt still fails, it resolves the
+media document through the same access-checked, hidden-field lookup the adapter
+uses and tries the original and then the largest remaining stored variants, so a
+document whose variant object is genuinely gone still displays a stored copy. A
+substitute is served `no-store` with its validators removed, because Cloudflare
+caches `/api/media/file/*` by file extension for four hours and must not pin a
+different size or crop under the variant URL. Transform requests and explicit
+original requests are retried but never substituted, so image processing always
+gets the exact source it asked for.
 
 ## Social publishing
 

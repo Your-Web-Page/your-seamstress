@@ -8,6 +8,13 @@ versions.
 
 No unreleased changes yet.
 
+## [2026.11.30.10] - 2026-11-30
+
+### Fixed
+
+- **Transient image reads are retried** — core 0.8.9 retries the same stored object with a bounded, jittered backoff before giving up, because the S3 provider intermittently answers a read for an existing image with 403 when a page loads many at once. A burst can no longer leave a broken image that only a refresh repairs.
+- **Substitute images are never cached** — when core does fall back to a stored copy, the response is `no-store` with its validators dropped. Cloudflare caches `/api/media/file/*` by file extension for four hours, so a transient failure could otherwise pin the original image or a different crop under the requested variant URL.
+
 ## [2026.11.30.9] - 2026-11-30
 
 ### Fixed
