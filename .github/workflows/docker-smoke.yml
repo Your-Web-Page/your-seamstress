@@ -1,0 +1,143 @@
+name: Docker smoke
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: Build and run the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Write CI build environment
+        run: |
+          set -euo pipefail
+          umask 077
+          jq -n \
+            --arg databaseUri 'mongodb://host.docker.internal:27017/site' \
+            '{
+              NEXT_PUBLIC_SERVER_URL: "http://127.0.0.1:3001",
+              PAYLOAD_SECRET: "ci-only-payload-secret-0123456789abcdef",
+              DATABASE_URI: $databaseUri,
+              EMAIL_FROM: "ci@example.com",
+              EMAIL_FROM_NAME: "CI",
+              EMAIL_TO: "ci@example.com",
+              SMTP_HOST: "127.0.0.1",
+              SMTP_PORT: "1025",
+              SMTP_SECURE: "false",
+              SMTP_USER: "ci",
+              SMTP_PASS: "ci",
+              S3_ACCESS_KEY_ID: "ci",
+              S3_SECRET_ACCESS_KEY: "ci",
+              S3_BUCKET: "ci",
+              S3_ENDPOINT: "https://s3.example.com",
+              S3_REGION: "us-east-1"
+            }' > /tmp/build-env.json
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the production image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./Dockerfile
+          load: true
+          push: false
+          tags: your-seamstress:ci
+          add-hosts: |
+            host.docker.internal:host-gateway
+          secret-files: |
+            BUILD_ENV=/tmp/build-env.json
+
+      - name: Run the image against MongoDB
+        run: |
+          set -euo pipefail
+          docker run -d \
+            --name smoke \
+            -p 3001:3001 \
+            --add-host=host.docker.internal:host-gateway \
+            -e NODE_ENV=production \
+            -e NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:3001 \
+            -e PAYLOAD_SECRET=ci-only-payload-secret-0123456789abcdef \
+            -e DATABASE_URI=mongodb://host.docker.internal:27017/site \
+            -e EMAIL_FROM=ci@example.com \
+            -e EMAIL_FROM_NAME=CI \
+            -e EMAIL_TO=ci@example.com \
+            -e SMTP_HOST=127.0.0.1 \
+            -e SMTP_PORT=1025 \
+            -e SMTP_SECURE=false \
+            -e SMTP_USER=ci \
+            -e SMTP_PASS=ci \
+            -e S3_ACCESS_KEY_ID=ci \
+            -e S3_SECRET_ACCESS_KEY=ci \
+            -e S3_BUCKET=ci \
+            -e S3_ENDPOINT=https://s3.example.com \
+            -e S3_REGION=us-east-1 \
+            -e CLAMAV_EMBEDDED=false \
+            your-seamstress:ci
+
+      - name: Probe the running app
+        run: |
+          set -euo pipefail
+          BASE=http://127.0.0.1:3001
+
+          READY=0
+          for _ in $(seq 1 90); do
+            if curl -fsS --max-time 5 -o /tmp/home.html "$BASE/"; then
+              READY=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$READY" -ne 1 ]; then
+            echo "ERROR: the app did not become ready."
+            exit 1
+          fi
+
+          grep -qi 'Your Seamstress' /tmp/home.html
+
+          curl -fsS --max-time 10 "$BASE/admin/login" -o /tmp/admin.html
+          grep -qi 'Your Seamstress CMS' /tmp/admin.html
+
+          curl -fsS --max-time 10 "$BASE/api/pages?limit=1&depth=0" \
+            | jq -e 'has("docs")' >/dev/null
+
+          curl -fsS --max-time 10 "$BASE/api/globals/settings?depth=0" \
+            | jq -e '.globalType == "settings"' >/dev/null
+
+          curl -fsS --max-time 10 "$BASE/sitemap.xml" | grep -q '<urlset'
+
+          echo "All smoke checks passed."
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs smoke 2>&1 | tail -100 || true
+
+      - name: Stop the container
+        if: always()
+        run: docker rm -f smoke >/dev/null 2>&1 || true

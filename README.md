@@ -99,9 +99,14 @@ are used as substitutes.
 
 ## Docker and CI
 
-GitHub Actions runs typecheck, lint and tests on pushes and pull requests. Pushes to
-`main` also build and publish the Docker image to GitHub Container Registry,
-then trigger Dokploy. The image build connects to MongoDB through the configured
+Both `your-seamstress` and `your-web-core` are public repositories, so GitHub
+Actions minutes are free. GitHub Actions runs typecheck, lint and tests on
+pushes and pull requests. A separate Docker smoke workflow builds the image,
+starts a MongoDB service, runs the container and probes the site, admin, REST
+API, settings global and sitemap. Pushes to `main` also build and publish the
+Docker image to GitHub Container Registry, then trigger Dokploy. See
+[docs/ci.md](./docs/ci.md) for the workflow details and how to run the same
+checks locally. The image build connects to MongoDB through the configured
 SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
 variables. The runtime image uses Next.js standalone output, packaging only
@@ -159,6 +164,8 @@ It never signs in or writes CMS data.
 
 - [Architecture and request flow](./docs/architecture.md) covers routing, CMS
   layers, caching, social publishing, security boundaries, and verification.
+- [CI](./docs/ci.md) covers the public-repo Actions setup, the MongoDB-backed
+  Docker smoke test, and the vendored core artifact.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.
 
 ## Build

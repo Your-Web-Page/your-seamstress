@@ -9,6 +9,9 @@ RUN corepack enable && corepack prepare pnpm@11.21.0 --activate
 FROM base AS dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# The site consumes the packed core artifact from vendor/ until the package is
+# published, so it has to exist before the install layer runs.
+COPY vendor ./vendor
 # Layer caching handles repeat installs; Cache mounts are intentionally not
 # used because CI had to export and restore them on every build.
 RUN pnpm install --frozen-lockfile
