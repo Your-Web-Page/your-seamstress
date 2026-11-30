@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: read
+  # The reusable Docker smoke workflow requests packages: read for the GitHub
+  # Packages install; a called workflow cannot exceed the caller's grant.
+  packages: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
