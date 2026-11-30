@@ -1,23 +1,18 @@
-/** Module for route (app/(payload)/api/[...slug]/route.ts). */
+/** Payload's generic REST API, mounted from @yourweb/core. */
 import config from '@payload-config';
-import {
-  REST_DELETE,
-  REST_GET,
-  REST_OPTIONS,
-  REST_PATCH,
-  REST_POST,
-  REST_PUT,
-} from '@payloadcms/next/routes';
+import { createPayloadRestRoutes } from '@yourweb/core/payload/rest';
+
+const routes = createPayloadRestRoutes(config);
 
 /** GET. */
-export const GET = REST_GET(config);
+export const GET = routes.GET;
 /** POST. */
-export const POST = REST_POST(config);
+export const POST = routes.POST;
 /** DELETE. */
-export const DELETE = REST_DELETE(config);
+export const DELETE = routes.DELETE;
 /** PATCH. */
-export const PATCH = REST_PATCH(config);
+export const PATCH = routes.PATCH;
 /** PUT. */
-export const PUT = REST_PUT(config);
+export const PUT = routes.PUT;
 /** OPTIONS. */
-export const OPTIONS = REST_OPTIONS(config);
+export const OPTIONS = routes.OPTIONS;

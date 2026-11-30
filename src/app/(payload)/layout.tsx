@@ -1,4 +1,4 @@
-/** Module for layout (app/(payload)/layout.tsx). */
+/** Payload admin shell; the server action must live in the app, not in core. */
 import config from '@payload-config';
 import '@payloadcms/next/css';
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts';

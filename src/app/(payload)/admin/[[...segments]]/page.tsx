@@ -1,24 +1,9 @@
-/** Module for page (app/(payload)/admin/[[...segments]]/page.tsx). */
+/** Payload admin page, mounted from @yourweb/core. */
 import config from '@payload-config';
-import { generatePageMetadata, RootPage } from '@payloadcms/next/views';
-import type { Metadata } from 'next';
+import { createPayloadAdminMetadata, createPayloadAdminPage } from '@yourweb/core/payload/admin';
 import { importMap } from '@/app/(payload)/admin/importMap.js';
 
-/** Args type. */
-type Args = {
-  params: Promise<{
-    segments: string[];
-  }>;
-  searchParams: Promise<{
-    [key: string]: string | string[];
-  }>;
-};
-
 /** generateMetadata. */
-export const generateMetadata = ({ params, searchParams }: Args): Promise<Metadata> =>
-  generatePageMetadata({ config, params, searchParams });
+export const generateMetadata = createPayloadAdminMetadata({ config });
 
-const Page = ({ params, searchParams }: Args) =>
-  RootPage({ config, params, searchParams, importMap });
-
-export default Page;
+export default createPayloadAdminPage({ config, importMap });

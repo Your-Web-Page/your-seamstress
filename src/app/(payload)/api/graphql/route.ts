@@ -1,8 +1,10 @@
-/** Module for route (app/(payload)/api/graphql/route.ts). */
+/** Payload's GraphQL endpoint, mounted from @yourweb/core. */
 import config from '@payload-config';
-import { GRAPHQL_POST, REST_OPTIONS } from '@payloadcms/next/routes';
+import { createPayloadGraphQLRoutes } from '@yourweb/core/payload/graphql';
+
+const routes = createPayloadGraphQLRoutes(config);
 
 /** POST. */
-export const POST = GRAPHQL_POST(config);
+export const POST = routes.POST;
 /** OPTIONS. */
-export const OPTIONS = REST_OPTIONS(config);
+export const OPTIONS = routes.OPTIONS;

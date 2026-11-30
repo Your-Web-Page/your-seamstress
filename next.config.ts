@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // @yourweb/core ships TypeScript source during Phase 0, so Next compiles it
+  // alongside the site.
+  transpilePackages: ['@yourweb/core'],
   reactStrictMode: true,
   allowedDevOrigins: ['localhost', '127.0.0.1'],
   typescript: {
