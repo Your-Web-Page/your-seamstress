@@ -67,6 +67,16 @@ jq -e '.signedIn == false' "$WORK_DIR/session.json" >/dev/null \
 LEGACY_STATUS="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$BASE/api/socials/status")"
 [ "$LEGACY_STATUS" = "404" ] || fail "the retired /api/socials/status alias returned $LEGACY_STATUS."
 
+# These filters must work against existing seed rows, not just freshly indexed
+# ones: projects and FAQs predate the search title/category normalization.
+for check in 'faqs&q=what' 'projects&q=Little' 'projects&category=Embroidery'; do
+  CORE_FILTER_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/search-filter.json" -w '%{http_code}' \
+    "$BASE/api/core/search?collection=$check")"
+  [ "$CORE_FILTER_STATUS" = "200" ] || fail "/api/core/search?collection=$check returned $CORE_FILTER_STATUS."
+  jq -e '.docs | length > 0' "$WORK_DIR/search-filter.json" >/dev/null \
+    || fail "/api/core/search?collection=$check returned no matching docs."
+ done
+
 curl -fsS --max-time 10 "$BASE/admin/login" -o "$WORK_DIR/admin-login.html"
 grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin-login.html" || fail "the admin login page did not render."
 

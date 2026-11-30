@@ -6,7 +6,9 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core 0.8.5 search filters** — non-post query and category filters now run after normalization, so project and FAQ searches match existing index rows. Public 500 responses no longer include raw internal error messages.
 
 ## [2026.11.30.6] - 2026-11-30
 

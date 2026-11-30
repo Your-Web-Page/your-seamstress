@@ -1,8 +1,9 @@
 # Architecture
 
 Your Seamstress is one Next.js 16 App Router application with Payload 4 mounted
-at `/admin` and `/api`. The public site, admin, APIs, sitemaps and generated
-metadata all share one origin and one deployment.
+at `/admin` and `/api`, with site-owned APIs under `/api/core`. The public site,
+admin, APIs, sitemaps and generated metadata all share one origin and one
+deployment.
 
 ## Runtime shape
 
@@ -66,9 +67,10 @@ core. Payload's own REST and GraphQL traffic uses one separate
 `src/app/(core)/(payload)/api/[[...slug]]` binding backed by
 `@your-web-page/yourweb-core/payload/api`.
 
-The legacy custom API aliases are intentionally not mounted. `/api/*` is
-Payload-only; all site-owned APIs use `/api/core/*`. OAuth provider redirect
-URIs must point at `/api/core/socials/{provider}/callback`.
+The legacy custom API aliases are intentionally not mounted. Outside
+`/api/core/*`, `/api/*` is Payload-only; all site-owned APIs use `/api/core/*`.
+OAuth provider redirect URIs must point at
+`/api/core/socials/{provider}/callback`.
 
 - `src/payload.config.ts` supplies only this site's brand, admin panel,
   database adapter, content pack and MCP copy. Core supplies the collections,
