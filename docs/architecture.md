@@ -154,17 +154,20 @@ S3 adapter serves `/api/media/file/*` through the app, so browser requests never
 need bucket credentials. The bucket intermittently answers a read for an object
 that exists with a 403, which the adapter turns into a 500; a page that asks for
 a dozen images at once can therefore show a broken image until it is refreshed.
-Core wraps the adapter handler and retries the same object with a bounded,
+Core wraps the adapter handler and retries the same object twice with a bounded,
 jittered backoff before giving up, which recovers that transient failure without
 changing which image is served. If every attempt still fails, it resolves the
 media document through the same access-checked, hidden-field lookup the adapter
 uses and tries the original and then the largest remaining stored variants, so a
 document whose variant object is genuinely gone still displays a stored copy. A
-substitute is served `no-store` with its validators removed, because Cloudflare
-caches `/api/media/file/*` by file extension for four hours and must not pin a
-different size or crop under the variant URL. Transform requests and explicit
-original requests are retried but never substituted, so image processing always
-gets the exact source it asked for.
+substitute is served `no-store` with its validators removed, because media
+responses are otherwise cached at the edge for four hours
+(`Cache-Control: max-age=14400`) and a different size or crop must not be pinned
+under the variant URL. Transform requests and explicit original requests are
+retried but never substituted, so image processing always gets the exact source
+it asked for. The first substitute or exhausted read for each file logs one
+`media read failed` warning, so the next incident leaves a server-side signal
+without a warning per page view.
 
 ## Social publishing
 

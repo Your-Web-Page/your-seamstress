@@ -8,19 +8,25 @@ versions.
 
 No unreleased changes yet.
 
+## [2026.11.30.11] - 2026-11-30
+
+### Fixed
+
+- **Image retries are bounded and logged** — core 0.8.10 retries a failed image read twice, then substitutes a stored copy. Only transient errors are retried, the worst case is bounded to three attempts plus one per fallback candidate, and the first substitute or exhausted read for each file writes one `media read failed` warning instead of one per page view.
+
 ## [2026.11.30.10] - 2026-11-30
 
 ### Fixed
 
 - **Transient image reads are retried** — core 0.8.9 retries the same stored object with a bounded, jittered backoff before giving up, because the S3 provider intermittently answers a read for an existing image with 403 when a page loads many at once. A burst can no longer leave a broken image that only a refresh repairs.
-- **Substitute images are never cached** — when core does fall back to a stored copy, the response is `no-store` with its validators dropped. Cloudflare caches `/api/media/file/*` by file extension for four hours, so a transient failure could otherwise pin the original image or a different crop under the requested variant URL.
+- **Substitute images are never cached** — when core does fall back to a stored copy, the response is `no-store` with its validators dropped. Media responses are otherwise cached at the edge for four hours, so a transient failure could pin the original image or a different crop under the requested variant URL.
 
 ## [2026.11.30.9] - 2026-11-30
 
 ### Fixed
 
 - **Build cache is kept on boot** — core 0.8.8 suppresses cache invalidation while Next prerenders and while startup migrations run. The Docker build already generates the route cache, so the container no longer logs `revalidation skipped outside a request` or `ECONNREFUSED 127.0.0.1:3001` and no longer clears the pages it just built. Saves made after startup still revalidate normally.
-- **Missing image variants fall back** — the S3 media route now retries a missing generated size through the original and the largest stored variants. It resolves the media document itself for the unprefixed URLs used by `_next/image`, so a size that was never written to the bucket still displays a stored copy instead of returning a 500.
+- **Missing image variants fall back** — the S3 media route now retries a missing generated size through the original and the largest stored variants. It resolves the media document itself for the unprefixed URLs used by `_next/image`, so a size the bucket could not serve still displays a stored copy instead of returning a 500.
 
 ## [2026.11.30.8] - 2026-11-30
 
