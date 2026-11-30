@@ -4,11 +4,4 @@
  * Every method delegates to the core dispatcher; Payload keeps its own
  * single `(payload)/api/[[...slug]]` binding.
  */
-export {
-  GET,
-  POST,
-  DELETE,
-  PATCH,
-  PUT,
-  OPTIONS,
-} from '@yourweb/core/lib/http/api';
+export { GET, POST, DELETE, PATCH, PUT } from '@yourweb/core/lib/http/api';

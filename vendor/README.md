@@ -2,7 +2,7 @@
 
 `yourweb-core-0.2.2.tgz` is the packed output of
 [`abdulmalik813/your-web-core`](https://github.com/abdulmalik813/your-web-core)
-at commit `7238fdf` (the unified API and site seed-pack commit). It is committed because
+at commit `129e088` (the unified API and site seed-pack work). It is committed because
 the package is not published to a registry yet, so clean CI checkouts and the
 Docker build do not need the sibling repository.
 

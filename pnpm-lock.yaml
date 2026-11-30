@@ -3048,7 +3048,7 @@ packages:
     os: [win32]
 
   '@yourweb/core@file:vendor/yourweb-core-0.2.2.tgz':
-    resolution: {integrity: sha512-o3aAxU2YQ6k12OKeo2DwPsObs1Bzd5OFW5GMMJia39anOERg3fNsYITUxNblfLMAPiGimcOC5PC7+M8YgOjibw==, tarball: file:vendor/yourweb-core-0.2.2.tgz}
+    resolution: {integrity: sha512-g1bUjZRCBXYqsF6MkeNZyqnf9pltBdyfigClt12UEUi+9eCkzdzq4DVCOd4d3fMR5uRzMJ/sJD4QuJ3Pjibjsg==, tarball: file:vendor/yourweb-core-0.2.2.tgz}
     version: 0.2.2
     peerDependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10
