@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { PostMailer } from '../src/lib/posts/PostMailer';
-import { textToLexical } from '../src/payload/seed/lib/lexical';
+import { PostMailer } from '@your-web-page/yourweb-core/lib/posts/PostMailer';
+import { textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 
 function posts() {
   return {
@@ -114,7 +114,7 @@ test('posts mailer pages subscribers and builds unsubscribe headers', async () =
   assert.equal(sent[0].headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   assert.match(
     sent[0].headers['List-Unsubscribe'],
-    /https:\/\/yourseamstress\.ca\/api\/posts\/unsubscribe\?token=a{64}/,
+    /https:\/\/yourseamstress\.ca\/api\/core\/posts\/unsubscribe\?token=a{64}/,
   );
 });
 

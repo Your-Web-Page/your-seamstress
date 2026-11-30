@@ -1,7 +1,7 @@
 /** Module for testimonial card (components/testimonials/TestimonialCard.tsx). */
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
-import type { Testimonial } from '@/lib/cms/types';
+import type { Testimonial } from '@your-web-page/yourweb-core/lib/cms/types';
 
 /** Card displaying a client testimonial quote, author name, location, and optional source badge. */
 export function TestimonialCard({ item }: { item: Testimonial }) {

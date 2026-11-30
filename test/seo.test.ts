@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { livePreviewUrl } from '../src/lib/preview/live-preview';
-import { contentRoutes } from '../src/lib/routing/content-routes';
-import { canonicalPagePath, canonicalPageSlug } from '../src/lib/routing/links';
-import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getBaseUrl } from '../src/lib/seo/seo';
-import { getServerSideURL } from '../src/lib/http/get-url';
+import { livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
+import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { canonicalPagePath, canonicalPageSlug } from '@your-web-page/yourweb-core/lib/routing/links';
+import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
+import { getServerSideURL } from '@your-web-page/yourweb-core/lib/http/get-url';
 
 test('canonical URLs use the configured application URL', () => {
   process.env.NEXT_PUBLIC_SERVER_URL = 'https://example.com';
@@ -94,7 +94,7 @@ test('social metadata appends the company name to the page title', () => {
 
 test('livePreviewUrl stays on the current origin', async () => {
   const previewUrl = await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'contact' } });
-  assert.ok(previewUrl.startsWith('/api/draft/enable?'));
+  assert.ok(previewUrl.startsWith('/api/core/draft/enable?'));
   assert.ok(previewUrl.includes('path=%2Fpreview%2Fcontact'));
   assert.ok((await livePreviewUrl({ collectionSlug: 'pages', data: { slug: 'home' } })).includes('path=%2Fpreview'));
 });

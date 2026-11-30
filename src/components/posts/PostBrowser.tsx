@@ -7,8 +7,8 @@ import { Loader2 } from 'lucide-react';
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { PostEntry } from '@/lib/cms';
-import { filterPosts, type PostFilter } from '@/lib/routing/filters';
+import type { PostEntry } from '@your-web-page/yourweb-core/lib/cms';
+import { filterPosts, type PostFilter } from '@your-web-page/yourweb-core/lib/routing/filters';
 import { ContentFilters } from '@/components/filters/ContentFilters';
 import { Grid } from '@/components/layout/Grid';
 import { Pagination } from '@/components/filters/Pagination';
@@ -50,7 +50,7 @@ export function PostBrowser({
         category: activeCategory,
       });
 
-      fetch(`/api/search?${params.toString()}`)
+      fetch(`/api/core/search?${params.toString()}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (!isCancelled) {

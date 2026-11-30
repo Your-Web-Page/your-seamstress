@@ -2,7 +2,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
-import type { PostEntry } from '@/lib/cms';
+import type { PostEntry } from '@your-web-page/yourweb-core/lib/cms';
 import { Reveal } from '@/components/layout/Reveal';
 import { MediaFigure } from '@/components/content/MediaFigure';
 

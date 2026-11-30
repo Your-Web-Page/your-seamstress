@@ -4,9 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { getCmsMacros, getCmsSettings } from '@/lib/cms';
-import { contentRoutes } from '@/lib/routing/content-routes';
-import { resolveLink, type CmsLink } from '@/lib/routing/links';
+import { getCmsMacros, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
+import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { resolveLink, type CmsLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { MacroText } from '@/components/content/MacroText';
 import { Reveal } from '@/components/layout/Reveal';
 

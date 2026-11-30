@@ -8,8 +8,10 @@ metadata all share one origin and one deployment.
 
 - Public pages are rendered from the optional catch-all route at
   `src/app/(frontend)/[[...slug]]/page.tsx`.
-- Payload's admin and API routes live under `src/app/(payload)/`.
-- Small public APIs live under `src/app/api/`.
+- Payload's admin and API routes live under `src/app/(core)/(payload)/`. The REST
+  and GraphQL API share one `src/app/(core)/(payload)/api/[[...slug]]` binding.
+- The site's custom APIs live under `src/app/(core)/api/core/[[...slug]]` and share
+  one core dispatcher.
 - XML and text endpoints (`/sitemap.xml`, `/feed.xml`, `/llms.txt`, robots and
   section sitemaps) are route handlers or Next metadata routes.
 - Production is a standalone Next.js image. The image build reads CMS content to
@@ -30,7 +32,8 @@ metadata all share one origin and one deployment.
 | `/llms.txt` | LLM summary route handler |
 | `/robots.txt` | `src/app/robots.ts` |
 | `/admin` | Payload admin |
-| `/api/*` | Payload, forms, social, search, draft and cache routes |
+| `/api/*` | Payload REST/GraphQL through `src/app/(core)/(payload)/api/[[...slug]]` |
+| `/api/core/*` | Forms, social, search, draft and cache routes through one core dispatcher |
 
 ### Why the sitemap rewrites exist
 
@@ -49,23 +52,56 @@ path, `robots.txt` entry and test is updated with that change.
 
 ## CMS layers
 
-- `src/payload.config.ts` registers collections, globals, plugins, upload
-  variants and startup migrations.
-- `src/payload/collections/` and `src/payload/globals/` define the editing
-  schema.
-- `src/lib/cms/` is the public read layer. It maps Payload documents into the
-  shapes used by pages and wraps published reads in tagged caching.
-- `src/lib/site/` contains cross-cutting settings: section visibility, labels,
-  migrations and social-link parsing.
-- `src/payload/seed/` is seed data and the seed routine. It is used by the seed
-  endpoint, not as a runtime fallback for missing CMS content.
+The backend implementation is owned by `@your-web-page/yourweb-core`. This repository keeps
+the site override, the branded admin components, the editorial MCP guide and the
+Next route bindings; it does not keep a second copy of the schema, read layer,
+cache policy, seed engine, API behavior or provider integrations.
+
+`src/app/(core)/api/core/[[...slug]]/route.ts` is the only custom API file. It
+delegates to `@your-web-page/yourweb-core/lib/http/api`, which owns the route table and calls
+the handlers in `@your-web-page/yourweb-core/lib/http/routes`. Search, admin
+session/document lookup, draft mode, post subscription/sending, cache
+invalidation, social OAuth and image conversion are implemented and tested in
+core. Payload's own REST and GraphQL traffic uses one separate
+`src/app/(core)/(payload)/api/[[...slug]]` binding backed by
+`@your-web-page/yourweb-core/payload/api`.
+
+The legacy custom API aliases are intentionally not mounted. `/api/*` is
+Payload-only; all site-owned APIs use `/api/core/*`. OAuth provider redirect
+URIs must point at `/api/core/socials/{provider}/callback`.
+
+- `src/payload.config.ts` supplies only this site's brand, admin panel,
+  database adapter, content pack and MCP copy. Core supplies the collections,
+  globals, plugin stack, upload variants, jobs, generated-types path and startup
+  migrations through `createPayloadConfig`.
+- `@your-web-page/yourweb-core/payload/collections` and
+  `@your-web-page/yourweb-core/payload/globals` define the editing schema.
+- `@your-web-page/yourweb-core/lib/cms` is the public read layer. It maps Payload documents
+  into the shapes used by pages and wraps published reads in tagged caching.
+- `@your-web-page/yourweb-core/lib/site` contains cross-cutting settings: section visibility,
+  labels, migrations and social-link parsing.
+- `@your-web-page/yourweb-core/cache` owns the cache tags and revalidation plans.
+- `@your-web-page/yourweb-core/payload/seed` contains the generic seed engine. This site's
+  content pack lives in `src/content/seed` and is passed to the seed endpoint.
+  It is never a runtime fallback for missing CMS content.
+- The remaining admin TSX in `src/payload/components` is site branding: the
+  logo, nav icon and sidebar wordmark. The shared controls (slug, publishing,
+  social OAuth, HTML preview, seed/cache tools and default sidebar links) come
+  from `@your-web-page/yourweb-core/payload/components`, so a new site does not
+  copy them.
+- `src/app/(core)/(payload)/custom.css` is deliberately site-owned. It overrides the
+  Payload admin palette and canvas. The sibling `layout.tsx` stays here too:
+  Next requires its server action to be compiled in the app, and the layout is
+  what imports the stylesheet. The admin page, not-found page and API behavior
+  themselves come from core.
 
 Code should not read raw Payload collections from components. Add or extend a
-`getCms*` helper so caching, draft handling and mapping stay in one place.
+`getCms*` helper in core so caching, draft handling and mapping stay in one
+place.
 
 ## Settings-driven routes
 
-`src/lib/routing/content-routes.ts` is the single source of truth for section
+`@your-web-page/yourweb-core/lib/routing/content-routes.ts` is the single source of truth for section
 slugs, labels, visibility, detail paths, sitemap paths and section-to-document
 resolution. Do not hardcode `/projects`, `/posts`, `/services`, `/testimonials`
 or `/faq` in new code. Use `contentRoutes`, `sectionPath`,
@@ -81,7 +117,7 @@ Public pages and metadata routes are prerendered and have no time-based TTL.
 Published CMS reads use cache tags. Each collection and global has a tag such as
 `collection-posts` or `global-settings`.
 
-`src/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
+`@your-web-page/yourweb-core/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
 
 - the changed collection/global tag;
 - the changed document's route and its previous route after a rename;
@@ -96,7 +132,7 @@ delete can leave an old slug, listing entry or generated metadata behind.
 
 Payload jobs run outside a Next.js request, where `revalidateTag` and
 `revalidatePath` are unavailable. The cache module debounces those writes and
-calls the authenticated `/api/revalidate-all` endpoint on the running server.
+calls the authenticated `/api/core/revalidate-all` endpoint on the running server.
 
 When adding a collection, global, public page source or metadata route, update
 the cache plan and its tests in `test/cache-policy.test.ts`.
@@ -106,18 +142,22 @@ the cache plan and its tests in `test/cache-policy.test.ts`.
 `social-integration` is a Payload global. Its read/update access is admin-only,
 and its fields hold provider credentials and connected-account state.
 
-- Connect/callback routes implement OAuth for Meta, LinkedIn and Google.
-  Shared redirect, cookie and origin behavior lives in
-  `src/lib/socials/oauth-route.ts`.
-- `src/lib/socials/publish-request.ts` loads and validates the entry, resolves
+- Connect/callback routes implement OAuth for Meta, LinkedIn and Google at
+  `/api/core/socials/...`. Shared redirect, cookie and origin behavior lives in
+  `@your-web-page/yourweb-core/lib/socials/oauth-route.ts`. The exact provider
+  redirect URIs are `/api/core/socials/google/callback`,
+  `/api/core/socials/linkedin/callback` and
+  `/api/core/socials/meta/{facebook|instagram}/callback`.
+- `@your-web-page/yourweb-core/lib/socials/publish-request.ts` loads and validates the entry, resolves
   the image, calls the provider adapter, and records the published post ID and
   timestamp on the document.
-- `src/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
+- `@your-web-page/yourweb-core/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
   media containers. Meta transient failures are retried with bounded backoff.
   Instagram waits for media processing, and recreates an unpublished container
   once if processing fails before giving up.
-- `src/app/api/socials/instagram-image/route.ts` converts media into an
-  Instagram-compliant JPEG when the source image is not already acceptable.
+- `@your-web-page/yourweb-core/lib/http/routes/socials-instagram-image.ts` converts media
+  into an Instagram-compliant JPEG when the source image is not already
+  acceptable.
 
 Do not retry a network-ambiguous publish blindly; it can create a duplicate
 social post. Retry only errors the provider reports as transient.
@@ -125,10 +165,10 @@ social post. Retry only errors the provider reports as transient.
 ## Forms, email and uploads
 
 - Form definitions and submissions use Payload's form-builder plugin.
-- `src/lib/forms/validation.ts` validates public payloads before submission.
-- `src/lib/email/FormEmailService.ts` renders form notifications through the
+- `@your-web-page/yourweb-core/lib/forms/validation.ts` validates public payloads before submission.
+- `@your-web-page/yourweb-core/lib/email/FormEmailService.ts` renders form notifications through the
   branded email shell and resolves CMS macros.
-- Uploaded files pass through `src/lib/security/scan-file.ts` (ClamAV) before
+- Uploaded files pass through `@your-web-page/yourweb-core/lib/security/scan-file.ts` (ClamAV) before
   storage. Form upload limits are enforced in both the browser and the API.
 - Subscriber email is separate from form email: `PostMailer` sends only when an
   editor explicitly requests it.
@@ -169,7 +209,8 @@ admin.
 
 ## Change checklist
 
-1. Put shared domain logic in `src/lib`, not in a route or component.
+1. Put shared domain logic in `@your-web-page/yourweb-core`; keep the site file as a binding
+   or override. Never re-create a backend helper in this repository.
 2. Read section routes from Settings; never hardcode configured slugs.
 3. Add cache tags/paths and a regression test for every new public data source.
 4. Keep admin-only secrets out of client components, logs and MCP responses.

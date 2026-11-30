@@ -1,13 +1,13 @@
 /** Module for robots (app/robots.ts). */
 import type { MetadataRoute } from 'next';
-import { getCmsSettings } from '@/lib/cms';
+import { getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
 import {
   CONTENT_SECTION_KEYS,
   contentRoutes,
   newsSitemapPath,
   sectionSitemapPath,
-} from '@/lib/routing/content-routes';
-import { getBaseUrl } from '@/lib/seo/seo';
+} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 
 /** dynamic. */
 export const dynamic = 'force-static';
@@ -34,7 +34,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           '/api/form-submissions',
           '/api/posts/',
           '/api/seed',
-          '/api/draft/',
+          '/api/core/draft/',
           '/unsubscribe',
         ],
       },

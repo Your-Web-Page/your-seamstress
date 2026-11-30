@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getSocialLinks } from '../src/lib/site/social-links';
+import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 
 test('social links include Facebook and skip invalid URLs', () => {
   const links = getSocialLinks({

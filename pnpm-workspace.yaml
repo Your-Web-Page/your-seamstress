@@ -3,3 +3,5 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   re2: true
+minimumReleaseAgeExclude:
+  - '@your-web-page/yourweb-core@0.8.1'

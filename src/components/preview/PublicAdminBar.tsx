@@ -8,8 +8,8 @@ import {
   forgetAnonymousAdminSession,
   hasAnonymousAdminSession,
   rememberAnonymousAdminSession,
-} from '@/lib/cache/admin-bar-cache';
-import { isPreviewPath, toPublicPath } from '@/lib/preview/preview-paths';
+} from '@your-web-page/yourweb-core/lib/cache/admin-bar-cache';
+import { isPreviewPath, toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
 import { PayloadAdminBarClient } from '@/components/preview/PayloadAdminBarClient';
 
 /**
@@ -34,7 +34,7 @@ export function PublicAdminBar() {
       };
     }
 
-    fetch(`/api/admin/session?path=${encodeURIComponent(publicPath)}`, {
+    fetch(`/api/core/admin/session?path=${encodeURIComponent(publicPath)}`, {
       cache: 'no-store',
       credentials: 'same-origin',
       signal: controller.signal,

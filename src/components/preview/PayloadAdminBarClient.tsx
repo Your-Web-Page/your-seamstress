@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { toPublicPath } from '@/lib/preview/preview-paths';
+import { toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
 import { Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -69,7 +69,7 @@ export function PayloadAdminBarClient({
     let isCancelled = false;
     const controller = new AbortController();
 
-    fetch(`/api/admin/resolve-document?path=${encodeURIComponent(publicPath)}`, {
+    fetch(`/api/core/admin/resolve-document?path=${encodeURIComponent(publicPath)}`, {
       signal: controller.signal,
     })
       .then((res) => (res.ok ? res.json() : null))
@@ -99,7 +99,7 @@ export function PayloadAdminBarClient({
   const isLoading = resolvedState.path !== publicPath;
   const docInfo = resolvedState.path === publicPath ? resolvedState.doc : null;
 
-  const exitPreviewHref = `/api/draft/disable?path=${encodeURIComponent(publicPath)}`;
+  const exitPreviewHref = `/api/core/draft/disable?path=${encodeURIComponent(publicPath)}`;
   const controlLabel = 'font-mono uppercase tracking-wider';
 
   return (

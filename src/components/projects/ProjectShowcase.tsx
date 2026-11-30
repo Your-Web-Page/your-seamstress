@@ -1,7 +1,7 @@
 /** Module for project showcase (components/projects/ProjectShowcase.tsx). */
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import type { Project } from '@/lib/cms';
+import type { Project } from '@your-web-page/yourweb-core/lib/cms';
 import { MediaFigure } from '@/components/content/MediaFigure';
 import { Reveal } from '@/components/layout/Reveal';
 

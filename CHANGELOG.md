@@ -6,7 +6,14 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Organization migration** — the repository and the shared package now live under the `Your-Web-Page` organization. Install the public `@your-web-page/yourweb-core` 0.8.1 package; the source imports, import map, CI registry scope and Docker package auth all use the new scope. The Payload admin login remains at `/admin/login` and uses the existing database users.
+- **Shared admin UI moved into core** — `@abdulmalik813/yourweb-core` 0.6.0 now owns the slug field, publishing panels, social OAuth panels, HTML preview, seed/cache tools and default sidebar links. This repository keeps only `BrandLogo`, `BrandIcon`, `BrandNav` and the site configuration, so the site no longer carries copies of generic Payload admin components.
+- **Backend route group** — Payload admin/API and the custom API now live together under `src/app/(core)`, with Payload in `(core)/(payload)` and custom endpoints in `(core)/api/core`. Route groups keep `/admin`, `/api` and `/api/core` unchanged. The admin layout and `custom.css` remain site-owned and editable.
+- **Backend moved to `@abdulmalik813/yourweb-core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the hosted `@abdulmalik813/yourweb-core` 0.5.0 package on GitHub Packages. This repository keeps the site override, content seed pack, branded admin TSX, frontend components and thin Next bindings.
+- **Core owns the backend defaults** — `createPayloadConfig` now assembles the standard schema, plugin stack, media transforms, scheduled jobs, generated-types location and startup migrations. The site config is limited to its admin panel, database adapter, seed pack and MCP copy, so a new site does not recreate backend wiring.
+- **One catch-all for each API family** — every custom endpoint is served by `src/app/(core)/api/core/[[...slug]]`, and Payload REST + GraphQL share `src/app/(core)/(payload)/api/[[...slug]]`. The legacy `/api/search`, `/api/admin/*`, `/api/draft/*`, `/api/posts/*`, `/api/revalidate-all` and `/api/socials/*` rewrites have been removed; every caller now uses `/api/core/*`. Update Google, LinkedIn and Meta authorized redirect URIs to `/api/core/socials/...`. The internal Payload search collection now requires an authenticated admin, while the public site search remains at `/api/core/search`. `src/app/(core)/(payload)/custom.css` and the admin layout stay site-owned so the CMS stylesheet remains editable here.
 
 ## [2026.11.30.2] - 2026-11-30
 
@@ -161,14 +168,14 @@ No unreleased changes yet.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.30.2...HEAD
-[2026.11.30.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.2
-[2026.11.30.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.1
-[2026.11.30.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.0
-[2026.11.29.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.2
-[2026.11.29.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.1
-[2026.11.29.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.0
-[2026.11.27.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.27.0
-[2026.11.26.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.2
-[2026.11.26.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.1
-[2026.11.26.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.26.0
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.2...HEAD
+[2026.11.30.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.2
+[2026.11.30.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.1
+[2026.11.30.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.0
+[2026.11.29.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.29.2
+[2026.11.29.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.29.1
+[2026.11.29.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.29.0
+[2026.11.27.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.27.0
+[2026.11.26.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.26.2
+[2026.11.26.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.26.1
+[2026.11.26.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.26.0

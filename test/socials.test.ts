@@ -11,25 +11,25 @@ import {
   metaCallbackUrl,
   metaStateCookieName,
   metaStateCookiePath,
-} from '../src/lib/socials/meta-oauth';
+} from '@your-web-page/yourweb-core/lib/socials/meta-oauth';
 import {
   publishFacebookPagePhoto,
   publishInstagramImage,
-} from '../src/lib/socials/meta-publish';
+} from '@your-web-page/yourweb-core/lib/socials/meta-publish';
 import {
   SocialPublishError,
   handleSocialPublishRequest,
   isPrivateUrl,
-} from '../src/lib/socials/publish-request';
+} from '@your-web-page/yourweb-core/lib/socials/publish-request';
 import {
   fetchLinkedInOrganizations,
   publishLinkedInPost,
-} from '../src/lib/socials/linkedin';
+} from '@your-web-page/yourweb-core/lib/socials/linkedin';
 import {
   socialLoginRedirect,
   socialRequestOriginAllowed,
   socialSettingsRedirect,
-} from '../src/lib/socials/oauth-route';
+} from '@your-web-page/yourweb-core/lib/socials/oauth-route';
 import {
   buildGoogleAuthorizationUrl,
   createGoogleOAuthState,
@@ -38,7 +38,7 @@ import {
   googleStateCookieName,
   googleStateCookiePath,
   listGoogleLocations,
-} from '../src/lib/socials/google-oauth';
+} from '@your-web-page/yourweb-core/lib/socials/google-oauth';
 
 function jsonResponse(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -71,7 +71,7 @@ function requestWithOrigin(
   origin = 'https://yourseamstress.ca',
   contentType = 'application/json',
 ) {
-  return new Request('https://yourseamstress.ca/api/socials/publish', {
+  return new Request('https://yourseamstress.ca/api/core/socials/publish', {
     method: 'POST',
     headers: { origin, 'content-type': contentType },
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -129,7 +129,7 @@ test('shared social OAuth helpers keep redirects bounded and reject foreign orig
   assert.equal(login.searchParams.get('redirect'), '/admin/globals/social-integration');
 
   const request = (origin?: string) =>
-    new NextRequest('https://yourseamstress.ca/api/socials/google/disconnect', {
+    new NextRequest('https://yourseamstress.ca/api/core/socials/google/disconnect', {
       method: 'POST',
       ...(origin ? { headers: { origin } } : {}),
     });
@@ -149,9 +149,9 @@ test('Meta platform helpers expose the supported channels', () => {
   assert.equal(isMetaPlatform('facebook'), true);
   assert.equal(isMetaPlatform('instagram'), true);
   assert.equal(isMetaPlatform('posts'), false);
-  assert.equal(metaCallbackUrl('https://example.com/', 'facebook'), 'https://example.com/api/socials/meta/facebook/callback');
+  assert.equal(metaCallbackUrl('https://example.com/', 'facebook'), 'https://example.com/api/core/socials/meta/facebook/callback');
   assert.equal(metaStateCookieName('instagram'), 'meta_oauth_state_instagram');
-  assert.equal(metaStateCookiePath('instagram'), '/api/socials/meta/instagram');
+  assert.equal(metaStateCookiePath('instagram'), '/api/core/socials/meta/instagram');
 });
 
 test('Meta OAuth state is random and URL-safe', () => {
@@ -675,7 +675,7 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
         if (url.pathname.endsWith('/media')) {
           assert.equal(
             url.searchParams.get('image_url'),
-            'https://yourseamstress.ca/api/socials/instagram-image?id=media-png-1',
+            'https://yourseamstress.ca/api/core/socials/instagram-image?id=media-png-1',
           );
           return jsonResponse({ id: 'container-1' });
         }
@@ -710,10 +710,10 @@ test('Instagram publishing routes non-JPEG project images through the JPEG conve
 test('Google OAuth helpers expose the Business Profile endpoints', () => {
   assert.equal(
     googleCallbackUrl('https://example.com/'),
-    'https://example.com/api/socials/google/callback',
+    'https://example.com/api/core/socials/google/callback',
   );
   assert.equal(googleStateCookieName(), 'google_oauth_state');
-  assert.equal(googleStateCookiePath(), '/api/socials/google');
+  assert.equal(googleStateCookiePath(), '/api/core/socials/google');
 
   const first = createGoogleOAuthState();
   const second = createGoogleOAuthState();

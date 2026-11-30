@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type DependencyList, type RefObject } from 'react';
 import { useTheme } from 'next-themes';
 import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl';
-import { MAP_STYLE_URLS, sanitizeMapStyle } from '@/lib/maps/map';
+import { MAP_STYLE_URLS, sanitizeMapStyle } from '@your-web-page/yourweb-core/lib/maps/map';
 
 /** A style URL, or the already-fetched document handed to MapLibre. */
 type MapStyleInput = string | StyleSpecification;

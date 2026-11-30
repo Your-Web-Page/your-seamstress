@@ -36,8 +36,12 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@your-web-page'
 
       - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
@@ -49,10 +53,19 @@ jobs:
       - name: Test
         run: pnpm test
 
+  smoke:
+    name: Docker smoke
+    # workflow_dispatch lets a feature branch run this non-deploying gate as a
+    # dry run; pushes and pull requests only run the standalone smoke workflow.
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/docker-smoke.yml
+
   build-and-deploy:
     name: Build and Deploy
     if: github.ref == 'refs/heads/main'
-    needs: validate
+    needs:
+      - validate
+      - smoke
     runs-on: ubuntu-latest
     environment: prod
 
@@ -419,6 +432,14 @@ jobs:
             exit 1
           fi
 
+      - name: Write package token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$NODE_AUTH_TOKEN" > /tmp/node-auth-token
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
@@ -429,6 +450,7 @@ jobs:
             host.docker.internal:${{ steps.docker-host.outputs.gateway }}
           secret-files: |
             BUILD_ENV=/tmp/build-env.json
+            NODE_AUTH_TOKEN=/tmp/node-auth-token
           tags: |
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
@@ -450,6 +472,10 @@ jobs:
             "$DOKPLOY_DEPLOY_URL" \
             >/dev/null
           echo "Dokploy deployment triggered."
+
+      - name: Remove package token
+        if: always()
+        run: rm -f /tmp/node-auth-token
 
       - name: Cleanup database tunnel
         if: always()

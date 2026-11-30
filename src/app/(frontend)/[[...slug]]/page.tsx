@@ -1,18 +1,18 @@
 /** Module for page (app/(frontend)/[[...slug]]/page.tsx). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@/lib/cms';
+import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@your-web-page/yourweb-core/lib/cms';
 import {
   CONTENT_SECTION_KEYS,
   contentRoutes,
   sectionForSegment,
   sectionPath,
-} from '@/lib/routing/content-routes';
-import { lexicalToPlainText } from '@/lib/lexical/text';
-import { buildPageMetadata } from '@/lib/seo/seo';
+} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
+import { buildPageMetadata } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
 import { DetailPage } from '@/components/pages/DetailPage';
-import { resolvePageContent } from '@/lib/cms/resolve-page';
+import { resolvePageContent } from '@your-web-page/yourweb-core/lib/cms/resolve-page';
 
 /** Public pages are prerendered and stay cached until a CMS edit or a new
  * deployment invalidates them. Draft previews live under /preview instead. */

@@ -49,17 +49,25 @@ no code changes and no separate CMS deployment.
 
 ## CMS data and preview
 
-The public site reads its content and branding from Payload. Application code lives
-in `src/` and tests live in `test/`. The `src/payload/seed/` directory contains the seed
-content, company configuration, and seed routine; it is used by the seed endpoint
-and is not a runtime content fallback. Published Payload reads use tagged
-Next.js caching, and Payload writes invalidate the related cache tags and routes.
-Settings changes additionally clear cached macro links and every section-page
-global, because section routes are resolved into those cached values.
+The public site reads its content and branding from Payload. The backend lives
+in `@your-web-page/yourweb-core`: the config factory, collections, globals, fields, plugins,
+CMS read layer, cache policy, seed engine, email/forms, media, social providers
+and SEO helpers. This repository keeps the site config override in
+`src/payload.config.ts`, the content seed pack in `src/content/seed`, the
+branded admin components, frontend components and thin Next route bindings. All custom APIs
+share one `src/app/(core)/api/core/[[...slug]]` dispatcher, and Payload REST +
+GraphQL share one `src/app/(core)/(payload)/api/[[...slug]]` binding. The admin
+layout and `src/app/(core)/(payload)/custom.css` stay here so the admin
+stylesheet remains fully editable. Site tests stay in `test/`. Core is installed
+from GitHub Packages as `@your-web-page/yourweb-core`; CI and Docker authenticate
+with the workflow token. Published Payload reads use tagged Next.js caching, and
+Payload writes invalidate the related cache tags and routes. Settings changes
+additionally clear cached macro links and every section-page global, because
+section routes are resolved into those cached values.
 
 Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an
 authenticated Payload session on the same origin. Preview links enable Next.js Draft Mode through
-`/api/draft/enable`; use `/api/draft/disable` to leave preview. Pages, services,
+`/api/core/draft/enable`; use `/api/core/draft/disable` to leave preview. Pages, services,
 projects, Posts, FAQs, and testimonials support draft versions, so apply the
 corresponding Payload database schema changes before deploying.
 Authenticated editors see a site toolbar with links to Payload Admin and controls
@@ -99,9 +107,15 @@ are used as substitutes.
 
 ## Docker and CI
 
-GitHub Actions runs typecheck, lint and tests on pushes and pull requests. Pushes to
-`main` also build and publish the Docker image to GitHub Container Registry,
-then trigger Dokploy. The image build connects to MongoDB through the configured
+Both `your-seamstress` and `your-web-core` are public repositories, so GitHub
+Actions minutes are free. GitHub Actions runs checksum verification, typecheck,
+lint and tests on pushes and pull requests. A Docker smoke workflow builds the
+image, starts and seeds a MongoDB service, runs the container, and verifies the
+site, admin, REST API, settings global, sitemap, GraphQL, editor login, an
+authenticated write and public cache invalidation. On `main` the smoke test is
+required before the image is pushed to GitHub Container Registry or Dokploy is
+triggered. See [docs/ci.md](./docs/ci.md) for the workflow details and how to run
+the same checks locally. The image build connects to MongoDB through the configured
 SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
 variables. The runtime image uses Next.js standalone output, packaging only
@@ -159,6 +173,8 @@ It never signs in or writes CMS data.
 
 - [Architecture and request flow](./docs/architecture.md) covers routing, CMS
   layers, caching, social publishing, security boundaries, and verification.
+- [CI](./docs/ci.md) covers the public-repo Actions setup, GitHub Packages
+authentication, and the MongoDB-backed Docker smoke test.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.
 
 ## Build

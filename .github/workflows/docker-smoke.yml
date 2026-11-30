@@ -1,0 +1,118 @@
+name: Docker smoke
+
+on:
+  push:
+    branches-ignore:
+      - main
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: docker-smoke-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: Build and run the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Write CI environment
+        run: |
+          set -euo pipefail
+          umask 077
+          cp .github/ci.env.json /tmp/build-env.json
+          jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.env
+          sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.21.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@your-web-page'
+
+      - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Write package token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$NODE_AUTH_TOKEN" > /tmp/node-auth-token
+
+      - name: Seed the CI database
+        run: |
+          set -euo pipefail
+          set -a
+          . /tmp/seed.env
+          set +a
+          CI_SEED=1 pnpm exec tsx scripts/seed-ci.ts
+
+      - name: Build the production image
+        run: |
+          set -euo pipefail
+          docker build \
+            --secret id=BUILD_ENV,src=/tmp/build-env.json \
+            --secret id=NODE_AUTH_TOKEN,src=/tmp/node-auth-token \
+            --add-host host.docker.internal:host-gateway \
+            -t your-seamstress:ci .
+
+      - name: Run the image against MongoDB
+        run: |
+          set -euo pipefail
+          docker run -d \
+            --name smoke \
+            -p 3001:3001 \
+            --add-host=host.docker.internal:host-gateway \
+            --env-file /tmp/runtime.env \
+            -e NODE_ENV=production \
+            -e CLAMAV_EMBEDDED=false \
+            your-seamstress:ci
+
+      - name: Probe the running app
+        env:
+          SMOKE_CONTAINER: smoke
+        run: bash scripts/smoke-ci.sh
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs smoke 2>&1 | tail -100 || true
+
+      - name: Stop the container
+        if: always()
+        run: docker rm -f smoke >/dev/null 2>&1 || true
+
+      - name: Remove package token
+        if: always()
+        run: rm -f /tmp/node-auth-token

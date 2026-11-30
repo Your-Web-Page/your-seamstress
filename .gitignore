@@ -7,3 +7,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Payload generates schema types in the core package, not the site root.
+/payload-types.ts

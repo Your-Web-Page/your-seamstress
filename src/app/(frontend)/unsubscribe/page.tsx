@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { JsonLd } from '@/components/content/JsonLd';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { UnsubscribeForm } from '@/components/forms/UnsubscribeForm';
-import { breadcrumbNode, webPageNode } from '@/lib/schema';
-import { getCmsSettings } from '@/lib/cms';
-import { contentRoutes } from '@/lib/routing/content-routes';
+import { breadcrumbNode, webPageNode } from '@your-web-page/yourweb-core/lib/schema';
+import { getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
+import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 
 const path = '/unsubscribe';
 const title = 'Unsubscribe';

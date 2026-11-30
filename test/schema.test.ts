@@ -13,8 +13,8 @@ import {
   webPageNode,
   websiteId,
   websiteNode,
-} from '../src/lib/schema';
-import type { PostEntry } from '../src/lib/cms/types';
+} from '@your-web-page/yourweb-core/lib/schema';
+import type { PostEntry } from '@your-web-page/yourweb-core/lib/cms/types';
 
 const settings = {
   brand: 'Example Studio',

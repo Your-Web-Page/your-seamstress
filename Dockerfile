@@ -8,10 +8,16 @@ RUN corepack enable && corepack prepare pnpm@11.21.0 --activate
 
 FROM base AS dependencies
 WORKDIR /app
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+# The core is installed from GitHub Packages. The token is supplied as a
+# BuildKit secret so it never lands in an image layer or the build context.
+RUN --mount=type=secret,id=NODE_AUTH_TOKEN,required=true \
+    set -eu; \
+    printf '//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/NODE_AUTH_TOKEN)" > /tmp/npmrc; \
+    NPM_CONFIG_USERCONFIG=/tmp/npmrc pnpm install --frozen-lockfile; \
+    rm -f /tmp/npmrc
 # Layer caching handles repeat installs; Cache mounts are intentionally not
 # used because CI had to export and restore them on every build.
-RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
 WORKDIR /app

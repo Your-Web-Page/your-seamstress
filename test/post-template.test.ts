@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MACROS } from '../src/payload/seed/macros';
-import { SUBSCRIBER_EMAIL_HTML } from '../src/payload/seed/email';
+import { MACROS } from '@/content/seed/macros';
+import { SUBSCRIBER_EMAIL_HTML } from '@/content/seed/email';
 import {
   buildSectionEmailTokens,
   renderSubscriberEmailHtml,
   type SubscriberEmailTokens,
-} from '../src/lib/posts/template';
+} from '@your-web-page/yourweb-core/lib/posts/template';
 
 const sectionTokens = buildSectionEmailTokens({
   projects: {

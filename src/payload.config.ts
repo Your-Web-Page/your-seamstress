@@ -1,187 +1,60 @@
 /**
- * Main Payload CMS configuration defining collections, globals, plugins,
- * database adapter, media transforms, and admin panel settings.
+ * Site backend definition.
+ *
+ * The assembly lives in `@your-web-page/yourweb-core`; this file supplies only what is
+ * genuinely site-specific: its admin panel, database adapter, content pack and
+ * MCP copy. Core supplies the schema, plugins, uploads, jobs and migrations.
  */
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
-import { redirectsPlugin } from '@payloadcms/plugin-redirects';
-import { sharpTransformer } from '@payloadcms/transformer-sharp';
 import path from 'path';
-import { buildConfig } from 'payload';
-import sharp from 'sharp';
 import { fileURLToPath } from 'url';
-import { requireEnv } from '@/lib/http/env';
-import { getAllowedOrigins, getServerSideURL } from '@/lib/http/get-url';
-import { syncCollectionLabels } from '@/lib/site/collection-labels';
-import { migrateContentSections } from '@/lib/site/section-migrations';
-import { migrateSocialGlobalSlug } from '@/lib/site/social-global-migration';
-import { syncSectionFlags } from '@/lib/site/section-flags';
-import { livePreviewBreakpoints, livePreviewUrl } from '@/lib/preview/live-preview';
-import { seedEndpoints } from '@/payload/endpoints/seed';
-import { createEmailAdapter } from '@/payload/plugins/email';
-import { createFormBuilderPlugin } from '@/payload/plugins/formBuilder';
-import { createMcpPlugin } from '@/payload/plugins/mcp';
-import { createMediaStoragePlugin } from '@/payload/plugins/mediaStorage';
-import { createSearchPlugin } from '@/payload/plugins/search';
-import { createSeoPlugin } from '@/payload/plugins/seo';
-import { macroEditor } from '@/payload/fields/macroEditor';
-import { FaqCategories } from '@/payload/collections/FaqCategories';
-import { Faqs } from '@/payload/collections/Faqs';
-import { Macros } from '@/payload/collections/Macros';
-import { FormUploads } from '@/payload/collections/FormUploads';
-import { Media } from '@/payload/collections/Media';
-import { Post } from '@/payload/collections/Posts';
-import { PostCategories } from '@/payload/collections/PostCategories';
-import { Pages } from '@/payload/collections/Pages';
-import { Projects } from '@/payload/collections/Projects';
-import { ProjectTypes } from '@/payload/collections/ProjectTypes';
-import { Services } from '@/payload/collections/Services';
-import { Subscribers } from '@/payload/collections/Subscribers';
-import { TestimonialSources } from '@/payload/collections/TestimonialSources';
-import { Testimonials } from '@/payload/collections/Testimonials';
-import { Users } from '@/payload/collections/Users';
-import { Footer } from '@/payload/globals/Footer';
-import { Navigation } from '@/payload/globals/Navigation';
-import { SECTION_PAGES } from '@/payload/globals/SectionPages';
-import { Settings } from '@/payload/globals/Settings';
-import { Social } from '@/payload/globals/Social';
+import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
+import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
+import { seamstressSeedPack } from '@/content/seed';
+import { seamstressContentGuide } from '@/content/mcp-guide';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
-const allowedOrigins = getAllowedOrigins();
 
-export default buildConfig({
-  admin: {
-    user: Users.slug,
-    importMap: { baseDir: path.resolve(dirname) },
-    meta: {
-      titleSuffix: '- Your Seamstress CMS',
-      // Payload falls back to its own favicons unless `icons` is provided, so
-      // point the admin tab at the site's icons.
-      icons: {
-        icon: [
-          { url: '/icons/android-chrome-192x192.png', type: 'image/png', sizes: '192x192' },
-          { url: '/icons/favicon.ico', type: 'image/x-icon' },
-        ],
-        apple: [{ url: '/icons/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
+export default createPayloadConfig(
+  defineSite({
+    brand: 'Your Seamstress',
+    admin: {
+      importMap: {
+        baseDir: path.resolve(dirname),
+        // The admin route group now lives under the shared (core) backend group.
+        importMapFile: path.resolve(
+          dirname,
+          'app/(core)/(payload)/admin/importMap.js',
+        ),
       },
-    },
-    timezones: {
-      defaultTimezone: 'America/Halifax',
-      supportedTimezones: [
-        { label: 'Atlantic (Halifax)', value: 'America/Halifax' },
-        { label: 'Newfoundland (St. John’s)', value: 'America/St_Johns' },
-        { label: 'Eastern (Toronto)', value: 'America/Toronto' },
-        { label: 'Central (Winnipeg)', value: 'America/Winnipeg' },
-        { label: 'Mountain (Edmonton)', value: 'America/Edmonton' },
-        { label: 'Pacific (Vancouver)', value: 'America/Vancouver' },
-        { label: 'UTC', value: 'UTC' },
-      ],
-    },
-    livePreview: {
-      url: ({ data, collectionConfig, globalConfig, req }) =>
-        livePreviewUrl({ data, collectionConfig, globalConfig, payload: req.payload }),
-      breakpoints: livePreviewBreakpoints,
-      openByDefault: true,
-    },
-    components: {
-      graphics: {
-        Logo: '@/payload/components/admin/BrandLogo#BrandLogo',
-        Icon: '@/payload/components/admin/BrandIcon#BrandIcon',
-      },
-      beforeNavLinks: [
-        '@/payload/components/admin/BrandNav#BrandNav',
-        '@/payload/components/admin/ViewSiteLink#ViewSiteLink',
-      ],
-      afterNavLinks: [
-        '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
-        '@/payload/components/admin/SectionsNavVisibility#SectionsNavVisibility',
-      ],
-    },
-  },
-  serverURL: getServerSideURL(),
-  cors: allowedOrigins,
-  csrf: allowedOrigins,
-  email: await createEmailAdapter(),
-  collections: [
-    // Content
-    Pages,
-    Services,
-    Projects,
-    Post,
-    Faqs,
-    Testimonials,
-    Macros,
-    // Taxonomy
-    ProjectTypes,
-    PostCategories,
-    TestimonialSources,
-    FaqCategories,
-    // Media
-    Media,
-    // Forms & Audience
-    FormUploads,
-    Subscribers,
-    // System
-    Users,
-  ],
-  jobs: {
-    // Scheduled publishes need a long-running Node process (`next start`).
-    autoRun: [{ cron: '* * * * *', queue: 'default', limit: 10 }],
-  },
-  globals: [Navigation, Footer, Settings, Social, ...SECTION_PAGES],
-  editor: macroEditor(),
-  secret: requireEnv('PAYLOAD_SECRET'),
-  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: mongooseAdapter({ url: requireEnv('DATABASE_URI') }),
-  upload: {
-    transformers: [
-      sharpTransformer({
-        sharp,
-        collections: {
-          media: {
-            focalPoint: true,
-            variants: [
-              { name: 'thumbnail', width: 300 },
-              { name: 'square', width: 500, height: 500 },
-              { name: 'small', width: 600 },
-              { name: 'medium', width: 900 },
-              { name: 'large', width: 1400 },
-              { name: 'xlarge', width: 1920 },
-              { name: 'og', width: 1200, height: 630, crop: 'center' },
-            ],
-          },
+      meta: {
+        // Payload falls back to its own favicons unless `icons` is provided, so
+        // point the admin tab at the site's icons. The title suffix comes from
+        // the brand above.
+        icons: {
+          icon: [
+            { url: '/icons/android-chrome-192x192.png', type: 'image/png', sizes: '192x192' },
+            { url: '/icons/favicon.ico', type: 'image/x-icon' },
+          ],
+          apple: [{ url: '/icons/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
         },
-      }),
-    ],
-  },
-  plugins: [
-    createMediaStoragePlugin(),
-    redirectsPlugin({
-      collections: ['pages', 'services', 'projects', 'posts'],
-      overrides: { admin: { group: 'System' } },
-    }),
-    createSearchPlugin(),
-    createSeoPlugin(),
-    createFormBuilderPlugin(),
-    createMcpPlugin(),
-  ],
-  onInit: async (payload) => {
-    try {
-      await migrateSocialGlobalSlug(payload);
-    } catch (error) {
-      console.error(
-        '[social-migration] could not move the Social Integration global:',
-        error instanceof Error ? error.message : error,
-      );
-    }
-
-    await migrateContentSections(payload);
-
-    const settings = await payload
-      .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
-      .catch(() => null);
-    syncCollectionLabels(settings);
-    syncSectionFlags(settings);
-  },
-  endpoints: seedEndpoints,
-});
+      },
+      components: {
+        graphics: {
+          Logo: '@/payload/components/admin/BrandLogo#BrandLogo',
+          Icon: '@/payload/components/admin/BrandIcon#BrandIcon',
+        },
+        // Core appends its own "View site", cache-clear and section-visibility
+        // components. Only the site's wordmark is site-owned.
+        beforeNavLinks: ['@/payload/components/admin/BrandNav#BrandNav'],
+      },
+    },
+    db: mongooseAdapter({ url: requireEnv('DATABASE_URI') }),
+    seedPack: seamstressSeedPack,
+    mcp: {
+      contentGuide: seamstressContentGuide,
+      serverName: 'yourseamstress.ca CMS',
+    },
+  }),
+);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveImageUrl, withCacheBuster } from '../src/lib/media/media';
-import { resolveMediaForDisplay } from '../src/lib/media/media';
+import { resolveImageUrl, withCacheBuster } from '@your-web-page/yourweb-core/lib/media/media';
+import { resolveMediaForDisplay } from '@your-web-page/yourweb-core/lib/media/media';
 
 test('prefers Payload 4 variants over the full-size original', () => {
   const media = {

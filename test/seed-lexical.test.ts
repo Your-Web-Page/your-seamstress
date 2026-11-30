@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { COMPANY } from '../src/payload/seed/company';
-import { MACROS } from '../src/payload/seed/macros';
-import { PAGE_BLUEPRINTS, seedPages } from '../src/payload/seed/pages';
-import { sectionsToLexical, textToLexical } from '../src/payload/seed/lib/lexical';
-import { lexicalToPlainText } from '../src/lib/lexical/text';
-import { resolveLink } from '../src/lib/routing/links';
-import { resolveMacrosInValue, type MacroMap } from '../src/lib/macros/macros';
+import { COMPANY } from '@/content/seed/company';
+import { MACROS } from '@/content/seed/macros';
+import { PAGE_BLUEPRINTS, seedPages } from '@/content/seed/pages';
+import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
+import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
+import { resolveMacrosInValue, type MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
 function nodesOfType(value: any, type: string): any[] {
   const nodes: any[] = [];
