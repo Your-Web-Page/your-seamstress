@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
   group: docker-smoke-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
@@ -54,12 +55,21 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-
-      - name: Verify the vendored core artifact
-        run: sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
+          registry-url: https://npm.pkg.github.com
+          scope: '@abdulmalik813'
 
       - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm install --frozen-lockfile
+
+      - name: Write package token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$NODE_AUTH_TOKEN" > /tmp/node-auth-token
 
       - name: Seed the CI database
         run: |
@@ -74,6 +84,7 @@ jobs:
           set -euo pipefail
           docker build \
             --secret id=BUILD_ENV,src=/tmp/build-env.json \
+            --secret id=NODE_AUTH_TOKEN,src=/tmp/node-auth-token \
             --add-host host.docker.internal:host-gateway \
             -t your-seamstress:ci .
 
@@ -101,3 +112,7 @@ jobs:
       - name: Stop the container
         if: always()
         run: docker rm -f smoke >/dev/null 2>&1 || true
+
+      - name: Remove package token
+        if: always()
+        run: rm -f /tmp/node-auth-token

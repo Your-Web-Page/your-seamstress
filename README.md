@@ -58,10 +58,9 @@ admin TSX, frontend components and thin Next route bindings. All custom APIs
 share one `src/app/(core)/api/core/[[...slug]]` dispatcher, and Payload REST +
 GraphQL share one `src/app/(core)/(payload)/api/[[...slug]]` binding. The admin
 layout and `src/app/(core)/(payload)/custom.css` stay here so the admin
-stylesheet remains fully editable. Site tests stay in `test/`. Core is published
-to GitHub Packages as `@abdulmalik813/yourweb-core`, and a vendored artifact is
-kept in `vendor/` so token-free CI and Docker builds remain reproducible.
-Published Payload reads use tagged Next.js caching, and
+stylesheet remains fully editable. Site tests stay in `test/`. Core is installed
+from GitHub Packages as `@abdulmalik813/yourweb-core`; CI and Docker authenticate
+with the workflow token. Published Payload reads use tagged Next.js caching, and
 Payload writes invalidate the related cache tags and routes. Settings changes
 additionally clear cached macro links and every section-page global, because
 section routes are resolved into those cached values.
@@ -174,8 +173,8 @@ It never signs in or writes CMS data.
 
 - [Architecture and request flow](./docs/architecture.md) covers routing, CMS
   layers, caching, social publishing, security boundaries, and verification.
-- [CI](./docs/ci.md) covers the public-repo Actions setup, the MongoDB-backed
-  Docker smoke test, and the vendored core artifact.
+- [CI](./docs/ci.md) covers the public-repo Actions setup, GitHub Packages
+authentication, and the MongoDB-backed Docker smoke test.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.
 
 ## Build

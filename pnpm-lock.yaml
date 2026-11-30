@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@abdulmalik813/yourweb-core':
-        specifier: file:vendor/abdulmalik813-yourweb-core-0.5.0.tgz
-        version: file:vendor/abdulmalik813-yourweb-core-0.5.0.tgz(0beb9d058019832b750c998001e507cc)
+        specifier: 0.5.0
+        version: 0.5.0(0beb9d058019832b750c998001e507cc)
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -231,9 +231,8 @@ importers:
 
 packages:
 
-  '@abdulmalik813/yourweb-core@file:vendor/abdulmalik813-yourweb-core-0.5.0.tgz':
-    resolution: {integrity: sha512-WBVtYQHQjweqYB2jvjTtI/mTgGYsVGd+j2WrwypHCT3C57uwVYSXl5OVl1bYbatcIdt4OvcQUZQ4tzHRxJ8z7g==, tarball: file:vendor/abdulmalik813-yourweb-core-0.5.0.tgz}
-    version: 0.5.0
+  '@abdulmalik813/yourweb-core@0.5.0':
+    resolution: {integrity: sha512-FhjFz975RwCkCw/ntDgEeVvHajpgnjKPe8nB7sFuZg3VznCdKJhsfp/qXdMGt1krMhxzSWiO0eUoLyqnNRAy5Q==, tarball: https://npm.pkg.github.com/download/@abdulmalik813/yourweb-core/0.5.0/5bcb03e9fcda9a641d721d9567cdebf7211ec11c}
     peerDependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10
       '@payloadcms/next': 4.0.0-beta.10
@@ -7715,7 +7714,7 @@ packages:
 
 snapshots:
 
-  '@abdulmalik813/yourweb-core@file:vendor/abdulmalik813-yourweb-core-0.5.0.tgz(0beb9d058019832b750c998001e507cc)':
+  '@abdulmalik813/yourweb-core@0.5.0(0beb9d058019832b750c998001e507cc)':
     dependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))
       '@payloadcms/next': 4.0.0-beta.10(@types/react@19.3.3)(graphql@17.1.0)(monaco-editor@0.57.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.10(graphql@17.1.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)

@@ -11,8 +11,8 @@ the repositories: deployment credentials are repository secrets, and local
 
 ### Build and Deploy (`build-and-deploy.yml`)
 
-- `Validate` runs on every push and pull request: vendored-artifact checksum,
-  frozen install, typecheck, lint and unit tests.
+- `Validate` runs on every push and pull request: authenticated frozen install,
+  typecheck, lint and unit tests.
 - On `main`, `Docker smoke` runs first and `Build and Deploy` needs it. A
   failing smoke test therefore blocks the image push and Dokploy deployment.
   Feature branches and pull requests never deploy.
@@ -29,10 +29,10 @@ This workflow runs on feature branches and pull requests, and is also called by
 1. Starts a `mongo:8` service with a health check.
 2. Derives the build, runtime and seed environment from
    `.github/ci.env.json`.
-3. Verifies the vendored core tarball against its SHA-256 checksum.
-4. Creates a CI editor and seeds the disposable `site_ci` database with the real
+3. Creates a CI editor and seeds the disposable `site_ci` database with the real
    seed data.
-5. Builds the image with the same `BUILD_ENV` secret contract as production.
+4. Builds the image with the same `BUILD_ENV` and `NODE_AUTH_TOKEN` secret
+   contract as production.
 6. Runs the standalone server and runs `scripts/smoke-ci.sh`, which checks:
    - `/` renders seeded content,
    - `/admin/login` and `/admin` render the CMS,
@@ -84,8 +84,8 @@ cp .github/ci.env.json /tmp/build-env.json
 jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.env
 sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
 
-pnpm install --frozen-lockfile
-sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
+NODE_AUTH_TOKEN=... pnpm install --frozen-lockfile
+printf '%s' "$NODE_AUTH_TOKEN" > /tmp/node-auth-token
 
 set -a
 . /tmp/seed.env
@@ -93,8 +93,10 @@ set +a
 CI_SEED=1 pnpm exec tsx scripts/seed-ci.ts
 
 docker build --secret id=BUILD_ENV,src=/tmp/build-env.json \
+  --secret id=NODE_AUTH_TOKEN,src=/tmp/node-auth-token \
   --add-host host.docker.internal:host-gateway \
   -t your-seamstress:ci .
+rm -f /tmp/node-auth-token
 
 docker run -d --name smoke -p 3001:3001 \
   --add-host host.docker.internal:host-gateway \
@@ -114,16 +116,11 @@ for running state and log errors.
 
 ## Core package in the site
 
-The core is published to GitHub Packages as
+The core is installed from GitHub Packages as
 [`@abdulmalik813/yourweb-core`](https://github.com/abdulmalik813/your-web-core/pkgs/npm/yourweb-core).
-GitHub Packages requires a personal access token with at least `read:packages`
-even for a public package, so this site keeps a vendored tarball for clean
-checkouts and Docker builds that do not have package credentials. The tarball is
-built from the core repository and committed with a SHA-256 file.
-
-To consume the hosted package instead, authenticate in the user-level npm config
-(project-level token interpolation is ignored by pnpm) with a token that has
-`read:packages`:
+GitHub Packages requires a token with at least `read:packages`, even for a public
+package. Local installs use the user-level npm config (project-level token
+interpolation is ignored by pnpm):
 
 ```ini
 # ~/.npmrc
@@ -131,10 +128,9 @@ To consume the hosted package instead, authenticate in the user-level npm config
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-Then change the dependency in `package.json` to the published version and run
-`NODE_AUTH_TOKEN=... pnpm install`. In GitHub Actions, `actions/setup-node` with
-`registry-url`, `scope: '@abdulmalik813'` and `NODE_AUTH_TOKEN:
-${{ secrets.GITHUB_TOKEN }}` provides this authentication; grant `packages:
-read`. `vendor/README.md` records the source commit and the refresh procedure.
-The checksum is verified in `Validate`, the smoke workflow and the Docker
-dependency stage, so every build path checks the same bytes.
+Then run `NODE_AUTH_TOKEN=... pnpm install`. In GitHub Actions,
+`actions/setup-node` with `registry-url`, `scope: '@abdulmalik813'` and
+`NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` provides this authentication;
+grant `packages: read` (the production workflow already has `packages: write`).
+Docker receives the token as a BuildKit secret named `NODE_AUTH_TOKEN`, so it is
+not copied into the image or the build context. No token is committed.

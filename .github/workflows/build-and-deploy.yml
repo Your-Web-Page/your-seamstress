@@ -26,9 +26,6 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
-      - name: Verify vendored core artifact
-        run: sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
-
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
@@ -39,8 +36,12 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@abdulmalik813'
 
       - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
@@ -431,6 +432,14 @@ jobs:
             exit 1
           fi
 
+      - name: Write package token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$NODE_AUTH_TOKEN" > /tmp/node-auth-token
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
@@ -441,6 +450,7 @@ jobs:
             host.docker.internal:${{ steps.docker-host.outputs.gateway }}
           secret-files: |
             BUILD_ENV=/tmp/build-env.json
+            NODE_AUTH_TOKEN=/tmp/node-auth-token
           tags: |
             ${{ steps.image.outputs.name }}:latest
             ${{ steps.image.outputs.name }}:${{ github.sha }}
@@ -462,6 +472,10 @@ jobs:
             "$DOKPLOY_DEPLOY_URL" \
             >/dev/null
           echo "Dokploy deployment triggered."
+
+      - name: Remove package token
+        if: always()
+        run: rm -f /tmp/node-auth-token
 
       - name: Cleanup database tunnel
         if: always()
