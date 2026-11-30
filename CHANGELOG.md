@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.10] - 2026-11-30
+
 ### Fixed
 
 - **Google Business Profile sign-in, disconnect and publishing** — the Google consent screen now asks which account to use on every connect, so signing in with one email no longer blocks a second one; a connected Google panel can reconnect without disconnecting first; disconnecting revokes the grant at Google and reloads the panel, so the connection really clears; and an account without a Business Profile location now reports a clear error instead of saving a connection that leaves Posts and Projects without a **Publish to Google Profile** option. Ships with the next core release.
@@ -233,7 +237,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.9...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.10...HEAD
+[2026.11.30.10]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.10
 [2026.11.30.9]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.9
 [2026.11.30.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.8
 [2026.11.30.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.7
