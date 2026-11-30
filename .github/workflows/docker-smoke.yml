@@ -58,21 +58,13 @@ jobs:
               S3_REGION: "us-east-1"
             }' > /tmp/build-env.json
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
       - name: Build the production image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: ./Dockerfile
-          load: true
-          push: false
-          tags: your-seamstress:ci
-          add-hosts: |
-            host.docker.internal:host-gateway
-          secret-files: |
-            BUILD_ENV=/tmp/build-env.json
+        run: |
+          set -euo pipefail
+          docker build \
+            --secret id=BUILD_ENV,src=/tmp/build-env.json \
+            --add-host host.docker.internal:host-gateway \
+            -t your-seamstress:ci .
 
       - name: Run the image against MongoDB
         run: |
