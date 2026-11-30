@@ -136,9 +136,28 @@ Payload jobs run outside a Next.js request, where `revalidateTag` and
 `revalidatePath` are unavailable. The cache module debounces those writes and
 calls the authenticated `/api/core/revalidate-all` endpoint on the running server.
 
+Cache invalidation is suppressed while `next build` prerenders and while Payload
+runs its startup migrations. There is no server listening during the build, and
+the build already ran the same idempotent migrations before generating the
+route cache. A container boot therefore keeps the prerendered cache instead of
+clearing it and trying to connect to port 3001. Real CMS edits after startup
+still revalidate normally.
+
 When adding a collection, global, public page source or metadata route, update
 the cache plan and its tests in
 `your-web-core/packages/core/test/cache-policy.test.ts`.
+
+## Media storage
+
+Media is stored in the S3-compatible bucket under the `media/` prefix. Payload's
+S3 adapter serves `/api/media/file/*` through the app, so browser requests never
+need bucket credentials. A missing object can come back from S3 as a 403 (the
+app credentials cannot list the bucket) and the adapter turns that into a 500.
+Core wraps the adapter handler and, after a failed variant request, tries the
+original and then the largest remaining stored variants. A document that lists
+a size whose object is missing therefore still displays when any copy of the
+image exists. Transform requests and explicit original requests bypass the
+fallback so image processing always gets the exact source it asked for.
 
 ## Social publishing
 
