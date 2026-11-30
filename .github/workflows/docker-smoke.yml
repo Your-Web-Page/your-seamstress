@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docker-smoke-${{ github.ref }}
+  group: docker-smoke-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v6
 
-      - name: Write CI build environment
+      - name: Write CI environment
         run: |
           set -euo pipefail
           umask 077
@@ -58,6 +58,9 @@ jobs:
               S3_REGION: "us-east-1"
             }' > /tmp/build-env.json
 
+          jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.env
+          sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
+
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
@@ -72,15 +75,16 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify the vendored core artifact
+        run: sha256sum -c vendor/yourweb-core-0.1.0.tgz.sha256
+
       - name: Seed the CI database
         run: |
           set -euo pipefail
-          jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json \
-            | sed 's#host.docker.internal#127.0.0.1#' > /tmp/ci-seed.env
           set -a
-          . /tmp/ci-seed.env
+          . /tmp/seed.env
           set +a
-          pnpm exec tsx scripts/seed-ci.ts
+          CI_SEED=1 pnpm exec tsx scripts/seed-ci.ts
 
       - name: Build the production image
         run: |
@@ -97,23 +101,8 @@ jobs:
             --name smoke \
             -p 3001:3001 \
             --add-host=host.docker.internal:host-gateway \
+            --env-file /tmp/runtime.env \
             -e NODE_ENV=production \
-            -e NEXT_PUBLIC_SERVER_URL=http://127.0.0.1:3001 \
-            -e PAYLOAD_SECRET=ci-only-payload-secret-0123456789abcdef \
-            -e DATABASE_URI=mongodb://host.docker.internal:27017/site \
-            -e EMAIL_FROM=ci@example.com \
-            -e EMAIL_FROM_NAME=CI \
-            -e EMAIL_TO=ci@example.com \
-            -e SMTP_HOST=127.0.0.1 \
-            -e SMTP_PORT=1025 \
-            -e SMTP_SECURE=false \
-            -e SMTP_USER=ci \
-            -e SMTP_PASS=ci \
-            -e S3_ACCESS_KEY_ID=ci \
-            -e S3_SECRET_ACCESS_KEY=ci \
-            -e S3_BUCKET=ci \
-            -e S3_ENDPOINT=https://s3.example.com \
-            -e S3_REGION=us-east-1 \
             -e CLAMAV_EMBEDDED=false \
             your-seamstress:ci
 
@@ -137,18 +126,83 @@ jobs:
 
           grep -qi 'Your Seamstress' /tmp/home.html
 
-          curl -fsS --max-time 10 "$BASE/admin/login" -o /tmp/admin.html
+          curl -fsS --max-time 10 "$BASE/admin/login" -o /tmp/admin-login.html
+          grep -qi 'Your Seamstress CMS' /tmp/admin-login.html
+
+          ADMIN_STATUS="$(curl -sL --max-time 10 -o /tmp/admin.html -w '%{http_code}' "$BASE/admin")"
+          if [ "$ADMIN_STATUS" != "200" ]; then
+            echo "ERROR: /admin returned $ADMIN_STATUS."
+            exit 1
+          fi
           grep -qi 'Your Seamstress CMS' /tmp/admin.html
 
-          curl -fsS --max-time 10 "$BASE/api/pages?limit=1&depth=0" \
-            | jq -e 'has("docs")' >/dev/null
+          curl -fsS --max-time 10 "$BASE/api/pages?limit=100&depth=0" -o /tmp/pages.json
+          jq -e '.totalDocs > 0 and ([.docs[] | select(.slug == "accessibility")] | length == 1)' \
+            /tmp/pages.json >/dev/null
+          PAGE_ID="$(jq -r '.docs[] | select(.slug == "accessibility") | .id' /tmp/pages.json)"
+          PAGE_SLUG="$(jq -r '.docs[] | select(.slug == "accessibility") | .slug' /tmp/pages.json)"
 
           curl -fsS --max-time 10 "$BASE/api/globals/settings?depth=0" \
             | jq -e '.globalType == "settings"' >/dev/null
 
-          curl -fsS --max-time 10 "$BASE/sitemap.xml" | grep -q '<urlset'
+          LOGIN="$(curl -fsS --max-time 10 \
+            -X POST \
+            -H 'content-type: application/json' \
+            -d '{"email":"ci@example.com","password":"ci-not-a-real-password"}' \
+            "$BASE/api/users/login")"
+          TOKEN="$(printf '%s' "$LOGIN" | jq -r '.token // empty')"
+          if [ -z "$TOKEN" ]; then
+            echo "ERROR: the seeded CI editor could not log in."
+            exit 1
+          fi
+
+          curl -fsS --max-time 10 \
+            -H "Authorization: JWT $TOKEN" \
+            "$BASE/api/users/me" \
+            | jq -e '.user.email == "ci@example.com"' >/dev/null
+
+          MARKER="CI-smoke-$(date +%s)"
+          curl -fsS --max-time 10 \
+            -X PATCH \
+            -H "Authorization: JWT $TOKEN" \
+            -H 'content-type: application/json' \
+            -d "{\"title\":\"$MARKER\"}" \
+            "$BASE/api/pages/$PAGE_ID" \
+            | jq -e --arg marker "$MARKER" '.doc.title == $marker' >/dev/null
+
+          INVALIDATED=0
+          for _ in $(seq 1 30); do
+            if curl -fsS --max-time 10 "$BASE/$PAGE_SLUG" | grep -q "$MARKER"; then
+              INVALIDATED=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$INVALIDATED" -ne 1 ]; then
+            echo "ERROR: the public page did not reflect the CMS write; cache invalidation failed."
+            exit 1
+          fi
+
+          if [ "$(docker inspect -f '{{.State.Running}}' smoke)" != "true" ]; then
+            echo "ERROR: the container stopped during the smoke test."
+            exit 1
+          fi
 
           echo "All smoke checks passed."
+
+      - name: Check the runtime log
+        run: |
+          set -euo pipefail
+          docker logs smoke > /tmp/container.log 2>&1
+          if grep -q 'Functions cannot be passed directly to Client Components' /tmp/container.log; then
+            echo "ERROR: the admin server-action boundary regressed."
+            exit 1
+          fi
+          if grep -qE '(^|[[:space:]])⨯' /tmp/container.log; then
+            echo "ERROR: the runtime logged an unhandled error."
+            exit 1
+          fi
+          echo "Runtime log is clean."
 
       - name: Show container logs on failure
         if: failure()

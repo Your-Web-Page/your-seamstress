@@ -9,6 +9,15 @@ import { getPayload } from 'payload';
 import config from '@payload-config';
 import { seedAllPayloadData } from '@/payload/seed';
 
+if (process.env.CI_SEED !== '1') {
+  throw new Error('Refusing to seed: set CI_SEED=1 to confirm a disposable database.');
+}
+
+const databaseURI = process.env.DATABASE_URI ?? '';
+if (!/^mongodb:\/\/(127\.0\.0\.1|localhost|host\.docker\.internal)(:\d+)?\//.test(databaseURI)) {
+  throw new Error('Refusing to seed: DATABASE_URI must point at a local or CI database.');
+}
+
 const payload = await getPayload({ config });
 
 try {
