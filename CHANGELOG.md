@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.7] - 2026-11-30
+
 ### Changed
 
 - **Core 0.8.5 search filters** — non-post query and category filters now run after normalization, so project and FAQ searches match existing index rows. Public 500 responses no longer include raw internal error messages.
@@ -194,7 +198,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.6...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.7...HEAD
+[2026.11.30.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.7
 [2026.11.30.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.6
 [2026.11.30.5]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.5
 [2026.11.30.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.4
