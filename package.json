@@ -15,7 +15,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test test/*.test.ts",
+    "test": "tsx --import ./test/setup.ts --test test/*.test.ts",
     "test:e2e": "tsx scripts/verify-site.ts",
     "typecheck": "tsc --noEmit",
     "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""
@@ -48,7 +48,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@shadcn/react": "^0.3.1",
     "@types/nodemailer": "^8.0.2",
-    "@your-web-page/yourweb-core": "0.8.12",
+    "@your-web-page/yourweb-core": "0.8.13",
     "autoprefixer": "^10.7.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
