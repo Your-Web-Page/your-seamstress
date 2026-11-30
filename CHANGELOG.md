@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.6] - 2026-11-30
+
 ### Changed
 
 - **Core 0.8.4 project search fields** — project types resolve to category labels and project tag strings survive the public search projection.
@@ -188,7 +192,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.5...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.6...HEAD
+[2026.11.30.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.6
 [2026.11.30.5]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.5
 [2026.11.30.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.4
 [2026.11.30.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.3
