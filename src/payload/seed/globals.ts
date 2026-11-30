@@ -77,10 +77,10 @@ export async function seedSocial(payload: Payload): Promise<void> {
 export const SEED_CONTENT_ROUTES = {
   projects: {
     enabled: true,
-    label: 'Our Crafts',
-    singularLabel: 'Our Craft',
-    pluralLabel: 'Our Crafts',
-    slug: 'our-crafts',
+    label: 'From the Shop',
+    singularLabel: 'From the Shop',
+    pluralLabel: 'From the Shop',
+    slug: 'from-the-shop',
   },
   posts: {
     enabled: true,
@@ -105,10 +105,10 @@ export const SEED_CONTENT_ROUTES = {
   },
   faqs: {
     enabled: true,
-    label: 'Good to Knows',
-    singularLabel: 'Good to Know',
-    pluralLabel: 'Good to Knows',
-    slug: 'good-to-knows',
+    label: 'Frequently Asked Questions',
+    singularLabel: 'Frequently Asked Question',
+    pluralLabel: 'Frequently Asked Questions',
+    slug: 'faqs',
   },
 };
 

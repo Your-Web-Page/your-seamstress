@@ -111,10 +111,10 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
     },
     {
       posts: ['Thread', 'Threads'],
-      projects: ['Our Craft', 'Our Crafts'],
+      projects: ['From the Shop', 'From the Shop'],
       services: ['Service', 'Services'],
       testimonials: ['Kind Word', 'Kind Words'],
-      faqs: ['Good to Know', 'Good to Knows'],
+      faqs: ['Frequently Asked Question', 'Frequently Asked Questions'],
     },
   );
   assert.deepEqual(
@@ -125,10 +125,10 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
       faqs: routes.faqs.slug,
     },
     {
-      projects: 'our-crafts',
+      projects: 'from-the-shop',
       posts: 'threads',
       testimonials: 'kind-words',
-      faqs: 'good-to-knows',
+      faqs: 'faqs',
     },
   );
   const routeSlugs = Object.values(routes).map((route: any) => route.slug);

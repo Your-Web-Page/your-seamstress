@@ -6,7 +6,9 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Seed section names and routes** — a fresh seed now labels Projects as From the Shop and FAQs as Frequently Asked Questions at `/from-the-shop` and `/faqs`. Existing CMS data and URLs are unchanged until the seed is rerun.
 
 ## [2026.11.30.0] - 2026-11-30
 
