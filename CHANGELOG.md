@@ -12,8 +12,8 @@ No unreleased changes yet.
 
 ### Fixed
 
-- **Build cache is kept on boot** — core 0.8.7 suppresses cache invalidation while Next prerenders and while startup migrations run. The Docker build already generates the route cache, so the container no longer logs `revalidation skipped outside a request` or `ECONNREFUSED 127.0.0.1:3001` and no longer clears the pages it just built. Saves made after startup still revalidate normally.
-- **Missing image variants fall back** — the S3 media route now retries a missing generated size through the original and the largest stored variants, so a document that lists a size never written to the bucket still displays its image instead of returning a 500.
+- **Build cache is kept on boot** — core 0.8.8 suppresses cache invalidation while Next prerenders and while startup migrations run. The Docker build already generates the route cache, so the container no longer logs `revalidation skipped outside a request` or `ECONNREFUSED 127.0.0.1:3001` and no longer clears the pages it just built. Saves made after startup still revalidate normally.
+- **Missing image variants fall back** — the S3 media route now retries a missing generated size through the original and the largest stored variants. It resolves the media document itself for the unprefixed URLs used by `_next/image`, so a size that was never written to the bucket still displays a stored copy instead of returning a 500.
 
 ## [2026.11.30.8] - 2026-11-30
 

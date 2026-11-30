@@ -156,8 +156,11 @@ app credentials cannot list the bucket) and the adapter turns that into a 500.
 Core wraps the adapter handler and, after a failed variant request, tries the
 original and then the largest remaining stored variants. A document that lists
 a size whose object is missing therefore still displays when any copy of the
-image exists. Transform requests and explicit original requests bypass the
-fallback so image processing always gets the exact source it asked for.
+image exists. Browser requests from `_next/image` omit the `prefix` query, so
+Payload does not attach the document; the wrapper looks it up by primary,
+original or variant filename using the caller's access rules. Transform
+requests and explicit original requests bypass the fallback so image processing
+always gets the exact source it asked for.
 
 ## Social publishing
 
