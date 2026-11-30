@@ -141,7 +141,9 @@ runs its startup migrations. There is no server listening during the build, and
 the build already ran the same idempotent migrations before generating the
 route cache. A container boot therefore keeps the prerendered cache instead of
 clearing it and trying to connect to port 3001. Real CMS edits after startup
-still revalidate normally.
+still revalidate normally. The disposable CI seed runs inside the same
+suppression, so seeding a throwaway database for the Docker smoke test does not
+attempt to refresh a server that is not running either.
 
 When adding a collection, global, public page source or metadata route, update
 the cache plan and its tests in

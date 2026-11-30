@@ -9,6 +9,7 @@
  */
 import { getPayload } from 'payload';
 import config from '@payload-config';
+import { withCmsCacheInvalidationSuppressed } from '@your-web-page/yourweb-core/cache';
 import { seedAllPayloadData } from '@your-web-page/yourweb-core/payload/seed';
 import { seamstressSeedPack } from '../src/content/seed';
 
@@ -59,7 +60,11 @@ try {
         overrideAccess: true,
       });
 
-  const report = await seedAllPayloadData(payload, String(user.id), seamstressSeedPack);
+  // Seeding runs without a Next.js request or server, so cache hooks cannot
+  // refresh anything; suppress them instead of logging a warning per record.
+  const report = await withCmsCacheInvalidationSuppressed(() =>
+    seedAllPayloadData(payload, String(user.id), seamstressSeedPack),
+  );
   console.log('Seeded the CI database:', report);
 } finally {
   await payload.destroy();

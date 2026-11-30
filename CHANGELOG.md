@@ -8,6 +8,13 @@ versions.
 
 No unreleased changes yet.
 
+## [2026.11.30.12] - 2026-11-30
+
+### Fixed
+
+- **CI seed no longer logs cache errors** — the disposable CI seed now runs inside the cache-invalidation suppression, so Docker smoke runs stop emitting `[cms-cache] revalidation skipped outside a request` and `ECONNREFUSED 127.0.0.1:3001`. Production builds and runtime were already clean.
+- **Media fallback keeps legacy sizes** — core 0.8.11 still falls back to pre-Payload-4 `sizes` entries, warns separately for a substitute versus a total failure for the same file, and stops retrying and substituting once the client request is aborted.
+
 ## [2026.11.30.11] - 2026-11-30
 
 ### Fixed
