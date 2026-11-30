@@ -651,6 +651,13 @@ main > section:last-of-type {
   white-space: normal;
 }
 
+/* Payload rows inside a mobile dropdown use the desktop `.site-nav-child`
+   padding, so they opt back up to a full touch target. */
+.mobile-nav-sublink {
+  min-height: 2.75rem;
+  white-space: normal;
+}
+
 [data-slot="input"] {
   height: 2.75rem;
   border-radius: var(--radius);

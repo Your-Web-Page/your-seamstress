@@ -1,6 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveImageUrl, withCacheBuster } from '@yourweb/core/lib/media/media';
+import { resolveMediaForDisplay } from '@yourweb/core/lib/media/media';
+
+test('prefers Payload 4 variants over the full-size original', () => {
+  const media = {
+    url: '/api/media/file/photo.jpg?prefix=media',
+    width: 4000,
+    height: 3000,
+    variants: {
+      medium: { url: '/api/media/file/photo-900x675.jpg', width: 900, height: 675 },
+      large: { url: '/api/media/file/photo-1400x1050.jpg', width: 1400, height: 1050 },
+    },
+  };
+
+  const card = resolveMediaForDisplay(media, 'card');
+  assert.equal(card.src, '/api/media/file/photo-900x675.jpg');
+  assert.equal(card.width, 900);
+
+  const wide = resolveMediaForDisplay(media, 'wide');
+  assert.equal(wide.src, '/api/media/file/photo-1400x1050.jpg');
+
+  assert.equal(resolveImageUrl(media, 'medium'), '/api/media/file/photo-900x675.jpg');
+});
+
+test('falls back to the legacy sizes field and then to the original', () => {
+  const legacy = {
+    url: '/api/media/file/legacy.jpg',
+    sizes: { medium: { url: '/api/media/file/legacy-900x600.jpg', width: 900, height: 600 } },
+  };
+  assert.equal(resolveMediaForDisplay(legacy, 'card').src, '/api/media/file/legacy-900x600.jpg');
+
+  const unsized = { url: '/api/media/file/unsized.jpg', width: 1200, height: 800 };
+  const card = resolveMediaForDisplay(unsized, 'card');
+  assert.equal(card.src, '/api/media/file/unsized.jpg');
+  assert.equal(card.width, 1200);
+});
 
 test('keeps Payload media paths relative to the current origin', () => {
   const previousAppUrl = process.env.NEXT_PUBLIC_SERVER_URL;
