@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
-import { cn } from '@yourweb/core/lib/utils';
+import { cn } from '@abdulmalik813/yourweb-core/lib/utils';
 
 /** The one underline-on-hover treatment for links that sit inside copy. */
 export const textLinkClassName =

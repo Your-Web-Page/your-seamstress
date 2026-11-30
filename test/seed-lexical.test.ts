@@ -3,10 +3,10 @@ import test from 'node:test';
 import { COMPANY } from '@/content/seed/company';
 import { MACROS } from '@/content/seed/macros';
 import { PAGE_BLUEPRINTS, seedPages } from '@/content/seed/pages';
-import { sectionsToLexical, textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
-import { lexicalToPlainText } from '@yourweb/core/lib/lexical/text';
-import { resolveLink } from '@yourweb/core/lib/routing/links';
-import { resolveMacrosInValue, type MacroMap } from '@yourweb/core/lib/macros/macros';
+import { sectionsToLexical, textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import { lexicalToPlainText } from '@abdulmalik813/yourweb-core/lib/lexical/text';
+import { resolveLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
+import { resolveMacrosInValue, type MacroMap } from '@abdulmalik813/yourweb-core/lib/macros/macros';
 
 function nodesOfType(value: any, type: string): any[] {
   const nodes: any[] = [];

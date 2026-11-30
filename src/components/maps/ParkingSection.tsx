@@ -2,7 +2,7 @@
 import { ExternalLink, MapPin } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { ParkingMapCanvas } from '@/components/maps/ParkingMapCanvas';
-import { appleMapsPointUrl, googleMapsPointUrl, type ParkingLocation } from '@yourweb/core/lib/maps/map';
+import { appleMapsPointUrl, googleMapsPointUrl, type ParkingLocation } from '@abdulmalik813/yourweb-core/lib/maps/map';
 
 /** Props for the {@link ParkingSection} component. */
 interface ParkingSectionProps {

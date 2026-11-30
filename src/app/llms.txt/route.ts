@@ -1,5 +1,5 @@
 /** Module for route (app/llms.txt/route.ts). */
-import { buildLlmsTxt } from '@yourweb/core/lib/seo/llms';
+import { buildLlmsTxt } from '@abdulmalik813/yourweb-core/lib/seo/llms';
 
 /**
  * Prerendered at build time like the sitemap, then refreshed on CMS edits or

@@ -56,7 +56,7 @@ jobs:
           cache: pnpm
 
       - name: Verify the vendored core artifact
-        run: sha256sum -c vendor/yourweb-core-0.5.0.tgz.sha256
+        run: sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

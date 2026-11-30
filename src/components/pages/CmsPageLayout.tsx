@@ -38,19 +38,19 @@ import {
   getCmsServices,
   getCmsSettings,
   type FaqGroup,
-} from '@yourweb/core/lib/cms';
+} from '@abdulmalik813/yourweb-core/lib/cms';
 import {
   contentRoutes,
   publicPagePath,
   sectionPath,
   type ContentRoutes,
   type ContentSectionKey,
-} from '@yourweb/core/lib/routing/content-routes';
-import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@yourweb/core/lib/lexical/text';
-import { resolveLink, type ResolvedLink } from '@yourweb/core/lib/routing/links';
-import { resolveMediaForDisplay, type PayloadMediaObject } from '@yourweb/core/lib/media/media';
-import { resolveParkingLocations } from '@yourweb/core/lib/maps/map';
-import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@yourweb/core/lib/schema';
+} from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
+import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@abdulmalik813/yourweb-core/lib/lexical/text';
+import { resolveLink, type ResolvedLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
+import { resolveMediaForDisplay, type PayloadMediaObject } from '@abdulmalik813/yourweb-core/lib/media/media';
+import { resolveParkingLocations } from '@abdulmalik813/yourweb-core/lib/maps/map';
+import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@abdulmalik813/yourweb-core/lib/schema';
 
 const EYEBROW_CLASS = 'font-mono text-label font-medium uppercase leading-5 tracking-[0.14em]';
 const CONTAINER_CLASS = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';

@@ -50,7 +50,7 @@ no code changes and no separate CMS deployment.
 ## CMS data and preview
 
 The public site reads its content and branding from Payload. The backend lives
-in `@yourweb/core`: the config factory, collections, globals, fields, plugins,
+in `@abdulmalik813/yourweb-core`: the config factory, collections, globals, fields, plugins,
 CMS read layer, cache policy, seed engine, email/forms, media, social providers
 and SEO helpers. This repository keeps the site config override in
 `src/payload.config.ts`, the content seed pack in `src/content/seed`, branded
@@ -58,8 +58,10 @@ admin TSX, frontend components and thin Next route bindings. All custom APIs
 share one `src/app/(core)/api/core/[[...slug]]` dispatcher, and Payload REST +
 GraphQL share one `src/app/(core)/(payload)/api/[[...slug]]` binding. The admin
 layout and `src/app/(core)/(payload)/custom.css` stay here so the admin
-stylesheet remains fully editable. Site tests stay in `test/`, and the packaged core artifact is recorded
-in `vendor/`. Published Payload reads use tagged Next.js caching, and
+stylesheet remains fully editable. Site tests stay in `test/`. Core is published
+to GitHub Packages as `@abdulmalik813/yourweb-core`, and a vendored artifact is
+kept in `vendor/` so token-free CI and Docker builds remain reproducible.
+Published Payload reads use tagged Next.js caching, and
 Payload writes invalidate the related cache tags and routes. Settings changes
 additionally clear cached macro links and every section-page global, because
 section routes are resolved into those cached values.

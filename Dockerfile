@@ -12,7 +12,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # The site consumes the packed core artifact from vendor/ until the package is
 # published, so it has to exist before the install layer runs.
 COPY vendor ./vendor
-RUN sha256sum -c vendor/yourweb-core-0.5.0.tgz.sha256
+RUN sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
 # Layer caching handles repeat installs; Cache mounts are intentionally not
 # used because CI had to export and restore them on every build.
 RUN pnpm install --frozen-lockfile

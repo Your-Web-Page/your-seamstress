@@ -4,7 +4,7 @@
  * Core owns the seeder, the wipe/normalization steps and the seed endpoint;
  * this module owns the copy, addresses, projects, posts and testimonials.
  */
-import type { SeedPack } from '@yourweb/core/payload/seed';
+import type { SeedPack } from '@abdulmalik813/yourweb-core/payload/seed';
 import {
   seedFaqCategories,
   seedFaqs,

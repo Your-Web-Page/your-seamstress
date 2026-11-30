@@ -1,12 +1,16 @@
-# Vendored `@yourweb/core`
+# Vendored `@abdulmalik813/yourweb-core`
 
-`yourweb-core-0.5.0.tgz` is the packed output of
+`abdulmalik813-yourweb-core-0.5.0.tgz` is the packed output of
 [`abdulmalik813/your-web-core`](https://github.com/abdulmalik813/your-web-core)
-at commit `04dda53` (core-owned backend/admin defaults and site extension wiring). It is committed because
-the package is not published to a registry yet, so clean CI checkouts and the
-Docker build do not need the sibling repository.
+at commit `5296073` (core-owned backend/admin defaults and site extension wiring).
+The same version is published to GitHub Packages at
+[`@abdulmalik813/yourweb-core`](https://github.com/abdulmalik813/your-web-core/pkgs/npm/yourweb-core).
+The tarball remains committed so clean CI checkouts and the Docker build do not
+need a `read:packages` token. To consume the registry version, set
+`NODE_AUTH_TOKEN` and replace the `file:` dependency in the site's
+`package.json` with the published version.
 
-`yourweb-core-0.5.0.tgz.sha256` pins the exact file. CI's `Validate` and
+`abdulmalik813-yourweb-core-0.5.0.tgz.sha256` pins the exact file. CI's `Validate` and
 `Docker smoke` workflows and the Docker dependency stage verify it with
 `sha256sum -c`.
 
@@ -21,7 +25,7 @@ In `your-web-core` at the intended commit:
 
 ```bash
 pnpm install
-pnpm --filter @yourweb/core build
+pnpm --filter @abdulmalik813/yourweb-core build
 cd packages/core
 pnpm pack --pack-destination ../../../your-seamstress/vendor
 ```
@@ -30,8 +34,8 @@ Then, in this repository:
 
 ```bash
 cd ../../../your-seamstress
-sha256sum vendor/yourweb-core-0.5.0.tgz \
-  > vendor/yourweb-core-0.5.0.tgz.sha256
+sha256sum vendor/abdulmalik813-yourweb-core-0.5.0.tgz \
+  > vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
 pnpm install
 ```
 

@@ -3,7 +3,7 @@
 /** Module for testimonials browser (components/testimonials/TestimonialsBrowser.tsx). */
 
 import { useMemo, useRef, useState } from 'react';
-import type { Testimonial } from '@yourweb/core/lib/cms/types';
+import type { Testimonial } from '@abdulmalik813/yourweb-core/lib/cms/types';
 import { ContentFilters } from '@/components/filters/ContentFilters';
 import { Grid } from '@/components/layout/Grid';
 import { Pagination } from '@/components/filters/Pagination';

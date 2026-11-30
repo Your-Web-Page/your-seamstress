@@ -3,8 +3,8 @@ import type { Payload } from 'payload';
 import { COMPANY } from './company';
 import { SERVICES } from './services';
 import { SUBSCRIBER_EMAIL_HTML } from './email';
-import { sectionsToLexical, textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
-import type { MacroMap } from '@yourweb/core/lib/macros/macros';
+import { sectionsToLexical, textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import type { MacroMap } from '@abdulmalik813/yourweb-core/lib/macros/macros';
 
 /** SETTINGS_SEO. */
 export const SETTINGS_SEO = {

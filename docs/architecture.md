@@ -52,32 +52,32 @@ path, `robots.txt` entry and test is updated with that change.
 
 ## CMS layers
 
-The backend implementation is owned by `@yourweb/core`. This repository keeps
+The backend implementation is owned by `@abdulmalik813/yourweb-core`. This repository keeps
 the site override, the admin TSX components, the editorial MCP guide and the
 Next route bindings; it does not keep a second copy of the schema, read layer,
 cache policy, seed engine, API behavior or provider integrations.
 
 `src/app/(core)/api/core/[[...slug]]/route.ts` is the only custom API file. It
-delegates to `@yourweb/core/lib/http/api`, which owns the route table and calls
-the handlers in `@yourweb/core/lib/http/routes`. Search, admin
+delegates to `@abdulmalik813/yourweb-core/lib/http/api`, which owns the route table and calls
+the handlers in `@abdulmalik813/yourweb-core/lib/http/routes`. Search, admin
 session/document lookup, draft mode, post subscription/sending, cache
 invalidation, social OAuth and image conversion are implemented and tested in
 core. Payload's own REST and GraphQL traffic uses one separate
 `src/app/(core)/(payload)/api/[[...slug]]` binding backed by
-`@yourweb/core/payload/api`.
+`@abdulmalik813/yourweb-core/payload/api`.
 
 - `src/payload.config.ts` supplies only this site's brand, admin panel,
   database adapter, content pack and MCP copy. Core supplies the collections,
   globals, plugin stack, upload variants, jobs, generated-types path and startup
   migrations through `createPayloadConfig`.
-- `@yourweb/core/payload/collections` and
-  `@yourweb/core/payload/globals` define the editing schema.
-- `@yourweb/core/lib/cms` is the public read layer. It maps Payload documents
+- `@abdulmalik813/yourweb-core/payload/collections` and
+  `@abdulmalik813/yourweb-core/payload/globals` define the editing schema.
+- `@abdulmalik813/yourweb-core/lib/cms` is the public read layer. It maps Payload documents
   into the shapes used by pages and wraps published reads in tagged caching.
-- `@yourweb/core/lib/site` contains cross-cutting settings: section visibility,
+- `@abdulmalik813/yourweb-core/lib/site` contains cross-cutting settings: section visibility,
   labels, migrations and social-link parsing.
-- `@yourweb/core/cache` owns the cache tags and revalidation plans.
-- `@yourweb/core/payload/seed` contains the generic seed engine. This site's
+- `@abdulmalik813/yourweb-core/cache` owns the cache tags and revalidation plans.
+- `@abdulmalik813/yourweb-core/payload/seed` contains the generic seed engine. This site's
   content pack lives in `src/content/seed` and is passed to the seed endpoint.
   It is never a runtime fallback for missing CMS content.
 - Admin TSX in `src/payload/components` and `src/components/payload` is the site
@@ -94,7 +94,7 @@ place.
 
 ## Settings-driven routes
 
-`@yourweb/core/lib/routing/content-routes.ts` is the single source of truth for section
+`@abdulmalik813/yourweb-core/lib/routing/content-routes.ts` is the single source of truth for section
 slugs, labels, visibility, detail paths, sitemap paths and section-to-document
 resolution. Do not hardcode `/projects`, `/posts`, `/services`, `/testimonials`
 or `/faq` in new code. Use `contentRoutes`, `sectionPath`,
@@ -110,7 +110,7 @@ Public pages and metadata routes are prerendered and have no time-based TTL.
 Published CMS reads use cache tags. Each collection and global has a tag such as
 `collection-posts` or `global-settings`.
 
-`@yourweb/core/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
+`@abdulmalik813/yourweb-core/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
 
 - the changed collection/global tag;
 - the changed document's route and its previous route after a rename;
@@ -137,15 +137,15 @@ and its fields hold provider credentials and connected-account state.
 
 - Connect/callback routes implement OAuth for Meta, LinkedIn and Google.
   Shared redirect, cookie and origin behavior lives in
-  `@yourweb/core/lib/socials/oauth-route.ts`.
-- `@yourweb/core/lib/socials/publish-request.ts` loads and validates the entry, resolves
+  `@abdulmalik813/yourweb-core/lib/socials/oauth-route.ts`.
+- `@abdulmalik813/yourweb-core/lib/socials/publish-request.ts` loads and validates the entry, resolves
   the image, calls the provider adapter, and records the published post ID and
   timestamp on the document.
-- `@yourweb/core/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
+- `@abdulmalik813/yourweb-core/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
   media containers. Meta transient failures are retried with bounded backoff.
   Instagram waits for media processing, and recreates an unpublished container
   once if processing fails before giving up.
-- `@yourweb/core/lib/http/routes/socials-instagram-image.ts` converts media
+- `@abdulmalik813/yourweb-core/lib/http/routes/socials-instagram-image.ts` converts media
   into an Instagram-compliant JPEG when the source image is not already
   acceptable.
 
@@ -155,10 +155,10 @@ social post. Retry only errors the provider reports as transient.
 ## Forms, email and uploads
 
 - Form definitions and submissions use Payload's form-builder plugin.
-- `@yourweb/core/lib/forms/validation.ts` validates public payloads before submission.
-- `@yourweb/core/lib/email/FormEmailService.ts` renders form notifications through the
+- `@abdulmalik813/yourweb-core/lib/forms/validation.ts` validates public payloads before submission.
+- `@abdulmalik813/yourweb-core/lib/email/FormEmailService.ts` renders form notifications through the
   branded email shell and resolves CMS macros.
-- Uploaded files pass through `@yourweb/core/lib/security/scan-file.ts` (ClamAV) before
+- Uploaded files pass through `@abdulmalik813/yourweb-core/lib/security/scan-file.ts` (ClamAV) before
   storage. Form upload limits are enforced in both the browser and the API.
 - Subscriber email is separate from form email: `PostMailer` sends only when an
   editor explicitly requests it.
@@ -199,7 +199,7 @@ admin.
 
 ## Change checklist
 
-1. Put shared domain logic in `@yourweb/core`; keep the site file as a binding
+1. Put shared domain logic in `@abdulmalik813/yourweb-core`; keep the site file as a binding
    or override. Never re-create a backend helper in this repository.
 2. Read section routes from Settings; never hardcode configured slugs.
 3. Add cache tags/paths and a regression test for every new public data source.

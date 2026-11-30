@@ -2,7 +2,7 @@
 import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { mapLinkUrl, resolveMapLocation } from '@yourweb/core/lib/maps/map';
+import { mapLinkUrl, resolveMapLocation } from '@abdulmalik813/yourweb-core/lib/maps/map';
 import { ContactMapCanvas } from '@/components/maps/ContactMapCanvas';
 
 /** Props for the {@link ContactMap} component. */

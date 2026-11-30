@@ -11,7 +11,7 @@
 import Link from 'next/link';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { cn } from '@yourweb/core/lib/utils';
+import { cn } from '@abdulmalik813/yourweb-core/lib/utils';
 import { isSectionActive, type NavItem } from '@/components/site-header/nav';
 
 /** Props for the `DesktopNav` component. */

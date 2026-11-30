@@ -1,7 +1,7 @@
 /**
  * Site backend definition.
  *
- * The assembly lives in `@yourweb/core`; this file supplies only what is
+ * The assembly lives in `@abdulmalik813/yourweb-core`; this file supplies only what is
  * genuinely site-specific: its admin panel, database adapter, content pack and
  * MCP copy. Core supplies the schema, plugins, uploads, jobs and migrations.
  */
@@ -9,8 +9,8 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createPayloadConfig, defineSite } from '@yourweb/core';
-import { requireEnv } from '@yourweb/core/lib/http/env';
+import { createPayloadConfig, defineSite } from '@abdulmalik813/yourweb-core';
+import { requireEnv } from '@abdulmalik813/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 

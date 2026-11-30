@@ -3,7 +3,7 @@
 /** Module for clear admin bar cache (payload/components/admin/ClearAdminBarCache.tsx). */
 
 import { useEffect } from 'react';
-import { forgetAnonymousAdminSession } from '@yourweb/core/lib/cache/admin-bar-cache';
+import { forgetAnonymousAdminSession } from '@abdulmalik813/yourweb-core/lib/cache/admin-bar-cache';
 
 /**
  * Rendered in the admin sidebar, which only exists for an authenticated user.

@@ -1,10 +1,10 @@
 /** Module for macros (content/seed/macros.ts). */
 import type { Payload } from 'payload';
 import { COMPANY } from './company';
-import { macrosFromDocs } from '@yourweb/core/lib/cms/macros';
+import { macrosFromDocs } from '@abdulmalik813/yourweb-core/lib/cms/macros';
 import { googleMapsSearchUrl } from './lib/map';
-import { textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
-import type { MacroMap } from '@yourweb/core/lib/macros/macros';
+import { textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import type { MacroMap } from '@abdulmalik813/yourweb-core/lib/macros/macros';
 
 /** SeedMacro interface. */
 export interface SeedMacro {

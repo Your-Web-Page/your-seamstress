@@ -1,18 +1,18 @@
 /** Module for page (app/(frontend)/[[...slug]]/page.tsx). */
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@yourweb/core/lib/cms';
+import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@abdulmalik813/yourweb-core/lib/cms';
 import {
   CONTENT_SECTION_KEYS,
   contentRoutes,
   sectionForSegment,
   sectionPath,
-} from '@yourweb/core/lib/routing/content-routes';
-import { lexicalToPlainText } from '@yourweb/core/lib/lexical/text';
-import { buildPageMetadata } from '@yourweb/core/lib/seo/seo';
+} from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
+import { lexicalToPlainText } from '@abdulmalik813/yourweb-core/lib/lexical/text';
+import { buildPageMetadata } from '@abdulmalik813/yourweb-core/lib/seo/seo';
 import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
 import { DetailPage } from '@/components/pages/DetailPage';
-import { resolvePageContent } from '@yourweb/core/lib/cms/resolve-page';
+import { resolvePageContent } from '@abdulmalik813/yourweb-core/lib/cms/resolve-page';
 
 /** Public pages are prerendered and stay cached until a CMS edit or a new
  * deployment invalidates them. Draft previews live under /preview instead. */

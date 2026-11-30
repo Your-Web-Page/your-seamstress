@@ -1,22 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatPostalAddress, resolveContact, telHref } from '@yourweb/core/lib/site/contact';
+import { formatPostalAddress, resolveContact, telHref } from '@abdulmalik813/yourweb-core/lib/site/contact';
 import { buildNavItems } from '../src/components/site-header/nav';
-import { contentRoutes } from '@yourweb/core/lib/routing/content-routes';
-import { normalizeEmailAddress } from '@yourweb/core/lib/site/contact';
-import { requireEnv } from '@yourweb/core/lib/http/env';
-import { getAllowedOrigins, getServerSideURL } from '@yourweb/core/lib/http/get-url';
+import { contentRoutes } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
+import { normalizeEmailAddress } from '@abdulmalik813/yourweb-core/lib/site/contact';
+import { requireEnv } from '@abdulmalik813/yourweb-core/lib/http/env';
+import { getAllowedOrigins, getServerSideURL } from '@abdulmalik813/yourweb-core/lib/http/get-url';
 import {
   linkLabelText,
   resolveItemLink,
   resolveLink,
   safeHref,
-} from '@yourweb/core/lib/routing/links';
-import { getRequestOrigin } from '@yourweb/core/lib/http/request-origin';
-import { canonicalPagePath, canonicalPageSlug } from '@yourweb/core/lib/routing/links';
-import { isValidEmail, isValidOptionalUrl } from '@yourweb/core/lib/http/validation';
+} from '@abdulmalik813/yourweb-core/lib/routing/links';
+import { getRequestOrigin } from '@abdulmalik813/yourweb-core/lib/http/request-origin';
+import { canonicalPagePath, canonicalPageSlug } from '@abdulmalik813/yourweb-core/lib/routing/links';
+import { isValidEmail, isValidOptionalUrl } from '@abdulmalik813/yourweb-core/lib/http/validation';
 import { COMPANY } from '@/content/seed/company';
-import { textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
+import { textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
 
 function restoreEnv(name: string, value: string | undefined) {
   if (value === undefined) delete process.env[name];

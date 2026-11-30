@@ -1,6 +1,6 @@
 /** Module for reveal (components/layout/Reveal.tsx). */
 import type { ReactNode } from 'react';
-import { cn } from '@yourweb/core/lib/utils';
+import { cn } from '@abdulmalik813/yourweb-core/lib/utils';
 
 /** RevealProps interface. */
 interface RevealProps {

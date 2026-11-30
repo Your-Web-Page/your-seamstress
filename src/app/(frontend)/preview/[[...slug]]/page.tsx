@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 import { draftMode } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { PreviewLivePreview } from '@/components/preview/PreviewLivePreview';
-import { getPreviewUser } from '@yourweb/core/lib/preview/preview-auth';
-import { toPreviewPath, toPublicPath } from '@yourweb/core/lib/preview/preview-paths';
+import { getPreviewUser } from '@abdulmalik813/yourweb-core/lib/preview/preview-auth';
+import { toPreviewPath, toPublicPath } from '@abdulmalik813/yourweb-core/lib/preview/preview-paths';
 import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
 import { DetailPage } from '@/components/pages/DetailPage';
-import { resolvePageContent } from '@yourweb/core/lib/cms/resolve-page';
+import { resolvePageContent } from '@abdulmalik813/yourweb-core/lib/cms/resolve-page';
 
 /**
  * Draft preview has to read cookies on every request, so it lives on its own

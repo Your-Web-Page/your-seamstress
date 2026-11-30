@@ -14,8 +14,8 @@ import {
   sectionPath,
   sectionSitemapPath,
   validateSectionSlug,
-} from '@yourweb/core/lib/routing/content-routes';
-import { resolveLink } from '@yourweb/core/lib/routing/links';
+} from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
+import { resolveLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
 import { seedSettings } from '@/content/seed/globals';
 
 const custom = contentRoutes({

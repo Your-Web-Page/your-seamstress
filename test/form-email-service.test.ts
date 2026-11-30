@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { FormEmailService } from '@yourweb/core/lib/email/FormEmailService';
+import { FormEmailService } from '@abdulmalik813/yourweb-core/lib/email/FormEmailService';
 
 function fakePayload(emails: any[]) {
   const payload: any = {

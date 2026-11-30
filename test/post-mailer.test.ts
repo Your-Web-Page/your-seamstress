@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { PostMailer } from '@yourweb/core/lib/posts/PostMailer';
-import { textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
+import { PostMailer } from '@abdulmalik813/yourweb-core/lib/posts/PostMailer';
+import { textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
 
 function posts() {
   return {

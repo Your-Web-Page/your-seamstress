@@ -85,7 +85,7 @@ jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json > /tmp/runtime.en
 sed 's#host.docker.internal#127.0.0.1#' /tmp/runtime.env > /tmp/seed.env
 
 pnpm install --frozen-lockfile
-sha256sum -c vendor/yourweb-core-0.5.0.tgz.sha256
+sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
 
 set -a
 . /tmp/seed.env
@@ -114,10 +114,16 @@ for running state and log errors.
 
 ## Core package in the site
 
-Until `@yourweb/core` is published to a registry, the site installs the packed
-artifact from `vendor/yourweb-core-<version>.tgz`. The tarball is built from the
-core repository and committed with a SHA-256 file so clean checkouts and Docker
-builds do not need the sibling repository. `vendor/README.md` records the source
-commit and the refresh procedure. The checksum is verified in `Validate`, the
-smoke workflow and the Docker dependency stage, so every build path checks the
-same bytes.
+The core is published to GitHub Packages as
+[`@abdulmalik813/yourweb-core`](https://github.com/abdulmalik813/your-web-core/pkgs/npm/yourweb-core).
+GitHub Packages requires a personal access token with at least `read:packages`
+even for a public package, so this site keeps a vendored tarball for clean
+checkouts and Docker builds that do not have package credentials. The tarball is
+built from the core repository and committed with a SHA-256 file.
+
+To consume the hosted package instead, set `NODE_AUTH_TOKEN` to a token with
+`read:packages`, change the dependency in `package.json` to the published
+version, and run `pnpm install`. `vendor/README.md` records the source commit and
+the refresh procedure. The checksum is verified in `Validate`, the smoke
+workflow and the Docker dependency stage, so every build path checks the same
+bytes.

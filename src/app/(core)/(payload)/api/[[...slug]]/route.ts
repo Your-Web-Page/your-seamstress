@@ -1,6 +1,6 @@
-/** One Payload REST + GraphQL binding; behavior lives in @yourweb/core. */
+/** One Payload REST + GraphQL binding; behavior lives in @abdulmalik813/yourweb-core. */
 import config from '@payload-config';
-import { createPayloadApiHandlers } from '@yourweb/core/payload/api';
+import { createPayloadApiHandlers } from '@abdulmalik813/yourweb-core/payload/api';
 
 const routes = createPayloadApiHandlers(config);
 

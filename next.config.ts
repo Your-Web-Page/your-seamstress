@@ -3,11 +3,11 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-  // @yourweb/core is a compiled ESM package. It is transpiled here so its late
+  // @abdulmalik813/yourweb-core is a compiled ESM package. It is transpiled here so its late
   // `@payload-config` lookup resolves through the site's alias while the core
   // CMS helpers initialize Payload. The site keeps only config, admin components
   // and route bindings.
-  transpilePackages: ['@yourweb/core'],
+  transpilePackages: ['@abdulmalik813/yourweb-core'],
   reactStrictMode: true,
   allowedDevOrigins: ['localhost', '127.0.0.1'],
   typescript: {
