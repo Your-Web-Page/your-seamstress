@@ -4,7 +4,7 @@ import {
   collectionLabels,
   syncCollectionLabels,
   type CollectionLabelKey,
-} from '../src/lib/site/collection-labels';
+} from '@yourweb/core/lib/site/collection-labels';
 
 function labelsFor(key: CollectionLabelKey) {
   const labels = collectionLabels(key);

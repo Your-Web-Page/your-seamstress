@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { TextLink } from '@/components/content/TextLink';
 import { Card } from '@/components/ui/card';
-import { getCmsPages, getCmsProjects, getCmsServices, getCmsSettings, getCmsPosts } from '@/lib/cms';
+import { getCmsPages, getCmsProjects, getCmsServices, getCmsSettings, getCmsPosts } from '@yourweb/core/lib/cms';
 import {
   CONTENT_SECTION_KEYS,
   contentRoutes,
@@ -12,7 +12,7 @@ import {
   publicPagePath,
   sectionPath,
   sectionSitemapPath,
-} from '@/lib/routing/content-routes';
+} from '@yourweb/core/lib/routing/content-routes';
 
 /** GroupLink type. */
 type GroupLink = {

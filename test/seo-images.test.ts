@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toPost } from '../src/lib/cms/mappers';
-import { organizationNode } from '../src/lib/schema/organization';
-import { articleNode } from '../src/lib/schema/page';
-import { resolveOgImageUrl, resolveStructuredImageUrls } from '../src/lib/seo/seo';
+import { toPost } from '@yourweb/core/lib/cms/mappers';
+import { organizationNode } from '@yourweb/core/lib/schema/organization';
+import { articleNode } from '@yourweb/core/lib/schema/page';
+import { resolveOgImageUrl, resolveStructuredImageUrls } from '@yourweb/core/lib/seo/seo';
 
 test('CMS posts image mapping preserves SEO image variants', () => {
   const posts = toPost({

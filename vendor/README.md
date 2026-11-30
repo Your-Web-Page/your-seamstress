@@ -1,12 +1,12 @@
 # Vendored `@yourweb/core`
 
-`yourweb-core-0.1.0.tgz` is the packed output of
+`yourweb-core-0.2.0.tgz` is the packed output of
 [`abdulmalik813/your-web-core`](https://github.com/abdulmalik813/your-web-core)
-at commit `3f812f7` (the tarball build and CI commit). It is committed because
+at commit `fe2fd00` (the backend extraction commit). It is committed because
 the package is not published to a registry yet, so clean CI checkouts and the
 Docker build do not need the sibling repository.
 
-`yourweb-core-0.1.0.tgz.sha256` pins the exact file. CI's `Validate` and
+`yourweb-core-0.2.0.tgz.sha256` pins the exact file. CI's `Validate` and
 `Docker smoke` workflows and the Docker dependency stage verify it with
 `sha256sum -c`.
 
@@ -28,9 +28,9 @@ pnpm pack
 Then, in this repository:
 
 ```bash
-cp ../your-web-core/yourweb-core-0.1.0.tgz vendor/
-sha256sum vendor/yourweb-core-0.1.0.tgz \
-  > vendor/yourweb-core-0.1.0.tgz.sha256
+cp ../your-web-core/packages/core/yourweb-core-0.2.0.tgz vendor/
+sha256sum vendor/yourweb-core-0.2.0.tgz \
+  > vendor/yourweb-core-0.2.0.tgz.sha256
 pnpm install
 ```
 

@@ -1,10 +1,10 @@
 /** Module for route (app/sitemaps/[section]/route.ts). */
-import { getCmsSettings } from '@/lib/cms';
+import { getCmsSettings } from '@yourweb/core/lib/cms';
 import {
   contentRoutes,
   sectionForSegment,
-} from '@/lib/routing/content-routes';
-import { buildSitemapEntries, renderSitemapXml } from '@/lib/seo/sitemap';
+} from '@yourweb/core/lib/routing/content-routes';
+import { buildSitemapEntries, renderSitemapXml } from '@yourweb/core/lib/seo/sitemap';
 
 /** dynamic. */
 export const dynamic = 'force-dynamic';

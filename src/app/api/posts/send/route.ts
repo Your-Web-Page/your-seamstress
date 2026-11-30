@@ -1,8 +1,8 @@
 /** Module for route (app/api/posts/send/route.ts). */
 import config from '@payload-config';
 import { getPayload } from 'payload';
-import { getServerSideURL } from '@/lib/http/get-url';
-import { PostMailer } from '@/lib/posts/PostMailer';
+import { getServerSideURL } from '@yourweb/core/lib/http/get-url';
+import { PostMailer } from '@yourweb/core/lib/posts/PostMailer';
 
 /** POST. */
 export async function POST(request: Request) {

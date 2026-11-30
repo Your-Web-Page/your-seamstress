@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createMcpPlugin } from '../src/payload/plugins/mcp';
+import { createMcpPlugin } from '@yourweb/core/payload/plugins/mcp';
 
 const plugin = createMcpPlugin() as any;
 const options = plugin.options;

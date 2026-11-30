@@ -2,7 +2,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { randomBytes } from 'node:crypto';
-import { isValidEmail } from '@/lib/http/validation';
+import { isValidEmail } from '@yourweb/core/lib/http/validation';
 
 /** POST. */
 export async function POST(request: Request) {

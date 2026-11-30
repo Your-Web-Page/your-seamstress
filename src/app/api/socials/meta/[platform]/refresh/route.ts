@@ -5,12 +5,12 @@ import { type NextRequest, NextResponse } from 'next/server';
 import {
   getSocialBaseUrl,
   socialRequestOriginAllowed,
-} from '@/lib/socials/oauth-route';
+} from '@yourweb/core/lib/socials/oauth-route';
 import {
   fetchCurrentMetaAccount,
   isMetaPlatform,
   META_PLATFORM_LABEL,
-} from '@/lib/socials/meta-oauth';
+} from '@yourweb/core/lib/socials/meta-oauth';
 
 /** RouteContext type. */
 type RouteContext = {

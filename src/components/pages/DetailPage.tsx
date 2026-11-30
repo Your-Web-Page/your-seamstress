@@ -25,16 +25,16 @@ import {
   getCmsServiceBySlug,
   getCmsServices,
   getCmsSettings,
-} from '@/lib/cms';
+} from '@yourweb/core/lib/cms';
 import {
   contentRoutes,
   sectionForSegment,
   sectionPath,
   type ContentRoutes,
-} from '@/lib/routing/content-routes';
-import { resolveLink } from '@/lib/routing/links';
-import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@/lib/schema';
-import { buildCanonicalUrl } from '@/lib/seo/seo';
+} from '@yourweb/core/lib/routing/content-routes';
+import { resolveLink } from '@yourweb/core/lib/routing/links';
+import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@yourweb/core/lib/schema';
+import { buildCanonicalUrl } from '@yourweb/core/lib/seo/seo';
 
 const SECTION_CLASS =
   'theme-band-wine relative overflow-x-clip border-b border-border py-8 md:py-10 lg:py-14';

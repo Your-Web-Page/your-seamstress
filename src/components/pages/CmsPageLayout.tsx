@@ -38,19 +38,19 @@ import {
   getCmsServices,
   getCmsSettings,
   type FaqGroup,
-} from '@/lib/cms';
+} from '@yourweb/core/lib/cms';
 import {
   contentRoutes,
   publicPagePath,
   sectionPath,
   type ContentRoutes,
   type ContentSectionKey,
-} from '@/lib/routing/content-routes';
-import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@/lib/lexical/text';
-import { resolveLink, type ResolvedLink } from '@/lib/routing/links';
-import { resolveMediaForDisplay, type PayloadMediaObject } from '@/lib/media/media';
-import { resolveParkingLocations } from '@/lib/maps/map';
-import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@/lib/schema';
+} from '@yourweb/core/lib/routing/content-routes';
+import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@yourweb/core/lib/lexical/text';
+import { resolveLink, type ResolvedLink } from '@yourweb/core/lib/routing/links';
+import { resolveMediaForDisplay, type PayloadMediaObject } from '@yourweb/core/lib/media/media';
+import { resolveParkingLocations } from '@yourweb/core/lib/maps/map';
+import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@yourweb/core/lib/schema';
 
 const EYEBROW_CLASS = 'font-mono text-label font-medium uppercase leading-5 tracking-[0.14em]';
 const CONTAINER_CLASS = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-11';

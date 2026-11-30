@@ -49,23 +49,34 @@ path, `robots.txt` entry and test is updated with that change.
 
 ## CMS layers
 
-- `src/payload.config.ts` registers collections, globals, plugins, upload
-  variants and startup migrations.
-- `src/payload/collections/` and `src/payload/globals/` define the editing
-  schema.
-- `src/lib/cms/` is the public read layer. It maps Payload documents into the
-  shapes used by pages and wraps published reads in tagged caching.
-- `src/lib/site/` contains cross-cutting settings: section visibility, labels,
-  migrations and social-link parsing.
-- `src/payload/seed/` is seed data and the seed routine. It is used by the seed
-  endpoint, not as a runtime fallback for missing CMS content.
+The backend implementation is owned by `@yourweb/core`. This repository keeps
+the site override, the admin TSX components and the Next route bindings; it does
+not keep a second copy of the schema, read layer, cache policy, seed engine or
+provider integrations.
+
+- `src/payload.config.ts` binds core's collections, globals, plugins, upload
+  variants and startup migrations to this site's admin panel and adapters. It
+  imports the implementation from core.
+- `@yourweb/core/payload/collections` and
+  `@yourweb/core/payload/globals` define the editing schema.
+- `@yourweb/core/lib/cms` is the public read layer. It maps Payload documents
+  into the shapes used by pages and wraps published reads in tagged caching.
+- `@yourweb/core/lib/site` contains cross-cutting settings: section visibility,
+  labels, migrations and social-link parsing.
+- `@yourweb/core/cache` owns the cache tags and revalidation plans.
+- `@yourweb/core/payload/seed` contains the seed engine and the default content
+  pack. It is used by the seed endpoint, not as a runtime fallback for missing
+  CMS content.
+- Admin TSX in `src/payload/components` and `src/components/payload` is the site
+  extension point for branded controls.
 
 Code should not read raw Payload collections from components. Add or extend a
-`getCms*` helper so caching, draft handling and mapping stay in one place.
+`getCms*` helper in core so caching, draft handling and mapping stay in one
+place.
 
 ## Settings-driven routes
 
-`src/lib/routing/content-routes.ts` is the single source of truth for section
+`@yourweb/core/lib/routing/content-routes.ts` is the single source of truth for section
 slugs, labels, visibility, detail paths, sitemap paths and section-to-document
 resolution. Do not hardcode `/projects`, `/posts`, `/services`, `/testimonials`
 or `/faq` in new code. Use `contentRoutes`, `sectionPath`,
@@ -81,7 +92,7 @@ Public pages and metadata routes are prerendered and have no time-based TTL.
 Published CMS reads use cache tags. Each collection and global has a tag such as
 `collection-posts` or `global-settings`.
 
-`src/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
+`@yourweb/core/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
 
 - the changed collection/global tag;
 - the changed document's route and its previous route after a rename;
@@ -108,11 +119,11 @@ and its fields hold provider credentials and connected-account state.
 
 - Connect/callback routes implement OAuth for Meta, LinkedIn and Google.
   Shared redirect, cookie and origin behavior lives in
-  `src/lib/socials/oauth-route.ts`.
-- `src/lib/socials/publish-request.ts` loads and validates the entry, resolves
+  `@yourweb/core/lib/socials/oauth-route.ts`.
+- `@yourweb/core/lib/socials/publish-request.ts` loads and validates the entry, resolves
   the image, calls the provider adapter, and records the published post ID and
   timestamp on the document.
-- `src/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
+- `@yourweb/core/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
   media containers. Meta transient failures are retried with bounded backoff.
   Instagram waits for media processing, and recreates an unpublished container
   once if processing fails before giving up.
@@ -125,10 +136,10 @@ social post. Retry only errors the provider reports as transient.
 ## Forms, email and uploads
 
 - Form definitions and submissions use Payload's form-builder plugin.
-- `src/lib/forms/validation.ts` validates public payloads before submission.
-- `src/lib/email/FormEmailService.ts` renders form notifications through the
+- `@yourweb/core/lib/forms/validation.ts` validates public payloads before submission.
+- `@yourweb/core/lib/email/FormEmailService.ts` renders form notifications through the
   branded email shell and resolves CMS macros.
-- Uploaded files pass through `src/lib/security/scan-file.ts` (ClamAV) before
+- Uploaded files pass through `@yourweb/core/lib/security/scan-file.ts` (ClamAV) before
   storage. Form upload limits are enforced in both the browser and the API.
 - Subscriber email is separate from form email: `PostMailer` sends only when an
   editor explicitly requests it.
@@ -169,7 +180,8 @@ admin.
 
 ## Change checklist
 
-1. Put shared domain logic in `src/lib`, not in a route or component.
+1. Put shared domain logic in `@yourweb/core`; keep the site file as a binding
+   or override. Never re-create a backend helper in this repository.
 2. Read section routes from Settings; never hardcode configured slugs.
 3. Add cache tags/paths and a regression test for every new public data source.
 4. Keep admin-only secrets out of client components, logs and MCP responses.

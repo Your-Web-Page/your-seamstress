@@ -2,7 +2,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import { type NextRequest, NextResponse } from 'next/server';
-import { buildSocialStatus } from '@/lib/socials/status';
+import { buildSocialStatus } from '@yourweb/core/lib/socials/status';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {

@@ -8,8 +8,8 @@ import {
   forgetAnonymousAdminSession,
   hasAnonymousAdminSession,
   rememberAnonymousAdminSession,
-} from '@/lib/cache/admin-bar-cache';
-import { isPreviewPath, toPublicPath } from '@/lib/preview/preview-paths';
+} from '@yourweb/core/lib/cache/admin-bar-cache';
+import { isPreviewPath, toPublicPath } from '@yourweb/core/lib/preview/preview-paths';
 import { PayloadAdminBarClient } from '@/components/preview/PayloadAdminBarClient';
 
 /**

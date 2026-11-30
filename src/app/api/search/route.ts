@@ -1,12 +1,12 @@
 /** Module for route (app/api/search/route.ts). */
 import config from '@payload-config';
 import { getPayload, type Where } from 'payload';
-import { toPost } from '@/lib/cms/mappers';
+import { toPost } from '@yourweb/core/lib/cms/mappers';
 import {
   CONTENT_SECTION_KEYS,
   contentRoutesWithDefaults,
   type ContentSectionKey,
-} from '@/lib/routing/content-routes';
+} from '@yourweb/core/lib/routing/content-routes';
 import { type NextRequest, NextResponse } from 'next/server';
 
 /** GET. */

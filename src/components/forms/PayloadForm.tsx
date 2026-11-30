@@ -33,7 +33,7 @@ import {
   formFieldLabel,
   validateFormValues,
   type FormValues,
-} from '@/lib/forms/validation';
+} from '@yourweb/core/lib/forms/validation';
 
 /** Props for the {@link PayloadForm} component. */
 interface PayloadFormProps {

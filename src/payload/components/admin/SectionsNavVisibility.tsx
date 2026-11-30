@@ -14,7 +14,7 @@ import { useEffect, useRef } from 'react';
 import {
   CONTENT_SECTION_KEYS,
   type ContentSectionKey,
-} from '@/lib/routing/content-routes';
+} from '@yourweb/core/lib/routing/content-routes';
 
 /** Admin collection and landing-page paths that belong to each content section. */
 const SECTION_COLLECTION_HREFS: Record<ContentSectionKey, string[]> = {

@@ -6,8 +6,8 @@ import { type NextRequest, NextResponse } from 'next/server';
 import {
   contentRoutesWithDefaults,
   sectionForSegment,
-} from '@/lib/routing/content-routes';
-import { SECTION_PAGE_GLOBALS } from '@/payload/globals/SectionPages';
+} from '@yourweb/core/lib/routing/content-routes';
+import { SECTION_PAGE_GLOBALS } from '@yourweb/core/payload/globals/SectionPages';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<Response> {

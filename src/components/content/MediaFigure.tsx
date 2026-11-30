@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import { resolveImageUrl, resolveMediaForDisplay, type PayloadMediaObject } from '@/lib/media/media';
+import { resolveImageUrl, resolveMediaForDisplay, type PayloadMediaObject } from '@yourweb/core/lib/media/media';
 
 /** Flat media shape returned by the CMS mappers. */
 interface FlatMediaAsset {

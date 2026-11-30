@@ -1,22 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatPostalAddress, resolveContact, telHref } from '../src/lib/site/contact';
+import { formatPostalAddress, resolveContact, telHref } from '@yourweb/core/lib/site/contact';
 import { buildNavItems } from '../src/components/site-header/nav';
-import { contentRoutes } from '../src/lib/routing/content-routes';
-import { normalizeEmailAddress } from '../src/lib/site/contact';
-import { requireEnv } from '../src/lib/http/env';
-import { getAllowedOrigins, getServerSideURL } from '../src/lib/http/get-url';
+import { contentRoutes } from '@yourweb/core/lib/routing/content-routes';
+import { normalizeEmailAddress } from '@yourweb/core/lib/site/contact';
+import { requireEnv } from '@yourweb/core/lib/http/env';
+import { getAllowedOrigins, getServerSideURL } from '@yourweb/core/lib/http/get-url';
 import {
   linkLabelText,
   resolveItemLink,
   resolveLink,
   safeHref,
-} from '../src/lib/routing/links';
-import { getRequestOrigin } from '../src/lib/http/request-origin';
-import { canonicalPagePath, canonicalPageSlug } from '../src/lib/routing/links';
-import { isValidEmail, isValidOptionalUrl } from '../src/lib/http/validation';
-import { COMPANY } from '../src/payload/seed/company';
-import { textToLexical } from '../src/payload/seed/lib/lexical';
+} from '@yourweb/core/lib/routing/links';
+import { getRequestOrigin } from '@yourweb/core/lib/http/request-origin';
+import { canonicalPagePath, canonicalPageSlug } from '@yourweb/core/lib/routing/links';
+import { isValidEmail, isValidOptionalUrl } from '@yourweb/core/lib/http/validation';
+import { COMPANY } from '@yourweb/core/payload/seed/company';
+import { textToLexical } from '@yourweb/core/payload/seed/lib/lexical';
 
 function restoreEnv(name: string, value: string | undefined) {
   if (value === undefined) delete process.env[name];

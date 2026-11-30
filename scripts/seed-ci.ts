@@ -9,7 +9,7 @@
  */
 import { getPayload } from 'payload';
 import config from '@payload-config';
-import { seedAllPayloadData } from '@/payload/seed';
+import { seedAllPayloadData } from '@yourweb/core/payload/seed';
 
 if (process.env.CI_SEED !== '1') {
   throw new Error('Refusing to seed: set CI_SEED=1 to confirm a disposable database.');

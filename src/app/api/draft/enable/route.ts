@@ -5,8 +5,8 @@ import { getPayload } from 'payload';
 import { draftMode } from 'next/headers';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { getPreviewSecret } from '@/lib/preview/live-preview';
-import { getRequestOrigin } from '@/lib/http/request-origin';
+import { getPreviewSecret } from '@yourweb/core/lib/preview/live-preview';
+import { getRequestOrigin } from '@yourweb/core/lib/http/request-origin';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<Response> {

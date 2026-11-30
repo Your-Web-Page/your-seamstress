@@ -5,8 +5,8 @@ import { type NextRequest, NextResponse } from 'next/server';
 import {
   getSocialBaseUrl,
   socialRequestOriginAllowed,
-} from '@/lib/socials/oauth-route';
-import { fetchLinkedInOrganizations } from '@/lib/socials/linkedin';
+} from '@yourweb/core/lib/socials/oauth-route';
+import { fetchLinkedInOrganizations } from '@yourweb/core/lib/socials/linkedin';
 
 /** POST. */
 export async function POST(request: NextRequest): Promise<NextResponse> {

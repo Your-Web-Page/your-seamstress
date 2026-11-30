@@ -6,14 +6,14 @@ import {
   clearSocialStateCookie,
   getSocialBaseUrl,
   socialSettingsRedirect,
-} from '@/lib/socials/oauth-route';
+} from '@yourweb/core/lib/socials/oauth-route';
 import {
   exchangeLinkedInCode,
   fetchLinkedInOrganizations,
   linkedinCallbackUrl,
   linkedinStateCookieName,
   linkedinStateCookiePath,
-} from '@/lib/socials/linkedin';
+} from '@yourweb/core/lib/socials/linkedin';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {

@@ -6,7 +6,7 @@
 import config from '@payload-config';
 import { getPayload } from 'payload';
 import sharp from 'sharp';
-import { getServerSideURL } from '@/lib/http/get-url';
+import { getServerSideURL } from '@yourweb/core/lib/http/get-url';
 
 const FETCH_TIMEOUT_MS = 20_000;
 const MIN_ASPECT = 0.8;

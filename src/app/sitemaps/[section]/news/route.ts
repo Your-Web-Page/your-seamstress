@@ -1,12 +1,12 @@
 /** Module for route (app/sitemaps/[section]/news/route.ts). */
-import { getCmsPosts, getCmsSettings } from '@/lib/cms';
+import { getCmsPosts, getCmsSettings } from '@yourweb/core/lib/cms';
 import {
   contentRoutes,
   sectionForSegment,
   sectionPath,
-} from '@/lib/routing/content-routes';
-import { buildNewsSitemap } from '@/lib/seo/news-feed';
-import { getBaseUrl } from '@/lib/seo/seo';
+} from '@yourweb/core/lib/routing/content-routes';
+import { buildNewsSitemap } from '@yourweb/core/lib/seo/news-feed';
+import { getBaseUrl } from '@yourweb/core/lib/seo/seo';
 
 /** dynamic. */
 export const dynamic = 'force-dynamic';

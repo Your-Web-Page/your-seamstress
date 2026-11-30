@@ -5,9 +5,9 @@ import { type NextRequest, NextResponse } from 'next/server';
 import {
   getSocialBaseUrl,
   socialRequestOriginAllowed,
-} from '@/lib/socials/oauth-route';
-import { listGoogleLocations } from '@/lib/socials/google-oauth';
-import { refreshGoogleAccessToken } from '@/lib/socials/google-profile';
+} from '@yourweb/core/lib/socials/oauth-route';
+import { listGoogleLocations } from '@yourweb/core/lib/socials/google-oauth';
+import { refreshGoogleAccessToken } from '@yourweb/core/lib/socials/google-profile';
 
 /** POST. */
 export async function POST(request: NextRequest): Promise<NextResponse> {

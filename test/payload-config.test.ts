@@ -1,23 +1,23 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Macros } from '../src/payload/collections/Macros';
-import { Post } from '../src/payload/collections/Posts';
-import { PostCategories } from '../src/payload/collections/PostCategories';
-import { Projects } from '../src/payload/collections/Projects';
-import { ProjectTypes } from '../src/payload/collections/ProjectTypes';
-import { Services } from '../src/payload/collections/Services';
-import { syncCollectionLabels } from '../src/lib/site/collection-labels';
-import { Subscribers } from '../src/payload/collections/Subscribers';
-import { stampPublishDate, stampPostAuthor } from '../src/payload/collections/posts/hooks';
+import { Macros } from '@yourweb/core/payload/collections/Macros';
+import { Post } from '@yourweb/core/payload/collections/Posts';
+import { PostCategories } from '@yourweb/core/payload/collections/PostCategories';
+import { Projects } from '@yourweb/core/payload/collections/Projects';
+import { ProjectTypes } from '@yourweb/core/payload/collections/ProjectTypes';
+import { Services } from '@yourweb/core/payload/collections/Services';
+import { syncCollectionLabels } from '@yourweb/core/lib/site/collection-labels';
+import { Subscribers } from '@yourweb/core/payload/collections/Subscribers';
+import { stampPublishDate, stampPostAuthor } from '@yourweb/core/payload/collections/posts/hooks';
 import {
   makeSlugHook,
   slugField,
   toPageSlug,
   toSlug,
   validatePageSlug,
-} from '../src/payload/fields/slug';
-import { linkField } from '../src/payload/fields/link';
-import { urlField } from '../src/payload/fields/urlField';
+} from '@yourweb/core/payload/fields/slug';
+import { linkField } from '@yourweb/core/payload/fields/link';
+import { urlField } from '@yourweb/core/payload/fields/urlField';
 
 function firstHook(value: unknown): any {
   return Array.isArray(value) ? value[0] : value;

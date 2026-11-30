@@ -2,7 +2,7 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getCmsApprovedTestimonials } from '@/lib/cms';
+import { getCmsApprovedTestimonials } from '@yourweb/core/lib/cms';
 import { EmptyState } from '@/components/layout/EmptyState';
 import { Grid } from '@/components/layout/Grid';
 import { Reveal } from '@/components/layout/Reveal';

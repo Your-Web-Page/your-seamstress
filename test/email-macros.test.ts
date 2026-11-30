@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import Handlebars from 'handlebars';
-import { renderEmailMacros, renderEmailMacrosText } from '../src/lib/email/macros';
-import type { MacroMap } from '../src/lib/macros/macros';
-import { contactCustomerHtml } from '../src/payload/seed/forms';
+import { renderEmailMacros, renderEmailMacrosText } from '@yourweb/core/lib/email/macros';
+import type { MacroMap } from '@yourweb/core/lib/macros/macros';
+import { contactCustomerHtml } from '@yourweb/core/payload/seed/forms';
 
 const macros: MacroMap = {
   email: {

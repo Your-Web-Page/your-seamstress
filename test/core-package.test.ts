@@ -1,20 +1,25 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import * as coreCache from '@yourweb/core/cache';
-import * as coreRouting from '@yourweb/core/routing';
-import * as siteCache from '../src/lib/cache/cms-cache';
-import * as siteRouting from '../src/lib/routing/content-routes';
+import { createPayloadConfig, defineSite } from '@yourweb/core';
+import {
+  cmsCollectionCacheHooks,
+  cmsGlobalCacheHooks,
+  CMS_METADATA_REVALIDATE_PATHS,
+} from '@yourweb/core/cache';
+import { getCmsPage } from '@yourweb/core/lib/cms';
+import { Pages } from '@yourweb/core/payload/collections/Pages';
+import { getPayloadSeedStatus, seedAllPayloadData } from '@yourweb/core/payload/seed';
+import { DEFAULT_CONTENT_ROUTES, sectionPath } from '@yourweb/core/routing';
 
-test('the site cache module resolves to the core package implementation', () => {
-  assert.equal(siteCache.cmsCollectionCacheHooks, coreCache.cmsCollectionCacheHooks);
-  assert.equal(siteCache.cmsGlobalCacheHooks, coreCache.cmsGlobalCacheHooks);
-  assert.equal(siteCache.cmsMediaCacheHooks, coreCache.cmsMediaCacheHooks);
-  assert.equal(siteCache.cmsCollectionRevalidationPlan, coreCache.cmsCollectionRevalidationPlan);
-  assert.equal(siteCache.CMS_METADATA_REVALIDATE_PATHS, coreCache.CMS_METADATA_REVALIDATE_PATHS);
-});
-
-test('the site route model resolves to the core package implementation', () => {
-  assert.equal(siteRouting.DEFAULT_CONTENT_ROUTES, coreRouting.DEFAULT_CONTENT_ROUTES);
-  assert.equal(siteRouting.sectionPath, coreRouting.sectionPath);
-  assert.equal(siteRouting.validateSectionSlug, coreRouting.validateSectionSlug);
+test('the package exposes the backend implementation seamstress consumes', () => {
+  assert.equal(typeof createPayloadConfig, 'function');
+  assert.equal(typeof defineSite, 'function');
+  assert.equal(Pages.slug, 'pages');
+  assert.equal(typeof seedAllPayloadData, 'function');
+  assert.equal(typeof getPayloadSeedStatus, 'function');
+  assert.equal(typeof getCmsPage, 'function');
+  assert.equal(typeof cmsCollectionCacheHooks, 'function');
+  assert.equal(typeof cmsGlobalCacheHooks, 'function');
+  assert.ok(CMS_METADATA_REVALIDATE_PATHS.includes('/sitemap.xml'));
+  assert.equal(sectionPath('projects', DEFAULT_CONTENT_ROUTES), '/projects');
 });

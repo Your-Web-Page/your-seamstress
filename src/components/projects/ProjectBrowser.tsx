@@ -3,8 +3,8 @@
 /** Module for project browser (components/projects/ProjectBrowser.tsx). */
 
 import { useMemo, useRef, useState } from 'react';
-import type { Project } from '@/lib/cms';
-import { filterProjects, type ProjectFilter } from '@/lib/routing/filters';
+import type { Project } from '@yourweb/core/lib/cms';
+import { filterProjects, type ProjectFilter } from '@yourweb/core/lib/routing/filters';
 import { ContentFilters } from '@/components/filters/ContentFilters';
 import { Grid } from '@/components/layout/Grid';
 import { Pagination } from '@/components/filters/Pagination';

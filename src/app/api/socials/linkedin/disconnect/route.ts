@@ -5,7 +5,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import {
   getSocialBaseUrl,
   socialRequestOriginAllowed,
-} from '@/lib/socials/oauth-route';
+} from '@yourweb/core/lib/socials/oauth-route';
 
 /** POST. */
 export async function POST(request: NextRequest): Promise<NextResponse> {

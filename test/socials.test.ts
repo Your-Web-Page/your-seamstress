@@ -11,25 +11,25 @@ import {
   metaCallbackUrl,
   metaStateCookieName,
   metaStateCookiePath,
-} from '../src/lib/socials/meta-oauth';
+} from '@yourweb/core/lib/socials/meta-oauth';
 import {
   publishFacebookPagePhoto,
   publishInstagramImage,
-} from '../src/lib/socials/meta-publish';
+} from '@yourweb/core/lib/socials/meta-publish';
 import {
   SocialPublishError,
   handleSocialPublishRequest,
   isPrivateUrl,
-} from '../src/lib/socials/publish-request';
+} from '@yourweb/core/lib/socials/publish-request';
 import {
   fetchLinkedInOrganizations,
   publishLinkedInPost,
-} from '../src/lib/socials/linkedin';
+} from '@yourweb/core/lib/socials/linkedin';
 import {
   socialLoginRedirect,
   socialRequestOriginAllowed,
   socialSettingsRedirect,
-} from '../src/lib/socials/oauth-route';
+} from '@yourweb/core/lib/socials/oauth-route';
 import {
   buildGoogleAuthorizationUrl,
   createGoogleOAuthState,
@@ -38,7 +38,7 @@ import {
   googleStateCookieName,
   googleStateCookiePath,
   listGoogleLocations,
-} from '../src/lib/socials/google-oauth';
+} from '@yourweb/core/lib/socials/google-oauth';
 
 function jsonResponse(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {

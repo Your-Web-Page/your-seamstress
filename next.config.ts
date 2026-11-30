@@ -3,8 +3,10 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-  // @yourweb/core ships TypeScript source during Phase 0, so Next compiles it
-  // alongside the site.
+  // @yourweb/core is a compiled ESM package. It is transpiled here so its late
+  // `@payload-config` lookup resolves through the site's alias while the core
+  // CMS helpers initialize Payload. The site keeps only config, admin components
+  // and route bindings.
   transpilePackages: ['@yourweb/core'],
   reactStrictMode: true,
   allowedDevOrigins: ['localhost', '127.0.0.1'],

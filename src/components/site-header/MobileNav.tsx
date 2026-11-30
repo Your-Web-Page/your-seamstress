@@ -14,8 +14,8 @@ import { useEffect, useRef } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { BrandLogo } from '@/components/site-footer/BrandLogo';
 import { ThreadRule } from '@/components/layout/ThreadRule';
-import { cn } from '@/lib/utils';
-import type { ResolvedLink } from '@/lib/routing/links';
+import { cn } from '@yourweb/core/lib/utils';
+import type { ResolvedLink } from '@yourweb/core/lib/routing/links';
 import { isSectionActive, type NavItem } from '@/components/site-header/nav';
 
 /** Props for the `MobileNav` component. */

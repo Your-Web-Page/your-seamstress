@@ -7,14 +7,14 @@ import {
   setSocialStateCookie,
   socialLoginRedirect,
   socialSettingsRedirect,
-} from '@/lib/socials/oauth-route';
+} from '@yourweb/core/lib/socials/oauth-route';
 import {
   buildGoogleAuthorizationUrl,
   createGoogleOAuthState,
   googleCallbackUrl,
   googleStateCookieName,
   googleStateCookiePath,
-} from '@/lib/socials/google-oauth';
+} from '@yourweb/core/lib/socials/google-oauth';
 
 /** GET. */
 export async function GET(request: NextRequest): Promise<NextResponse> {

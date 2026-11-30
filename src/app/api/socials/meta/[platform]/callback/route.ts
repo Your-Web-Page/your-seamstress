@@ -6,7 +6,7 @@ import {
   clearSocialStateCookie,
   getSocialBaseUrl,
   socialSettingsRedirect,
-} from '@/lib/socials/oauth-route';
+} from '@yourweb/core/lib/socials/oauth-route';
 import {
   completeMetaOAuth,
   isMetaPlatform,
@@ -14,7 +14,7 @@ import {
   metaStateCookieName,
   metaStateCookiePath,
   META_PLATFORM_LABEL,
-} from '@/lib/socials/meta-oauth';
+} from '@yourweb/core/lib/socials/meta-oauth';
 
 /** RouteContext type. */
 type RouteContext = {

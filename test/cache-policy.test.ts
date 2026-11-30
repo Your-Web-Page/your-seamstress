@@ -5,12 +5,12 @@ import {
   cmsCollectionRevalidationPlan,
   cmsGlobalRevalidationPlan,
   cmsMacroRevalidationPlan,
-} from '../src/lib/cache/cms-cache';
+} from '@yourweb/core/lib/cache/cms-cache';
 import {
   DEFAULT_CONTENT_ROUTES,
   SECTION_PAGE_GLOBALS,
   contentRoutesWithDefaults,
-} from '../src/lib/routing/content-routes';
+} from '@yourweb/core/lib/routing/content-routes';
 
 const routes = DEFAULT_CONTENT_ROUTES;
 
