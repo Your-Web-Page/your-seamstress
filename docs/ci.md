@@ -21,16 +21,18 @@ files are ignored.
 This is the end-to-end check. It runs on every push and pull request and:
 
 1. Starts a `mongo:8` service with a health check.
-2. Builds the production Docker image with the same `BUILD_ENV` secret contract
-   as a real deployment, pointed at the CI MongoDB through
+2. Creates a CI editor and seeds the disposable database with the repo's seed
+   data, so the site has real pages to prerender.
+3. Builds the production Docker image with the same `BUILD_ENV` secret contract
+   as a real deployment, pointed at the seeded CI MongoDB through
    `host.docker.internal`.
-3. Runs the image with the compiled standalone server and probes:
+4. Runs the image with the compiled standalone server and probes:
    - `/` renders the site,
    - `/admin/login` renders the CMS,
    - `/api/pages` returns a Payload REST response,
    - `/api/globals/settings` returns the settings global,
    - `/sitemap.xml` returns a sitemap.
-4. Prints container logs on failure and always removes the container.
+5. Prints container logs on failure and always removes the container.
 
 The build environment is disposable CI data: fake S3 and SMTP values let the
 build initialize without external services. Email and uploads are not exercised

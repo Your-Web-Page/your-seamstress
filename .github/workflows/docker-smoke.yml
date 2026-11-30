@@ -58,6 +58,30 @@ jobs:
               S3_REGION: "us-east-1"
             }' > /tmp/build-env.json
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11.21.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Seed the CI database
+        run: |
+          set -euo pipefail
+          jq -r 'to_entries[] | "\(.key)=\(.value)"' /tmp/build-env.json \
+            | sed 's#host.docker.internal#127.0.0.1#' > /tmp/ci-seed.env
+          set -a
+          . /tmp/ci-seed.env
+          set +a
+          pnpm exec tsx scripts/seed-ci.ts
+
       - name: Build the production image
         run: |
           set -euo pipefail
