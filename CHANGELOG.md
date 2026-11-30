@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.11.30.1] - 2026-11-30
+
 ### Changed
 
 - **Seed section names and routes** — a fresh seed now labels Projects as From the Shop and FAQs as Frequently Asked Questions at `/from-the-shop` and `/faqs`. Existing CMS data and URLs are unchanged until the seed is rerun.
@@ -150,7 +154,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.30.0...HEAD
+[Unreleased]: https://github.com/abdulmalik813/your-seamstress/compare/2026.11.30.1...HEAD
+[2026.11.30.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.1
 [2026.11.30.0]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.30.0
 [2026.11.29.2]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.2
 [2026.11.29.1]: https://github.com/abdulmalik813/your-seamstress/releases/tag/2026.11.29.1
