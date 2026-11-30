@@ -10,7 +10,7 @@ export default defineConfig([
     {
         ignores: [
             "src/payload-types.ts",
-            "src/app/(payload)/admin/importMap.js",
+            "src/app/(core)/(payload)/admin/importMap.js",
             // Unused stock shadcn registry files, kept exactly as pulled by the CLI.
             "src/components/ui/carousel.tsx",
             "src/hooks/use-mobile.ts",

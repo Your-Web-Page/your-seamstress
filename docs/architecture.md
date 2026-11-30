@@ -9,7 +9,7 @@ metadata all share one origin and one deployment.
 - Public pages are rendered from the optional catch-all route at
   `src/app/(frontend)/[[...slug]]/page.tsx`.
 - Payload's admin and API routes live under `src/app/(core)/(payload)/`. The REST
-  and GraphQL API share one `(payload)/api/[[...slug]]` binding.
+  and GraphQL API share one `src/app/(core)/(payload)/api/[[...slug]]` binding.
 - The site's custom APIs live under `src/app/(core)/api/core/[[...slug]]` and share
   one core dispatcher.
 - XML and text endpoints (`/sitemap.xml`, `/feed.xml`, `/llms.txt`, robots and
@@ -32,7 +32,7 @@ metadata all share one origin and one deployment.
 | `/llms.txt` | LLM summary route handler |
 | `/robots.txt` | `src/app/robots.ts` |
 | `/admin` | Payload admin |
-| `/api/*` | Payload REST/GraphQL through `(payload)/api/[[...slug]]` |
+| `/api/*` | Payload REST/GraphQL through `src/app/(core)/(payload)/api/[[...slug]]` |
 | `/api/core/*` | Forms, social, search, draft and cache routes through one core dispatcher |
 
 ### Why the sitemap rewrites exist
@@ -63,7 +63,7 @@ the handlers in `@yourweb/core/lib/http/routes`. Search, admin
 session/document lookup, draft mode, post subscription/sending, cache
 invalidation, social OAuth and image conversion are implemented and tested in
 core. Payload's own REST and GraphQL traffic uses one separate
-`(payload)/api/[[...slug]]` binding backed by
+`src/app/(core)/(payload)/api/[[...slug]]` binding backed by
 `@yourweb/core/payload/api`.
 
 - `src/payload.config.ts` binds core's collections, globals, plugins, upload
