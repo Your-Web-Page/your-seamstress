@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { POST_CATEGORIES, POSTS } from '@/content/seed/posts';
-import { lexicalToPlainText } from '@abdulmalik813/yourweb-core/lib/lexical/text';
-import { sectionsToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
+import { sectionsToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 
 const CATEGORIES = new Set(POST_CATEGORIES.filter((category) => category !== 'All'));
 

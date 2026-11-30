@@ -4,7 +4,7 @@ import {
   EMAIL_FONT_STYLE,
   EMAIL_ALEX_BRUSH_STACK,
   emailWordmarkHtml,
-} from '@abdulmalik813/yourweb-core/lib/email/brand';
+} from '@your-web-page/yourweb-core/lib/email/brand';
 import {
   EMAIL_THEME,
   emailButton,
@@ -13,23 +13,23 @@ import {
   emailHeader,
   emailLabel,
   emailSocialLinks,
-} from '@abdulmalik813/yourweb-core/lib/email/layout';
-import { cleanEmailHtml, cleanEmailText } from '@abdulmalik813/yourweb-core/lib/email/text';
-import { escapeHtml, safeUrl } from '@abdulmalik813/yourweb-core/lib/posts/html';
-import { resolveEntryImage, resolvePostImage } from '@abdulmalik813/yourweb-core/lib/media/post-image';
+} from '@your-web-page/yourweb-core/lib/email/layout';
+import { cleanEmailHtml, cleanEmailText } from '@your-web-page/yourweb-core/lib/email/text';
+import { escapeHtml, safeUrl } from '@your-web-page/yourweb-core/lib/posts/html';
+import { resolveEntryImage, resolvePostImage } from '@your-web-page/yourweb-core/lib/media/post-image';
 import {
   categoryTitle,
   toProject,
   toService,
   toPost,
-} from '@abdulmalik813/yourweb-core/lib/cms/mappers';
+} from '@your-web-page/yourweb-core/lib/cms/mappers';
 import {
   coerceLexical,
   hasLexicalLink,
   lexicalToPlainText,
   lexicalValue,
-} from '@abdulmalik813/yourweb-core/lib/lexical/text';
-import { textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+} from '@your-web-page/yourweb-core/lib/lexical/text';
+import { textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 
 test('email text normalises long dashes and punctuation', () => {
   assert.equal(cleanEmailText('A — B – C'), 'A, B to C');

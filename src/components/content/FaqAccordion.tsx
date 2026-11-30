@@ -2,7 +2,7 @@
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Card } from '@/components/ui/card';
-import type { FaqItem } from '@abdulmalik813/yourweb-core/lib/cms';
+import type { FaqItem } from '@your-web-page/yourweb-core/lib/cms';
 import { LexicalContent } from '@/components/content/LexicalContent';
 import { Reveal } from '@/components/layout/Reveal';
 

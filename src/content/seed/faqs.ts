@@ -1,5 +1,5 @@
 /** Module for faqs (content/seed/faqs.ts). */
-import type { SeedText } from '@abdulmalik813/yourweb-core/payload/seed/lib/types';
+import type { SeedText } from '@your-web-page/yourweb-core/payload/seed/lib/types';
 
 /** FaqItem interface. */
 export interface FaqItem {

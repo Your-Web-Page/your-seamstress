@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { toPublicPath } from '@abdulmalik813/yourweb-core/lib/preview/preview-paths';
+import { toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
 import { Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

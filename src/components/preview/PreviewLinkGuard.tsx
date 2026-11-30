@@ -4,7 +4,7 @@
 
 import { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { isPreviewPath, toPreviewPath } from '@abdulmalik813/yourweb-core/lib/preview/preview-paths';
+import { isPreviewPath, toPreviewPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
 
 /** App routes that are not CMS pages and must keep their own URL. */
 const APP_PREFIXES = ['/api', '/admin'];

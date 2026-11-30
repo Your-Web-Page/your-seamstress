@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildNewsSitemap, buildRssFeed, getPostPublishedDate } from '@abdulmalik813/yourweb-core/lib/seo/news-feed';
-import type { PostEntry } from '@abdulmalik813/yourweb-core/lib/cms/types';
+import { buildNewsSitemap, buildRssFeed, getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';
+import type { PostEntry } from '@your-web-page/yourweb-core/lib/cms/types';
 
 const entry: PostEntry = {
   id: 'post-xml-news',

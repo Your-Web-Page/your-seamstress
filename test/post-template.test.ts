@@ -6,7 +6,7 @@ import {
   buildSectionEmailTokens,
   renderSubscriberEmailHtml,
   type SubscriberEmailTokens,
-} from '@abdulmalik813/yourweb-core/lib/posts/template';
+} from '@your-web-page/yourweb-core/lib/posts/template';
 
 const sectionTokens = buildSectionEmailTokens({
   projects: {

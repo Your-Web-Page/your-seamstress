@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { appleMapsPointUrl, googleMapsPointUrl, mapLinkUrl, resolveMapLocation, resolveParkingLocations } from '@abdulmalik813/yourweb-core/lib/maps/map';
+import { appleMapsPointUrl, googleMapsPointUrl, mapLinkUrl, resolveMapLocation, resolveParkingLocations } from '@your-web-page/yourweb-core/lib/maps/map';
 import { appleMapsUrl, googleMapsUrl } from '@/content/seed/lib/map';
 
 test('map links come from full http(s) URLs', () => {

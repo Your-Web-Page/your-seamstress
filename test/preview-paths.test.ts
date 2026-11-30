@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isPreviewPath, toPreviewPath, toPublicPath } from '@abdulmalik813/yourweb-core/lib/preview/preview-paths';
+import { isPreviewPath, toPreviewPath, toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
 
 test('preview paths stay scoped to the preview route', () => {
   assert.equal(isPreviewPath('/preview'), true);

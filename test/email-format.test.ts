@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatEmailDate, formatEmailTime } from '@abdulmalik813/yourweb-core/lib/email/format';
+import { formatEmailDate, formatEmailTime } from '@your-web-page/yourweb-core/lib/email/format';
 
 test('formats the form date input as readable email copy', () => {
   assert.equal(formatEmailDate('2026-12-04'), 'Friday, December 4, 2026');

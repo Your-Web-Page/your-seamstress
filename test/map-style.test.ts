@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { sanitizeMapStyle } from '@abdulmalik813/yourweb-core/lib/maps/map';
+import { sanitizeMapStyle } from '@your-web-page/yourweb-core/lib/maps/map';
 
 const style = {
   version: 8,

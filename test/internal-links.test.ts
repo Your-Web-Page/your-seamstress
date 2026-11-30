@@ -5,8 +5,8 @@ import {
   internalPath,
   normalizeCmsLinks,
   upgradeInternalLink,
-} from '@abdulmalik813/yourweb-core/payload/seed/lib/internal-links';
-import { coerceLexical } from '@abdulmalik813/yourweb-core/lib/lexical/text';
+} from '@your-web-page/yourweb-core/payload/seed/lib/internal-links';
+import { coerceLexical } from '@your-web-page/yourweb-core/lib/lexical/text';
 
 const seededRoutes = {
   projects: { label: 'Projects', singularLabel: 'Projects', pluralLabel: 'Projects', slug: 'projects' },

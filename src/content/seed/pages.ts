@@ -11,13 +11,13 @@ import {
   SECTORS,
   TERMS_SECTIONS,
 } from './page-content';
-import { sectionsToLexical, textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from './lib/map';
-import { PAGE_RICH_TEXT_FIELDS } from '@abdulmalik813/yourweb-core/lib/lexical/fields';
-import { SECTION_PAGE_GLOBALS } from '@abdulmalik813/yourweb-core/payload/globals/SectionPages';
+import { PAGE_RICH_TEXT_FIELDS } from '@your-web-page/yourweb-core/lib/lexical/fields';
+import { SECTION_PAGE_GLOBALS } from '@your-web-page/yourweb-core/payload/globals/SectionPages';
 import { SEED_CONTENT_ROUTES } from './globals';
-import { CONTENT_SECTION_KEYS } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import type { MacroMap } from '@abdulmalik813/yourweb-core/lib/macros/macros';
+import { CONTENT_SECTION_KEYS } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
 /** PageBlueprint type. */
 type PageBlueprint = {

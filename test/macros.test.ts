@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { macrosFromDocs } from '@abdulmalik813/yourweb-core/lib/cms/macros';
-import { resolveLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
-import { macroHref, resolveMacrosInValue, type MacroMap } from '@abdulmalik813/yourweb-core/lib/macros/macros';
-import { textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import { macrosFromDocs } from '@your-web-page/yourweb-core/lib/cms/macros';
+import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
+import { macroHref, resolveMacrosInValue, type MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
+import { textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 
 const macros: MacroMap = {
   phone: {
@@ -270,7 +270,7 @@ test('a link macro uses the current value even when the stored URL is old', () =
 });
 
 test('the seeder deletes macros without the admin usage check', async () => {
-  const { Macros } = await import('@abdulmalik813/yourweb-core/payload/collections/Macros');
+  const { Macros } = await import('@your-web-page/yourweb-core/payload/collections/Macros');
   const hook = Macros.hooks?.beforeDelete?.[0];
   assert.equal(typeof hook, 'function');
 

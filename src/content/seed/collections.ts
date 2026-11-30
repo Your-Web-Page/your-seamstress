@@ -1,14 +1,14 @@
 /** Module for collections (content/seed/collections.ts). */
 import type { Payload } from 'payload';
-import type { Faq as FaqDoc, Project as ProjectDoc, Service as ServiceDoc } from '@abdulmalik813/yourweb-core/payload-types';
+import type { Faq as FaqDoc, Project as ProjectDoc, Service as ServiceDoc } from '@your-web-page/yourweb-core/payload-types';
 import { FAQ_GROUPS } from './faqs';
 import { POST_CATEGORIES, POSTS } from './posts';
-import { toSlug } from '@abdulmalik813/yourweb-core/payload/fields/slug';
+import { toSlug } from '@your-web-page/yourweb-core/payload/fields/slug';
 import { PROJECT_TYPES, PROJECTS } from './projects';
 import { SERVICES } from './services';
 import { TESTIMONIALS, TESTIMONIAL_SOURCES } from './testimonials';
-import type { MacroMap } from '@abdulmalik813/yourweb-core/lib/macros/macros';
-import { sectionsToLexical, textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
+import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 
 /**
  * seedServices.

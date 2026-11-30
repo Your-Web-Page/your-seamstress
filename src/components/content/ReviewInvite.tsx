@@ -10,9 +10,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import type { ContentRoutes } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { lexicalValue } from '@abdulmalik813/yourweb-core/lib/lexical/text';
-import { linkLabelText, resolveLink, type ResolvedLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
+import type { ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
+import { linkLabelText, resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { InlineLexicalContent, LexicalContent } from '@/components/content/LexicalContent';
 import { Reveal } from '@/components/layout/Reveal';
 

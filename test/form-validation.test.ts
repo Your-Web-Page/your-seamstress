@@ -4,7 +4,7 @@ import {
   formatValidationMessage,
   uploadFileLimit,
   validateFormValues,
-} from '@abdulmalik813/yourweb-core/lib/forms/validation';
+} from '@your-web-page/yourweb-core/lib/forms/validation';
 
 const contactFields = [
   { blockType: 'text', name: 'name', label: 'Name', required: true },

@@ -1,8 +1,8 @@
 /** Module for route (app/feed.xml/route.ts). */
-import { getCmsPosts, getCmsSettings } from '@abdulmalik813/yourweb-core/lib/cms';
-import { contentRoutes, sectionPath } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { buildRssFeed } from '@abdulmalik813/yourweb-core/lib/seo/news-feed';
-import { getBaseUrl } from '@abdulmalik813/yourweb-core/lib/seo/seo';
+import { getCmsPosts, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
+import { contentRoutes, sectionPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { buildRssFeed } from '@your-web-page/yourweb-core/lib/seo/news-feed';
+import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 
 // Prerendered at build time; refreshed on CMS edits or a new deployment.
 /** dynamic. */

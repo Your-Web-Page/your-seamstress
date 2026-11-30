@@ -10,10 +10,10 @@ import { LexicalContent } from '@/components/content/LexicalContent';
 import { GoogleIcon } from '@/components/site-footer/GoogleIcon';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { Button } from '@/components/ui/button';
-import { disabledSectionForPath, type ContentRoutes } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { lexicalValue } from '@abdulmalik813/yourweb-core/lib/lexical/text';
-import { resolveItemLink, resolveLink, type ResolvedLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
-import { getSocialLinks } from '@abdulmalik813/yourweb-core/lib/site/social-links';
+import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
+import { resolveItemLink, resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
+import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 
 /** Props for the `SiteFooter` component. */
 interface SiteFooterProps {

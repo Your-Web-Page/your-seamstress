@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { livePreviewUrl } from '@abdulmalik813/yourweb-core/lib/preview/live-preview';
-import { contentRoutes } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { canonicalPagePath, canonicalPageSlug } from '@abdulmalik813/yourweb-core/lib/routing/links';
-import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getBaseUrl } from '@abdulmalik813/yourweb-core/lib/seo/seo';
-import { getServerSideURL } from '@abdulmalik813/yourweb-core/lib/http/get-url';
+import { livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
+import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { canonicalPagePath, canonicalPageSlug } from '@your-web-page/yourweb-core/lib/routing/links';
+import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
+import { getServerSideURL } from '@your-web-page/yourweb-core/lib/http/get-url';
 
 test('canonical URLs use the configured application URL', () => {
   process.env.NEXT_PUBLIC_SERVER_URL = 'https://example.com';

@@ -2,7 +2,7 @@
 
 /** Non-interactive MapLibre GL canvas component for displaying numbered parking pins. */
 
-import type { ParkingLocation } from '@abdulmalik813/yourweb-core/lib/maps/map';
+import type { ParkingLocation } from '@your-web-page/yourweb-core/lib/maps/map';
 import { MapStatusOverlay, useMapLibre } from '@/components/maps/useMapLibre';
 
 /** Props for the {@link ParkingMapCanvas} component. */

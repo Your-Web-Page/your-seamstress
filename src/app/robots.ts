@@ -1,13 +1,13 @@
 /** Module for robots (app/robots.ts). */
 import type { MetadataRoute } from 'next';
-import { getCmsSettings } from '@abdulmalik813/yourweb-core/lib/cms';
+import { getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
 import {
   CONTENT_SECTION_KEYS,
   contentRoutes,
   newsSitemapPath,
   sectionSitemapPath,
-} from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { getBaseUrl } from '@abdulmalik813/yourweb-core/lib/seo/seo';
+} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 
 /** dynamic. */
 export const dynamic = 'force-static';

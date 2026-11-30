@@ -1,7 +1,7 @@
 /** Module for forms (content/seed/forms.ts). */
 import type { Payload } from 'payload';
 import { COMPANY } from './company';
-import { getSocialLinks } from '@abdulmalik813/yourweb-core/lib/site/social-links';
+import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 import {
   EMAIL_THEME,
   emailButton,
@@ -10,7 +10,7 @@ import {
   emailHeader,
   emailLabel,
   emailSocialLinks,
-} from '@abdulmalik813/yourweb-core/lib/email/layout';
+} from '@your-web-page/yourweb-core/lib/email/layout';
 
 const fieldRow = (label: string, value: string) =>
   `<tr><td class="email-field-label" width="150" style="width:150px;padding:15px 18px 15px 0;border-bottom:1px solid ${EMAIL_THEME.rule};font-family:${EMAIL_THEME.mono};font-size:10px;font-weight:700;letter-spacing:0.14em;line-height:1.5;text-transform:uppercase;color:${EMAIL_THEME.muted};vertical-align:top;">${label}</td><td class="email-field-value" style="padding:15px 0;border-bottom:1px solid ${EMAIL_THEME.rule};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.6;color:${EMAIL_THEME.ink};vertical-align:top;">${value}</td></tr>`;

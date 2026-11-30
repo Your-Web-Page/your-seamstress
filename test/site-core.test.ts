@@ -1,22 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatPostalAddress, resolveContact, telHref } from '@abdulmalik813/yourweb-core/lib/site/contact';
+import { formatPostalAddress, resolveContact, telHref } from '@your-web-page/yourweb-core/lib/site/contact';
 import { buildNavItems } from '../src/components/site-header/nav';
-import { contentRoutes } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { normalizeEmailAddress } from '@abdulmalik813/yourweb-core/lib/site/contact';
-import { requireEnv } from '@abdulmalik813/yourweb-core/lib/http/env';
-import { getAllowedOrigins, getServerSideURL } from '@abdulmalik813/yourweb-core/lib/http/get-url';
+import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { normalizeEmailAddress } from '@your-web-page/yourweb-core/lib/site/contact';
+import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
+import { getAllowedOrigins, getServerSideURL } from '@your-web-page/yourweb-core/lib/http/get-url';
 import {
   linkLabelText,
   resolveItemLink,
   resolveLink,
   safeHref,
-} from '@abdulmalik813/yourweb-core/lib/routing/links';
-import { getRequestOrigin } from '@abdulmalik813/yourweb-core/lib/http/request-origin';
-import { canonicalPagePath, canonicalPageSlug } from '@abdulmalik813/yourweb-core/lib/routing/links';
-import { isValidEmail, isValidOptionalUrl } from '@abdulmalik813/yourweb-core/lib/http/validation';
+} from '@your-web-page/yourweb-core/lib/routing/links';
+import { getRequestOrigin } from '@your-web-page/yourweb-core/lib/http/request-origin';
+import { canonicalPagePath, canonicalPageSlug } from '@your-web-page/yourweb-core/lib/routing/links';
+import { isValidEmail, isValidOptionalUrl } from '@your-web-page/yourweb-core/lib/http/validation';
 import { COMPANY } from '@/content/seed/company';
-import { textToLexical } from '@abdulmalik813/yourweb-core/payload/seed/lib/lexical';
+import { textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 
 function restoreEnv(name: string, value: string | undefined) {
   if (value === undefined) delete process.env[name];

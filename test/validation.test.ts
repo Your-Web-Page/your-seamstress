@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   validateContactPayload,
   validateStartProjectPayload,
-} from '@abdulmalik813/yourweb-core/lib/http/validation';
+} from '@your-web-page/yourweb-core/lib/http/validation';
 
 test('validateContactPayload rejects missing fields and invalid email', () => {
   const res = validateContactPayload({

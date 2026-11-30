@@ -8,8 +8,8 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { hasAnonymousAdminSession } from '@abdulmalik813/yourweb-core/lib/cache/admin-bar-cache';
-import { isPreviewPath } from '@abdulmalik813/yourweb-core/lib/preview/preview-paths';
+import { hasAnonymousAdminSession } from '@your-web-page/yourweb-core/lib/cache/admin-bar-cache';
+import { isPreviewPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
 
 /** Dynamically imported client-only `PublicAdminBar` component. */
 const PublicAdminBar = dynamic(

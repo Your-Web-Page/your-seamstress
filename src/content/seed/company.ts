@@ -1,5 +1,5 @@
 /** Module for company (content/seed/company.ts). */
-import type { SocialLinks } from '@abdulmalik813/yourweb-core/lib/site/social-links';
+import type { SocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 
 /** COMPANY. */
 export const COMPANY = {

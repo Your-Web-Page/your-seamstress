@@ -118,19 +118,19 @@ for running state and log errors.
 ## Core package in the site
 
 The core is installed from GitHub Packages as
-[`@abdulmalik813/yourweb-core`](https://github.com/abdulmalik813/your-web-core/pkgs/npm/yourweb-core).
+[`@your-web-page/yourweb-core`](https://github.com/Your-Web-Page/your-web-core/pkgs/npm/yourweb-core).
 GitHub Packages requires a token with at least `read:packages`, even for a public
 package. Local installs use the user-level npm config (project-level token
 interpolation is ignored by pnpm):
 
 ```ini
 # ~/.npmrc
-@abdulmalik813:registry=https://npm.pkg.github.com
+@your-web-page:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
 Then run `NODE_AUTH_TOKEN=... pnpm install`. In GitHub Actions,
-`actions/setup-node` with `registry-url`, `scope: '@abdulmalik813'` and
+`actions/setup-node` with `registry-url`, `scope: '@your-web-page'` and
 `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` provides this authentication;
 grant `packages: read` (the production workflow already has `packages: write`).
 Docker receives the token as a BuildKit secret named `NODE_AUTH_TOKEN`, so it is

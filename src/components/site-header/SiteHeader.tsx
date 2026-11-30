@@ -15,8 +15,8 @@ import { Button } from '@/components/ui/button';
 import { DesktopNav } from '@/components/site-header/DesktopNav';
 import { MobileNav } from '@/components/site-header/MobileNav';
 import { buildNavItems } from '@/components/site-header/nav';
-import { disabledSectionForPath, type ContentRoutes } from '@abdulmalik813/yourweb-core/lib/routing/content-routes';
-import { resolveLink, type CmsLink } from '@abdulmalik813/yourweb-core/lib/routing/links';
+import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { resolveLink, type CmsLink } from '@your-web-page/yourweb-core/lib/routing/links';
 
 /** Props for the `SiteHeader` component. */
 interface SiteHeaderProps {

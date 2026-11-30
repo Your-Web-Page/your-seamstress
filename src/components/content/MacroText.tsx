@@ -1,8 +1,8 @@
 /** CMS macro text renderer that links values when a URL is configured. */
 
 import { TextLink } from '@/components/content/TextLink';
-import { macroHref, type MacroDefinition } from '@abdulmalik813/yourweb-core/lib/macros/macros';
-import { linkUrl } from '@abdulmalik813/yourweb-core/lib/routing/links';
+import { macroHref, type MacroDefinition } from '@your-web-page/yourweb-core/lib/macros/macros';
+import { linkUrl } from '@your-web-page/yourweb-core/lib/routing/links';
 
 /** Macro definition or partial macro-like object accepted by {@link MacroText}. */
 export type MacroLike =

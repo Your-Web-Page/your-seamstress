@@ -1,4 +1,4 @@
-import { SlugField as SlugField_e58d6746d60bf5b49e229151774ce53e } from '@/payload/components/SlugField'
+import { SlugField as SlugField_38b2e07c12adb5a1be124e2a34211f8b } from '@your-web-page/yourweb-core/payload/components/SlugField'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -29,28 +29,28 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
-import { ProjectPublishingPanel as ProjectPublishingPanel_cd083d2d359734ae2487e6f8dc45d93f } from '@/payload/components/admin/PublishingPanel'
-import { PublishingPanel as PublishingPanel_cd083d2d359734ae2487e6f8dc45d93f } from '@/payload/components/admin/PublishingPanel'
+import { ProjectPublishingPanel as ProjectPublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
+import { PublishingPanel as PublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
-import { HtmlRenderer as HtmlRenderer_706f704296a2e00dd160436d7753225a } from '@/payload/components/admin/HtmlRenderer'
+import { HtmlRenderer as HtmlRenderer_057e73194d94d83de51584e07ab57d13 } from '@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { SeedBanner as SeedBanner_1ad14cc3a15d5c1901716d2e470034a5 } from '@/components/payload/SeedBanner'
-import { SocialOAuthNotice as SocialOAuthNotice_ac16d48ed528b823fdc70a4a42585283 } from '@/payload/components/admin/SocialOAuthNotice'
-import { EmailTemplateRenderer as EmailTemplateRenderer_706f704296a2e00dd160436d7753225a } from '@/payload/components/admin/HtmlRenderer'
-import { SocialMetaGuard as SocialMetaGuard_4219fa76bf67063673e1d31edcf4192d } from '@/payload/components/admin/SocialMetaGuard'
-import { FacebookConnection as FacebookConnection_895bd417ae1e08c1deb49f6fb6af1293 } from '@/payload/components/admin/SocialConnection'
-import { InstagramConnection as InstagramConnection_895bd417ae1e08c1deb49f6fb6af1293 } from '@/payload/components/admin/SocialConnection'
-import { LinkedInConnection as LinkedInConnection_bfffd4c585fb18484d3fadaa91fe486e } from '@/payload/components/admin/LinkedInConnection'
-import { GoogleConnection as GoogleConnection_53f3e2a2d8da8c2535c81781a9bcd52e } from '@/payload/components/admin/GoogleConnection'
+import { SeedBanner as SeedBanner_c801b333bbe1b1d26206e3e507a8dd69 } from '@your-web-page/yourweb-core/payload/components/admin/SeedBanner'
+import { SocialOAuthNotice as SocialOAuthNotice_fcf1e280ad6191b7432b9a742e03ac51 } from '@your-web-page/yourweb-core/payload/components/admin/SocialOAuthNotice'
+import { EmailTemplateRenderer as EmailTemplateRenderer_057e73194d94d83de51584e07ab57d13 } from '@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer'
+import { SocialMetaGuard as SocialMetaGuard_b95d5d4b50fa2aac425640f837d29c5f } from '@your-web-page/yourweb-core/payload/components/admin/SocialMetaGuard'
+import { FacebookConnection as FacebookConnection_d6371c802bc7f2fdadb3a2dd54feb0eb } from '@your-web-page/yourweb-core/payload/components/admin/SocialConnection'
+import { InstagramConnection as InstagramConnection_d6371c802bc7f2fdadb3a2dd54feb0eb } from '@your-web-page/yourweb-core/payload/components/admin/SocialConnection'
+import { LinkedInConnection as LinkedInConnection_bfb3b792307fa8e7d389c729dae1be14 } from '@your-web-page/yourweb-core/payload/components/admin/LinkedInConnection'
+import { GoogleConnection as GoogleConnection_7851dc826cef460a0455f0a50fd584ba } from '@your-web-page/yourweb-core/payload/components/admin/GoogleConnection'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
-import { ClearAdminBarCache as ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718 } from '@/payload/components/admin/ClearAdminBarCache'
-import { SectionsNavVisibility as SectionsNavVisibility_50fe3ee885b6529e1e16c3b2fc527ed5 } from '@/payload/components/admin/SectionsNavVisibility'
+import { ClearAdminBarCache as ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c } from '@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache'
+import { SectionsNavVisibility as SectionsNavVisibility_96a8820ca138c94f51e33de37540e375 } from '@your-web-page/yourweb-core/payload/components/admin/SectionsNavVisibility'
 import { BrandNav as BrandNav_b50e6353c9084be0bf766d05e1f6c4bd } from '@/payload/components/admin/BrandNav'
-import { ViewSiteLink as ViewSiteLink_d160f9dc77c815b05491c9ea3e8b7735 } from '@/payload/components/admin/ViewSiteLink'
+import { ViewSiteLink as ViewSiteLink_72fec29275929b24899b0727a870ee66 } from '@your-web-page/yourweb-core/payload/components/admin/ViewSiteLink'
 import { MCPAuthorizeView as MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2 } from '@payloadcms/plugin-mcp/rsc'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -64,7 +64,7 @@ import { UploadDropzoneCollectionsField as UploadDropzoneCollectionsField_3817bf
 
 /** @type import('payload').ImportMap */
 export const importMap = {
-  "@/payload/components/SlugField#SlugField": SlugField_e58d6746d60bf5b49e229151774ce53e,
+  "@your-web-page/yourweb-core/payload/components/SlugField#SlugField": SlugField_38b2e07c12adb5a1be124e2a34211f8b,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -95,28 +95,28 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/ui#LLMInstructionsMenuItem": LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de,
-  "@/payload/components/admin/PublishingPanel#ProjectPublishingPanel": ProjectPublishingPanel_cd083d2d359734ae2487e6f8dc45d93f,
-  "@/payload/components/admin/PublishingPanel#PublishingPanel": PublishingPanel_cd083d2d359734ae2487e6f8dc45d93f,
+  "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#ProjectPublishingPanel": ProjectPublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
+  "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#PublishingPanel": PublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
-  "@/payload/components/admin/HtmlRenderer#HtmlRenderer": HtmlRenderer_706f704296a2e00dd160436d7753225a,
+  "@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer#HtmlRenderer": HtmlRenderer_057e73194d94d83de51584e07ab57d13,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
-  "@/components/payload/SeedBanner#SeedBanner": SeedBanner_1ad14cc3a15d5c1901716d2e470034a5,
-  "@/payload/components/admin/SocialOAuthNotice#SocialOAuthNotice": SocialOAuthNotice_ac16d48ed528b823fdc70a4a42585283,
-  "@/payload/components/admin/HtmlRenderer#EmailTemplateRenderer": EmailTemplateRenderer_706f704296a2e00dd160436d7753225a,
-  "@/payload/components/admin/SocialMetaGuard#SocialMetaGuard": SocialMetaGuard_4219fa76bf67063673e1d31edcf4192d,
-  "@/payload/components/admin/SocialConnection#FacebookConnection": FacebookConnection_895bd417ae1e08c1deb49f6fb6af1293,
-  "@/payload/components/admin/SocialConnection#InstagramConnection": InstagramConnection_895bd417ae1e08c1deb49f6fb6af1293,
-  "@/payload/components/admin/LinkedInConnection#LinkedInConnection": LinkedInConnection_bfffd4c585fb18484d3fadaa91fe486e,
-  "@/payload/components/admin/GoogleConnection#GoogleConnection": GoogleConnection_53f3e2a2d8da8c2535c81781a9bcd52e,
+  "@your-web-page/yourweb-core/payload/components/admin/SeedBanner#SeedBanner": SeedBanner_c801b333bbe1b1d26206e3e507a8dd69,
+  "@your-web-page/yourweb-core/payload/components/admin/SocialOAuthNotice#SocialOAuthNotice": SocialOAuthNotice_fcf1e280ad6191b7432b9a742e03ac51,
+  "@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer#EmailTemplateRenderer": EmailTemplateRenderer_057e73194d94d83de51584e07ab57d13,
+  "@your-web-page/yourweb-core/payload/components/admin/SocialMetaGuard#SocialMetaGuard": SocialMetaGuard_b95d5d4b50fa2aac425640f837d29c5f,
+  "@your-web-page/yourweb-core/payload/components/admin/SocialConnection#FacebookConnection": FacebookConnection_d6371c802bc7f2fdadb3a2dd54feb0eb,
+  "@your-web-page/yourweb-core/payload/components/admin/SocialConnection#InstagramConnection": InstagramConnection_d6371c802bc7f2fdadb3a2dd54feb0eb,
+  "@your-web-page/yourweb-core/payload/components/admin/LinkedInConnection#LinkedInConnection": LinkedInConnection_bfb3b792307fa8e7d389c729dae1be14,
+  "@your-web-page/yourweb-core/payload/components/admin/GoogleConnection#GoogleConnection": GoogleConnection_7851dc826cef460a0455f0a50fd584ba,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
-  "@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_d3e887c8c87b7139a8d68624ff73e718,
-  "@/payload/components/admin/SectionsNavVisibility#SectionsNavVisibility": SectionsNavVisibility_50fe3ee885b6529e1e16c3b2fc527ed5,
+  "@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c,
+  "@your-web-page/yourweb-core/payload/components/admin/SectionsNavVisibility#SectionsNavVisibility": SectionsNavVisibility_96a8820ca138c94f51e33de37540e375,
   "@/payload/components/admin/BrandNav#BrandNav": BrandNav_b50e6353c9084be0bf766d05e1f6c4bd,
-  "@/payload/components/admin/ViewSiteLink#ViewSiteLink": ViewSiteLink_d160f9dc77c815b05491c9ea3e8b7735,
+  "@your-web-page/yourweb-core/payload/components/admin/ViewSiteLink#ViewSiteLink": ViewSiteLink_72fec29275929b24899b0727a870ee66,
   "@payloadcms/plugin-mcp/rsc#MCPAuthorizeView": MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,

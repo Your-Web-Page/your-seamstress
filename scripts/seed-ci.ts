@@ -9,7 +9,7 @@
  */
 import { getPayload } from 'payload';
 import config from '@payload-config';
-import { seedAllPayloadData } from '@abdulmalik813/yourweb-core/payload/seed';
+import { seedAllPayloadData } from '@your-web-page/yourweb-core/payload/seed';
 import { seamstressSeedPack } from '../src/content/seed';
 
 if (process.env.CI_SEED !== '1') {

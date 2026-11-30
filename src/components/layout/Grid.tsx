@@ -1,6 +1,6 @@
 /** Module for grid (components/layout/Grid.tsx). */
 import type { ReactNode } from 'react';
-import { cn } from '@abdulmalik813/yourweb-core/lib/utils';
+import { cn } from '@your-web-page/yourweb-core/lib/utils';
 
 /** GridProps interface. */
 interface GridProps {

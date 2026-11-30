@@ -1,7 +1,7 @@
 /**
  * Site backend definition.
  *
- * The assembly lives in `@abdulmalik813/yourweb-core`; this file supplies only what is
+ * The assembly lives in `@your-web-page/yourweb-core`; this file supplies only what is
  * genuinely site-specific: its admin panel, database adapter, content pack and
  * MCP copy. Core supplies the schema, plugins, uploads, jobs and migrations.
  */
@@ -9,8 +9,8 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createPayloadConfig, defineSite } from '@abdulmalik813/yourweb-core';
-import { requireEnv } from '@abdulmalik813/yourweb-core/lib/http/env';
+import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
+import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 
@@ -45,14 +45,9 @@ export default createPayloadConfig(
           Logo: '@/payload/components/admin/BrandLogo#BrandLogo',
           Icon: '@/payload/components/admin/BrandIcon#BrandIcon',
         },
-        beforeNavLinks: [
-          '@/payload/components/admin/BrandNav#BrandNav',
-          '@/payload/components/admin/ViewSiteLink#ViewSiteLink',
-        ],
-        afterNavLinks: [
-          '@/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache',
-          '@/payload/components/admin/SectionsNavVisibility#SectionsNavVisibility',
-        ],
+        // Core appends its own "View site", cache-clear and section-visibility
+        // components. Only the site's wordmark is site-owned.
+        beforeNavLinks: ['@/payload/components/admin/BrandNav#BrandNav'],
       },
     },
     db: mongooseAdapter({ url: requireEnv('DATABASE_URI') }),

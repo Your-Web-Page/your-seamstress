@@ -56,7 +56,7 @@ jobs:
           node-version: 24
           cache: pnpm
           registry-url: https://npm.pkg.github.com
-          scope: '@abdulmalik813'
+          scope: '@your-web-page'
 
       - name: Install dependencies
         env:
