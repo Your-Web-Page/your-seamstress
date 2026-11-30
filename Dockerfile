@@ -9,8 +9,8 @@ RUN corepack enable && corepack prepare pnpm@11.21.0 --activate
 FROM base AS dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-# The site consumes the packed core artifact from vendor/ until the package is
-# published, so it has to exist before the install layer runs.
+# The site consumes the packed core artifact from vendor/ so the image build
+# does not need GitHub Packages credentials, even though the package is published.
 COPY vendor ./vendor
 RUN sha256sum -c vendor/abdulmalik813-yourweb-core-0.5.0.tgz.sha256
 # Layer caching handles repeat installs; Cache mounts are intentionally not
