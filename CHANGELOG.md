@@ -8,6 +8,7 @@ versions.
 
 ### Changed
 
+- **Backend route group** — Payload admin/API and the custom API now live together under `src/app/(core)`, with Payload in `(core)/(payload)` and custom endpoints in `(core)/api/core`. Route groups keep `/admin`, `/api` and `/api/core` unchanged. The admin layout and `custom.css` remain site-owned and editable.
 - **Backend moved to `@yourweb/core`** — the Payload config factory, collections, globals, fields, plugins, CMS read layer, cache policy, seed engine, email/forms, media, social publishing and SEO helpers now come from the vendored `@yourweb/core` 0.2.2 package. This repository keeps the site override, content seed pack, branded admin TSX, frontend components and thin Next bindings.
 - **One catch-all for each API family** — every custom endpoint is served by `src/app/api/core/[[...slug]]`, and Payload REST + GraphQL share `src/app/(payload)/api/[[...slug]]`. The old custom URLs remain available through exact rewrites. `src/app/(payload)/custom.css` and the admin layout stay site-owned so the CMS stylesheet remains editable here.
 

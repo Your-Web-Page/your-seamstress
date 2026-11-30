@@ -8,9 +8,9 @@ metadata all share one origin and one deployment.
 
 - Public pages are rendered from the optional catch-all route at
   `src/app/(frontend)/[[...slug]]/page.tsx`.
-- Payload's admin and API routes live under `src/app/(payload)/`. The REST
+- Payload's admin and API routes live under `src/app/(core)/(payload)/`. The REST
   and GraphQL API share one `(payload)/api/[[...slug]]` binding.
-- The site's custom APIs live under `src/app/api/core/[[...slug]]` and share
+- The site's custom APIs live under `src/app/(core)/api/core/[[...slug]]` and share
   one core dispatcher.
 - XML and text endpoints (`/sitemap.xml`, `/feed.xml`, `/llms.txt`, robots and
   section sitemaps) are route handlers or Next metadata routes.
@@ -57,7 +57,7 @@ the site override, the admin TSX components, the editorial MCP guide and the
 Next route bindings; it does not keep a second copy of the schema, read layer,
 cache policy, seed engine, API behavior or provider integrations.
 
-`src/app/api/core/[[...slug]]/route.ts` is the only custom API file. It
+`src/app/(core)/api/core/[[...slug]]/route.ts` is the only custom API file. It
 delegates to `@yourweb/core/lib/http/api`, which owns the route table and calls
 the handlers in `@yourweb/core/lib/http/routes`. Search, admin
 session/document lookup, draft mode, post subscription/sending, cache
@@ -81,7 +81,7 @@ core. Payload's own REST and GraphQL traffic uses one separate
   It is never a runtime fallback for missing CMS content.
 - Admin TSX in `src/payload/components` and `src/components/payload` is the site
   extension point for branded controls.
-- `src/app/(payload)/custom.css` is deliberately site-owned. It overrides the
+- `src/app/(core)/(payload)/custom.css` is deliberately site-owned. It overrides the
   Payload admin palette and canvas. The sibling `layout.tsx` stays here too:
   Next requires its server action to be compiled in the app, and the layout is
   what imports the stylesheet. The admin page, not-found page and API behavior

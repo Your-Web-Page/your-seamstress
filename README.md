@@ -57,7 +57,7 @@ and SEO helpers. This repository keeps the site config override in
 admin TSX, frontend components and thin Next route bindings. All custom APIs
 share one `/api/core/[[...slug]]` dispatcher, and Payload REST + GraphQL share
 one `(payload)/api/[[...slug]]` binding. The admin layout and
-`src/app/(payload)/custom.css` stay here so the admin stylesheet remains fully
+`src/app/(core)/(payload)/custom.css` stay here so the admin stylesheet remains fully
 editable. Site tests stay in `test/`, and the packaged core artifact is recorded
 in `vendor/`. Published Payload reads use tagged Next.js caching, and
 Payload writes invalidate the related cache tags and routes. Settings changes

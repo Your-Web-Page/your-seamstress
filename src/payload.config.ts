@@ -58,7 +58,14 @@ export default createPayloadConfig(
     brand: 'Your Seamstress',
     admin: {
       user: Users.slug,
-      importMap: { baseDir: path.resolve(dirname) },
+      importMap: {
+        baseDir: path.resolve(dirname),
+        // The admin route group now lives under the shared (core) backend group.
+        importMapFile: path.resolve(
+          dirname,
+          'app/(core)/(payload)/admin/importMap.js',
+        ),
+      },
       meta: {
         titleSuffix: '- Your Seamstress CMS',
         // Payload falls back to its own favicons unless `icons` is provided, so
