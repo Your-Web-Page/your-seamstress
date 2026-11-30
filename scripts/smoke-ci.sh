@@ -69,7 +69,7 @@ LEGACY_STATUS="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$BASE/ap
 
 # These filters must work against existing seed rows, not just freshly indexed
 # ones: projects and FAQs predate the search title/category normalization.
-for check in 'faqs&q=what' 'projects&q=Little' 'projects&category=Embroidery'; do
+for check in 'faqs&q=what' 'projects&q=Little' 'projects&category=Embroidery' 'posts&category=embroidery'; do
   CORE_FILTER_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/search-filter.json" -w '%{http_code}' \
     "$BASE/api/core/search?collection=$check")"
   [ "$CORE_FILTER_STATUS" = "200" ] || fail "/api/core/search?collection=$check returned $CORE_FILTER_STATUS."

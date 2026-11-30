@@ -6,7 +6,9 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core 0.8.6 search hardening** — post category filters are case-insensitive, non-post search scans the full index instead of a fixed page, and Payload initialization failures return the generic search error.
 
 ## [2026.11.30.7] - 2026-11-30
 
