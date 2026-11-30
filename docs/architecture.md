@@ -25,7 +25,7 @@ metadata all share one origin and one deployment.
 | `/{section}` | Section landing-page global, using the slug in Settings |
 | `/{section}/{slug}` | Service, project or Post detail page |
 | `/preview/...` | Draft-mode preview route |
-| `/sitemap.xml` | `src/app/sitemap.ts` |
+| `/sitemap.xml` | `src/app/(frontend)/sitemap.ts` |
 | `/{section}-sitemap.xml` | Rewrite to `/sitemaps/[section]` |
 | `/{posts}-news-sitemap.xml` | Rewrite to `/sitemaps/[section]/news` |
 | `/feed.xml` | RSS route handler |
@@ -135,7 +135,8 @@ Payload jobs run outside a Next.js request, where `revalidateTag` and
 calls the authenticated `/api/core/revalidate-all` endpoint on the running server.
 
 When adding a collection, global, public page source or metadata route, update
-the cache plan and its tests in `test/cache-policy.test.ts`.
+the cache plan and its tests in
+`your-web-core/packages/core/test/cache-policy.test.ts`.
 
 ## Social publishing
 

@@ -38,6 +38,32 @@ done
 [ "$READY" -eq 1 ] || fail "the app did not become ready."
 grep -qi 'Your Seamstress' "$WORK_DIR/home.html" || fail "the home page is missing the site name."
 
+# The custom API must be reachable at its canonical path, not the retired
+# aliases that were removed during the core-package migration.
+CORE_SEARCH_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/search.json" -w '%{http_code}' \
+  "$BASE/api/core/search?collection=posts")"
+[ "$CORE_SEARCH_STATUS" = "200" ] || fail "/api/core/search returned $CORE_SEARCH_STATUS."
+jq -e '(.docs | type == "array") and (.totalDocs | type == "number")' \
+  "$WORK_DIR/search.json" >/dev/null || fail "the core search response is malformed."
+
+CORE_FAQ_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/faq-search.json" -w '%{http_code}' \
+  "$BASE/api/core/search?collection=faqs")"
+[ "$CORE_FAQ_STATUS" = "200" ] || fail "/api/core/search?collection=faqs returned $CORE_FAQ_STATUS."
+jq -e '(.docs | length > 0) and ([.docs[] | select(
+  (.title | type != "string") or (.title | length == 0) or
+  (.slug | type != "string") or (.slug | length == 0)
+)] | length == 0)' "$WORK_DIR/faq-search.json" >/dev/null \
+  || fail "the FAQ search response has an unusable title or slug."
+
+CORE_SESSION_STATUS="$(curl -sS --max-time 10 -o "$WORK_DIR/session.json" -w '%{http_code}' \
+  "$BASE/api/core/admin/session")"
+[ "$CORE_SESSION_STATUS" = "200" ] || fail "/api/core/admin/session returned $CORE_SESSION_STATUS."
+jq -e '.signedIn == false' "$WORK_DIR/session.json" >/dev/null \
+  || fail "the signed-out core admin session is malformed."
+
+LEGACY_STATUS="$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$BASE/api/socials/status")"
+[ "$LEGACY_STATUS" = "404" ] || fail "the retired /api/socials/status alias returned $LEGACY_STATUS."
+
 curl -fsS --max-time 10 "$BASE/admin/login" -o "$WORK_DIR/admin-login.html"
 grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin-login.html" || fail "the admin login page did not render."
 
