@@ -121,9 +121,20 @@ even for a public package, so this site keeps a vendored tarball for clean
 checkouts and Docker builds that do not have package credentials. The tarball is
 built from the core repository and committed with a SHA-256 file.
 
-To consume the hosted package instead, set `NODE_AUTH_TOKEN` to a token with
-`read:packages`, change the dependency in `package.json` to the published
-version, and run `pnpm install`. `vendor/README.md` records the source commit and
-the refresh procedure. The checksum is verified in `Validate`, the smoke
-workflow and the Docker dependency stage, so every build path checks the same
-bytes.
+To consume the hosted package instead, authenticate in the user-level npm config
+(project-level token interpolation is ignored by pnpm) with a token that has
+`read:packages`:
+
+```ini
+# ~/.npmrc
+@abdulmalik813:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Then change the dependency in `package.json` to the published version and run
+`NODE_AUTH_TOKEN=... pnpm install`. In GitHub Actions, `actions/setup-node` with
+`registry-url`, `scope: '@abdulmalik813'` and `NODE_AUTH_TOKEN:
+${{ secrets.GITHUB_TOKEN }}` provides this authentication; grant `packages:
+read`. `vendor/README.md` records the source commit and the refresh procedure.
+The checksum is verified in `Validate`, the smoke workflow and the Docker
+dependency stage, so every build path checks the same bytes.
