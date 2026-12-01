@@ -95,9 +95,10 @@ All of these are required except image and slug:
   - LinkedIn: published as a company-page update (with uploaded image when
     available, or article link share) and records linkedinPostId and
     linkedinPublishedAt.
-  - Google Business Profile: published as a Local Post update (topicType:
-    STANDARD) with a LEARN_MORE call-to-action pointing to the post URL.
-    Records googleProfilePostId and googleProfilePublishedAt.
+  - Google Business Profile: pass placement "google-updates" to publish a
+    Local Post update (topicType: STANDARD) with a LEARN_MORE call-to-action
+    pointing to the post URL. Records googleUpdatesPostId and
+    googleUpdatesPublishedAt.
 
 ## Projects (collection: projects)
 Projects: type (relationship to project-types), tags, role, summary,
@@ -106,12 +107,15 @@ challenge, approach, outcomes. Each entry has an image field.
   - Facebook and Instagram: the project image is uploaded as a photo.
   - LinkedIn: published as a company-page update with the project image and
     link. Records linkedinPostId and linkedinPublishedAt.
-  - Google Business Profile: the image is uploaded to the business photos
-    (POST /v4/{location}/media with mediaFormat PHOTO) rather than as a Local
-    Post. Records googleProfilePostId and googleProfilePublishedAt.
+  - Google Business Profile: pass placement "google-updates" for a Local Post
+    or "google-photos" to upload the image to the business photos (POST
+    /v4/{location}/media with mediaFormat PHOTO). Google calls require one of
+    those placements; there is no collection-based fallback. Records
+    googleUpdates* or googlePhotos* fields as appropriate.
 - The Publishing tab in the admin panel shows channel status and a
   publish button for each connected platform. Clicking it calls
-  POST /api/core/socials/publish with { id, collection: "projects", channel }.
+  POST /api/core/socials/publish with { id, collection: "projects", channel,
+  placement }.
 
 ## Services, FAQs, testimonials
 - services: title, short, intro, overview[], included[], forWho[],
@@ -132,7 +136,8 @@ challenge, approach, outcomes. Each entry has an image field.
 
 ## Social publishing — how it works
 The endpoint is POST /api/core/socials/publish with a JSON body:
-  { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "linkedin" | "googleProfile" }
+  { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "linkedin" | "googleProfile", placement? }
+  Google calls also require placement: "google-updates" or "google-photos".
 
 The endpoint:
 1. Authenticates the caller (session cookie or Authorization header).
@@ -178,11 +183,13 @@ The endpoint:
   "accounts/{id}/locations/{id}" format) + accessToken + refreshToken.
 - Access tokens expire in 1 hour; the publish flow refreshes automatically
   using the refreshToken and clientId/clientSecret stored in the global.
-- Posts: calls POST /v4/{location}/localPosts with topicType STANDARD,
-  an optional media photo, and a LEARN_MORE callToAction pointing to the post URL.
-- Projects: calls POST /v4/{location}/media with mediaFormat PHOTO
-  and sourceUrl — this adds the image to the business photos rather than creating
-  a Local Post.
+- placement "google-updates": calls POST /v4/{location}/localPosts with
+  topicType STANDARD, an optional media photo, and a LEARN_MORE callToAction
+  pointing to the entry URL.
+- placement "google-photos": calls POST /v4/{location}/media with
+  mediaFormat PHOTO and sourceUrl — this adds the image to the business photos
+  rather than creating a Local Post. Available for Projects only.
+- A Google publish request without a placement is rejected with HTTP 400.
 
 ## Receiving data — Social status API
 GET /api/core/socials/status (authenticated) returns:
