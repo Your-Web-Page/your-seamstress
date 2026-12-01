@@ -49,6 +49,11 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
             <td style="height:4px;background:${theme.primary};font-size:0;line-height:0;">&nbsp;</td>
           </tr>
           <tr>
+            <td class="email-pad" style="padding:34px 36px 0;">
+              <a href="{{articleUrl}}" style="display:block;text-decoration:none;"><img alt="{{heroAlt}}" src="{{heroUrl}}" style="display:block;width:100%;max-width:568px;height:auto;border:1px solid ${theme.rule};border-radius:4px;" width="568"></a>
+            </td>
+          </tr>
+          <tr>
             <td class="email-pad" style="padding:46px 36px 0;">
               <p style="margin:0 0 18px;color:${theme.primary};font-family:${theme.mono};font-size:10px;font-weight:700;letter-spacing:0.22em;line-height:1.5;text-transform:uppercase;">
                 <span style="display:inline-block;width:22px;height:1px;background:${theme.primary};vertical-align:middle;margin-right:10px;"></span>{{post-display-name}} / {{publishDate}}

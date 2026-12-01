@@ -21,6 +21,7 @@ import {
   type SubscriberEmailTokens,
 } from '@your-web-page/yourweb-core/lib/posts/template';
 import { renderPostContent } from './post-content';
+import { insertEmailHero } from './layout';
 
 type CreatePostEmailArgs = {
   base: string;
@@ -74,7 +75,11 @@ class PostEmail {
         ? resolvedHeroUrl
         : `${base}/og-default.jpg`;
     const heroAlt = escapeHtml(heroImage.alt || cleanEmailText(post.title));
-    const template = rawTemplate.trim();
+    // The edited template is content: if it predates a token, insert the same
+    // hero card the seed provides instead of silently emailing without an image.
+    const template = rawTemplate.includes('{{heroUrl}}')
+      ? rawTemplate.trim()
+      : insertEmailHero(rawTemplate.trim());
 
     if (!template) {
       throw new Error(

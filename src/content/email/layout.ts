@@ -30,6 +30,29 @@ export function emailDocument({ title, preheader = '', content }: EmailDocumentA
 </body></html>`;
 }
 
+/**
+ * The hero card for the subscriber email: the Post or Settings image above the
+ * excerpt, linked to the article. Tokens are filled by core at send time.
+ */
+function emailHeroCard(): string {
+  const { theme } = SITE_EMAIL;
+
+  return `<tr><td class="email-pad" style="padding:34px 36px 0;"><a href="{{articleUrl}}" style="display:block;text-decoration:none;"><img alt="{{heroAlt}}" src="{{heroUrl}}" style="display:block;width:100%;max-width:568px;height:auto;border:1px solid ${theme.rule};border-radius:4px;" width="568"></a></td></tr>
+`;
+}
+
+/**
+ * Add the hero card to a template saved before `{{heroUrl}}` existed.
+ * The card goes directly after the masthead so an edited design keeps its
+ * order; a template that already has the token is returned untouched.
+ */
+export function insertEmailHero(template: string): string {
+  if (!template || template.includes('{{heroUrl}}')) return template;
+  const rule = /(<td style="height:4px;background:[^;]+;font-size:0;line-height:0;">&nbsp;<\/td><\/tr>\n?)/;
+  if (rule.test(template)) return template.replace(rule, `$1          ${emailHeroCard()}`);
+  return template.replace('{{content}}', `${emailHeroCard()}{{content}}`);
+}
+
 /** Arguments for rendering the email masthead header. */
 type EmailHeaderArgs = {
   brand: string;

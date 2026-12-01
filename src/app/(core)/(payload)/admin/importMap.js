@@ -29,9 +29,10 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
-import { GroupPublishingPanel as GroupPublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
 import { ProjectPublishingPanel as ProjectPublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
 import { PublishingPanel as PublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
+import { GroupPublishingPanel as GroupPublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
+import { LookbookTitleCell as LookbookTitleCell_d76ec01ef15a394e315fc2c529e06f30 } from '@/payload/components/admin/LookbookTitleCell'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { HtmlRenderer as HtmlRenderer_057e73194d94d83de51584e07ab57d13 } from '@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer'
@@ -96,9 +97,10 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/ui#LLMInstructionsMenuItem": LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de,
-  "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#GroupPublishingPanel": GroupPublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
   "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#ProjectPublishingPanel": ProjectPublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
   "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#PublishingPanel": PublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
+  "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#GroupPublishingPanel": GroupPublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
+  "@/payload/components/admin/LookbookTitleCell#LookbookTitleCell": LookbookTitleCell_d76ec01ef15a394e315fc2c529e06f30,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer#HtmlRenderer": HtmlRenderer_057e73194d94d83de51584e07ab57d13,
