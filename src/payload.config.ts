@@ -73,8 +73,9 @@ export default createPayloadConfig(
     defaultToEmail: '{{macros-email}}',
     emailRenderer: renderPostEmail,
     // Every social placement starts on with the seeded copy, so an unseeded or
-    // freshly installed site publishes everywhere by default. The group pages
-    // and each entry can still turn individual placements off.
+    // freshly installed site publishes everywhere by default. Email is enabled
+    // by the seeded publishing page because its HTML is site content. The group
+    // pages and each entry can still turn individual placements off.
     collectionPublishing: {
       posts: {
         placements: {
@@ -84,7 +85,6 @@ export default createPayloadConfig(
           'instagram-story': POST_PUBLISHING_PLACEMENTS.instagramStory,
           'google-updates': POST_PUBLISHING_PLACEMENTS.googleUpdates,
           'linkedin-feed': POST_PUBLISHING_PLACEMENTS.linkedinFeed,
-          'email-feed': { enabled: true },
         },
       },
       projects: {

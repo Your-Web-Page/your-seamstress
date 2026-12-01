@@ -7,9 +7,14 @@ import {
   PROJECT_PUBLISHING_PLACEMENTS,
   PUBLISHING_DEFAULTS_VERSION,
 } from '@/content/seed/globals';
+import { MACROS } from '@/content/seed/macros';
 
 function fakePayload(seedState: Record<string, any> = {}) {
-  const state: Record<string, any> = { settings: { id: 'settings-1' }, ...seedState };
+  const state: Record<string, any> = {
+    settings: { id: 'settings-1' },
+    'social-integration': { email: { enabled: true } },
+    ...seedState,
+  };
   const updates: Array<{ slug: string; data: any }> = [];
   const created: any[] = [];
 
@@ -25,6 +30,7 @@ function fakePayload(seedState: Record<string, any> = {}) {
       created.push(args);
       return { id: 'macro-1', ...args.data };
     },
+    logger: { info: () => {}, error: () => {} },
   };
 
   return { created, payload, state, updates };
@@ -42,35 +48,33 @@ test('creates every group with all socials enabled and seeded copy', async () =>
 
   assert.equal(posts.enabled, true);
   assert.equal(posts.defaultsVersion, PUBLISHING_DEFAULTS_VERSION);
-  assert.equal(posts.facebookFeed.enabled, true);
-  assert.equal(posts.facebookFeed.text, POST_PUBLISHING_PLACEMENTS.facebookFeed.text);
-  assert.equal(posts.facebookStory.enabled, true);
-  assert.equal(posts.instagramFeed.text, POST_PUBLISHING_PLACEMENTS.instagramFeed.text);
-  assert.equal(posts.instagramStory.enabled, true);
-  assert.equal(posts.googleUpdates.text, POST_PUBLISHING_PLACEMENTS.googleUpdates.text);
-  assert.equal(posts.linkedinFeed.text, POST_PUBLISHING_PLACEMENTS.linkedinFeed.text);
+  for (const [field, seeded] of Object.entries(POST_PUBLISHING_PLACEMENTS)) {
+    assert.equal(posts[field].enabled, true, `Posts ${field} enabled`);
+    const text = (seeded as { text?: string }).text;
+    if (text) assert.equal(posts[field].text, text, `Posts ${field} copy`);
+  }
   assert.equal(posts.email.enabled, true);
   assert.equal(posts.email.fromName, COMPANY.seoName);
   assert.equal(posts.email.fromEmail, COMPANY.email);
 
   assert.equal(projects.enabled, true);
   assert.equal(projects.defaultsVersion, PUBLISHING_DEFAULTS_VERSION);
-  assert.equal(
-    projects.facebookFeed.text,
-    PROJECT_PUBLISHING_PLACEMENTS.facebookFeed.text,
-  );
-  assert.equal(projects.facebookStory.enabled, true);
-  assert.equal(projects.instagramStory.enabled, true);
-  assert.equal(projects.googleUpdates.enabled, true);
-  assert.equal(projects.googleUpdates.text, PROJECT_PUBLISHING_PLACEMENTS.googleUpdates.text);
-  assert.equal(projects.googlePhotos.enabled, true);
-  assert.equal(projects.googlePhotos.text, PROJECT_PUBLISHING_PLACEMENTS.googlePhotos.text);
-  assert.equal(projects.linkedinFeed.text, PROJECT_PUBLISHING_PLACEMENTS.linkedinFeed.text);
+  for (const [field, seeded] of Object.entries(PROJECT_PUBLISHING_PLACEMENTS)) {
+    assert.equal(projects[field].enabled, true, `Projects ${field} enabled`);
+    const text = (seeded as { text?: string }).text;
+    if (text) {
+      assert.equal(projects[field].text, text, `Projects ${field} copy`);
+    }
+  }
 
   assert.equal(created.length, 1);
   assert.equal(created[0].collection, 'macros');
   assert.equal(created[0].data.key, 'site-name');
   assert.equal(created[0].data.value, COMPANY.seoName);
+  assert.deepEqual(
+    created[0].data,
+    MACROS.find((macro) => macro.key === 'site-name'),
+  );
 });
 
 test('a fresh database is left to the seed', async () => {
@@ -82,6 +86,23 @@ test('a fresh database is left to the seed', async () => {
     assert.deepEqual(updates, [], `no updates for ${JSON.stringify(settings)}`);
     assert.deepEqual(created, [], `no macro for ${JSON.stringify(settings)}`);
   }
+});
+
+test('opens the site-wide email switch on an existing database', async () => {
+  const { payload, state, updates } = fakePayload({
+    'social-integration': { email: { enabled: false } },
+  });
+
+  await ensurePublishingDefaults(payload);
+
+  assert.equal(state['social-integration'].email.enabled, true);
+  assert.ok(
+    updates.some(
+      (update) =>
+        update.slug === 'social-integration' && update.data.email.enabled === true,
+    ),
+    'site-wide email switch updated',
+  );
 });
 
 test('existing copy, images and a newer version are preserved', async () => {

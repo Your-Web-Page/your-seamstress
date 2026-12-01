@@ -27,6 +27,10 @@ test('every publishing page follows the alias from Settings', () => {
   const [posts, projects, siteCollection, settings] = globals();
   assert.equal(labelOf(posts), 'Threads publishing');
   assert.equal(labelOf(projects), 'From the Shop publishing');
+  // Both pages sit under one Publishing group, so no natural-name heading
+  // contradicts the aliased item.
+  assert.equal(posts.admin?.group, 'Publishing');
+  assert.equal(projects.admin?.group, 'Publishing');
   // A site collection keeps its own definition label.
   assert.equal(labelOf(siteCollection), 'Exhibition publishing');
   assert.equal(labelOf(settings), 'Settings');

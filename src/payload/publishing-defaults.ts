@@ -15,6 +15,7 @@ import {
   PUBLISHING_DEFAULTS,
   PUBLISHING_DEFAULTS_VERSION,
 } from '@/content/seed/globals';
+import { MACROS } from '@/content/seed/macros';
 
 /** Record which defaults a publishing page has already received. */
 export function withPublishingSetupFields(globals: GlobalConfig[]): GlobalConfig[] {
@@ -83,38 +84,84 @@ async function ensureSiteNameMacro(payload: Payload): Promise<void> {
   });
   if (existing.docs.length) return;
 
+  const macro = MACROS.find((candidate) => candidate.key === 'site-name');
+  if (!macro) return;
+
   await payload.create({
     collection: 'macros',
-    data: { title: 'Site name', key: 'site-name', value: COMPANY.seoName },
+    data: macro as any,
+    overrideAccess: true,
+  });
+}
+
+/** Open the site-wide email switch alongside each group's email switch. */
+async function ensureEmailEnabled(payload: Payload): Promise<void> {
+  const social = (await payload.findGlobal({
+    slug: 'social-integration',
+    depth: 0,
+    overrideAccess: true,
+  })) as { email?: { enabled?: boolean } } | null;
+  if (social?.email?.enabled) return;
+
+  await payload.updateGlobal({
+    slug: 'social-integration',
+    data: { email: { enabled: true } } as never,
     overrideAccess: true,
   });
 }
 
 /** Apply the seeded publishing defaults to every group that has not got them. */
 export async function ensurePublishingDefaults(payload: Payload): Promise<void> {
-  const settings = (await payload
-    .findGlobal({ slug: 'settings', depth: 0, overrideAccess: true })
-    .catch(() => null)) as { id?: unknown } | null;
+  const settings = (await payload.findGlobal({
+    slug: 'settings',
+    depth: 0,
+    overrideAccess: true,
+  })) as { id?: unknown } | null;
   // Payload returns a default object even when nothing is saved, so the id is
   // what proves the database has been set up. A fresh database gets these
   // defaults from the seed; writing them here would race the first creation of
   // the publishing globals (and their versions collections).
   if (!settings?.id) return;
 
-  for (const [collection, group] of Object.entries(PUBLISHING_DEFAULTS)) {
-    const slug = publishingSettingsSlug(collection);
-    const current = (await payload
-      .findGlobal({ slug: slug as never, depth: 0, overrideAccess: true })
-      .catch(() => null)) as Record<string, any> | null;
-
-    if ((current?.defaultsVersion ?? 0) >= PUBLISHING_DEFAULTS_VERSION) continue;
-
-    await payload.updateGlobal({
-      slug: slug as never,
-      data: defaultsForPage(current, group),
-      overrideAccess: true,
-    });
+  try {
+    await ensureEmailEnabled(payload);
+  } catch (error) {
+    payload.logger.error(
+      { err: error },
+      '[publishing-defaults] could not open the site-wide email switch',
+    );
   }
 
-  await ensureSiteNameMacro(payload);
+  for (const [collection, group] of Object.entries(PUBLISHING_DEFAULTS)) {
+    const slug = publishingSettingsSlug(collection);
+    try {
+      const current = (await payload.findGlobal({
+        slug: slug as never,
+        depth: 0,
+        overrideAccess: true,
+      })) as Record<string, any> | null;
+
+      if ((current?.defaultsVersion ?? 0) >= PUBLISHING_DEFAULTS_VERSION) continue;
+
+      await payload.updateGlobal({
+        slug: slug as never,
+        data: defaultsForPage(current, group),
+        overrideAccess: true,
+      });
+      payload.logger.info(
+        `[publishing-defaults] applied v${PUBLISHING_DEFAULTS_VERSION} to ${slug}`,
+      );
+    } catch (error) {
+      payload.logger.error(
+        { err: error },
+        `[publishing-defaults] failed to apply v${PUBLISHING_DEFAULTS_VERSION} to ${slug}`,
+      );
+    }
+  }
+
+  try {
+    await ensureSiteNameMacro(payload);
+  } catch (error) {
+    payload.logger.error({ err: error }, '[publishing-defaults] could not create the site-name macro');
+  }
 }

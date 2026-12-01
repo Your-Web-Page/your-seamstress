@@ -12,14 +12,8 @@ import {
   type CollectionLabelKey,
 } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 
-/** Sections that have a publishing page, matching the core publishing groups. */
-const SECTION_KEYS: readonly CollectionLabelKey[] = [
-  'posts',
-  'projects',
-  'services',
-  'testimonials',
-  'faqs',
-];
+/** Collections whose publishing page core generates; only those have globals. */
+const SECTION_KEYS: readonly CollectionLabelKey[] = ['posts', 'projects'];
 
 /** The section a `publishing-<collection>` global belongs to, if any. */
 function sectionForPublishingGlobal(slug: string): CollectionLabelKey | null {
@@ -32,7 +26,13 @@ export function withPublishingLabels(globals: GlobalConfig[]): GlobalConfig[] {
   return globals.map((global) => {
     const section = sectionForPublishingGlobal(global.slug);
     return section
-      ? { ...global, label: () => `${sectionLabel(section)} publishing` }
+      ? {
+          ...global,
+          label: () => `${sectionLabel(section)} publishing`,
+          // A single Publishing group keeps "Threads publishing" from sitting
+          // under a "Posts" heading; the item itself carries the alias.
+          admin: { ...global.admin, group: 'Publishing' },
+        }
       : global;
   });
 }
