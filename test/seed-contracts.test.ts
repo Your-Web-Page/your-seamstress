@@ -3,7 +3,12 @@ import test from 'node:test';
 import { COMPANY } from '@/content/seed/company';
 import { SUBSCRIBER_EMAIL_HTML } from '@/content/seed/email';
 import { FORM_COUNT, contactAdminHtml, contactCustomerHtml, seedForms } from '@/content/seed/forms';
-import { seedSettings, seedSocial } from '@/content/seed/globals';
+import {
+  POST_PUBLISHING_PLACEMENTS,
+  PROJECT_PUBLISHING_PLACEMENTS,
+  seedSettings,
+  seedSocial,
+} from '@/content/seed/globals';
 import { MACROS, getSeedMacroMap, seedMacros } from '@/content/seed/macros';
 import { PAGE_BLUEPRINTS } from '@/content/seed/pages';
 
@@ -97,16 +102,41 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
   assert.ok(postsDefaults, 'Posts publishing defaults');
   assert.equal(postsDefaults.data.email.enabled, true);
   assert.equal(postsDefaults.data.email.template, SUBSCRIBER_EMAIL_HTML);
-  assert.equal(postsDefaults.data.email.fromName, COMPANY.brand);
+  assert.equal(postsDefaults.data.email.fromName, COMPANY.seoName);
   assert.equal(postsDefaults.data.email.fromEmail, COMPANY.email);
   assert.equal(postsDefaults.data.facebookFeed.enabled, true);
+  assert.equal(postsDefaults.data.facebookFeed.text, POST_PUBLISHING_PLACEMENTS.facebookFeed.text);
   assert.equal(postsDefaults.data.facebookStory.enabled, false);
+  assert.equal(postsDefaults.data.instagramFeed.text, POST_PUBLISHING_PLACEMENTS.instagramFeed.text);
+  assert.equal(postsDefaults.data.googleUpdates.text, POST_PUBLISHING_PLACEMENTS.googleUpdates.text);
+  assert.equal(postsDefaults.data.linkedinFeed.text, POST_PUBLISHING_PLACEMENTS.linkedinFeed.text);
+
+  const projectsDefaults = socialUpdates.find(
+    (update) => update.slug === 'publishing-projects',
+  );
+  assert.ok(projectsDefaults, 'Projects publishing defaults');
+  assert.equal(projectsDefaults.data.facebookFeed.enabled, true);
+  assert.equal(
+    projectsDefaults.data.facebookFeed.text,
+    PROJECT_PUBLISHING_PLACEMENTS.facebookFeed.text,
+  );
+  assert.equal(
+    projectsDefaults.data.instagramFeed.text,
+    PROJECT_PUBLISHING_PLACEMENTS.instagramFeed.text,
+  );
+  assert.equal(
+    projectsDefaults.data.googlePhotos.text,
+    PROJECT_PUBLISHING_PLACEMENTS.googlePhotos.text,
+  );
+  assert.equal(
+    projectsDefaults.data.linkedinFeed.text,
+    PROJECT_PUBLISHING_PLACEMENTS.linkedinFeed.text,
+  );
 
   const settings = settingsUpdates[0];
   assert.equal(settings.slug, 'settings');
   assert.equal(settings.data.brand, COMPANY.brand);
   assert.equal(settings.data.domain, COMPANY.domain);
-  assert.equal(settings.data.email.address, COMPANY.email);
   assert.equal(settings.data.location.city, COMPANY.location.city);
   assert.deepEqual(settings.data.social, COMPANY.social);
   const routes = settings.data.contentRoutes;

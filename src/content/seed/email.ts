@@ -39,7 +39,7 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
           <tr>
             <td class="email-header" style="background:${theme.wine};padding:36px 24px 30px;text-align:center;">
               <a href="${COMPANY.url}" style="display:inline-block;text-decoration:none;">
-                <span style="display:block;color:${theme.page};font-family:${SITE_EMAIL.fontStack};font-size:48px;font-weight:400;line-height:0.95;letter-spacing:0.01em;">${COMPANY.brand}</span>
+                <span style="display:block;color:${theme.page};font-family:${SITE_EMAIL.fontStack};font-size:48px;font-weight:400;line-height:0.95;letter-spacing:0.01em;">{{macros-site-name}}</span>
                 <span style="display:block;width:34px;height:1px;margin:13px auto 10px;background:${theme.rose};opacity:0.55;"></span>
                 <span style="display:block;color:${theme.rose};font-family:${theme.mono};font-size:9px;font-weight:700;letter-spacing:0.28em;line-height:1.4;text-transform:uppercase;">${tagline}</span>
               </a>
@@ -81,7 +81,7 @@ export const SUBSCRIBER_EMAIL_HTML = `<!doctype html>
           </tr>
           <tr>
             <td class="email-footer" style="background:${theme.footer};padding:36px 24px 38px;">
-              <p style="margin:0;text-align:center;color:${theme.page};font-family:${theme.serif};font-size:25px;line-height:1.25;">${COMPANY.brand}</p>
+              <p style="margin:0;text-align:center;color:${theme.page};font-family:${theme.serif};font-size:25px;line-height:1.25;">{{macros-site-name}}</p>
               <p style="margin:8px 0 0;text-align:center;color:${theme.onDark};font-family:${theme.sans};font-size:12px;line-height:1.7;">{{macros-address}}</p>
               <p style="margin:8px 0 0;text-align:center;color:${theme.onDark};font-family:${theme.sans};font-size:12px;line-height:1.7;">
                 <a href="tel:{{macros-phone}}" style="color:${theme.rose};text-decoration:none;">{{macros-phone}}</a>

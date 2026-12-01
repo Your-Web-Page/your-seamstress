@@ -29,6 +29,11 @@ export const MACROS: SeedMacro[] = [
     link: { url: `mailto:${COMPANY.email}`, newTab: false },
   },
   {
+    title: 'Site name',
+    key: 'site-name',
+    value: COMPANY.seoName,
+  },
+  {
     title: 'Address',
     key: 'address',
     value: COMPANY.mapAddress,

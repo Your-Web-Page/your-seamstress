@@ -28,7 +28,7 @@ const socialHtml = emailSocialLinks(getSocialLinks(COMPANY.social));
 
 const footer = (note: string) =>
   emailFooter({
-    brand: COMPANY.brand,
+    brand: '{{macros-site-name}}',
     location: COMPANY.location.summary,
     socialHtml,
     note,
@@ -38,7 +38,7 @@ const footer = (note: string) =>
 export const contactAdminHtml = emailDocument({
   title: 'New enquiry',
   preheader: 'New enquiry from {{name}}.',
-  content: `${emailHeader({ brand: COMPANY.brand, href: COMPANY.url })}
+  content: `${emailHeader({ brand: '{{macros-site-name}}', href: COMPANY.url })}
       <tr><td class="email-pad" style="padding:46px 36px 0;">
         ${emailLabel('New enquiry')}
         <h1 class="email-title" style="margin:0 0 12px;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:44px;font-weight:400;letter-spacing:-0.02em;line-height:1.05;">{{name}}</h1>
@@ -65,7 +65,7 @@ export const contactAdminHtml = emailDocument({
 export const contactCustomerHtml = emailDocument({
   title: 'Thanks for getting in touch',
   preheader: 'We have your message and will reply within one business day.',
-  content: `${emailHeader({ brand: COMPANY.brand, href: COMPANY.url })}
+  content: `${emailHeader({ brand: '{{macros-site-name}}', href: COMPANY.url })}
       <tr><td class="email-pad" style="padding:46px 36px 0;">
         ${emailLabel('Message received')}
         <h1 class="email-title" style="margin:0 0 18px;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:42px;font-weight:400;letter-spacing:-0.02em;line-height:1.06;">Thank you, {{name}}.</h1>
@@ -84,14 +84,14 @@ export const contactCustomerHtml = emailDocument({
         ${sectionTitle('Your message')}
         ${messagePanel('{{message}}')}
         <p style="margin:26px 0 0;color:${SITE_EMAIL.theme.body};font-family:${SITE_EMAIL.theme.sans};font-size:16px;line-height:1.75;">You can also call us on <a href="tel:{{macros-phone}}" style="color:${SITE_EMAIL.theme.primaryStrong};">{{macros-phone}}</a> or email <a href="mailto:{{macros-email}}" style="color:${SITE_EMAIL.theme.primaryStrong};">{{macros-email}}</a>.</p>
-        <p style="margin:30px 0 0;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:21px;line-height:1.5;">With care,<br />${COMPANY.brand}</p>
+        <p style="margin:30px 0 0;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:21px;line-height:1.5;">With care,<br />{{macros-site-name}}</p>
       </td></tr>
       ${footer(`This is an automated confirmation. Replies go to <a href="mailto:{{macros-email}}" style="color:${SITE_EMAIL.theme.rose};text-decoration:underline;">{{macros-email}}</a>.`)}`,
 });
 
-// Resolved from the editable Email macro, so changing the contact address in
-// Settings changes where notifications go.
-const inboxMailbox = `"${COMPANY.brand}" <{{macros-email}}>`;
+// Resolved from the Email and Site name macros, so editing either in the CMS
+// changes where notifications go and how the sender is named.
+const inboxMailbox = `"{{macros-site-name}}" <{{macros-email}}>`;
 
 export const FORM_DEFINITIONS = [
   {
@@ -154,7 +154,7 @@ export function buildFormSeedData(form: (typeof FORM_DEFINITIONS)[number]): any 
       {
         emailTo: inboxMailbox,
         replyTo: '"{{name}}" <{{email}}>',
-        emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
+        emailFrom: '{{macros-site-name}} <{{macros-email}}>',
         subject: 'New enquiry from {{name}}',
         includeAttachments: true,
         messageType: 'html',
@@ -163,8 +163,8 @@ export function buildFormSeedData(form: (typeof FORM_DEFINITIONS)[number]): any 
       {
         emailTo: '"{{name}}" <{{email}}>',
         replyTo: inboxMailbox,
-        emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
-        subject: `Thanks for getting in touch with ${COMPANY.brand}`,
+        emailFrom: '{{macros-site-name}} <{{macros-email}}>',
+        subject: 'Thanks for getting in touch with {{macros-site-name}}',
         includeAttachments: false,
         messageType: 'html',
         htmlMessage: contactCustomerHtml,

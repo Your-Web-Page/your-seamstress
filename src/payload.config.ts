@@ -15,12 +15,8 @@ import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
 import { renderPostEmail } from '@/content/email/post-email';
 import { SITE_EMAIL } from '@/content/email/settings';
-import {
-  backfillSettingsEmail,
-  withEmailMacroSync,
-  withSettingsEmail,
-  withSocialEmail,
-} from '@/payload/settings-email';
+import { withSocialEmail } from '@/payload/settings-email';
+import { withPublishingLabels } from '@/payload/publishing-labels';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -89,9 +85,7 @@ export default createPayloadConfig(
         },
       },
     },
-    extendCollections: (collections) => withEmailMacroSync(collections),
-    extendGlobals: (globals) => withSocialEmail(withSettingsEmail(globals)),
-    onInit: backfillSettingsEmail,
+    extendGlobals: (globals) => withPublishingLabels(withSocialEmail(globals)),
     seedPack: seamstressSeedPack,
     mcp: {
       contentGuide: seamstressContentGuide,

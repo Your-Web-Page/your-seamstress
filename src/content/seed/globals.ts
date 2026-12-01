@@ -24,6 +24,33 @@ export const SETTINGS_KEYWORDS = [
   'seamstress Charlottetown',
 ];
 
+/** Seeded placement switches and copy for the Posts publishing defaults. */
+export const POST_PUBLISHING_PLACEMENTS = {
+  facebookFeed: { enabled: true, text: '{{title}}\n\n{{excerpt}}\n\n{{url}}' },
+  facebookStory: { enabled: false },
+  instagramFeed: { enabled: true, text: '{{title}}\n\n{{excerpt}}' },
+  instagramStory: { enabled: false },
+  googleUpdates: { enabled: true, text: '{{title}}\n\n{{excerpt}}\n\n{{url}}' },
+  linkedinFeed: { enabled: true, text: '{{title}}\n\n{{excerpt}}\n\n{{url}}' },
+} as const;
+
+/** Seeded placement switches and copy for the Projects publishing defaults. */
+export const PROJECT_PUBLISHING_PLACEMENTS = {
+  facebookFeed: {
+    enabled: true,
+    text: 'From the shop: {{title}}\n\n{{excerpt}}\n\n{{url}}',
+  },
+  facebookStory: { enabled: false },
+  googlePhotos: { enabled: true, text: 'From the shop: {{title}}' },
+  googleUpdates: { enabled: false },
+  instagramFeed: { enabled: true, text: 'From the shop: {{title}}\n\n{{excerpt}}' },
+  instagramStory: { enabled: false },
+  linkedinFeed: {
+    enabled: true,
+    text: 'From the shop: {{title}}\n\n{{excerpt}}\n\n{{url}}',
+  },
+} as const;
+
 /** SocialSeedState type. */
 type SocialSeedState = {
   meta?: {
@@ -77,35 +104,22 @@ export async function seedSocial(payload: Payload): Promise<void> {
   const emailDefaults = {
     enabled: true,
     fromEmail: COMPANY.email,
-    fromName: COMPANY.brand,
+    fromName: COMPANY.seoName,
     subject: '{{title}}',
     template: SUBSCRIBER_EMAIL_HTML,
   };
-  const socialDefaults = {
-    facebookFeed: { enabled: true },
-    facebookStory: { enabled: false },
-    googleUpdates: { enabled: true },
-    instagramFeed: { enabled: true },
-    instagramStory: { enabled: false },
-    linkedinFeed: { enabled: true },
-  };
   await payload.updateGlobal({
     slug: 'publishing-posts' as never,
-    data: { enabled: true, ...socialDefaults, email: emailDefaults } as any,
+    data: {
+      enabled: true,
+      ...POST_PUBLISHING_PLACEMENTS,
+      email: emailDefaults,
+    } as any,
     overrideAccess: true,
   });
   await payload.updateGlobal({
     slug: 'publishing-projects' as never,
-    data: {
-      enabled: true,
-      facebookFeed: { enabled: true },
-      facebookStory: { enabled: false },
-      googlePhotos: { enabled: true },
-      googleUpdates: { enabled: false },
-      instagramFeed: { enabled: true },
-      instagramStory: { enabled: false },
-      linkedinFeed: { enabled: true },
-    } as any,
+    data: { enabled: true, ...PROJECT_PUBLISHING_PLACEMENTS } as any,
     overrideAccess: true,
   });
 }
@@ -179,8 +193,6 @@ export async function seedSettings(payload: Payload): Promise<void> {
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       keywords: SETTINGS_KEYWORDS.map((keyword) => ({ keyword })),
       social: COMPANY.social,
-      // Site-owned field appended to Settings by payload/settings-email.ts.
-      ...({ email: { address: COMPANY.email } } as any),
       contentRoutes: SEED_CONTENT_ROUTES,
     },
     overrideAccess: true,

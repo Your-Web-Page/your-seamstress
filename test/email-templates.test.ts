@@ -18,6 +18,7 @@ test('contact emails use the shared branded shell', () => {
     assert.match(html, /<!doctype html>/);
     assert.match(html, /class="email-header"/);
     assert.match(html, /class="email-footer"/);
+    assert.match(html, /\{\{macros-site-name\}\}/);
     assert.doesNotMatch(html, /email-tight/);
   }
 });

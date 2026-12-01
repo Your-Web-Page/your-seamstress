@@ -21,7 +21,13 @@ import { COMPANY } from './company';
 import { SUBSCRIBER_EMAIL_HTML } from './email';
 import { FAQ_GROUPS } from './faqs';
 import { buildFormSeedData, FORM_DEFINITIONS } from './forms';
-import { SEED_CONTENT_ROUTES, SETTINGS_KEYWORDS, SETTINGS_SEO } from './globals';
+import {
+  POST_PUBLISHING_PLACEMENTS,
+  PROJECT_PUBLISHING_PLACEMENTS,
+  SEED_CONTENT_ROUTES,
+  SETTINGS_KEYWORDS,
+  SETTINGS_SEO,
+} from './globals';
 import { MACROS } from './macros';
 import {
   buildSeedPageLayout,
@@ -572,12 +578,11 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     overrideAccess: true,
   });
   check(
-    'settings brand/domain/email exact',
+    'settings brand/domain exact',
     settings.brand === COMPANY.brand &&
       settings.seoName === COMPANY.seoName &&
       settings.domain === COMPANY.domain &&
-      settings.priceRange === COMPANY.priceRange &&
-      (settings as any).email?.address === COMPANY.email,
+      settings.priceRange === COMPANY.priceRange,
   );
   check(
     'settings SEO exact',
@@ -645,7 +650,7 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
       (postsDefaults as any).email?.enabled === true &&
       (postsDefaults as any).email?.subject === '{{title}}' &&
       (postsDefaults as any).email?.fromEmail === COMPANY.email &&
-      (postsDefaults as any).email?.fromName === COMPANY.brand &&
+      (postsDefaults as any).email?.fromName === COMPANY.seoName &&
       (postsDefaults as any).email?.template === SUBSCRIBER_EMAIL_HTML,
   );
   check(
@@ -657,13 +662,28 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
       (postsDefaults as any).facebookStory?.enabled === false &&
       (postsDefaults as any).instagramStory?.enabled === false,
   );
+  const placementDefaultsMatch = (
+    defaults: any,
+    expected: Record<string, { enabled: boolean; text?: string }>,
+  ) =>
+    Object.entries(expected).every(
+      ([field, value]) =>
+        defaults?.[field]?.enabled === value.enabled &&
+        (value.text === undefined || defaults?.[field]?.text === value.text),
+    );
+  check(
+    'Posts placement copy exact',
+    placementDefaultsMatch(postsDefaults, POST_PUBLISHING_PLACEMENTS),
+  );
+
   const projectsDefaults = await payload.findGlobal({
     slug: 'publishing-projects' as any,
     depth: 0,
     overrideAccess: true,
   });
   check(
-    'Projects publishing defaults exact',
+    `${SEED_CONTENT_ROUTES.projects.label} publishing defaults exact`,
+    placementDefaultsMatch(projectsDefaults, PROJECT_PUBLISHING_PLACEMENTS) &&
     (projectsDefaults as any).enabled === true &&
       (projectsDefaults as any).googlePhotos?.enabled === true &&
       (projectsDefaults as any).googleUpdates?.enabled === false &&
