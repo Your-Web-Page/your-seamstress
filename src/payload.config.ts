@@ -9,21 +9,20 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
+import { Faqs } from '@/collections/Faqs';
+import { Pages } from '@/collections/Pages';
+import { Posts } from '@/collections/Posts';
+import { Projects } from '@/collections/Projects';
+import { Services } from '@/collections/Services';
+import { Testimonials } from '@/collections/Testimonials';
 import {
-  createPayloadConfig,
-  defineSite,
-  Faqs,
   FaqsPage,
-  Pages,
-  Posts,
   PostsPage,
-  Projects,
   ProjectsPage,
-  Services,
   ServicesPage,
-  Testimonials,
   TestimonialsPage,
-} from '@your-web-page/yourweb-core';
+} from '@/globals/SectionPages';
 import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
@@ -45,19 +44,19 @@ export default createPayloadConfig(
         key: 'projects',
         page: ProjectsPage,
         collection: Projects,
-        label: 'Projects',
-        singularLabel: 'Project',
-        pluralLabel: 'Projects',
-        slug: 'projects',
+        label: 'From the Shop',
+        singularLabel: 'From the Shop',
+        pluralLabel: 'From the Shop',
+        slug: 'from-the-shop',
       },
       {
         key: 'posts',
         page: PostsPage,
         collection: Posts,
-        label: 'Posts',
-        singularLabel: 'Post',
-        pluralLabel: 'Posts',
-        slug: 'posts',
+        label: 'Threads',
+        singularLabel: 'Thread',
+        pluralLabel: 'Threads',
+        slug: 'threads',
       },
       {
         key: 'services',
@@ -72,10 +71,10 @@ export default createPayloadConfig(
         key: 'testimonials',
         page: TestimonialsPage,
         collection: Testimonials,
-        label: 'Testimonials',
-        singularLabel: 'Testimonial',
-        pluralLabel: 'Testimonials',
-        slug: 'testimonials',
+        label: 'Kind Words',
+        singularLabel: 'Kind Word',
+        pluralLabel: 'Kind Words',
+        slug: 'kind-words',
       },
       {
         key: 'faqs',
@@ -84,7 +83,7 @@ export default createPayloadConfig(
         label: 'FAQs',
         singularLabel: 'FAQ',
         pluralLabel: 'FAQs',
-        slug: 'faq',
+        slug: 'faqs',
       },
     ],
     admin: {

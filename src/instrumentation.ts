@@ -6,10 +6,10 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
 
-  const [{ getPayload }, { default: config }] = await Promise.all([
-    import('payload'),
-    import('@/payload.config'),
-  ]);
-
-  await getPayload({ config, cron: true });
+  // Import the config for its registration side effect, then initialize
+  // through the same shared promise the pages use. Calling getPayload here
+  // with a second config object registers every Mongoose model again.
+  await import('@/payload.config');
+  const { getPayloadClient } = await import('@your-web-page/yourweb-core/lib/cms/client');
+  await getPayloadClient();
 }

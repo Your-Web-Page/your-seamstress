@@ -7,8 +7,8 @@ import {
   CMS_METADATA_REVALIDATE_PATHS,
 } from '@your-web-page/yourweb-core/cache';
 import { getCmsPage } from '@your-web-page/yourweb-core/lib/cms';
-import { Pages } from '@your-web-page/yourweb-core/payload/collections/Pages';
 import { getPayloadSeedStatus, seedAllPayloadData } from '@your-web-page/yourweb-core/payload/seed';
+import { Pages } from '@/collections/Pages';
 import { DEFAULT_CONTENT_ROUTES, sectionPath } from '@your-web-page/yourweb-core/routing';
 
 test('the package exposes the backend implementation seamstress consumes', () => {
