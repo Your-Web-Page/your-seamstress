@@ -14,7 +14,6 @@ import {
   IndentFeature,
   InlineCodeFeature,
   ItalicFeature,
-  lexicalEditor,
   LinkFeature,
   OrderedListFeature,
   ParagraphFeature,
@@ -27,11 +26,14 @@ import {
 } from '@payloadcms/richtext-lexical';
 import type { Config } from 'payload';
 import { linkField } from '@your-web-page/yourweb-core/payload/fields/link';
-import { MACRO_INLINE_BLOCK } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import { macroEditor } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
 
 /** Builds the Lexical editor configuration used by the Posts collection. */
 export function postsEditor(): NonNullable<Config['editor']> {
-  return lexicalEditor({
+  // core's macroEditor marks the provider as macro-aware and appends the inline
+  // macro block, so postsEditor keeps formatting and blocks but not a second
+  // copy of the macro block.
+  return macroEditor({
     features: () => [
       ParagraphFeature(),
       HeadingFeature({ enabledHeadingSizes: ['h2', 'h3', 'h4'] }),
@@ -67,7 +69,6 @@ export function postsEditor(): NonNullable<Config['editor']> {
         },
       }),
       BlocksFeature({
-        inlineBlocks: [MACRO_INLINE_BLOCK],
         blocks: [
           {
             slug: 'mediaBlock',

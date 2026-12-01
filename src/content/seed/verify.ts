@@ -6,7 +6,7 @@
  * about, so `/api/seed` and CI can both refuse an incomplete seed.
  */
 import type { Payload } from 'payload';
-import { SECTION_PAGE_GLOBALS } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { SECTION_PAGE_GLOBALS } from '@/globals/SectionPages';
 import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 import {

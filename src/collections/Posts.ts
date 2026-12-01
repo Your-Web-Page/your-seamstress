@@ -11,6 +11,7 @@ import { makeSlugHook, slugField } from '@your-web-page/yourweb-core/payload/fie
 import { postsEditor } from './posts/editor';
 import { stampPostAuthor, stampPublishDate } from './posts/hooks';
 import { macroRichText } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import { macroField } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isPostsSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -60,12 +61,12 @@ export const Posts: CollectionConfig = {
               relationTo: 'media',
             },
             macroRichText({ name: 'excerpt', required: true }),
-            {
+            macroField({
               name: 'content',
               type: 'richText',
               required: true,
               editor: postsEditor(),
-            },
+            }),
             {
               name: 'category',
               type: 'relationship',

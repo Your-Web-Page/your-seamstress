@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import * as corePackage from '@your-web-page/yourweb-core';
 import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
 import {
   cmsCollectionCacheHooks,
@@ -22,4 +23,21 @@ test('the package exposes the backend implementation seamstress consumes', () =>
   assert.equal(typeof cmsGlobalCacheHooks, 'function');
   assert.ok(CMS_METADATA_REVALIDATE_PATHS.includes('/sitemap.xml'));
   assert.equal(sectionPath('projects', DEFAULT_CONTENT_ROUTES), '/projects');
+
+  // The site owns its content schema; core must not quietly ship presets.
+  for (const preset of [
+    'Pages',
+    'Services',
+    'Projects',
+    'Posts',
+    'Faqs',
+    'Testimonials',
+    'ServicesPage',
+    'ProjectsPage',
+    'PostsPage',
+    'FaqsPage',
+    'TestimonialsPage',
+  ]) {
+    assert.ok(!(preset in corePackage), `core still exports ${preset}`);
+  }
 });

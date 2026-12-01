@@ -1,9 +1,10 @@
 /**
  * Site backend definition.
  *
- * The assembly lives in `@your-web-page/yourweb-core`; this file supplies only what is
- * genuinely site-specific: its admin panel, database adapter, content pack and
- * MCP copy. Core supplies the schema, plugins, uploads, jobs and migrations.
+ * The assembly lives in `@your-web-page/yourweb-core`; this file supplies what is
+ * genuinely site-specific: its page/content schema, admin panel, database
+ * adapter, content pack and MCP copy. Core supplies the shared system schema,
+ * plugins, uploads, jobs and migrations.
  */
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb';

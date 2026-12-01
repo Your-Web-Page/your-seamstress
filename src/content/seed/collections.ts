@@ -1,6 +1,5 @@
 /** Module for collections (content/seed/collections.ts). */
 import type { Payload } from 'payload';
-import type { Faq as FaqDoc, Project as ProjectDoc, Service as ServiceDoc } from '@your-web-page/yourweb-core/payload-types';
 import { FAQ_GROUPS } from './faqs';
 import { POST_CATEGORIES, POSTS } from './posts';
 import { toSlug } from '@your-web-page/yourweb-core/payload/fields/slug';
@@ -25,8 +24,8 @@ export async function seedServices(payload: Payload, macros?: MacroMap): Promise
         title: service.title,
         short: textToLexical(service.short, macros),
         meta: { title: service.metaTitle, description: service.metaDescription },
-        intro: textToLexical(service.intro, macros) as unknown as ServiceDoc['intro'],
-        content: sectionsToLexical(service.content ?? [], macros) as unknown as NonNullable<ServiceDoc['content']>,
+        intro: textToLexical(service.intro, macros),
+        content: sectionsToLexical(service.content ?? [], macros),
         overview: service.overview.map((text) => ({ text: textToLexical(text, macros) })),
         included: service.included.map((text) => ({ text: textToLexical(text, macros) })),
         forWho: service.forWho.map((text) => ({ text: textToLexical(text, macros) })),
@@ -96,9 +95,9 @@ export async function seedProjects(
         type,
         tags: project.tags.map((tag) => ({ tag })),
         role: textToLexical(project.role, macros),
-        summary: textToLexical(project.summary, macros) as unknown as ProjectDoc['summary'],
-        challenge: textToLexical(project.challenge, macros) as unknown as ProjectDoc['challenge'],
-        approach: textToLexical(project.approach, macros) as unknown as ProjectDoc['approach'],
+        summary: textToLexical(project.summary, macros),
+        challenge: textToLexical(project.challenge, macros),
+        approach: textToLexical(project.approach, macros),
         outcomes: project.outcomes.map((text) => ({ text: textToLexical(text, macros) })),
         _status: 'published' as const,
       },
@@ -237,7 +236,7 @@ export async function seedFaqs(
           sortOrder: sortOrder++,
           category,
           question: item.question,
-          answer: textToLexical(item.answer, macros) as unknown as FaqDoc['answer'],
+          answer: textToLexical(item.answer, macros),
           featuredOnHome: Boolean(item.featuredOnHome),
           _status: 'published' as const,
         },
