@@ -317,6 +317,7 @@ jobs:
 
           jq \
             --arg databaseUri "$BUILD_DATABASE_URI" \
+            --arg appSha "$(git rev-parse HEAD)" \
             '
               del(
                 .SSH_HOST,
@@ -328,6 +329,7 @@ jobs:
                 .DOKPLOY_DEPLOY_URL
               )
               | .DATABASE_URI = $databaseUri
+              | .APP_COMMIT_SHA = $appSha
             ' \
             /tmp/source-env.json \
             > /tmp/build-env.json
@@ -444,6 +446,44 @@ jobs:
             "$DOKPLOY_DEPLOY_URL" \
             >/dev/null
           echo "Dokploy deployment triggered."
+
+      # Dokploy restarts the container asynchronously, so wait until the site
+      # answers with the commit this run built instead of trusting the trigger.
+      - name: Verify deployed commit
+        env:
+          EXPECTED_SHA: ${{ steps.image.outputs.sha }}
+        run: |
+          set -euo pipefail
+
+          SITE_URL="$(jq -r '.NEXT_PUBLIC_SERVER_URL' /tmp/source-env.json)"
+          SITE_URL="${SITE_URL%/}"
+
+          for attempt in $(seq 1 60); do
+            SERVED="$(
+              curl \
+                --silent \
+                --show-error \
+                --max-time 20 \
+                --dump-header - \
+                --output /dev/null \
+                --header 'Cache-Control: no-cache' \
+                "$SITE_URL/admin?deploy=$EXPECTED_SHA-$attempt" \
+                | tr -d '\r' \
+                | awk -F': ' 'tolower($1) == "x-app-commit" { print $2 }' \
+                | tail -1
+            )"
+
+            if [ "$SERVED" = "$EXPECTED_SHA" ]; then
+              echo "Production serves commit $EXPECTED_SHA."
+              exit 0
+            fi
+
+            echo "Attempt $attempt: production serves '${SERVED:-nothing}'."
+            sleep 15
+          done
+
+          echo "ERROR: production did not serve $EXPECTED_SHA within 15 minutes."
+          exit 1
 
       - name: Remove package token
         if: always()

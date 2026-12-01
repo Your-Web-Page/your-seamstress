@@ -3,5 +3,7 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   re2: true
+# Just-published core versions are let through the release-age check until we
+# adopt them; drop old entries when the site moves on.
 minimumReleaseAgeExclude:
   - '@your-web-page/yourweb-core@0.9.0 || 0.9.1'

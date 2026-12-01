@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
   async headers() {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
     return [
+      // The deploy workflow bakes the built commit in and then checks that
+      // production serves it, so a triggered deploy is a verified one.
+      {
+        source: '/:path*',
+        headers: [{ key: 'x-app-commit', value: process.env.APP_COMMIT_SHA ?? 'dev' }],
+      },
       { source: '/brand/:path*', headers: immutable },
       { source: '/icons/:path*', headers: immutable },
       { source: '/og-default.jpg', headers: immutable },
