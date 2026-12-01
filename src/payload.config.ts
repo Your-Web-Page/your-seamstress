@@ -79,6 +79,27 @@ export default createPayloadConfig(
     timeZone: SITE_EMAIL.timeZone,
     defaultToEmail: '{{macros-email}}',
     emailRenderer: renderPostEmail,
+    // Feed/update/email defaults for the two core collections. Story adapters
+    // are not enabled yet, so they stay off rather than pretending to publish.
+    collectionPublishing: {
+      posts: {
+        placements: {
+          'facebook-feed': { enabled: true },
+          'instagram-feed': { enabled: true },
+          'google-updates': { enabled: true },
+          'linkedin-feed': { enabled: true },
+          'email-feed': { enabled: true },
+        },
+      },
+      projects: {
+        placements: {
+          'facebook-feed': { enabled: true },
+          'instagram-feed': { enabled: true },
+          'google-photos': { enabled: true },
+          'linkedin-feed': { enabled: true },
+        },
+      },
+    },
     collections: [Lookbook],
     // Field-type changes are destructive to existing data, so they stay off
     // unless DEMO_OVERRIDES=1 (see overrides.ts).
