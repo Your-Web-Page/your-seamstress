@@ -95,7 +95,12 @@ const socialEmailTab = {
       type: 'group' as const,
       label: 'Email',
       fields: [
-        { name: 'enabled', type: 'checkbox' as const, label: 'Enable email' },
+        {
+          name: 'enabled',
+          type: 'checkbox' as const,
+          label: 'Enable email',
+          defaultValue: true,
+        },
         {
           name: 'title',
           type: 'text' as const,

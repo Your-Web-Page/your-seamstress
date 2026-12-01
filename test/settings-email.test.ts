@@ -50,6 +50,7 @@ test('withSocialEmail moves the Email tab into the site and validates it', () =>
   assert.equal(tabs[0].label, 'Email');
   assert.equal(tabs[0].fields[0].name, 'email');
   assert.equal(tabs[0].fields[0].fields[0].name, 'enabled');
+  assert.equal(tabs[0].fields[0].fields[0].defaultValue, true);
   assert.equal(result.hooks?.beforeValidate?.length, 2);
 
   const validate = result.hooks?.beforeValidate?.at(-1) as any;
