@@ -185,7 +185,7 @@ export const SECTION_PAGE_BLUEPRINTS = {
     ] },
   posts: { meta: { title: `${SEED_CONTENT_ROUTES.posts.label} | Fitting Notes from Your Seamstress and Embroidery in PEI`, description: `Read ${SEED_CONTENT_ROUTES.posts.label} from Your Seamstress and Embroidery for practical notes on fittings, alterations, embroidery and caring for the pieces you love.` }, layout: [
       { blockType: 'hero', eyebrow: SEED_CONTENT_ROUTES.posts.label, title: 'Notes from the shop.', lead: 'Practical guides on fittings, alterations, embroidery and caring for the pieces you love.' },
-      { blockType: 'posts', showSubscribe: true },
+      { blockType: 'posts' },
     ] },
   services: { meta: { title: 'Tailoring and Embroidery Services | Your Seamstress and Embroidery', description: 'Tailoring, alterations, custom sewing and machine embroidery from a Charlottetown shop. Pricing confirmed after assessment, before we begin.' }, layout: [
       { blockType: 'hero', eyebrow: 'Services', title: 'Tailoring and embroidery, under one roof.', lead: 'From a hem to a fully custom piece, every job starts with a fitting and a price you approve before we begin.' },

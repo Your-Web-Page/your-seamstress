@@ -27,7 +27,3 @@ export const LazyProjectBrowser = dynamic(
   () => import('@/components/projects/ProjectBrowser').then((module) => module.ProjectBrowser),
 );
 
-/** Newsletter subscribe form shown with post archives. */
-export const LazyPostForm = dynamic(
-  () => import('@/components/posts/PostForm').then((module) => module.PostForm),
-);

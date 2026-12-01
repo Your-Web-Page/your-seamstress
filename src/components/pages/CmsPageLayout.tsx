@@ -16,7 +16,6 @@ import { ParkingSection } from '@/components/maps/ParkingSection';
 import {
   LazyPayloadForm as PayloadForm,
   LazyPostBrowser as PostBrowser,
-  LazyPostForm as PostForm,
   LazyProjectBrowser as ProjectBrowser,
 } from '@/components/pages/LazyClientBlocks';
 import { PostCard } from '@/components/posts/PostCard';
@@ -542,10 +541,8 @@ export async function CmsPageLayout({
               <PostsBlock
                 key={key}
                 draft={draft}
-                showSubscribe={Boolean(block.showSubscribe)}
                 hrefBase={sectionPath('posts', routes)}
                 label={routes.posts.label}
-                singularLabel={routes.posts.singularLabel}
               />
             );
 
@@ -892,19 +889,15 @@ async function CardGrid({
   );
 }
 
-/** Render the Posts archive block with optional email subscription form. */
+/** Render the Posts archive block. */
 async function PostsBlock({
   draft,
-  showSubscribe,
   hrefBase,
   label,
-  singularLabel,
 }: {
   draft: boolean;
-  showSubscribe: boolean;
   hrefBase: string;
   label: string;
-  singularLabel: string;
 }) {
   const [posts, categories] = await Promise.all([
     getCmsPosts(draft),
@@ -913,7 +906,6 @@ async function PostsBlock({
   return (
     <section className="theme-band-deep border-b border-border py-8 md:py-16">
       <div className={CONTAINER_CLASS}>
-        {showSubscribe ? <PostForm label={label} singularLabel={singularLabel} /> : null}
         <PostBrowser
           posts={posts}
           categoryOptions={categories.map((category) => category.title)}

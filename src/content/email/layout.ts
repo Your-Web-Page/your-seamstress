@@ -50,16 +50,14 @@ type EmailFooterArgs = {
   brand: string;
   location?: string;
   socialHtml?: string;
-  unsubscribeUrl?: string;
   note?: string;
 };
 
-/** A dark wine close with the brand, contact line, social links and opt-out. */
+/** A dark wine close with the brand, contact line, social links and note. */
 export function emailFooter({
   brand,
   location = '',
   socialHtml = '',
-  unsubscribeUrl = '',
   note = '',
 }: EmailFooterArgs): string {
   const { theme } = SITE_EMAIL;
@@ -69,7 +67,6 @@ export function emailFooter({
         ${location ? `<p style="margin:8px 0 0;text-align:center;color:${theme.onDark};font-family:${theme.sans};font-size:12px;line-height:1.7;">${location}</p>` : ''}
         ${socialHtml ? `<p style="margin:14px 0 0;text-align:center;color:${theme.onDark};font-family:${theme.sans};font-size:12px;line-height:1.7;">${socialHtml}</p>` : ''}
         <div style="width:34px;height:1px;background:${theme.rose};opacity:0.5;margin:22px auto 0;font-size:0;line-height:0;">&nbsp;</div>
-        ${unsubscribeUrl ? `<p style="margin:18px 0 0;text-align:center;"><a href="${unsubscribeUrl}" style="color:${theme.onDark};font-family:${theme.sans};font-size:11px;line-height:1.6;text-decoration:underline;">Unsubscribe</a></p>` : ''}
         ${note ? `<p style="margin:12px 0 0;text-align:center;color:${theme.onDarkMuted};font-family:${theme.sans};font-size:11px;line-height:1.7;">${note}</p>` : ''}
       </td></tr>`;
 }

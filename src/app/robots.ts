@@ -27,7 +27,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         // Longest match wins, so the media allow rule below overrides /api/
         // and lets Google crawl uploaded images served from /api/media/file/.
         allow: ['/', '/api/media/'],
-        disallow: ['/admin', '/api/', '/unsubscribe'],
+        disallow: ['/admin', '/api/'],
       },
     ],
     sitemap: [

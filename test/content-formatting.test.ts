@@ -11,7 +11,6 @@ import {
 import { SITE_EMAIL } from '@/content/email/settings';
 import { cleanEmailHtml, cleanEmailText } from '@your-web-page/yourweb-core/lib/email/text';
 import { escapeHtml, safeUrl } from '@your-web-page/yourweb-core/lib/posts/html';
-import { resolveEntryImage, resolvePostImage } from '@your-web-page/yourweb-core/lib/media/post-image';
 import {
   categoryTitle,
   toProject,
@@ -75,18 +74,16 @@ test('email header and footer render the branded structure', () => {
     brand: 'Your Seamstress',
     location: 'Charlottetown',
     socialHtml: '<a href="/facebook">Facebook</a>',
-    unsubscribeUrl: 'https://example.com/unsubscribe',
-    note: 'You subscribed.',
+    note: 'Thanks for writing.',
   });
   assert.match(footer, /email-footer/);
   assert.match(footer, /Charlottetown/);
   assert.match(footer, /Facebook/);
-  assert.match(footer, /https:\/\/example\.com\/unsubscribe/);
-  assert.match(footer, /You subscribed\./);
+  assert.match(footer, /Thanks for writing\./);
 
   const bare = emailFooter({ brand: 'Bare' });
   assert.doesNotMatch(bare, /Unsubscribe/);
-  assert.doesNotMatch(bare, /You subscribed/);
+  assert.doesNotMatch(bare, /Thanks for writing/);
 });
 
 test('email social links separate entries without a trailing separator', () => {
@@ -126,83 +123,6 @@ test('safe email URLs keep supported protocols and reject scripts', () => {
   assert.equal(safeUrl('tel:+19023153691', base), 'tel:+19023153691');
   assert.equal(safeUrl('javascript:alert(1)', base), base);
   assert.equal(safeUrl('', base), base);
-});
-
-test('entry images use image, SEO image, Settings image, then the default', () => {
-  const settings = {
-    meta: { image: { url: '/settings.jpg', alt: 'Settings', mimeType: 'image/jpeg' } },
-  } as any;
-
-  const fromEntry = resolveEntryImage({
-    base: 'https://example.com',
-    image: { url: '/entry.jpg', alt: 'Entry', mimeType: 'image/png', width: 800, height: 600 },
-    metaImage: { url: '/seo.jpg', alt: 'SEO' },
-    settings,
-  });
-  assert.deepEqual(fromEntry, {
-    alt: 'Entry',
-    filesize: null,
-    height: 600,
-    mimeType: 'image/png',
-    url: 'https://example.com/entry.jpg',
-    width: 800,
-  });
-
-  const fromSeo = resolveEntryImage({
-    base: 'https://example.com',
-    image: null,
-    metaImage: { url: '/seo.jpg', alt: 'SEO' },
-    settings,
-  });
-  assert.equal(fromSeo.url, 'https://example.com/seo.jpg');
-  assert.equal(fromSeo.alt, 'SEO');
-
-  const fromSettings = resolveEntryImage({
-    base: 'https://example.com',
-    image: null,
-    metaImage: null,
-    settings,
-  });
-  assert.equal(fromSettings.url, 'https://example.com/settings.jpg');
-
-  const fallback = resolveEntryImage({
-    base: 'https://example.com/',
-    image: null,
-    metaImage: null,
-    settings: {} as any,
-  });
-  assert.deepEqual(fallback, {
-    alt: null,
-    filesize: null,
-    height: 630,
-    mimeType: 'image/jpeg',
-    url: 'https://example.com/og-default.jpg',
-    width: 1200,
-  });
-});
-
-test('entry image selection can skip candidates that social channels reject', () => {
-  const image = resolveEntryImage({
-    base: 'https://example.com',
-    image: { url: '/wide.png', alt: 'Wide', mimeType: 'image/png', width: 1600, height: 800 },
-    metaImage: { url: '/square.jpg', alt: 'Square', mimeType: 'image/jpeg', width: 800, height: 800 },
-    settings: {} as any,
-    accept: (candidate) => candidate.mimeType === 'image/jpeg',
-  });
-
-  assert.equal(image.url, 'https://example.com/square.jpg');
-  assert.equal(image.alt, 'Square');
-});
-
-test('Post images follow the same fallback rules as entry images', () => {
-  const image = resolvePostImage({
-    base: 'https://example.com',
-    posts: { image: { url: '/post.jpg', alt: 'Post' } } as any,
-    settings: {} as any,
-  });
-
-  assert.equal(image.url, 'https://example.com/post.jpg');
-  assert.equal(image.alt, 'Post');
 });
 
 test('CMS media mapping keeps only known variants and valid metadata', () => {

@@ -19,8 +19,7 @@ no code changes and no separate CMS deployment.
   tab with generated metadata and a Settings-image fallback.
 - Services and projects, each with a detail page, media-library images, and SEO
   metadata.
-- A Posts archive with article pages, an RSS feed, and subscriber signup and
-  unsubscribe handled through Payload. The full sitemap lives at
+- A Posts archive with article pages and an RSS feed. The full sitemap lives at
   `/sitemap.xml`; section and news sitemaps are named from the configured URL
   slugs, so a Posts archive gets `/posts-sitemap.xml` and
   `/posts-news-sitemap.xml`.
@@ -172,7 +171,7 @@ It never signs in or writes CMS data.
 ## Documentation
 
 - [Architecture and request flow](./docs/architecture.md) covers routing, CMS
-  layers, caching, social publishing, security boundaries, and verification.
+  layers, caching, security boundaries, and verification.
 - [CI](./docs/ci.md) covers the public-repo Actions setup, GitHub Packages
 authentication, and the MongoDB-backed Docker smoke test.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.

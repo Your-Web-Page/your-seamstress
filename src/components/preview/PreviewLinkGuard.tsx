@@ -13,7 +13,6 @@ const APP_PATHS = new Set([
   '/llms.txt',
   '/robots.txt',
   '/sitemap.xml',
-  '/unsubscribe',
 ]);
 const APP_PATH_PATTERNS = [
   /^\/[a-z0-9-]+-sitemap\.xml$/,

@@ -87,7 +87,7 @@ OAuth provider redirect URIs must point at
   content pack lives in `src/content/seed` and is passed to the seed endpoint.
   It is never a runtime fallback for missing CMS content.
 - The remaining admin TSX in `src/payload/components` is site branding: the
-  logo, nav icon and sidebar wordmark. The shared controls (slug, publishing,
+  logo, nav icon and sidebar wordmark. The shared controls (slug,
   social OAuth, HTML preview, seed/cache tools and default sidebar links) come
   from `@your-web-page/yourweb-core/payload/components`, so a new site does not
   copy them.
@@ -171,34 +171,6 @@ it asked for. The first substitute or exhausted read for each file logs one
 `media read failed` warning, so the next incident leaves a server-side signal
 without a warning per page view.
 
-## Social publishing
-
-`social-integration` is a Payload global. Its read/update access is admin-only,
-and its fields hold provider credentials, connected-account state and the
-site-wide email switch. Per-group publishing defaults, including subscriber
-email subject, sender and HTML, live on generated `publishing-{collection}`
-globals such as `publishing-posts` and `publishing-projects`.
-
-- Connect/callback routes implement OAuth for Meta, LinkedIn and Google at
-  `/api/core/socials/...`. Shared redirect, cookie and origin behavior lives in
-  `@your-web-page/yourweb-core/lib/socials/oauth-route.ts`. The exact provider
-  redirect URIs are `/api/core/socials/google/callback`,
-  `/api/core/socials/linkedin/callback` and
-  `/api/core/socials/meta/{facebook|instagram}/callback`.
-- `@your-web-page/yourweb-core/lib/socials/publish-request.ts` loads and validates the entry, resolves
-  the image, calls the provider adapter, and records the published post ID and
-  timestamp on the document.
-- `@your-web-page/yourweb-core/lib/socials/meta-publish.ts` handles Facebook Page photos and Instagram
-  media containers. Meta transient failures are retried with bounded backoff.
-  Instagram waits for media processing, and recreates an unpublished container
-  once if processing fails before giving up.
-- `@your-web-page/yourweb-core/lib/http/routes/socials-instagram-image.ts` converts media
-  into an Instagram-compliant JPEG when the source image is not already
-  acceptable.
-
-Do not retry a network-ambiguous publish blindly; it can create a duplicate
-social post. Retry only errors the provider reports as transient.
-
 ## Forms, email and uploads
 
 - Form definitions and submissions use Payload's form-builder plugin.
@@ -206,28 +178,15 @@ social post. Retry only errors the provider reports as transient.
 - `@your-web-page/yourweb-core/lib/email/FormEmailService.ts` owns the generic
   form-notification mechanics and resolves CMS macros. The branded shell, field
   layout and templates it renders live in this site's `src/content/email`.
-- Subscriber email HTML is site-owned too: `src/content/email/post-email.ts`
-  implements core's `PostEmailRenderer` contract, and `src/content/email/post-content.ts`
-  turns Post Lexical content into email-safe HTML. Core's `PostMailer` only pages
-  subscribers, sends through the configured adapter and builds unsubscribe
-  headers; it contains no email design or fallback template.
 - Uploaded files pass through `@your-web-page/yourweb-core/lib/security/scan-file.ts` (ClamAV) before
   storage. Form upload limits are enforced in both the browser and the API.
-- Subscriber email is separate from form email: `PostMailer` sends only when an
-  editor explicitly requests it.
-- Email is configured in `src/payload.config.ts` with `timeZone`, `defaultToEmail`
-  and `emailRenderer`. The Social → Email tab (enabled switch, title, sender and
-  HTML template) is added by `withSocialEmail` in `src/payload/settings-email.ts`;
-  core does not define those fields.
+- Email is configured in `src/payload.config.ts` with `timeZone` and
+  `defaultToEmail`; form notifications render through the site's branded shell.
 
 ## Security boundaries
 
-- Social credentials and OAuth refresh tokens are admin-only. MCP may report
-  connection state but must never return secrets.
 - Public mutation routes validate same-origin requests and authenticate with
   Payload. MCP uses its own bearer token and inherits Payload permissions.
-- Media URLs passed to social providers must be public. `isPrivateUrl` rejects
-  loopback, private IP ranges and local hostnames.
 - `NEXT_PUBLIC_SERVER_URL`, `PAYLOAD_SECRET`, database credentials, S3 keys and
   provider secrets stay in server-side environment variables.
 
@@ -248,11 +207,6 @@ pnpm exec next build     # production build; needs CMS/database access
 `pnpm test:e2e` accepts `SITE_URL` and checks `robots.txt`, every advertised
 section and news sitemap, the full sitemap, the HTML sitemap, RSS, `llms.txt`,
 every indexable URL and the 404 routes. It never writes CMS data.
-
-Social publishing against real provider accounts is an integration test that
-cannot run in CI without credentials. Cover request/response behavior with
-mocked provider responses and verify the final connection manually in the
-admin.
 
 ## Change checklist
 
