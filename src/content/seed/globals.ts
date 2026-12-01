@@ -142,6 +142,8 @@ export async function seedSettings(payload: Payload): Promise<void> {
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),
       keywords: SETTINGS_KEYWORDS.map((keyword) => ({ keyword })),
       social: COMPANY.social,
+      // Site-owned field appended to Settings by payload/settings-email.ts.
+      ...({ email: { address: COMPANY.email } } as any),
       contentRoutes: SEED_CONTENT_ROUTES,
     },
     overrideAccess: true,

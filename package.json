@@ -15,7 +15,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test test/*.test.ts",
+    "test": "tsx --import ./test/setup.ts --test test/*.test.ts",
     "test:e2e": "tsx scripts/verify-site.ts",
     "typecheck": "tsc --noEmit",
     "clean": "node -e \"require('node:fs').rmSync('.next', { recursive: true, force: true })\""

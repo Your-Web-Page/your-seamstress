@@ -72,6 +72,27 @@ test('form email service renders fields, macros and sender/reply-to values', asy
   assert.equal(result[1].subject, 'Thanks, Ada');
 });
 
+test('form email service resolves the email macro in the recipient and sender', async () => {
+  const service = new FormEmailService();
+  const result = await service.build(
+    [],
+    params(
+      fakePayload([
+        {
+          emailTo: 'Studio <{{macros-email}}>',
+          emailFrom: 'Studio <{{macros-email}}>',
+          subject: 'New enquiry',
+          messageType: 'html',
+          htmlMessage: '<p>{{name}}</p>',
+        },
+      ]),
+    ),
+  );
+
+  assert.equal(result[0].to, 'Studio <hello@example.ca>');
+  assert.equal(result[0].from, 'Studio <hello@example.ca>');
+});
+
 test('form email service attaches request files only to emails with includeAttachments enabled', async () => {
   const service = new FormEmailService();
   const payload = fakePayload([

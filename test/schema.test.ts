@@ -164,7 +164,7 @@ test('web page node includes breadcrumbs, dates, keywords and main entity', () =
     });
 
     assert.equal(node['@type'], 'AboutPage');
-    assert.equal(node['@id'], 'https://example.com/about#seamstress');
+    assert.equal(node['@id'], 'https://example.com/about#webpage');
     assert.equal(node.url, 'https://example.com/about');
     assert.equal(node.name, 'About');
     assert.equal((node.primaryImageOfPage as any).url, 'https://example.com/about.jpg');
@@ -340,7 +340,7 @@ test('FAQ nodes expose questions and optional page context', () => {
 
     const contextual = faqNode(items, '/faq');
     assert.equal(contextual['@id'], 'https://example.com/faq#faq');
-    assert.deepEqual(contextual.isPartOf, { '@id': 'https://example.com/faq#seamstress' });
+    assert.deepEqual(contextual.isPartOf, { '@id': 'https://example.com/faq#webpage' });
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_SERVER_URL;
     else process.env.NEXT_PUBLIC_SERVER_URL = previous;

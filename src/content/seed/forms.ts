@@ -3,26 +3,26 @@ import type { Payload } from 'payload';
 import { COMPANY } from './company';
 import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 import {
-  EMAIL_THEME,
   emailButton,
   emailDocument,
   emailFooter,
   emailHeader,
   emailLabel,
   emailSocialLinks,
-} from '@your-web-page/yourweb-core/lib/email/layout';
+} from '../email/layout';
+import { SITE_EMAIL } from '../email/settings';
 
 const fieldRow = (label: string, value: string) =>
-  `<tr><td class="email-field-label" width="150" style="width:150px;padding:15px 18px 15px 0;border-bottom:1px solid ${EMAIL_THEME.rule};font-family:${EMAIL_THEME.mono};font-size:10px;font-weight:700;letter-spacing:0.14em;line-height:1.5;text-transform:uppercase;color:${EMAIL_THEME.muted};vertical-align:top;">${label}</td><td class="email-field-value" style="padding:15px 0;border-bottom:1px solid ${EMAIL_THEME.rule};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.6;color:${EMAIL_THEME.ink};vertical-align:top;">${value}</td></tr>`;
+  `<tr><td class="email-field-label" width="150" style="width:150px;padding:15px 18px 15px 0;border-bottom:1px solid ${SITE_EMAIL.theme.rule};font-family:${SITE_EMAIL.theme.mono};font-size:10px;font-weight:700;letter-spacing:0.14em;line-height:1.5;text-transform:uppercase;color:${SITE_EMAIL.theme.muted};vertical-align:top;">${label}</td><td class="email-field-value" style="padding:15px 0;border-bottom:1px solid ${SITE_EMAIL.theme.rule};font-family:${SITE_EMAIL.theme.sans};font-size:16px;line-height:1.6;color:${SITE_EMAIL.theme.ink};vertical-align:top;">${value}</td></tr>`;
 
 const fieldTable = (rows: string) =>
   `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border-collapse:collapse;">${rows}</table>`;
 
 const messagePanel = (value: string) =>
-  `<div style="background:${EMAIL_THEME.card};border:1px solid ${EMAIL_THEME.rule};border-left:2px solid ${EMAIL_THEME.primary};padding:20px 22px;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;white-space:pre-wrap;">${value}</div>`;
+  `<div style="background:${SITE_EMAIL.theme.card};border:1px solid ${SITE_EMAIL.theme.rule};border-left:2px solid ${SITE_EMAIL.theme.primary};padding:20px 22px;color:${SITE_EMAIL.theme.body};font-family:${SITE_EMAIL.theme.sans};font-size:16px;line-height:1.75;white-space:pre-wrap;">${value}</div>`;
 
 const sectionTitle = (text: string) =>
-  `<h2 style="margin:34px 0 14px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:26px;font-weight:400;line-height:1.25;">${text}</h2>`;
+  `<h2 style="margin:34px 0 14px;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:26px;font-weight:400;line-height:1.25;">${text}</h2>`;
 
 const socialHtml = emailSocialLinks(getSocialLinks(COMPANY.social));
 
@@ -41,14 +41,14 @@ export const contactAdminHtml = emailDocument({
   content: `${emailHeader({ brand: COMPANY.brand, href: COMPANY.url })}
       <tr><td class="email-pad" style="padding:46px 36px 0;">
         ${emailLabel('New enquiry')}
-        <h1 class="email-title" style="margin:0 0 12px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:44px;font-weight:400;letter-spacing:-0.02em;line-height:1.05;">{{name}}</h1>
-        <p style="margin:0;color:${EMAIL_THEME.muted};font-family:${EMAIL_THEME.sans};font-size:12px;line-height:1.6;">Received {{now}} &middot; yourseamstress.ca</p>
+        <h1 class="email-title" style="margin:0 0 12px;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:44px;font-weight:400;letter-spacing:-0.02em;line-height:1.05;">{{name}}</h1>
+        <p style="margin:0;color:${SITE_EMAIL.theme.muted};font-family:${SITE_EMAIL.theme.sans};font-size:12px;line-height:1.6;">Received {{now}} &middot; ${COMPANY.domain}</p>
       </td></tr>
       <tr><td class="email-pad" style="padding:32px 36px 0;">
-        <div style="border-top:1px solid ${EMAIL_THEME.rule};padding-top:4px;">
+        <div style="border-top:1px solid ${SITE_EMAIL.theme.rule};padding-top:4px;">
           ${fieldTable(`
-            ${fieldRow('Email', `<a href="mailto:{{email}}" style="color:${EMAIL_THEME.primaryStrong};text-decoration:none;">{{email}}</a>`)}
-            {{#if phone}}${fieldRow('Phone', `<a href="tel:{{phone}}" style="color:${EMAIL_THEME.primaryStrong};text-decoration:none;">{{phone}}</a>`)}{{/if}}
+            ${fieldRow('Email', `<a href="mailto:{{email}}" style="color:${SITE_EMAIL.theme.primaryStrong};text-decoration:none;">{{email}}</a>`)}
+            {{#if phone}}${fieldRow('Phone', `<a href="tel:{{phone}}" style="color:${SITE_EMAIL.theme.primaryStrong};text-decoration:none;">{{phone}}</a>`)}{{/if}}
             ${fieldRow('Service', '{{type}}')}
             {{#if preferredDate}}${fieldRow('Preferred date', '{{formatDate preferredDate}}')}{{/if}}
             {{#if preferredTime}}${fieldRow('Preferred time', '{{formatTime preferredTime}}')}{{/if}}
@@ -58,7 +58,7 @@ export const contactAdminHtml = emailDocument({
         ${messagePanel('{{message}}')}
         ${emailButton('mailto:{{email}}', 'Reply to {{name}}')}
       </td></tr>
-      ${footer(`Sent from the contact form at <a href="${COMPANY.url}" style="color:${EMAIL_THEME.rose};text-decoration:underline;">${COMPANY.domain}</a>.`)}`,
+      ${footer(`Sent from the contact form at <a href="${COMPANY.url}" style="color:${SITE_EMAIL.theme.rose};text-decoration:underline;">${COMPANY.domain}</a>.`)}`,
 });
 
 /** contactCustomerHtml. */
@@ -68,28 +68,30 @@ export const contactCustomerHtml = emailDocument({
   content: `${emailHeader({ brand: COMPANY.brand, href: COMPANY.url })}
       <tr><td class="email-pad" style="padding:46px 36px 0;">
         ${emailLabel('Message received')}
-        <h1 class="email-title" style="margin:0 0 18px;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:42px;font-weight:400;letter-spacing:-0.02em;line-height:1.06;">Thank you, {{name}}.</h1>
-        <p style="margin:0;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;">We have your message and will reply within one business day. If anything changes in the meantime, just reply to this email and it will reach us directly.</p>
+        <h1 class="email-title" style="margin:0 0 18px;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:42px;font-weight:400;letter-spacing:-0.02em;line-height:1.06;">Thank you, {{name}}.</h1>
+        <p style="margin:0;color:${SITE_EMAIL.theme.body};font-family:${SITE_EMAIL.theme.sans};font-size:16px;line-height:1.75;">We have your message and will reply within one business day. If anything changes in the meantime, just reply to this email and it will reach us directly.</p>
       </td></tr>
       <tr><td class="email-pad" style="padding:34px 36px 0;">
-        <div style="background:${EMAIL_THEME.blush};padding:22px 24px;">
-          <p style="margin:0 0 2px;color:${EMAIL_THEME.primary};font-family:${EMAIL_THEME.mono};font-size:10px;font-weight:700;letter-spacing:0.18em;line-height:1.5;text-transform:uppercase;">Your request</p>
+        <div style="background:${SITE_EMAIL.theme.blush};padding:22px 24px;">
+          <p style="margin:0 0 2px;color:${SITE_EMAIL.theme.primary};font-family:${SITE_EMAIL.theme.mono};font-size:10px;font-weight:700;letter-spacing:0.18em;line-height:1.5;text-transform:uppercase;">Your request</p>
           ${fieldTable(`
             ${fieldRow('Service', '{{type}}')}
             {{#if preferredDate}}${fieldRow('Preferred date', '{{formatDate preferredDate}}')}{{/if}}
             {{#if preferredTime}}${fieldRow('Preferred time', '{{formatTime preferredTime}}')}{{/if}}
-            {{#if phone}}${fieldRow('Phone', `<a href="tel:{{phone}}" style="color:${EMAIL_THEME.primaryStrong};text-decoration:none;">{{phone}}</a>`)}{{/if}}
+            {{#if phone}}${fieldRow('Phone', `<a href="tel:{{phone}}" style="color:${SITE_EMAIL.theme.primaryStrong};text-decoration:none;">{{phone}}</a>`)}{{/if}}
           `)}
         </div>
         ${sectionTitle('Your message')}
         ${messagePanel('{{message}}')}
-        <p style="margin:26px 0 0;color:${EMAIL_THEME.body};font-family:${EMAIL_THEME.sans};font-size:16px;line-height:1.75;">You can also call us on <a href="tel:{{macros-phone}}" style="color:${EMAIL_THEME.primaryStrong};">{{macros-phone}}</a> or email <a href="mailto:{{macros-email}}" style="color:${EMAIL_THEME.primaryStrong};">{{macros-email}}</a>.</p>
-        <p style="margin:30px 0 0;color:${EMAIL_THEME.primaryStrong};font-family:${EMAIL_THEME.serif};font-size:21px;line-height:1.5;">With care,<br />${COMPANY.brand}</p>
+        <p style="margin:26px 0 0;color:${SITE_EMAIL.theme.body};font-family:${SITE_EMAIL.theme.sans};font-size:16px;line-height:1.75;">You can also call us on <a href="tel:{{macros-phone}}" style="color:${SITE_EMAIL.theme.primaryStrong};">{{macros-phone}}</a> or email <a href="mailto:{{macros-email}}" style="color:${SITE_EMAIL.theme.primaryStrong};">{{macros-email}}</a>.</p>
+        <p style="margin:30px 0 0;color:${SITE_EMAIL.theme.primaryStrong};font-family:${SITE_EMAIL.theme.serif};font-size:21px;line-height:1.5;">With care,<br />${COMPANY.brand}</p>
       </td></tr>
-      ${footer(`This is an automated confirmation. Replies go to <a href="mailto:{{macros-email}}" style="color:${EMAIL_THEME.rose};text-decoration:underline;">{{macros-email}}</a>.`)}`,
+      ${footer(`This is an automated confirmation. Replies go to <a href="mailto:{{macros-email}}" style="color:${SITE_EMAIL.theme.rose};text-decoration:underline;">{{macros-email}}</a>.`)}`,
 });
 
-const inboxMailbox = `"${COMPANY.brand}" <${process.env.EMAIL_TO || COMPANY.email}>`;
+// Resolved from the editable Email macro, so changing the contact address in
+// Settings changes where notifications go.
+const inboxMailbox = `"${COMPANY.brand}" <{{macros-email}}>`;
 
 const FORM_DEFINITIONS = [
   {
@@ -157,7 +159,7 @@ export async function seedForms(
         {
           emailTo: inboxMailbox,
           replyTo: '"{{name}}" <{{email}}>',
-          emailFrom: `${COMPANY.brand} <${COMPANY.email}>`,
+          emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
           subject: 'New enquiry from {{name}}',
           includeAttachments: true,
           messageType: 'html',
@@ -166,7 +168,7 @@ export async function seedForms(
         {
           emailTo: '"{{name}}" <{{email}}>',
           replyTo: inboxMailbox,
-          emailFrom: `${COMPANY.brand} <${COMPANY.email}>`,
+          emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
           subject: `Thanks for getting in touch with ${COMPANY.brand}`,
           includeAttachments: false,
           messageType: 'html',

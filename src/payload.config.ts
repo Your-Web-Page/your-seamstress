@@ -10,16 +10,38 @@ import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
+import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
+import { renderPostEmail } from '@/content/email/post-email';
+import {
+  backfillSettingsEmail,
+  withEmailMacroSync,
+  withSettingsEmail,
+  withSocialEmail,
+} from '@/payload/settings-email';
 import { seamstressContentGuide } from '@/content/mcp-guide';
+import { Lookbook } from '@/payload/collections/Lookbook';
+import {
+  assertDemoDatabase,
+  demoOverridesEnabled,
+  overrideHeaderFields,
+  overrideProjectFields,
+} from '@/payload/overrides';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+const databaseURI = requireEnv('DATABASE_URI');
+
+// The demo overrides change stored field types, so they may only run against
+// the disposable database named in DEMO_OVERRIDES_DATABASE.
+if (demoOverridesEnabled) assertDemoDatabase(databaseURI);
 
 export default createPayloadConfig(
   defineSite({
     brand: 'Your Seamstress',
     admin: {
+      // Core defaults to UTC; this site publishes and formats in Atlantic time.
+      timezones: { ...coreTimezones, defaultTimezone: 'America/Halifax' },
       importMap: {
         baseDir: path.resolve(dirname),
         // The admin route group now lives under the shared (core) backend group.
@@ -50,7 +72,24 @@ export default createPayloadConfig(
         beforeNavLinks: ['@/payload/components/admin/BrandNav#BrandNav'],
       },
     },
-    db: mongooseAdapter({ url: requireEnv('DATABASE_URI') }),
+    db: mongooseAdapter({ url: databaseURI }),
+    // Email HTML is site content; core only delivers it. The timezone is shared
+    // by post dates, feeds, structured data and form-email timestamps.
+    timeZone: 'America/Halifax',
+    defaultToEmail: '{{macros-email}}',
+    emailRenderer: renderPostEmail,
+    collections: [Lookbook],
+    // Field-type changes are destructive to existing data, so they stay off
+    // unless DEMO_OVERRIDES=1 (see overrides.ts).
+    extendCollections: (collections) => {
+      const withEmail = withEmailMacroSync(collections);
+      return demoOverridesEnabled ? overrideProjectFields(withEmail) : withEmail;
+    },
+    extendGlobals: (globals) => {
+      const withEmail = withSocialEmail(withSettingsEmail(globals));
+      return demoOverridesEnabled ? overrideHeaderFields(withEmail) : withEmail;
+    },
+    onInit: backfillSettingsEmail,
     seedPack: seamstressSeedPack,
     mcp: {
       contentGuide: seamstressContentGuide,

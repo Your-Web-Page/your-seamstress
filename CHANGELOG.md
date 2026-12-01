@@ -6,7 +6,35 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- **Reusable site collections from core** — sites can now describe a public
+  content group (Galleries, Press, Locations, etc.) with one
+  `SiteCollectionDefinition` and get the Payload collection, public-read access,
+  admin group, standard entry fields, automatic slugs, SEO fields, redirects,
+  canonical URLs and Pages path reservation from
+  `@your-web-page/yourweb-core`. The site keeps its read mapping, routes,
+  sitemap entries and navigation. See
+  [docs/site-collections.md](./docs/site-collections.md).
+
+### Removed
+
+- **Locations demo** — the temporary `/locations` routes, site collection
+  definition, read helper, sitemap/HTML-sitemap entries and focused tests used
+  to exercise the core API were removed. The reusable core foundation remains;
+  no public site collection is currently enabled on this site.
+
+### Changed
+
+- **Email design is site-owned** — core no longer contains any email layout,
+  brand palette, tagline or fallback template. This site supplies a complete
+  `emailRenderer` (`src/content/email/post-email.ts`) and renders Post content
+  into email-safe HTML itself. The Social → Email tab is added here by
+  `withSocialEmail`; core's `PostMailer` now only pages subscribers, sends
+  through the configured adapter and builds unsubscribe headers.
+- **Site collection documentation** — both projects now document the full API,
+  generated behavior, route/path contract, read layer, integration recipe,
+  validation and limits.
 
 ## [2026.11.30.10] - 2026-11-30
 

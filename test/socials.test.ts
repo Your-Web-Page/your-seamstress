@@ -26,6 +26,11 @@ import {
   publishLinkedInPost,
 } from '@your-web-page/yourweb-core/lib/socials/linkedin';
 import {
+  describeGooglePostState,
+  getGoogleLocalPost,
+  publishGoogleProfilePost,
+} from '@your-web-page/yourweb-core/lib/socials/google-profile';
+import {
   socialLoginRedirect,
   socialRequestOriginAllowed,
   socialSettingsRedirect,
@@ -765,6 +770,101 @@ test('Google disconnect revokes the stored grant and tolerates failures', async 
   );
 
   assert.equal(await revokeGoogleToken(''), false);
+});
+
+test('Google location listing explains a refused account instead of returning nothing', async () => {
+  await withFetch(
+    (url) => {
+      if (url.hostname === 'mybusinessaccountmanagement.googleapis.com') {
+        return jsonResponse({ accounts: [{ name: 'accounts/1', accountName: 'Your Seamstress' }] });
+      }
+      return jsonResponse(
+        { error: { message: 'The caller does not have permission', status: 'PERMISSION_DENIED' } },
+        403,
+      );
+    },
+    async () => {
+      await assert.rejects(listGoogleLocations('access-1'), (error: Error) => {
+        assert.match(error.message, /403/);
+        assert.match(error.message, /The caller does not have permission/);
+        assert.match(error.message, /Business Information API/);
+        return true;
+      });
+    },
+  );
+});
+
+test('Google local posts report the state Google returns', async () => {
+  const bodies: Record<string, unknown>[] = [];
+
+  await withFetch(
+    (url, init) => {
+      if (init?.method === 'POST') bodies.push(JSON.parse(String(init?.body)));
+      return jsonResponse({
+        name: 'accounts/1/locations/2/localPosts/3',
+        state: init?.method === 'POST' ? 'PROCESSING' : 'LIVE',
+      });
+    },
+    async () => {
+      const created = await publishGoogleProfilePost({
+        accessToken: 'access-1',
+        accountId: 'locations/2',
+        callToActionUrl: 'https://yourseamstress.ca/posts/spring',
+        imageUrl: 'https://yourseamstress.ca/image.jpg',
+        summary: 'Spring copy',
+      });
+      assert.equal(created.id, 'accounts/1/locations/2/localPosts/3');
+      assert.equal(created.state, 'PROCESSING');
+      assert.deepEqual(created.state && bodies[0]?.media, [
+        { mediaFormat: 'PHOTO', sourceUrl: 'https://yourseamstress.ca/image.jpg' },
+      ]);
+
+      const read = await getGoogleLocalPost({
+        accessToken: 'access-1',
+        name: 'accounts/1/locations/2/localPosts/3',
+      });
+      assert.equal(read.state, 'LIVE');
+    },
+  );
+
+  assert.match(describeGooglePostState('PROCESSING'), /reviewing/);
+  assert.match(describeGooglePostState('LIVE'), /From the owner/);
+});
+
+test('Google local posts without an image still publish and a rejection fails', async () => {
+  const bodies: Record<string, unknown>[] = [];
+
+  await withFetch(
+    (_url, init) => {
+      if (init?.method === 'POST') bodies.push(JSON.parse(String(init?.body)));
+      return jsonResponse({ name: 'accounts/1/localPosts/3', state: 'LIVE' });
+    },
+    async () => {
+      const post = await publishGoogleProfilePost({
+        accessToken: 'access-1',
+        accountId: 'accounts/1',
+        imageUrl: '',
+        summary: 'No image',
+      });
+      assert.equal(post.state, 'LIVE');
+      assert.equal('media' in (bodies[0] ?? {}), false);
+    },
+  );
+
+  await withFetch(
+    () => jsonResponse({ name: 'accounts/1/localPosts/3', state: 'REJECTED' }),
+    async () => {
+      await assert.rejects(
+        publishGoogleProfilePost({
+          accessToken: 'access-1',
+          accountId: 'accounts/1',
+          imageUrl: '',
+          summary: 'Rejected',
+        }),
+        /content policy/,
+      );
+    },
+  );
 });
 
 test('Google code exchange returns access and refresh tokens', async () => {

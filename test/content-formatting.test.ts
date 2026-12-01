@@ -1,19 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  EMAIL_FONT_STYLE,
-  EMAIL_ALEX_BRUSH_STACK,
-  emailWordmarkHtml,
-} from '@your-web-page/yourweb-core/lib/email/brand';
-import {
-  EMAIL_THEME,
   emailButton,
   emailDocument,
   emailFooter,
   emailHeader,
   emailLabel,
   emailSocialLinks,
-} from '@your-web-page/yourweb-core/lib/email/layout';
+} from '@/content/email/layout';
+import { SITE_EMAIL } from '@/content/email/settings';
 import { cleanEmailHtml, cleanEmailText } from '@your-web-page/yourweb-core/lib/email/text';
 import { escapeHtml, safeUrl } from '@your-web-page/yourweb-core/lib/posts/html';
 import { resolveEntryImage, resolvePostImage } from '@your-web-page/yourweb-core/lib/media/post-image';
@@ -58,8 +53,11 @@ test('email document includes required metadata and optional preheader', () => {
   assert.match(html, /<title>A test email<\/title>/);
   assert.match(html, /Hidden preview/);
   assert.match(html, /<tr><td>Body<\/td><\/tr>/);
-  assert.match(html, new RegExp(EMAIL_THEME.card));
-  assert.equal(emailDocument({ title: 'No preview', content: 'Body' }).includes('Hidden preview'), false);
+  assert.match(html, new RegExp(SITE_EMAIL.theme.card));
+  assert.equal(
+    emailDocument({ title: 'No preview', content: 'Body' }).includes('Hidden preview'),
+    false,
+  );
 });
 
 test('email header and footer render the branded structure', () => {
@@ -107,20 +105,12 @@ test('email label, button and wordmark contain their content and links', () => {
   assert.match(emailButton('https://example.com', 'Read more'), /Read more/);
   assert.match(emailButton('https://example.com', 'Read more'), /https:\/\/example\.com/);
 
-  const wordmark = emailWordmarkHtml({
-    brand: 'Custom Brand',
-    href: 'https://example.com',
-    tagline: 'Custom Tagline',
-    ink: '#111111',
-    muted: '#222222',
-  });
-  assert.match(wordmark, /Custom Brand/);
-  assert.match(wordmark, /Custom Tagline/);
-  assert.match(wordmark, /#111111/);
-  assert.match(wordmark, /#222222/);
-  assert.match(wordmark, /https:\/\/example\.com/);
-  assert.match(EMAIL_FONT_STYLE, /Alex\+Brush/);
-  assert.match(EMAIL_ALEX_BRUSH_STACK, /Alex Brush/);
+  const header = emailHeader({ brand: 'Custom Brand', href: 'https://example.com' });
+  assert.match(header, /Custom Brand/);
+  assert.equal(header.includes(SITE_EMAIL.fontStack), true);
+  assert.match(header, /https:\/\/example\.com/);
+  assert.match(SITE_EMAIL.fontStyle, /Alex\+Brush/);
+  assert.match(SITE_EMAIL.fontStack, /Alex Brush/);
 });
 
 test('email HTML escaping covers every sensitive character', () => {

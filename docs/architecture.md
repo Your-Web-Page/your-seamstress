@@ -200,12 +200,22 @@ social post. Retry only errors the provider reports as transient.
 
 - Form definitions and submissions use Payload's form-builder plugin.
 - `@your-web-page/yourweb-core/lib/forms/validation.ts` validates public payloads before submission.
-- `@your-web-page/yourweb-core/lib/email/FormEmailService.ts` renders form notifications through the
-  branded email shell and resolves CMS macros.
+- `@your-web-page/yourweb-core/lib/email/FormEmailService.ts` owns the generic
+  form-notification mechanics and resolves CMS macros. The branded shell, field
+  layout and templates it renders live in this site's `src/content/email`.
+- Subscriber email HTML is site-owned too: `src/content/email/post-email.ts`
+  implements core's `PostEmailRenderer` contract, and `src/content/email/post-content.ts`
+  turns Post Lexical content into email-safe HTML. Core's `PostMailer` only pages
+  subscribers, sends through the configured adapter and builds unsubscribe
+  headers; it contains no email design or fallback template.
 - Uploaded files pass through `@your-web-page/yourweb-core/lib/security/scan-file.ts` (ClamAV) before
   storage. Form upload limits are enforced in both the browser and the API.
 - Subscriber email is separate from form email: `PostMailer` sends only when an
   editor explicitly requests it.
+- Email is configured in `src/payload.config.ts` with `timeZone`, `defaultToEmail`
+  and `emailRenderer`. The Social → Email tab (enabled switch, title, sender and
+  HTML template) is added by `withSocialEmail` in `src/payload/settings-email.ts`;
+  core does not define those fields.
 
 ## Security boundaries
 

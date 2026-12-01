@@ -91,6 +91,7 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
   assert.equal(settings.slug, 'settings');
   assert.equal(settings.data.brand, COMPANY.brand);
   assert.equal(settings.data.domain, COMPANY.domain);
+  assert.equal(settings.data.email.address, COMPANY.email);
   assert.equal(settings.data.location.city, COMPANY.location.city);
   assert.deepEqual(settings.data.social, COMPANY.social);
   const routes = settings.data.contentRoutes;
