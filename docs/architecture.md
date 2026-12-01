@@ -54,9 +54,10 @@ path, `robots.txt` entry and test is updated with that change.
 ## CMS layers
 
 The backend implementation is owned by `@your-web-page/yourweb-core`. This repository keeps
-the site override, the branded admin components, the editorial MCP guide and the
-Next route bindings; it does not keep a second copy of the schema, read layer,
-cache policy, seed engine, API behavior or provider integrations.
+the site's content schema (Pages, the five child collections and their landing
+page globals), the branded admin components, the editorial MCP guide and the
+Next route bindings. Core keeps the shared read layer, cache policy, seed engine,
+API behavior and provider integrations.
 
 `src/app/(core)/api/core/[[...slug]]/route.ts` is the only custom API file. It
 delegates to `@your-web-page/yourweb-core/lib/http/api`, which owns the route table and calls
@@ -69,12 +70,13 @@ tested in core. Payload's own REST and GraphQL traffic uses one separate
 The legacy custom API aliases are intentionally not mounted. Outside
 `/api/core/*`, `/api/*` is Payload-only; all site-owned APIs use `/api/core/*`.
 
-- `src/payload.config.ts` supplies only this site's brand, admin panel,
-  database adapter, content pack and MCP copy. Core supplies the collections,
-  globals, plugin stack, upload variants, jobs, generated-types path and startup
-  migrations through `createPayloadConfig`.
-- `@your-web-page/yourweb-core/payload/collections` and
-  `@your-web-page/yourweb-core/payload/globals` define the editing schema.
+- `src/payload.config.ts` supplies this site's page/content schema, brand,
+  admin panel, database adapter, content pack and MCP copy. Core supplies the
+  shared system collections and globals, plugin stack, upload variants, jobs,
+  generated-types path and startup migrations through `createPayloadConfig`.
+- `src/collections/*` and `src/globals/SectionPages.ts` define the site's editing
+  schema; core applies the page/group contracts and generates Settings around
+  the configs it is passed.
 - `@your-web-page/yourweb-core/lib/cms` is the public read layer. It maps Payload documents
   into the shapes used by pages and wraps published reads in tagged caching.
 - `@your-web-page/yourweb-core/lib/site` contains cross-cutting settings: section visibility,
