@@ -84,14 +84,18 @@ All of these are required except image and slug:
 - image is an optional upload relationship to media.
 - Sending (email): call sendPost; only for a published Post; refuses a second
   send unless resend is true. Never call it unless the user explicitly asks.
-- Social publishing: call publishToSocial. This pushes the post to Facebook,
-  Instagram, LinkedIn, or Google Business Profile. The post must be published
-  first.
+- Social publishing: call publishToSocial. This pushes the post to Facebook
+  feeds or stories, Instagram feeds or stories, LinkedIn, or Google Business
+  Profile. The post must be published first, and story placements need an
+  image.
   - Facebook and Instagram: the post image (or SEO image, then Settings SEO
     image, then /og-default.jpg) is uploaded as a photo with a caption built
-    from the title and excerpt. Each platform records its own postId and
-    publishedAt on the document (facebookPostId, facebookPublishedAt,
-    instagramPostId, instagramPublishedAt).
+    from the title and excerpt. Pass placement "facebook-story" or
+    "instagram-story" to publish a Story instead; stories have no caption and
+    record facebookStoryPostId/facebookStoryPublishedAt or
+    instagramStoryPostId/instagramStoryPublishedAt. Feeds record
+    facebookPostId/facebookPublishedAt and
+    instagramPostId/instagramPublishedAt.
   - LinkedIn: published as a company-page update (with uploaded image when
     available, or article link share) and records linkedinPostId and
     linkedinPublishedAt.
@@ -104,7 +108,9 @@ All of these are required except image and slug:
 Projects: type (relationship to project-types), tags, role, summary,
 challenge, approach, outcomes. Each entry has an image field.
 - Social publishing: call publishToSocial with collection "projects".
-  - Facebook and Instagram: the project image is uploaded as a photo.
+  - Facebook and Instagram: the project image is uploaded as a photo, or as a
+    Story when placement is facebook-story or instagram-story. Story fields are
+    separate from the feed fields.
   - LinkedIn: published as a company-page update with the project image and
     link. Records linkedinPostId and linkedinPublishedAt.
   - Google Business Profile: pass placement "google-updates" for a Local Post
@@ -138,6 +144,7 @@ challenge, approach, outcomes. Each entry has an image field.
 The endpoint is POST /api/core/socials/publish with a JSON body:
   { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "linkedin" | "googleProfile", placement? }
   Google calls also require placement: "google-updates" or "google-photos".
+  Facebook and Instagram stories use "facebook-story" or "instagram-story".
 
 The endpoint:
 1. Authenticates the caller (session cookie or Authorization header).

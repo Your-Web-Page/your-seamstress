@@ -80,8 +80,8 @@ export default createPayloadConfig(
     timeZone: SITE_EMAIL.timeZone,
     defaultToEmail: '{{macros-email}}',
     emailRenderer: renderPostEmail,
-    // Feed/update/email defaults for the two core collections. Story adapters
-    // are not enabled yet, so they stay off rather than pretending to publish.
+    // Feed/story/update/email defaults for the two core collections. Stories
+    // remain off unless the group defaults page enables them.
     collectionPublishing: {
       posts: {
         placements: {
