@@ -260,6 +260,21 @@ function withPageRichText(value: any, key?: string, macros?: MacroMap, parentIsL
   return link && next.enabled === undefined ? { ...next, enabled: true } : next;
 }
 
+/** Build a page layout from the seed blueprint for creation or verification. */
+export function buildSeedPageLayout(
+  page: PageBlueprint,
+  contactFormId: string | number | null,
+  macros?: MacroMap,
+): any[] {
+  return page.layout.map((block: any) => {
+    const withForm =
+      block.blockType === 'form' && contactFormId
+        ? { ...block, form: contactFormId }
+        : block;
+    return withPageRichText(withForm, undefined, macros);
+  });
+}
+
 /**
  * seedPages.
  * @param payload - The payload parameter.
@@ -274,10 +289,7 @@ export async function seedPages(
   let count = 0;
 
   for (const page of PAGE_BLUEPRINTS) {
-    const layout = page.layout.map((block: any) => {
-      const withForm = block.blockType === 'form' && contactFormId ? { ...block, form: contactFormId } : block;
-      return withPageRichText(withForm, undefined, macros);
-    });
+    const layout = buildSeedPageLayout(page, contactFormId, macros);
     await payload.create({
       collection: 'pages',
       data: { ...page, layout, _status: 'published' },
@@ -293,6 +305,16 @@ export async function seedPages(
   return count;
 }
 
+/** Build a section landing layout for creation or verification. */
+export function buildSeedSectionLayout(
+  blueprint: (typeof SECTION_PAGE_BLUEPRINTS)[keyof typeof SECTION_PAGE_BLUEPRINTS],
+  macros?: MacroMap,
+): any[] {
+  return blueprint.layout.map((block: any) =>
+    withPageRichText(block, undefined, macros),
+  );
+}
+
 /**
  * Seed the section landing page globals. Their public label, slug and
  * visibility come from Settings, so only page content and SEO copy live here.
@@ -304,9 +326,7 @@ export async function seedSectionPages(
   let count = 0;
   for (const section of CONTENT_SECTION_KEYS) {
     const blueprint = SECTION_PAGE_BLUEPRINTS[section];
-    const layout = blueprint.layout.map((block: any) =>
-      withPageRichText(block, undefined, macros),
-    );
+    const layout = buildSeedSectionLayout(blueprint, macros);
     await payload.updateGlobal({
       slug: SECTION_PAGE_GLOBALS[section] as any,
       data: { meta: blueprint.meta, layout },

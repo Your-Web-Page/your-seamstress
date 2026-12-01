@@ -93,7 +93,7 @@ export const contactCustomerHtml = emailDocument({
 // Settings changes where notifications go.
 const inboxMailbox = `"${COMPANY.brand}" <{{macros-email}}>`;
 
-const FORM_DEFINITIONS = [
+export const FORM_DEFINITIONS = [
   {
     title: 'Contact',
     buttonLabel: 'Send message',
@@ -124,6 +124,55 @@ const FORM_DEFINITIONS = [
 /** FORM_COUNT. */
 export const FORM_COUNT = FORM_DEFINITIONS.length;
 
+/** Build a form's complete seed data for creation or verification. */
+export function buildFormSeedData(form: (typeof FORM_DEFINITIONS)[number]): any {
+  return {
+    title: form.title,
+    submitButtonLabel: form.buttonLabel,
+    confirmationType: 'message',
+    confirmationMessage: {
+      root: {
+        type: 'root',
+        format: '',
+        indent: 0,
+        version: 1,
+        direction: 'ltr',
+        children: [{
+          type: 'paragraph',
+          version: 1,
+          children: [{
+            type: 'text',
+            text: 'Thanks. We will reply within one business day.',
+            version: 1,
+          }],
+        }],
+      },
+    },
+    fields: form.fields,
+    redirect: { type: 'reference' },
+    emails: [
+      {
+        emailTo: inboxMailbox,
+        replyTo: '"{{name}}" <{{email}}>',
+        emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
+        subject: 'New enquiry from {{name}}',
+        includeAttachments: true,
+        messageType: 'html',
+        htmlMessage: contactAdminHtml,
+      },
+      {
+        emailTo: '"{{name}}" <{{email}}>',
+        replyTo: inboxMailbox,
+        emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
+        subject: `Thanks for getting in touch with ${COMPANY.brand}`,
+        includeAttachments: false,
+        messageType: 'html',
+        htmlMessage: contactCustomerHtml,
+      },
+    ],
+  };
+}
+
 /** seedForms. */
 export async function seedForms(
   payload: Payload,
@@ -132,50 +181,7 @@ export async function seedForms(
   let count = 0;
 
   for (const form of FORM_DEFINITIONS) {
-    const data: any = {
-      title: form.title,
-      submitButtonLabel: form.buttonLabel,
-      confirmationType: 'message',
-      confirmationMessage: {
-        root: {
-          type: 'root',
-          format: '',
-          indent: 0,
-          version: 1,
-          direction: 'ltr',
-          children: [{
-            type: 'paragraph',
-            version: 1,
-            children: [{
-              type: 'text',
-              text: 'Thanks. We will reply within one business day.',
-              version: 1,
-            }],
-          }],
-        },
-      },
-      fields: form.fields,
-      emails: [
-        {
-          emailTo: inboxMailbox,
-          replyTo: '"{{name}}" <{{email}}>',
-          emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
-          subject: 'New enquiry from {{name}}',
-          includeAttachments: true,
-          messageType: 'html',
-          htmlMessage: contactAdminHtml,
-        },
-        {
-          emailTo: '"{{name}}" <{{email}}>',
-          replyTo: inboxMailbox,
-          emailFrom: `${COMPANY.brand} <{{macros-email}}>`,
-          subject: `Thanks for getting in touch with ${COMPANY.brand}`,
-          includeAttachments: false,
-          messageType: 'html',
-          htmlMessage: contactCustomerHtml,
-        },
-      ],
-    };
+    const data = buildFormSeedData(form);
     const created = await payload.create({ collection: 'forms', data, overrideAccess: true });
     count += 1;
     if (form.title === 'Contact') contactFormId = created.id;
