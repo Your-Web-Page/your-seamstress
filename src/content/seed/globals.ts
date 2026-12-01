@@ -50,6 +50,8 @@ export async function seedSocial(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'social-integration',
     data: {
+      // The Email group is added by this site's withSocialEmail extension, so
+      // it is intentionally outside core's generated Social Integration type.
       email: {
         enabled: true,
         fromName: COMPANY.brand,
@@ -68,7 +70,7 @@ export async function seedSocial(payload: Payload): Promise<void> {
               instagram: { enabled: false, accessToken: '' },
             },
           }),
-    },
+    } as any,
     overrideAccess: true,
   });
 }
