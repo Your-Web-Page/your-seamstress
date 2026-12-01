@@ -172,6 +172,17 @@ test('resolveLink rejects disabled, malformed and unknown relationships', () => 
       },
       '',
       seededRoutes,
+    )?.href,
+    `/${seededRoutes.testimonials.slug}`,
+  );
+  assert.equal(
+    resolveLink(
+      {
+        type: 'internal',
+        internal: { relationTo: 'galleries', value: { slug: 'review' } },
+      },
+      '',
+      seededRoutes,
     ),
     null,
   );

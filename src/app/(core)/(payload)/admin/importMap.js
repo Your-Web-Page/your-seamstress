@@ -35,6 +35,7 @@ import { HtmlRenderer as HtmlRenderer_057e73194d94d83de51584e07ab57d13 } from '@
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
+import { MacroTextField as MacroTextField_a4dd643dec49e1611fa3959b81a91dfc } from '@your-web-page/yourweb-core/payload/components/admin/MacroTextField'
 import { SeedBanner as SeedBanner_c801b333bbe1b1d26206e3e507a8dd69 } from '@your-web-page/yourweb-core/payload/components/admin/SeedBanner'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
@@ -92,6 +93,7 @@ export const importMap = {
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
+  "@your-web-page/yourweb-core/payload/components/admin/MacroTextField#MacroTextField": MacroTextField_a4dd643dec49e1611fa3959b81a91dfc,
   "@your-web-page/yourweb-core/payload/components/admin/SeedBanner#SeedBanner": SeedBanner_c801b333bbe1b1d26206e3e507a8dd69,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,

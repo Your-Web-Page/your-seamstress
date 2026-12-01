@@ -67,7 +67,9 @@ export async function seedSettings(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'settings',
     data: {
-      brand: COMPANY.brand,
+      // Stored as a macro token: the admin shows the token and its hover
+      // preview, while every public read resolves it to the branded value.
+      brand: '{{macros-brand}}',
       seoName: COMPANY.seoName,
       domain: COMPANY.domain,
       meta: SETTINGS_SEO,

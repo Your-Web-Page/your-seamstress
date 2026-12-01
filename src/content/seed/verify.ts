@@ -576,7 +576,8 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
   });
   check(
     'settings brand/domain exact',
-    settings.brand === COMPANY.brand &&
+    settings.brand === '{{macros-brand}}' &&
+      macroMap.brand?.value === COMPANY.brand &&
       settings.seoName === COMPANY.seoName &&
       settings.domain === COMPANY.domain &&
       settings.priceRange === COMPANY.priceRange,

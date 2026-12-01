@@ -3,11 +3,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCmsPages, getCmsProjectBySlug, getCmsProjects, getCmsPostBySlug, getCmsPosts, getCmsSettings, getCmsServiceBySlug, getCmsServices } from '@your-web-page/yourweb-core/lib/cms';
 import {
-  CONTENT_SECTION_KEYS,
   contentRoutes,
   sectionForSegment,
   sectionPath,
 } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { getSiteRuntime } from '@your-web-page/yourweb-core';
 import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { buildPageMetadata } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
@@ -60,10 +60,11 @@ export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
       params.push({ slug: s.split('/') });
     }
 
-    // The section landing pages are globals rendered at the slug configured in
-    // Settings, so their params come from the routes.
-    for (const section of CONTENT_SECTION_KEYS) {
-      if (routes[section].enabled !== false) params.push({ slug: [routes[section].slug] });
+    // Every declared group's landing page is a global rendered at the slug in
+    // Settings, so its param comes from the runtime declaration.
+    for (const group of getSiteRuntime().groups) {
+      const route = routes[group.key];
+      if (route && route.enabled !== false) params.push({ slug: [route.slug] });
     }
 
     for (const service of routes.services.enabled === false ? [] : services) {

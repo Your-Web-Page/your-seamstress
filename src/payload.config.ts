@@ -9,7 +9,21 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
+import {
+  createPayloadConfig,
+  defineSite,
+  Faqs,
+  FaqsPage,
+  Pages,
+  Posts,
+  PostsPage,
+  Projects,
+  ProjectsPage,
+  Services,
+  ServicesPage,
+  Testimonials,
+  TestimonialsPage,
+} from '@your-web-page/yourweb-core';
 import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
@@ -22,6 +36,57 @@ const databaseURI = requireEnv('DATABASE_URI');
 export default createPayloadConfig(
   defineSite({
     brand: 'Your Seamstress',
+    // The page collection and each landing-page/child-collection pair are the
+    // site's configuration. Core applies the singular-slug contract and
+    // generates Settings, routing, links, SEO and cache wiring around them.
+    page: Pages,
+    groupCollection: [
+      {
+        key: 'projects',
+        page: ProjectsPage,
+        collection: Projects,
+        label: 'Projects',
+        singularLabel: 'Project',
+        pluralLabel: 'Projects',
+        slug: 'projects',
+      },
+      {
+        key: 'posts',
+        page: PostsPage,
+        collection: Posts,
+        label: 'Posts',
+        singularLabel: 'Post',
+        pluralLabel: 'Posts',
+        slug: 'posts',
+      },
+      {
+        key: 'services',
+        page: ServicesPage,
+        collection: Services,
+        label: 'Services',
+        singularLabel: 'Service',
+        pluralLabel: 'Services',
+        slug: 'services',
+      },
+      {
+        key: 'testimonials',
+        page: TestimonialsPage,
+        collection: Testimonials,
+        label: 'Testimonials',
+        singularLabel: 'Testimonial',
+        pluralLabel: 'Testimonials',
+        slug: 'testimonials',
+      },
+      {
+        key: 'faqs',
+        page: FaqsPage,
+        collection: Faqs,
+        label: 'FAQs',
+        singularLabel: 'FAQ',
+        pluralLabel: 'FAQs',
+        slug: 'faq',
+      },
+    ],
     admin: {
       // Core defaults to UTC; this site publishes and formats in Atlantic time.
       timezones: { ...coreTimezones, defaultTimezone: 'America/Halifax' },

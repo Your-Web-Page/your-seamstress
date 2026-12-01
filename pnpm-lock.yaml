@@ -90,8 +90,8 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@your-web-page/yourweb-core':
-        specifier: 0.12.1
-        version: 0.12.1(58294cd34af6ec59aa8f34cb7796ba8f)
+        specifier: 0.13.0
+        version: 0.13.0(58294cd34af6ec59aa8f34cb7796ba8f)
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.34)
@@ -3047,8 +3047,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@your-web-page/yourweb-core@0.12.1':
-    resolution: {integrity: sha512-7UgkhM8TNohkIDVp4C+i5vxtgX9bQAiAZ/7i8G8WRHtVl36AUdOeXqm1O7CLAbfJJHHA9id9P+hFe4V8D+kQAQ==, tarball: https://npm.pkg.github.com/download/@your-web-page/yourweb-core/0.12.1/f2f7728a1170d51208f62bd2ce44f2fba55ee905}
+  '@your-web-page/yourweb-core@0.13.0':
+    resolution: {integrity: sha512-DVeXh3byOzB8uvTFGpSddgJac+dQdhYPYT/Eg5Qj1xzqQvACwjI+STs+os2LXzU4v8Mt8MDGbrK/fpDVlsAyTA==, tarball: https://npm.pkg.github.com/download/@your-web-page/yourweb-core/0.13.0/3db9753c7c10967d7d6b48e3e52163e5c674685c}
     peerDependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10
       '@payloadcms/next': 4.0.0-beta.10
@@ -10768,7 +10768,7 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@your-web-page/yourweb-core@0.12.1(58294cd34af6ec59aa8f34cb7796ba8f)':
+  '@your-web-page/yourweb-core@0.13.0(58294cd34af6ec59aa8f34cb7796ba8f)':
     dependencies:
       '@payloadcms/email-nodemailer': 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@16.15.0)(supports-color@7.2.0)(typescript@5.9.3))
       '@payloadcms/next': 4.0.0-beta.10(@types/react@19.3.3)(graphql@16.15.0)(monaco-editor@0.57.0)(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.10(graphql@16.15.0)(supports-color@7.2.0)(typescript@5.9.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@5.9.3)

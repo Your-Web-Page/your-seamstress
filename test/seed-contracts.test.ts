@@ -63,7 +63,8 @@ test('seedSettings uses complete seeded content', async () => {
 
   const settings = settingsUpdates[0];
   assert.equal(settings.slug, 'settings');
-  assert.equal(settings.data.brand, COMPANY.brand);
+  assert.equal(settings.data.brand, '{{macros-brand}}');
+  assert.equal(MACROS.find((macro) => macro.key === 'brand')?.value, COMPANY.brand);
   assert.equal(settings.data.domain, COMPANY.domain);
   assert.equal(settings.data.location.city, COMPANY.location.city);
   assert.deepEqual(settings.data.social, COMPANY.social);
