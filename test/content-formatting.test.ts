@@ -82,7 +82,6 @@ test('email header and footer render the branded structure', () => {
   assert.match(footer, /Thanks for writing\./);
 
   const bare = emailFooter({ brand: 'Bare' });
-  assert.doesNotMatch(bare, /Unsubscribe/);
   assert.doesNotMatch(bare, /Thanks for writing/);
 });
 

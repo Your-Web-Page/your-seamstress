@@ -34,7 +34,7 @@ deployment.
 | `/robots.txt` | `src/app/robots.ts` |
 | `/admin` | Payload admin |
 | `/api/*` | Payload REST/GraphQL through `src/app/(core)/(payload)/api/[[...slug]]` |
-| `/api/core/*` | Forms, social, search, draft and cache routes through one core dispatcher |
+| `/api/core/*` | Forms, search, draft and cache routes through one core dispatcher |
 
 ### Why the sitemap rewrites exist
 
@@ -61,16 +61,13 @@ cache policy, seed engine, API behavior or provider integrations.
 `src/app/(core)/api/core/[[...slug]]/route.ts` is the only custom API file. It
 delegates to `@your-web-page/yourweb-core/lib/http/api`, which owns the route table and calls
 the handlers in `@your-web-page/yourweb-core/lib/http/routes`. Search, admin
-session/document lookup, draft mode, post subscription/sending, cache
-invalidation, social OAuth and image conversion are implemented and tested in
-core. Payload's own REST and GraphQL traffic uses one separate
+session/document lookup, draft mode and cache invalidation are implemented and
+tested in core. Payload's own REST and GraphQL traffic uses one separate
 `src/app/(core)/(payload)/api/[[...slug]]` binding backed by
 `@your-web-page/yourweb-core/payload/api`.
 
 The legacy custom API aliases are intentionally not mounted. Outside
 `/api/core/*`, `/api/*` is Payload-only; all site-owned APIs use `/api/core/*`.
-OAuth provider redirect URIs must point at
-`/api/core/socials/{provider}/callback`.
 
 - `src/payload.config.ts` supplies only this site's brand, admin panel,
   database adapter, content pack and MCP copy. Core supplies the collections,
@@ -88,7 +85,7 @@ OAuth provider redirect URIs must point at
   It is never a runtime fallback for missing CMS content.
 - The remaining admin TSX in `src/payload/components` is site branding: the
   logo, nav icon and sidebar wordmark. The shared controls (slug,
-  social OAuth, HTML preview, seed/cache tools and default sidebar links) come
+  HTML preview, seed/cache tools and default sidebar links) come
   from `@your-web-page/yourweb-core/payload/components`, so a new site does not
   copy them.
 - `src/app/(core)/(payload)/custom.css` is deliberately site-owned. It overrides the
