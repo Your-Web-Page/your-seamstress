@@ -10,7 +10,11 @@
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { withCmsCacheInvalidationSuppressed } from '@your-web-page/yourweb-core/cache';
-import { seedAllPayloadData } from '@your-web-page/yourweb-core/payload/seed';
+import {
+  findSeedCountMismatches,
+  seedAllPayloadData,
+  verifySeedPack,
+} from '@your-web-page/yourweb-core/payload/seed';
 import { seamstressSeedPack } from '../src/content/seed';
 
 if (process.env.CI_SEED !== '1') {
@@ -65,7 +69,21 @@ try {
   const report = await withCmsCacheInvalidationSuppressed(() =>
     seedAllPayloadData(payload, String(user.id), seamstressSeedPack),
   );
+
+  // A partial seed must fail CI, not merely print a smaller report. Check both
+  // what the seeder returned and what actually landed in the database.
+  const reportMismatches = findSeedCountMismatches(report, seamstressSeedPack.totals);
+  if (reportMismatches.length > 0) {
+    throw new Error(`Seed report did not match totals: ${reportMismatches.join('; ')}`);
+  }
+
+  const { status, mismatches } = await verifySeedPack(payload, seamstressSeedPack);
+  if (mismatches.length > 0) {
+    throw new Error(`Seeded database did not match totals: ${mismatches.join('; ')}`);
+  }
+
   console.log('Seeded the CI database:', report);
+  console.log('Verified seeded content:', status.counts);
 } finally {
   await payload.destroy();
 }

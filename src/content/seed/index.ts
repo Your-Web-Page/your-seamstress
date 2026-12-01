@@ -29,6 +29,7 @@ import { POST_CATEGORIES, POSTS } from './posts';
 import { PROJECT_TYPES, PROJECTS } from './projects';
 import { SERVICES } from './services';
 import { TESTIMONIALS } from './testimonials';
+import { verifySeamstressSeed } from './verify';
 
 /** Counts the seed status endpoint compares against the database. */
 const totals = {
@@ -67,5 +68,6 @@ export const seamstressSeedPack: SeedPack = {
   seedTestimonialSources,
   seedTestimonials,
   seedNavigationAndFooter,
+  verify: verifySeamstressSeed,
   totals,
 };
