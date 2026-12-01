@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.01.0] - 2026-12-01
+
 ### Added
 
 - **Reusable site collections from core** — sites can now describe a public
@@ -266,7 +270,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.11.30.10...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.01.0...HEAD
+[2026.12.01.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.01.0
 [2026.11.30.10]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.10
 [2026.11.30.9]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.9
 [2026.11.30.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.8
