@@ -24,6 +24,7 @@ import { buildFormSeedData, FORM_DEFINITIONS } from './forms';
 import {
   POST_PUBLISHING_PLACEMENTS,
   PROJECT_PUBLISHING_PLACEMENTS,
+  PUBLISHING_DEFAULTS_VERSION,
   SEED_CONTENT_ROUTES,
   SETTINGS_KEYWORDS,
   SETTINGS_SEO,
@@ -647,6 +648,7 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
   check(
     'Posts publishing defaults exact',
     (postsDefaults as any).enabled === true &&
+      (postsDefaults as any).defaultsVersion === PUBLISHING_DEFAULTS_VERSION &&
       (postsDefaults as any).email?.enabled === true &&
       (postsDefaults as any).email?.subject === '{{title}}' &&
       (postsDefaults as any).email?.fromEmail === COMPANY.email &&
@@ -654,13 +656,10 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
       (postsDefaults as any).email?.template === SUBSCRIBER_EMAIL_HTML,
   );
   check(
-    'Posts feed placements on and stories off',
-    (postsDefaults as any).facebookFeed?.enabled === true &&
-      (postsDefaults as any).instagramFeed?.enabled === true &&
-      (postsDefaults as any).googleUpdates?.enabled === true &&
-      (postsDefaults as any).linkedinFeed?.enabled === true &&
-      (postsDefaults as any).facebookStory?.enabled === false &&
-      (postsDefaults as any).instagramStory?.enabled === false,
+    'Posts socials all enabled',
+    ['facebookFeed', 'facebookStory', 'instagramFeed', 'instagramStory', 'googleUpdates', 'linkedinFeed'].every(
+      (field) => (postsDefaults as any)[field]?.enabled === true,
+    ),
   );
   const placementDefaultsMatch = (
     defaults: any,
@@ -684,12 +683,11 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
   check(
     `${SEED_CONTENT_ROUTES.projects.label} publishing defaults exact`,
     placementDefaultsMatch(projectsDefaults, PROJECT_PUBLISHING_PLACEMENTS) &&
-    (projectsDefaults as any).enabled === true &&
-      (projectsDefaults as any).googlePhotos?.enabled === true &&
-      (projectsDefaults as any).googleUpdates?.enabled === false &&
-      (projectsDefaults as any).facebookFeed?.enabled === true &&
-      (projectsDefaults as any).instagramFeed?.enabled === true &&
-      (projectsDefaults as any).linkedinFeed?.enabled === true,
+      (projectsDefaults as any).enabled === true &&
+      (projectsDefaults as any).defaultsVersion === PUBLISHING_DEFAULTS_VERSION &&
+      ['facebookFeed', 'facebookStory', 'instagramFeed', 'instagramStory', 'googleUpdates', 'googlePhotos', 'linkedinFeed'].every(
+        (field) => (projectsDefaults as any)[field]?.enabled === true,
+      ),
   );
 
   const navigation = await payload.findGlobal({

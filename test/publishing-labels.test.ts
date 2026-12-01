@@ -9,29 +9,35 @@ function labelOf(global: any): string {
 
 function globals() {
   return withPublishingLabels([
-    { slug: 'publishing-projects', label: 'Projects publishing', fields: [] },
     { slug: 'publishing-posts', label: 'Posts publishing', fields: [] },
+    { slug: 'publishing-projects', label: 'Projects publishing', fields: [] },
+    { slug: 'publishing-exhibition', label: 'Exhibition publishing', fields: [] },
     { slug: 'settings', label: 'Settings', fields: [] },
   ] as any);
 }
 
-test('the Projects publishing page follows the alias from Settings', () => {
+test('every publishing page follows the alias from Settings', () => {
   syncCollectionLabels({
-    contentRoutes: { projects: { label: 'From the Shop' } },
+    contentRoutes: {
+      posts: { label: 'Threads' },
+      projects: { label: 'From the Shop' },
+    },
   });
 
-  const [projects, posts, settings] = globals();
+  const [posts, projects, siteCollection, settings] = globals();
+  assert.equal(labelOf(posts), 'Threads publishing');
   assert.equal(labelOf(projects), 'From the Shop publishing');
-  // Other publishing pages and globals keep their own labels.
-  assert.equal(labelOf(posts), 'Posts publishing');
+  // A site collection keeps its own definition label.
+  assert.equal(labelOf(siteCollection), 'Exhibition publishing');
   assert.equal(labelOf(settings), 'Settings');
 
   syncCollectionLabels(null);
 });
 
-test('the Projects publishing page falls back to its natural name', () => {
+test('publishing pages fall back to their natural names', () => {
   syncCollectionLabels(null);
 
-  const [projects] = globals();
+  const [posts, projects] = globals();
+  assert.equal(labelOf(posts), 'Posts publishing');
   assert.equal(labelOf(projects), 'Projects publishing');
 });

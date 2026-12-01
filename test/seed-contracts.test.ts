@@ -6,6 +6,7 @@ import { FORM_COUNT, contactAdminHtml, contactCustomerHtml, seedForms } from '@/
 import {
   POST_PUBLISHING_PLACEMENTS,
   PROJECT_PUBLISHING_PLACEMENTS,
+  PUBLISHING_DEFAULTS_VERSION,
   seedSettings,
   seedSocial,
 } from '@/content/seed/globals';
@@ -101,13 +102,15 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
   );
   assert.ok(postsDefaults, 'Posts publishing defaults');
   assert.equal(postsDefaults.data.email.enabled, true);
+  assert.equal(postsDefaults.data.defaultsVersion, PUBLISHING_DEFAULTS_VERSION);
   assert.equal(postsDefaults.data.email.template, SUBSCRIBER_EMAIL_HTML);
   assert.equal(postsDefaults.data.email.fromName, COMPANY.seoName);
   assert.equal(postsDefaults.data.email.fromEmail, COMPANY.email);
   assert.equal(postsDefaults.data.facebookFeed.enabled, true);
   assert.equal(postsDefaults.data.facebookFeed.text, POST_PUBLISHING_PLACEMENTS.facebookFeed.text);
-  assert.equal(postsDefaults.data.facebookStory.enabled, false);
+  assert.equal(postsDefaults.data.facebookStory.enabled, true);
   assert.equal(postsDefaults.data.instagramFeed.text, POST_PUBLISHING_PLACEMENTS.instagramFeed.text);
+  assert.equal(postsDefaults.data.instagramStory.enabled, true);
   assert.equal(postsDefaults.data.googleUpdates.text, POST_PUBLISHING_PLACEMENTS.googleUpdates.text);
   assert.equal(postsDefaults.data.linkedinFeed.text, POST_PUBLISHING_PLACEMENTS.linkedinFeed.text);
 
