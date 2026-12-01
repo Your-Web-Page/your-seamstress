@@ -18,11 +18,7 @@ import {
 } from './collections';
 import { FORM_COUNT, seedForms } from './forms';
 import { FAQ_GROUPS } from './faqs';
-import {
-  seedNavigationAndFooter,
-  seedSettings,
-  seedSocial,
-} from './globals';
+import { seedNavigationAndFooter, seedSettings } from './globals';
 import { MACROS, getSeedMacroMap, seedMacros } from './macros';
 import { PAGE_COUNT, seedPages, seedSectionPages } from './pages';
 import { POST_CATEGORIES, POSTS } from './posts';
@@ -52,7 +48,6 @@ const totals = {
 /** Your Seamstress seed content, consumed by core's generic seeder. */
 export const seamstressSeedPack: SeedPack = {
   seedSettings,
-  seedSocial,
   seedMacros,
   getMacroMap: getSeedMacroMap,
   seedForms,

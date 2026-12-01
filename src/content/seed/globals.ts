@@ -2,8 +2,6 @@
 import type { Payload } from 'payload';
 import { COMPANY } from './company';
 import { SERVICES } from './services';
-import { SUBSCRIBER_EMAIL_HTML } from './email';
-import { publishingSettingsSlug } from '@your-web-page/yourweb-core/lib/publishing/defaults';
 import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
@@ -24,129 +22,6 @@ export const SETTINGS_KEYWORDS = [
   'embroidery services Canada',
   'seamstress Charlottetown',
 ];
-
-/**
- * Seeded placement switches and copy for the Posts publishing defaults.
- *
- * Every social placement starts on and carries copy, so a fresh site can post
- * everywhere without opening the group page first. The group page and each
- * entry can still turn any of them off.
- */
-export const POST_PUBLISHING_PLACEMENTS = {
-  facebookFeed: { enabled: true, text: '{{title}}\n\n{{excerpt}}\n\n{{url}}' },
-  facebookStory: { enabled: true },
-  instagramFeed: { enabled: true, text: '{{title}}\n\n{{excerpt}}' },
-  instagramStory: { enabled: true },
-  googleUpdates: { enabled: true, text: '{{title}}\n\n{{excerpt}}\n\n{{url}}' },
-  linkedinFeed: { enabled: true, text: '{{title}}\n\n{{excerpt}}\n\n{{url}}' },
-} as const;
-
-/** Seeded placement switches and copy for the Projects publishing defaults. */
-export const PROJECT_PUBLISHING_PLACEMENTS = {
-  facebookFeed: {
-    enabled: true,
-    text: 'From the shop: {{title}}\n\n{{excerpt}}\n\n{{url}}',
-  },
-  facebookStory: { enabled: true },
-  googlePhotos: { enabled: true, text: 'From the shop: {{title}}' },
-  googleUpdates: {
-    enabled: true,
-    text: 'From the shop: {{title}}\n\n{{excerpt}}\n\n{{url}}',
-  },
-  instagramFeed: { enabled: true, text: 'From the shop: {{title}}\n\n{{excerpt}}' },
-  instagramStory: { enabled: true },
-  linkedinFeed: {
-    enabled: true,
-    text: 'From the shop: {{title}}\n\n{{excerpt}}\n\n{{url}}',
-  },
-} as const;
-
-/** Seeded subscriber email envelope for the Posts publishing defaults. */
-export const PUBLISHING_EMAIL_DEFAULTS = {
-  enabled: true,
-  fromEmail: COMPANY.email,
-  fromName: COMPANY.seoName,
-  subject: '{{title}}',
-  template: SUBSCRIBER_EMAIL_HTML,
-};
-
-/** Every publishing group this site seeds, keyed by its collection slug. */
-export const PUBLISHING_DEFAULTS = {
-  posts: {
-    email: PUBLISHING_EMAIL_DEFAULTS,
-    placements: POST_PUBLISHING_PLACEMENTS,
-  },
-  projects: { placements: PROJECT_PUBLISHING_PLACEMENTS },
-} as const;
-
-/** Version stored on each publishing page once its defaults are applied. */
-export const PUBLISHING_DEFAULTS_VERSION = 1;
-
-/** SocialSeedState type. */
-type SocialSeedState = {
-  meta?: {
-    appId?: string | null;
-    appSecret?: string | null;
-  } | null;
-};
-
-/** seedSocial. */
-export async function seedSocial(payload: Payload): Promise<void> {
-  const current = (await payload.findGlobal({
-    slug: 'social-integration',
-    depth: 0,
-    overrideAccess: true,
-  })) as SocialSeedState | null;
-  const meta = current?.meta;
-  const hasMetaCredentials = Boolean(
-    typeof meta?.appId === 'string' &&
-      meta.appId.trim() &&
-      typeof meta?.appSecret === 'string' &&
-      meta.appSecret.trim(),
-  );
-
-  await payload.updateGlobal({
-    slug: 'social-integration',
-    data: {
-      // The Email group is added by this site's withSocialEmail extension, so
-      // it is intentionally outside core's generated Social Integration type.
-      // Social Integration only owns the site-wide switch and the account
-      // connection. Email copy and sender values live on Posts publishing.
-      email: {
-        enabled: true,
-      },
-      ...(hasMetaCredentials
-        ? {}
-        : {
-            meta: {
-              enabled: false,
-              appId: '',
-              appSecret: '',
-              facebook: { enabled: false, accessToken: '' },
-              instagram: { enabled: false, accessToken: '' },
-            },
-          }),
-    } as any,
-    overrideAccess: true,
-  });
-
-  // Each publishing group owns its defaults, including the subscriber email
-  // HTML for Posts. Every group and every social placement is seeded on with
-  // copy, so a fresh site can publish everywhere without opening the pages.
-  // Re-running the seed restores these exact defaults.
-  for (const [collection, defaults] of Object.entries(PUBLISHING_DEFAULTS)) {
-    await payload.updateGlobal({
-      slug: publishingSettingsSlug(collection) as never,
-      data: {
-        enabled: true,
-        defaultsVersion: PUBLISHING_DEFAULTS_VERSION,
-        ...defaults.placements,
-        ...('email' in defaults ? { email: defaults.email } : {}),
-      } as any,
-      overrideAccess: true,
-    });
-  }
-}
 
 /** The section labels and public segments written by the seed. */
 export const SEED_CONTENT_ROUTES = {

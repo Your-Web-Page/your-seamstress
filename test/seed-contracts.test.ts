@@ -1,15 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { COMPANY } from '@/content/seed/company';
-import { SUBSCRIBER_EMAIL_HTML } from '@/content/seed/email';
 import { FORM_COUNT, contactAdminHtml, contactCustomerHtml, seedForms } from '@/content/seed/forms';
-import {
-  POST_PUBLISHING_PLACEMENTS,
-  PROJECT_PUBLISHING_PLACEMENTS,
-  PUBLISHING_DEFAULTS_VERSION,
-  seedSettings,
-  seedSocial,
-} from '@/content/seed/globals';
+import { seedSettings } from '@/content/seed/globals';
 import { MACROS, getSeedMacroMap, seedMacros } from '@/content/seed/macros';
 import { PAGE_BLUEPRINTS } from '@/content/seed/pages';
 
@@ -23,21 +16,6 @@ test('seed macros have unique keys and complete values', () => {
     assert.ok(macro.value.trim());
     if (macro.link) assert.match(macro.link.url, /^(https?:|mailto:|tel:|\/)/);
   }
-});
-
-test('the seeded subscriber email references every seed macro', () => {
-  for (const macro of MACROS) {
-    assert.ok(
-      SUBSCRIBER_EMAIL_HTML.includes(`{{macros-${macro.key}}}`),
-      `subscriber email is missing ${macro.key}`,
-    );
-  }
-});
-
-test('the seeded subscriber email carries the post image', () => {
-  assert.ok(SUBSCRIBER_EMAIL_HTML.includes('{{heroUrl}}'));
-  assert.ok(SUBSCRIBER_EMAIL_HTML.includes('{{heroAlt}}'));
-  assert.ok(SUBSCRIBER_EMAIL_HTML.includes('{{articleUrl}}'));
 });
 
 test('seedMacros creates each seed macro and getSeedMacroMap indexes them', async () => {
@@ -71,17 +49,9 @@ test('seedMacros creates each seed macro and getSeedMacroMap indexes them', asyn
   }
 });
 
-test('seedSocial and seedSettings use complete seeded content', async () => {
-  const socialUpdates: any[] = [];
+test('seedSettings uses complete seeded content', async () => {
   const settingsUpdates: any[] = [];
 
-  const socialPayload: any = {
-    findGlobal: async () => ({ meta: {} }),
-    updateGlobal: async (args: any) => {
-      socialUpdates.push(args);
-      return args.data;
-    },
-  };
   const settingsPayload: any = {
     updateGlobal: async (args: any) => {
       settingsUpdates.push(args);
@@ -89,52 +59,7 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
     },
   };
 
-  await seedSocial(socialPayload);
   await seedSettings(settingsPayload);
-
-  const social = socialUpdates[0];
-  assert.equal(social.slug, 'social-integration');
-  // Social Integration is only the site-wide switch; the copy moved to the
-  // Posts publishing defaults seeded below it.
-  assert.deepEqual(social.data.email, { enabled: true });
-  const postsDefaults = socialUpdates.find(
-    (update) => update.slug === 'publishing-posts',
-  );
-  assert.ok(postsDefaults, 'Posts publishing defaults');
-  assert.equal(postsDefaults.data.email.enabled, true);
-  assert.equal(postsDefaults.data.defaultsVersion, PUBLISHING_DEFAULTS_VERSION);
-  assert.equal(postsDefaults.data.email.template, SUBSCRIBER_EMAIL_HTML);
-  assert.equal(postsDefaults.data.email.fromName, COMPANY.seoName);
-  assert.equal(postsDefaults.data.email.fromEmail, COMPANY.email);
-  assert.equal(postsDefaults.data.facebookFeed.enabled, true);
-  assert.equal(postsDefaults.data.facebookFeed.text, POST_PUBLISHING_PLACEMENTS.facebookFeed.text);
-  assert.equal(postsDefaults.data.facebookStory.enabled, true);
-  assert.equal(postsDefaults.data.instagramFeed.text, POST_PUBLISHING_PLACEMENTS.instagramFeed.text);
-  assert.equal(postsDefaults.data.instagramStory.enabled, true);
-  assert.equal(postsDefaults.data.googleUpdates.text, POST_PUBLISHING_PLACEMENTS.googleUpdates.text);
-  assert.equal(postsDefaults.data.linkedinFeed.text, POST_PUBLISHING_PLACEMENTS.linkedinFeed.text);
-
-  const projectsDefaults = socialUpdates.find(
-    (update) => update.slug === 'publishing-projects',
-  );
-  assert.ok(projectsDefaults, 'Projects publishing defaults');
-  assert.equal(projectsDefaults.data.facebookFeed.enabled, true);
-  assert.equal(
-    projectsDefaults.data.facebookFeed.text,
-    PROJECT_PUBLISHING_PLACEMENTS.facebookFeed.text,
-  );
-  assert.equal(
-    projectsDefaults.data.instagramFeed.text,
-    PROJECT_PUBLISHING_PLACEMENTS.instagramFeed.text,
-  );
-  assert.equal(
-    projectsDefaults.data.googlePhotos.text,
-    PROJECT_PUBLISHING_PLACEMENTS.googlePhotos.text,
-  );
-  assert.equal(
-    projectsDefaults.data.linkedinFeed.text,
-    PROJECT_PUBLISHING_PLACEMENTS.linkedinFeed.text,
-  );
 
   const settings = settingsUpdates[0];
   assert.equal(settings.slug, 'settings');

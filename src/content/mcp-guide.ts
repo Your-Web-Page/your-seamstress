@@ -1,5 +1,5 @@
 /**
- * Editorial and publishing rules for this site's MCP clients.
+ * Editorial rules for this site's MCP clients.
  *
  * Core owns the MCP plugin and tools; this guide is a site override.
  */
@@ -82,52 +82,13 @@ All of these are required except image and slug:
   To add a new category, create it there (title is required, slug is generated)
   and then use its id.
 - image is an optional upload relationship to media.
-- Sending (email): call sendPost; only for a published Post; refuses a second
-  send unless resend is true. Never call it unless the user explicitly asks.
-- Social publishing: call publishToSocial. This pushes the post to Facebook
-  feeds or stories, Instagram feeds or stories, LinkedIn, or Google Business
-  Profile. The post must be published first, and story placements need an
-  image.
-  - Facebook and Instagram: the post image (or SEO image, then Settings SEO
-    image, then /og-default.jpg) is uploaded as a photo with a caption built
-    from the title and excerpt. Pass placement "facebook-story" or
-    "instagram-story" to publish a Story instead; stories have no caption and
-    record facebookStoryPostId/facebookStoryPublishedAt or
-    instagramStoryPostId/instagramStoryPublishedAt. Feeds record
-    facebookPostId/facebookPublishedAt and
-    instagramPostId/instagramPublishedAt.
-  - LinkedIn: published as a company-page update (with uploaded image when
-    available, or article link share) and records linkedinPostId and
-    linkedinPublishedAt.
-  - Google Business Profile: pass placement "google-updates" to publish a
-    Local Post update (topicType: STANDARD) with a LEARN_MORE call-to-action
-    pointing to the post URL. Records googleUpdatesPostId and
-    googleUpdatesPublishedAt.
-
 ## Projects (collection: projects)
 Projects: type (relationship to project-types), tags, role, summary,
 challenge, approach, outcomes. Each entry has an image field.
-- Social publishing: call publishToSocial with collection "projects".
-  - Facebook and Instagram: the project image is uploaded as a photo, or as a
-    Story when placement is facebook-story or instagram-story. Story fields are
-    separate from the feed fields.
-  - LinkedIn: published as a company-page update with the project image and
-    link. Records linkedinPostId and linkedinPublishedAt.
-  - Google Business Profile: pass placement "google-updates" for a Local Post
-    or "google-photos" to upload the image to the business photos (POST
-    /v4/{location}/media with mediaFormat PHOTO). Google calls require one of
-    those placements; there is no collection-based fallback. Records
-    googleUpdates* or googlePhotos* fields as appropriate.
-- The Publishing tab in the admin panel shows channel status and a
-  publish button for each connected platform. Clicking it calls
-  POST /api/core/socials/publish with { id, collection: "projects", channel,
-  placement }.
-
 ## Services, FAQs, testimonials
 - services: title, short, intro, overview[], included[], forWho[],
   steps[{ title, description }] are all required. short, overview,
-  included, forWho and step copy are Lexical rich text. Services do not have
-  a Publishing tab; they are not posted to social media directly.
+  included, forWho and step copy are Lexical rich text.
 - faqs: keyId (unique string), category (relationship to faq-categories),
   question and answer required. Look up or create a faq-categories entry first.
 - testimonials: keyId (unique), quote (Lexical rich text), authorName, source,
@@ -139,92 +100,6 @@ challenge, approach, outcomes. Each entry has an image field.
 - testimonial-sources: name (unique) and sortOrder. Add Google, Facebook,
   Instagram, Yelp, or another review source here. Only sources used by at least
   one approved testimonial appear as public tabs.
-
-## Social publishing — how it works
-The endpoint is POST /api/core/socials/publish with a JSON body:
-  { id: "<document id>", collection: "posts" | "projects", channel: "facebook" | "instagram" | "linkedin" | "googleProfile", placement? }
-  Google calls also require placement: "google-updates" or "google-photos".
-  Facebook and Instagram stories use "facebook-story" or "instagram-story".
-
-The endpoint:
-1. Authenticates the caller (session cookie or Authorization header).
-2. Loads the Social Integration global to read credentials for the requested channel.
-3. Resolves the entry image using this fallback chain:
-   entry.image → entry meta.image → Settings meta.image → /og-default.jpg
-4. Fetches that image, checks its size and MIME type.
-5. Calls the appropriate platform API.
-6. Saves the returned postId and timestamp on the document.
-
-### Facebook
-- Requires Social Integration › Meta › Facebook: enabled + accessToken + accountId.
-- Calls POST https://graph.facebook.com/v27.0/{pageId}/photos as a multipart
-  upload with the image bytes, caption (title + excerpt + site URL), and
-  published=true. Transient Graph and network failures are retried with
-  bounded backoff; a permanent error is returned immediately.
-- Returns post_id (or id), stored as facebookPostId.
-
-### Instagram
-- Requires Social Integration › Meta › Instagram: enabled + accessToken + accountId.
-- Two-step: POST .../media to create a container, then POST .../media_publish
-  to publish it. Polls the container for up to 60 seconds until FINISHED. A
-  container that reports ERROR or EXPIRED is recreated once before the publish
-  fails.
-- The image URL must be publicly reachable (not localhost). In development,
-  use a tunnel (e.g. ngrok) so Instagram can fetch the image.
-- Non-JPEG media assets (PNG, WebP, etc.), files over 8 MB, or images outside
-  4:5–1.91:1 are automatically converted to JPEG via
-  /api/core/socials/instagram-image?id=<mediaId> when NEXT_PUBLIC_SERVER_URL is public.
-- Transient container-creation failures are retried with bounded backoff.
-- Returns { id } stored as instagramPostId.
-
-### LinkedIn
-- Requires Social Integration › LinkedIn: enabled + accessToken + accountId (company page ID).
-- If an image is resolved, registers and uploads the image via the LinkedIn Assets
-  API (POST /v2/assets?action=registerUpload) and publishes a public ugcPosts
-  company-page update (POST /v2/ugcPosts); otherwise falls back to an ARTICLE
-  or text share.
-- Returns the post URN/ID stored as linkedinPostId.
-
-### Google Business Profile
-- Requires Social Integration › Google Profile: enabled + accountId (location name in
-  "accounts/{id}/locations/{id}" format) + accessToken + refreshToken.
-- Access tokens expire in 1 hour; the publish flow refreshes automatically
-  using the refreshToken and clientId/clientSecret stored in the global.
-- placement "google-updates": calls POST /v4/{location}/localPosts with
-  topicType STANDARD, an optional media photo, and a LEARN_MORE callToAction
-  pointing to the entry URL.
-- placement "google-photos": calls POST /v4/{location}/media with
-  mediaFormat PHOTO and sourceUrl — this adds the image to the business photos
-  rather than creating a Local Post. Available for Projects only.
-- A Google publish request without a placement is rejected with HTTP 400.
-
-## Receiving data — Social status API
-GET /api/core/socials/status (authenticated) returns:
-  {
-    email: { configured: boolean },
-    facebook: { connected, enabled, accountName },
-    instagram: { connected, enabled, accountName },
-    linkedin: { connected, enabled, accountName },
-    googleProfile: { connected, enabled, accountName }
-  }
-The PublishingPanel in the admin panel calls this on mount and shows a
-per-channel indicator. "connected" means the channel is enabled and has a
-valid accessToken and accountId set.
-
-## Connecting channels (not via MCP)
-Meta (Facebook and Instagram) uses an OAuth 2.0 flow:
-  GET /api/core/socials/meta/{facebook|instagram}/connect  → redirects to Facebook
-  GET /api/core/socials/meta/{facebook|instagram}/callback → exchanges code, saves tokens
-LinkedIn uses an OAuth 2.0 flow:
-  GET /api/core/socials/linkedin/connect  → redirects to LinkedIn
-  GET /api/core/socials/linkedin/callback → exchanges code, saves member token & profile
-Do not attempt to connect social channels through MCP or the publishToSocial tool;
-direct the user to Social Integration in the admin panel instead
-(/admin/globals/social-integration).
-Google Business Profile uses OAuth:
-  GET /api/core/socials/google/connect  → redirects to Google
-  GET /api/core/socials/google/callback → exchanges the code and refreshes the token
-Tokens can also be pasted manually into Social Integration.
 
 ## Link groups
 - type is required: "internal" or "external".
@@ -249,24 +124,13 @@ Tokens can also be pasted manually into Social Integration.
   when asked, because an edit is site-wide. Navigation.ctaLink is the header
   button (also shown at the end of the mobile menu) and uses the same link group
   as any other page or entry link.
-- social-integration is the **Social Integration** global at
-  /admin/globals/social-integration. It holds the site-wide email switch and
-  the Meta (Facebook and Instagram), LinkedIn and Google Business Profile
-  credentials and connections. Subscriber email subject, sender and HTML live
-  on the Posts publishing page (publishing-posts → Email). Credentials are hidden fields:
-  never ask for, print or write them through MCP. Read
-  payload://social-status for connection state, and send the user to the admin
-  panel for OAuth and secret changes.
-
 ## SEO and social metadata
 Pages, services, projects, Posts and testimonials all have a meta group from
 the SEO plugin: { title, description, image }. image is an upload relationship to
 media and becomes the OpenGraph and Twitter image (1200x630). Most documents have
 an empty meta today, so their social tags fall back to the visible title and a
 default image. Fill title (~50-60 characters) and description (~140-160).
-The same meta.image is used as the social-publish image when no content image
-is attached. The fallback chain is: entry image → entry meta.image →
-Settings meta.image → /og-default.jpg.
+
 
 ## URLs
 - pages: /{slug}, nested slugs allowed

@@ -29,8 +29,6 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
-import { ProjectPublishingPanel as ProjectPublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
-import { PublishingPanel as PublishingPanel_1e11e73d13af3be09423c060dc3dbd99 } from '@your-web-page/yourweb-core/payload/components/admin/PublishingPanel'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { HtmlRenderer as HtmlRenderer_057e73194d94d83de51584e07ab57d13 } from '@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer'
@@ -38,13 +36,6 @@ import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e6
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { SeedBanner as SeedBanner_c801b333bbe1b1d26206e3e507a8dd69 } from '@your-web-page/yourweb-core/payload/components/admin/SeedBanner'
-import { SocialOAuthNotice as SocialOAuthNotice_fcf1e280ad6191b7432b9a742e03ac51 } from '@your-web-page/yourweb-core/payload/components/admin/SocialOAuthNotice'
-import { SocialMetaGuard as SocialMetaGuard_b95d5d4b50fa2aac425640f837d29c5f } from '@your-web-page/yourweb-core/payload/components/admin/SocialMetaGuard'
-import { FacebookConnection as FacebookConnection_d6371c802bc7f2fdadb3a2dd54feb0eb } from '@your-web-page/yourweb-core/payload/components/admin/SocialConnection'
-import { InstagramConnection as InstagramConnection_d6371c802bc7f2fdadb3a2dd54feb0eb } from '@your-web-page/yourweb-core/payload/components/admin/SocialConnection'
-import { LinkedInConnection as LinkedInConnection_bfb3b792307fa8e7d389c729dae1be14 } from '@your-web-page/yourweb-core/payload/components/admin/LinkedInConnection'
-import { GoogleConnection as GoogleConnection_7851dc826cef460a0455f0a50fd584ba } from '@your-web-page/yourweb-core/payload/components/admin/GoogleConnection'
-import { EmailTemplateRenderer as EmailTemplateRenderer_057e73194d94d83de51584e07ab57d13 } from '@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
 import { ClearAdminBarCache as ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c } from '@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache'
@@ -95,8 +86,6 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/ui#LLMInstructionsMenuItem": LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de,
-  "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#ProjectPublishingPanel": ProjectPublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
-  "@your-web-page/yourweb-core/payload/components/admin/PublishingPanel#PublishingPanel": PublishingPanel_1e11e73d13af3be09423c060dc3dbd99,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer#HtmlRenderer": HtmlRenderer_057e73194d94d83de51584e07ab57d13,
@@ -104,13 +93,6 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
   "@your-web-page/yourweb-core/payload/components/admin/SeedBanner#SeedBanner": SeedBanner_c801b333bbe1b1d26206e3e507a8dd69,
-  "@your-web-page/yourweb-core/payload/components/admin/SocialOAuthNotice#SocialOAuthNotice": SocialOAuthNotice_fcf1e280ad6191b7432b9a742e03ac51,
-  "@your-web-page/yourweb-core/payload/components/admin/SocialMetaGuard#SocialMetaGuard": SocialMetaGuard_b95d5d4b50fa2aac425640f837d29c5f,
-  "@your-web-page/yourweb-core/payload/components/admin/SocialConnection#FacebookConnection": FacebookConnection_d6371c802bc7f2fdadb3a2dd54feb0eb,
-  "@your-web-page/yourweb-core/payload/components/admin/SocialConnection#InstagramConnection": InstagramConnection_d6371c802bc7f2fdadb3a2dd54feb0eb,
-  "@your-web-page/yourweb-core/payload/components/admin/LinkedInConnection#LinkedInConnection": LinkedInConnection_bfb3b792307fa8e7d389c729dae1be14,
-  "@your-web-page/yourweb-core/payload/components/admin/GoogleConnection#GoogleConnection": GoogleConnection_7851dc826cef460a0455f0a50fd584ba,
-  "@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer#EmailTemplateRenderer": EmailTemplateRenderer_057e73194d94d83de51584e07ab57d13,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
   "@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c,

@@ -18,13 +18,9 @@ import {
   textToLexical,
 } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 import { COMPANY } from './company';
-import { SUBSCRIBER_EMAIL_HTML } from './email';
 import { FAQ_GROUPS } from './faqs';
 import { buildFormSeedData, FORM_DEFINITIONS } from './forms';
 import {
-  POST_PUBLISHING_PLACEMENTS,
-  PROJECT_PUBLISHING_PLACEMENTS,
-  PUBLISHING_DEFAULTS_VERSION,
   SEED_CONTENT_ROUTES,
   SETTINGS_KEYWORDS,
   SETTINGS_SEO,
@@ -634,62 +630,6 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     JSON.stringify(settings.contentRoutes) === JSON.stringify(SEED_CONTENT_ROUTES),
   );
 
-  const social = await payload.findGlobal({
-    slug: 'social-integration',
-    depth: 0,
-    overrideAccess: true,
-  });
-  check('site-wide email switch on', (social as any).email?.enabled === true);
-  const postsDefaults = await payload.findGlobal({
-    slug: 'publishing-posts' as any,
-    depth: 0,
-    overrideAccess: true,
-  });
-  check(
-    'Posts publishing defaults exact',
-    (postsDefaults as any).enabled === true &&
-      (postsDefaults as any).defaultsVersion === PUBLISHING_DEFAULTS_VERSION &&
-      (postsDefaults as any).email?.enabled === true &&
-      (postsDefaults as any).email?.subject === '{{title}}' &&
-      (postsDefaults as any).email?.fromEmail === COMPANY.email &&
-      (postsDefaults as any).email?.fromName === COMPANY.seoName &&
-      (postsDefaults as any).email?.template === SUBSCRIBER_EMAIL_HTML,
-  );
-  check(
-    'Posts socials all enabled',
-    ['facebookFeed', 'facebookStory', 'instagramFeed', 'instagramStory', 'googleUpdates', 'linkedinFeed'].every(
-      (field) => (postsDefaults as any)[field]?.enabled === true,
-    ),
-  );
-  const placementDefaultsMatch = (
-    defaults: any,
-    expected: Record<string, { enabled: boolean; text?: string }>,
-  ) =>
-    Object.entries(expected).every(
-      ([field, value]) =>
-        defaults?.[field]?.enabled === value.enabled &&
-        (value.text === undefined || defaults?.[field]?.text === value.text),
-    );
-  check(
-    'Posts placement copy exact',
-    placementDefaultsMatch(postsDefaults, POST_PUBLISHING_PLACEMENTS),
-  );
-
-  const projectsDefaults = await payload.findGlobal({
-    slug: 'publishing-projects' as any,
-    depth: 0,
-    overrideAccess: true,
-  });
-  check(
-    `${SEED_CONTENT_ROUTES.projects.label} publishing defaults exact`,
-    placementDefaultsMatch(projectsDefaults, PROJECT_PUBLISHING_PLACEMENTS) &&
-      (projectsDefaults as any).enabled === true &&
-      (projectsDefaults as any).defaultsVersion === PUBLISHING_DEFAULTS_VERSION &&
-      ['facebookFeed', 'facebookStory', 'instagramFeed', 'instagramStory', 'googleUpdates', 'googlePhotos', 'linkedinFeed'].every(
-        (field) => (projectsDefaults as any)[field]?.enabled === true,
-      ),
-  );
-
   const navigation = await payload.findGlobal({
     slug: 'navigation',
     depth: 2,
@@ -827,17 +767,6 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
       ),
     ) ===
       stableStringify(normalizeSeed((footer as any).contact)),
-  );
-
-  const subscribers = await payload.find({
-    collection: 'subscribers',
-    limit: 1000,
-    pagination: false,
-    overrideAccess: true,
-  });
-  check(
-    'subscribers preserved separately from seed',
-    subscribers.docs.every((subscriber) => typeof subscriber.email === 'string'),
   );
 
   return failures;
