@@ -14,8 +14,7 @@ versions.
   admin group, standard entry fields, automatic slugs, SEO fields, redirects,
   canonical URLs and Pages path reservation from
   `@your-web-page/yourweb-core`. The site keeps its read mapping, routes,
-  sitemap entries and navigation. See
-  [docs/site-collections.md](./docs/site-collections.md).
+  sitemap entries and navigation.
 
 ### Removed
 
