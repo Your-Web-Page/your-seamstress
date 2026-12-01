@@ -5,7 +5,9 @@ import { getSiteCollectionDocuments } from '@your-web-page/yourweb-core/lib/cms/
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Reveal } from '@/components/layout/Reveal';
 
-export const revalidate = false;
+// Site collections do not have core's CMS cache hooks yet, so keep the index
+// dynamic rather than serving a stale list until the next deployment.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Press',

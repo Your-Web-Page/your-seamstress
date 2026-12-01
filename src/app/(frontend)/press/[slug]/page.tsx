@@ -9,7 +9,9 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { Reveal } from '@/components/layout/Reveal';
 import { Button } from '@/components/ui/button';
 
-export const revalidate = false;
+// Site collections do not have core's CMS cache hooks yet, so keep detail
+// pages dynamic rather than serving stale content after an edit.
+export const dynamic = 'force-dynamic';
 
 type PressMention = {
   body?: unknown;
