@@ -6,10 +6,6 @@
 import type { GlobalConfig } from 'payload';
 import { cmsGlobalCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
-import {
-  DEFAULT_CONTENT_ROUTES,
-  type ContentSectionKey,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { sectionPageLabel } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { pageLayoutField } from '@your-web-page/yourweb-core/payload/fields/pageLayout';
 
@@ -22,19 +18,30 @@ export const SECTION_PAGE_GLOBALS = {
   faqs: 'faqs-page',
 } as const;
 
+type SectionKey = keyof typeof SECTION_PAGE_GLOBALS;
+
+/** The admin nav group for each landing global, owned by this site. */
+const SECTION_PAGE_ADMIN_GROUP: Record<SectionKey, string> = {
+  projects: 'Projects',
+  posts: 'Posts',
+  services: 'Services',
+  testimonials: 'Testimonials',
+  faqs: 'FAQs',
+};
+
 /** Build one section landing page global with the shared page blocks. */
 function sectionPageGlobal({
   slug,
   section,
 }: {
   slug: string;
-  section: ContentSectionKey;
+  section: SectionKey;
 }): GlobalConfig {
   return {
     slug,
     label: () => sectionPageLabel(section as any),
     admin: {
-      group: DEFAULT_CONTENT_ROUTES[section].label,
+      group: SECTION_PAGE_ADMIN_GROUP[section],
       livePreview: {
         url: ({ req }) =>
           livePreviewUrl({ data: {}, globalSlug: slug, payload: req.payload }),
