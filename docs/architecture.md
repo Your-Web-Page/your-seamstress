@@ -177,8 +177,7 @@ without a warning per page view.
 and its fields hold provider credentials, connected-account state and the
 site-wide email switch. Per-group publishing defaults, including subscriber
 email subject, sender and HTML, live on generated `publishing-{collection}`
-globals such as `publishing-posts`, `publishing-projects` and
-`publishing-press`.
+globals such as `publishing-posts` and `publishing-projects`.
 
 - Connect/callback routes implement OAuth for Meta, LinkedIn and Google at
   `/api/core/socials/...`. Shared redirect, cookie and origin behavior lives in

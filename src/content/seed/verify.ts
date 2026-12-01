@@ -671,18 +671,6 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
       (projectsDefaults as any).instagramFeed?.enabled === true &&
       (projectsDefaults as any).linkedinFeed?.enabled === true,
   );
-  const pressDefaults = await payload.findGlobal({
-    slug: 'publishing-press' as any,
-    depth: 0,
-    overrideAccess: true,
-  });
-  check(
-    'Press publishing defaults exact',
-    (pressDefaults as any).enabled === true &&
-      (pressDefaults as any).googleUpdates?.enabled === true &&
-      (pressDefaults as any).googlePhotos?.enabled === false &&
-      (pressDefaults as any).linkedinFeed?.enabled === true,
-  );
 
   const navigation = await payload.findGlobal({
     slug: 'navigation',

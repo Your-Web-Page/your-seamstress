@@ -66,8 +66,7 @@ reference.
    ```
 
    Do not also put the generated collection in `collections`; `siteCollections`
-   owns it. `collections` is for schema that is not a public site collection,
-   such as the existing Lookbook.
+   owns it. `collections` is for schema that is not a public site collection.
 
 3. Add a read module using core's read layer:
 

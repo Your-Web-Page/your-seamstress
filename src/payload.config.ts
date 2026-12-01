@@ -22,21 +22,9 @@ import {
   withSocialEmail,
 } from '@/payload/settings-email';
 import { seamstressContentGuide } from '@/content/mcp-guide';
-import { Lookbook } from '@/payload/collections/Lookbook';
-import { PRESS } from '@/lib/site-collections';
-import {
-  assertDemoDatabase,
-  demoOverridesEnabled,
-  overrideHeaderFields,
-  overrideProjectFields,
-} from '@/payload/overrides';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const databaseURI = requireEnv('DATABASE_URI');
-
-// The demo overrides change stored field types, so they may only run against
-// the disposable database named in DEMO_OVERRIDES_DATABASE.
-if (demoOverridesEnabled) assertDemoDatabase(databaseURI);
 
 export default createPayloadConfig(
   defineSite({
@@ -101,18 +89,8 @@ export default createPayloadConfig(
         },
       },
     },
-    siteCollections: [PRESS],
-    collections: [Lookbook],
-    // Field-type changes are destructive to existing data, so they stay off
-    // unless DEMO_OVERRIDES=1 (see overrides.ts).
-    extendCollections: (collections) => {
-      const withEmail = withEmailMacroSync(collections);
-      return demoOverridesEnabled ? overrideProjectFields(withEmail) : withEmail;
-    },
-    extendGlobals: (globals) => {
-      const withEmail = withSocialEmail(withSettingsEmail(globals));
-      return demoOverridesEnabled ? overrideHeaderFields(withEmail) : withEmail;
-    },
+    extendCollections: (collections) => withEmailMacroSync(collections),
+    extendGlobals: (globals) => withSocialEmail(withSettingsEmail(globals)),
     onInit: backfillSettingsEmail,
     seedPack: seamstressSeedPack,
     mcp: {

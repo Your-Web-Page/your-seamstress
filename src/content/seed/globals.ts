@@ -108,20 +108,6 @@ export async function seedSocial(payload: Payload): Promise<void> {
     } as any,
     overrideAccess: true,
   });
-  await payload.updateGlobal({
-    slug: 'publishing-press' as never,
-    data: {
-      enabled: true,
-      facebookFeed: { enabled: true },
-      facebookStory: { enabled: false },
-      googlePhotos: { enabled: false },
-      googleUpdates: { enabled: true },
-      instagramFeed: { enabled: true },
-      instagramStory: { enabled: false },
-      linkedinFeed: { enabled: true },
-    } as any,
-    overrideAccess: true,
-  });
 }
 
 /** The section labels and public segments written by the seed. */
