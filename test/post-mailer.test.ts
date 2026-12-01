@@ -118,6 +118,47 @@ test('posts mailer pages subscribers and builds unsubscribe headers', async () =
   );
 });
 
+test('posts mailer uses the site subject, sender and enabled switch', async () => {
+  const { payload, sent } = fakePayload({
+    social: {
+      email: {
+        enabled: true,
+        fromEmail: 'Hello@Example.ca',
+        fromName: 'Your Seamstress',
+        template: '<p>{{title}}</p>',
+        title: 'New from the shop: {{title}}',
+      },
+    },
+    subscriberPages: [
+      { docs: [{ id: '1' }], hasNextPage: false },
+    ],
+    subscribers: {
+      '1': { id: '1', email: 'one@example.ca', status: 'subscribed', unsubscribeToken: 'a'.repeat(64) },
+    },
+  });
+
+  await new PostMailer(payload, 'https://yourseamstress.ca').send(posts());
+
+  assert.equal(sent[0].subject, 'New from the shop: Spring notes');
+  assert.equal(sent[0].from, 'Your Seamstress <hello@example.ca>');
+});
+
+test('posts mailer refuses to send when email is disabled', async () => {
+  const { payload, sent } = fakePayload({
+    social: { email: { enabled: false, template: '<p>{{title}}</p>' } },
+    subscriberPages: [{ docs: [{ id: '1' }], hasNextPage: false }],
+    subscribers: {
+      '1': { id: '1', email: 'one@example.ca', status: 'subscribed', unsubscribeToken: 'a'.repeat(64) },
+    },
+  });
+
+  await assert.rejects(
+    () => new PostMailer(payload, 'https://yourseamstress.ca').send(posts()),
+    /Email publishing is disabled/,
+  );
+  assert.equal(sent.length, 0);
+});
+
 test('posts mailer skips subscribers who changed to unsubscribed mid-send', async () => {
   const { payload, sent } = fakePayload({
     subscriberPages: [

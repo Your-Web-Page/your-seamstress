@@ -175,6 +175,7 @@ test('socialStatus reports Facebook, Instagram, LinkedIn, Google and email', asy
   });
   assert.equal(status.googleProfile.connected, false);
   assert.equal(typeof status.email.configured, 'boolean');
+  assert.equal(typeof status.email.enabled, 'boolean');
 });
 
 test('socialStatus treats a refresh-token-only Google profile as connected when enabled', async () => {

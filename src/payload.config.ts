@@ -14,6 +14,7 @@ import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
 import { renderPostEmail } from '@/content/email/post-email';
+import { SITE_EMAIL } from '@/content/email/settings';
 import {
   backfillSettingsEmail,
   withEmailMacroSync,
@@ -75,7 +76,7 @@ export default createPayloadConfig(
     db: mongooseAdapter({ url: databaseURI }),
     // Email HTML is site content; core only delivers it. The timezone is shared
     // by post dates, feeds, structured data and form-email timestamps.
-    timeZone: 'America/Halifax',
+    timeZone: SITE_EMAIL.timeZone,
     defaultToEmail: '{{macros-email}}',
     emailRenderer: renderPostEmail,
     collections: [Lookbook],

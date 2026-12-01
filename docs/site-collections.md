@@ -15,7 +15,7 @@ generates the Payload collection and wires the common behavior:
 
 - public read, authenticated admin writes;
 - its own Payload admin group;
-- `entry` fields: title, summary, image, body, slug, sort order;
+- `entry` fields: title, summary, image, body, sort order, publishing overrides, slug;
 - `minimal` fields: title and slug;
 - automatic slugs;
 - SEO fields and `/{path}/{slug}` canonical URLs;

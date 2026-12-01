@@ -31,7 +31,9 @@ versions.
   `emailRenderer` (`src/content/email/post-email.ts`) and renders Post content
   into email-safe HTML itself. The Social → Email tab is added here by
   `withSocialEmail`; core's `PostMailer` now only pages subscribers, sends
-  through the configured adapter and builds unsubscribe headers.
+  through the configured adapter and builds unsubscribe headers. The site's
+  enable switch, subject template and From name/address now drive delivery;
+  disabling email hides the send button and refuses direct sends.
 - **Site collection documentation** — both projects now document the full API,
   generated behavior, route/path contract, read layer, integration recipe,
   validation and limits.
