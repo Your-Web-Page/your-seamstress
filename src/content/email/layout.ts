@@ -2,8 +2,8 @@
  * This site's HTML email layout.
  *
  * The colour palette, script wordmark, tagline and footer treatment are site
- * content, not core concerns. Forms and the site's post-email renderer import
- * these helpers; core only transports the finished HTML.
+ * content, not core concerns. Form notifications import these helpers; core
+ * only transports the finished HTML.
  */
 import { SITE_EMAIL } from './settings';
 

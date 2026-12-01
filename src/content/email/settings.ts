@@ -2,8 +2,8 @@
  * This site's email design tokens.
  *
  * Every brand colour, wordmark font, tagline and email template belongs here.
- * The site's renderer in `post-email.ts` uses these tokens; core only delivers
- * the finished HTML. The timezone is configured on the site definition and is
+ * Form notifications use these tokens; core only delivers the finished HTML.
+ * The timezone is configured on the site definition and is
  * shared by post dates, feeds, structured data and form-email timestamps.
  */
 
