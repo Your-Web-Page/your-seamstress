@@ -23,6 +23,7 @@ import {
 } from '@/payload/settings-email';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 import { Lookbook } from '@/payload/collections/Lookbook';
+import { PRESS } from '@/lib/site-collections';
 import {
   assertDemoDatabase,
   demoOverridesEnabled,
@@ -100,6 +101,7 @@ export default createPayloadConfig(
         },
       },
     },
+    siteCollections: [PRESS],
     collections: [Lookbook],
     // Field-type changes are destructive to existing data, so they stay off
     // unless DEMO_OVERRIDES=1 (see overrides.ts).
