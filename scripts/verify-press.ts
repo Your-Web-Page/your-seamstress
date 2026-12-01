@@ -1,14 +1,20 @@
 /**
  * One-off local end-to-end check for the generated Press collection.
  *
- * Usage (local database only):
- *   pnpm exec tsx scripts/verify-press.ts
+ * Usage (disposable local database only):
+ *   VERIFY_PRESS_OK=1 pnpm exec tsx scripts/verify-press.ts
  *
  * It seeds a Press entry when none exists, then signs in through the HTTP API
  * and exercises the publishing preview, the publish guards, /press, the detail
  * page and /sitemap.xml against the running dev server.
  */
 export {};
+
+if (process.env.VERIFY_PRESS_OK !== '1') {
+  throw new Error(
+    'Refusing to write verification data to the configured database. Run against a disposable database with VERIFY_PRESS_OK=1.',
+  );
+}
 
 const envFile = process.argv[2] ?? '.env';
 try {
@@ -278,6 +284,15 @@ try {
     body: JSON.stringify({ collection: 'press', id: pressEntry.id }),
   });
   check('Preview rejects a foreign origin', foreign.status === 403, `HTTP ${foreign.status}`);
+
+  // The admin may be opened on the loopback dev origin while the public site
+  // URL points at production; the composer must still be able to preview.
+  const localOrigin = await fetch(`${apiBase}/api/core/publishing/preview`, {
+    method: 'POST',
+    headers: { ...authHeaders, Origin: apiBase },
+    body: JSON.stringify({ collection: 'press', id: pressEntry.id }),
+  });
+  check('Preview accepts the loopback admin origin', localOrigin.ok, `HTTP ${localOrigin.status}`);
 
   // 6. The public pages and sitemap show the entry.
   const index = await fetch(`${pageBase}/press`);

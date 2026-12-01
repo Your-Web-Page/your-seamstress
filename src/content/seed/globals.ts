@@ -52,12 +52,10 @@ export async function seedSocial(payload: Payload): Promise<void> {
     data: {
       // The Email group is added by this site's withSocialEmail extension, so
       // it is intentionally outside core's generated Social Integration type.
+      // Social Integration only owns the site-wide switch and the account
+      // connection. Email copy and sender values live on Posts publishing.
       email: {
         enabled: true,
-        fromName: COMPANY.brand,
-        fromEmail: COMPANY.email,
-        title: '{{title}}',
-        template: SUBSCRIBER_EMAIL_HTML,
       },
       ...(hasMetaCredentials
         ? {}
@@ -70,6 +68,57 @@ export async function seedSocial(payload: Payload): Promise<void> {
               instagram: { enabled: false, accessToken: '' },
             },
           }),
+    } as any,
+    overrideAccess: true,
+  });
+
+  // Each publishing group owns its defaults, including the subscriber email
+  // HTML for Posts. Re-running the seed restores these exact defaults.
+  const emailDefaults = {
+    enabled: true,
+    fromEmail: COMPANY.email,
+    fromName: COMPANY.brand,
+    subject: '{{title}}',
+    template: SUBSCRIBER_EMAIL_HTML,
+  };
+  const socialDefaults = {
+    facebookFeed: { enabled: true },
+    facebookStory: { enabled: false },
+    googleUpdates: { enabled: true },
+    instagramFeed: { enabled: true },
+    instagramStory: { enabled: false },
+    linkedinFeed: { enabled: true },
+  };
+  await payload.updateGlobal({
+    slug: 'publishing-posts' as never,
+    data: { enabled: true, ...socialDefaults, email: emailDefaults } as any,
+    overrideAccess: true,
+  });
+  await payload.updateGlobal({
+    slug: 'publishing-projects' as never,
+    data: {
+      enabled: true,
+      facebookFeed: { enabled: true },
+      facebookStory: { enabled: false },
+      googlePhotos: { enabled: true },
+      googleUpdates: { enabled: false },
+      instagramFeed: { enabled: true },
+      instagramStory: { enabled: false },
+      linkedinFeed: { enabled: true },
+    } as any,
+    overrideAccess: true,
+  });
+  await payload.updateGlobal({
+    slug: 'publishing-press' as never,
+    data: {
+      enabled: true,
+      facebookFeed: { enabled: true },
+      facebookStory: { enabled: false },
+      googlePhotos: { enabled: false },
+      googleUpdates: { enabled: true },
+      instagramFeed: { enabled: true },
+      instagramStory: { enabled: false },
+      linkedinFeed: { enabled: true },
     } as any,
     overrideAccess: true,
   });

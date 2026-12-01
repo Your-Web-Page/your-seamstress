@@ -38,7 +38,7 @@ test('withSettingsEmail adds the email group and preserves existing hooks', () =
   assert.equal((settings.hooks as any).afterChange.length, 2);
 });
 
-test('withSocialEmail moves the Email tab into the site and validates it', () => {
+test('withSocialEmail keeps only the site-wide email switch', () => {
   const social = {
     slug: 'social-integration',
     fields: [{ type: 'tabs', tabs: [{ label: 'Meta', fields: [] }] }],
@@ -49,28 +49,13 @@ test('withSocialEmail moves the Email tab into the site and validates it', () =>
 
   assert.equal(tabs[0].label, 'Email');
   assert.equal(tabs[0].fields[0].name, 'email');
-  assert.equal(tabs[0].fields[0].fields[0].name, 'enabled');
-  assert.equal(tabs[0].fields[0].fields[0].defaultValue, true);
-  assert.equal(result.hooks?.beforeValidate?.length, 2);
-
-  const validate = result.hooks?.beforeValidate?.at(-1) as any;
-  assert.throws(
-    () => validate({ data: { email: { enabled: true } } }),
-    /Title, From name, From email, Email template are required/,
-  );
-  assert.doesNotThrow(() =>
-    validate({
-      data: {
-        email: {
-          enabled: true,
-          title: '{{title}}',
-          fromName: 'Site',
-          fromEmail: 'site@example.ca',
-          template: '<p>{{title}}</p>',
-        },
-      },
-    }),
-  );
+  const emailFields = tabs[0].fields[0].fields;
+  assert.equal(emailFields[0].name, 'enabled');
+  assert.equal(emailFields[0].defaultValue, true);
+  // Legacy copy stays hidden so an unseeded site keeps working, but the only
+  // editable control is the site-wide switch.
+  assert.ok(emailFields.slice(1).every((field: any) => field.admin?.hidden === true));
+  assert.equal(result.hooks?.beforeValidate?.length, 1);
 });
 
 test('saving Settings email updates the existing Email macro', async () => {

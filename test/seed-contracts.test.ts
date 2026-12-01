@@ -28,6 +28,12 @@ test('the seeded subscriber email references every seed macro', () => {
   }
 });
 
+test('the seeded subscriber email carries the post image', () => {
+  assert.ok(SUBSCRIBER_EMAIL_HTML.includes('{{heroUrl}}'));
+  assert.ok(SUBSCRIBER_EMAIL_HTML.includes('{{heroAlt}}'));
+  assert.ok(SUBSCRIBER_EMAIL_HTML.includes('{{articleUrl}}'));
+});
+
 test('seedMacros creates each seed macro and getSeedMacroMap indexes them', async () => {
   const created: any[] = [];
   const payload: any = {
@@ -82,10 +88,19 @@ test('seedSocial and seedSettings use complete seeded content', async () => {
 
   const social = socialUpdates[0];
   assert.equal(social.slug, 'social-integration');
-  assert.equal(social.data.email.enabled, true);
-  assert.equal(social.data.email.template, SUBSCRIBER_EMAIL_HTML);
-  assert.equal(social.data.email.fromName, COMPANY.brand);
-  assert.equal(social.data.email.fromEmail, COMPANY.email);
+  // Social Integration is only the site-wide switch; the copy moved to the
+  // Posts publishing defaults seeded below it.
+  assert.deepEqual(social.data.email, { enabled: true });
+  const postsDefaults = socialUpdates.find(
+    (update) => update.slug === 'publishing-posts',
+  );
+  assert.ok(postsDefaults, 'Posts publishing defaults');
+  assert.equal(postsDefaults.data.email.enabled, true);
+  assert.equal(postsDefaults.data.email.template, SUBSCRIBER_EMAIL_HTML);
+  assert.equal(postsDefaults.data.email.fromName, COMPANY.brand);
+  assert.equal(postsDefaults.data.email.fromEmail, COMPANY.email);
+  assert.equal(postsDefaults.data.facebookFeed.enabled, true);
+  assert.equal(postsDefaults.data.facebookStory.enabled, false);
 
   const settings = settingsUpdates[0];
   assert.equal(settings.slug, 'settings');

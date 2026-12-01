@@ -7,8 +7,6 @@
  */
 import type { CollectionConfig, Field, GlobalConfig, Payload, PayloadRequest } from 'payload';
 import { textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
-import { SUBSCRIBER_EMAIL_TOKEN_HELP } from '@your-web-page/yourweb-core/lib/posts/template';
-import { coreAdminComponents } from '@your-web-page/yourweb-core/payload/components/paths';
 
 /** The email group appended to Settings → General. */
 const emailFields: Field = {
@@ -86,7 +84,12 @@ export async function syncSettingsEmailMacro({
   });
 }
 
-/** The Email tab appended to the core Social Integration global. */
+/**
+ * The Email tab appended to the core Social Integration global.
+ *
+ * Social Integration is the site-wide switch and connection page. The
+ * subject, sender and HTML now live on each group's Publishing defaults page.
+ */
 const socialEmailTab = {
   label: 'Email',
   fields: [
@@ -100,87 +103,21 @@ const socialEmailTab = {
           type: 'checkbox' as const,
           label: 'Enable email',
           defaultValue: true,
-        },
-        {
-          name: 'title',
-          type: 'text' as const,
-          label: 'Title',
           admin: {
-            condition: (_data: unknown, siblingData: any) => siblingData?.enabled === true,
-            description: 'Use {{title}} to insert the Post title.',
+            description:
+              'The site-wide switch. Each group also has its own email switch under its Publishing defaults.',
           },
         },
-        {
-          name: 'fromName',
-          type: 'text' as const,
-          label: 'From name',
-          admin: {
-            condition: (_data: unknown, siblingData: any) => siblingData?.enabled === true,
-          },
-        },
-        {
-          name: 'fromEmail',
-          type: 'email' as const,
-          label: 'From email',
-          admin: {
-            condition: (_data: unknown, siblingData: any) => siblingData?.enabled === true,
-          },
-        },
-        {
-          type: 'collapsible' as const,
-          label: 'Email template',
-          admin: {
-            condition: (_data: unknown, siblingData: any) => siblingData?.enabled === true,
-            initCollapsed: true,
-          },
-          fields: [
-            {
-              name: 'template',
-              type: 'code' as const,
-              label: 'HTML',
-              admin: {
-                description: `Tokens: ${SUBSCRIBER_EMAIL_TOKEN_HELP}, plus {{macros-key}}.`,
-                language: 'html' as const,
-              },
-            },
-            {
-              name: 'templatePreview',
-              type: 'ui' as const,
-              admin: {
-                components: { Field: coreAdminComponents.emailTemplateRenderer },
-              },
-            },
-          ],
-        },
+        // Kept only so an existing site keeps its old email copy until the
+        // publishing defaults are seeded or saved. These are not editable here.
+        { name: 'title', type: 'text' as const, admin: { hidden: true } },
+        { name: 'fromName', type: 'text' as const, admin: { hidden: true } },
+        { name: 'fromEmail', type: 'email' as const, admin: { hidden: true } },
+        { name: 'template', type: 'code' as const, admin: { hidden: true } },
       ],
     },
   ],
 };
-
-/** Require the site-owned Email fields when email is enabled. */
-function validateSocialEmail({ data }: { data?: Record<string, unknown> }): Record<string, unknown> | undefined {
-  const email = data?.email as
-    | { enabled?: boolean; title?: unknown; fromName?: unknown; fromEmail?: unknown; template?: unknown }
-    | undefined;
-  if (email?.enabled !== true) return data;
-
-  const missing = [
-    ['Title', email.title],
-    ['From name', email.fromName],
-    ['From email', email.fromEmail],
-    ['Email template', email.template],
-  ]
-    .filter(([, value]) => !(typeof value === 'string' && value.trim()))
-    .map(([label]) => label);
-
-  if (missing.length) {
-    throw new Error(
-      `${missing.join(', ')} ${missing.length === 1 ? 'is' : 'are'} required when email is enabled.`,
-    );
-  }
-
-  return data;
-}
 
 /** Move the Email whole tab from core into this site. */
 export function withSocialEmail(globals: GlobalConfig[]): GlobalConfig[] {
@@ -192,17 +129,11 @@ export function withSocialEmail(globals: GlobalConfig[]): GlobalConfig[] {
         ? { ...field, tabs: [socialEmailTab as any, ...field.tabs] }
         : field,
     );
-    const hooks = global.hooks ?? {};
-
     return {
       ...global,
       fields: fields.some((field) => field.type === 'tabs')
         ? fields
         : [...fields, { type: 'tabs' as const, tabs: [socialEmailTab as any] }],
-      hooks: {
-        ...hooks,
-        beforeValidate: [...(hooks.beforeValidate ?? []), validateSocialEmail],
-      },
     };
   });
 }

@@ -83,7 +83,7 @@ class PostEmail {
 
     if (!template) {
       throw new Error(
-        'The subscriber email HTML is missing. Re-seed the site or add the email template in Social → Email.',
+        'The subscriber email HTML is missing. Re-seed the site or add it in Posts → Posts publishing → Email.',
       );
     }
 

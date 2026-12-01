@@ -236,11 +236,13 @@ Tokens can also be pasted manually into Social Integration.
   button (also shown at the end of the mobile menu) and uses the same link group
   as any other page or entry link.
 - social-integration is the **Social Integration** global at
-  /admin/globals/social-integration. It holds subscriber-email settings and
-  templates, plus the Meta (Facebook and Instagram), LinkedIn and Google
-  Business Profile credentials. Credentials are hidden fields: never ask for,
-  print or write them through MCP. Read payload://social-status for connection
-  state, and send the user to the admin panel for OAuth and secret changes.
+  /admin/globals/social-integration. It holds the site-wide email switch and
+  the Meta (Facebook and Instagram), LinkedIn and Google Business Profile
+  credentials and connections. Subscriber email subject, sender and HTML live
+  on the Posts publishing page (publishing-posts → Email). Credentials are hidden fields:
+  never ask for, print or write them through MCP. Read
+  payload://social-status for connection state, and send the user to the admin
+  panel for OAuth and secret changes.
 
 ## SEO and social metadata
 Pages, services, projects, Posts and testimonials all have a meta group from

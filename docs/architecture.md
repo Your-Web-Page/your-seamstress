@@ -174,7 +174,11 @@ without a warning per page view.
 ## Social publishing
 
 `social-integration` is a Payload global. Its read/update access is admin-only,
-and its fields hold provider credentials and connected-account state.
+and its fields hold provider credentials, connected-account state and the
+site-wide email switch. Per-group publishing defaults, including subscriber
+email subject, sender and HTML, live on generated `publishing-{collection}`
+globals such as `publishing-posts`, `publishing-projects` and
+`publishing-press`.
 
 - Connect/callback routes implement OAuth for Meta, LinkedIn and Google at
   `/api/core/socials/...`. Shared redirect, cookie and origin behavior lives in
