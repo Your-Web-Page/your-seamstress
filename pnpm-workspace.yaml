@@ -4,4 +4,4 @@ allowBuilds:
   protobufjs: true
   re2: true
 minimumReleaseAgeExclude:
-  - '@your-web-page/yourweb-core@0.9.0'
+  - '@your-web-page/yourweb-core@0.9.0 || 0.9.1'
