@@ -13,6 +13,7 @@ import {
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 import { makeSlugHook, slugField } from '@your-web-page/yourweb-core/payload/fields/slug';
+import { macroTextField } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { sectionTaxonomyLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 
 /** The section keys that own a taxonomy. */
@@ -63,13 +64,12 @@ export function taxonomyCollection(options: TaxonomyCollectionOptions): Collecti
       ...(withSlug ? { beforeValidate: [makeSlugHook(titleField)] } : {}),
     },
     fields: [
-      {
+      macroTextField({
         name: titleField,
-        type: 'text',
         required: true,
         unique: true,
         ...(options.titleIndex ? { index: true } : {}),
-      },
+      }),
       ...(withSlug ? [slugField(titleField)] : []),
       {
         name: 'sortOrder',

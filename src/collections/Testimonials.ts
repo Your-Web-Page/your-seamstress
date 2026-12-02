@@ -3,7 +3,10 @@ import type { CollectionConfig } from 'payload';
 import { isAuthenticated } from '@your-web-page/yourweb-core/payload/access';
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
-import { macroTextareaField } from '@your-web-page/yourweb-core/payload/fields/macroField';
+import {
+  macroTextareaField,
+  macroTextField,
+} from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -34,16 +37,8 @@ export const Testimonials: CollectionConfig = {
     ...cmsCollectionCacheHooks('testimonials'),
   },
   fields: [
-    {
-      name: 'authorName',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'location',
-      type: 'text',
-      required: true,
-    },
+    macroTextField({ name: 'authorName', required: true }),
+    macroTextField({ name: 'location', required: true }),
     macroTextareaField({ name: 'quote', required: true }),
     {
       name: 'approved',

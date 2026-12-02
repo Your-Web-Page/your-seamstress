@@ -27,6 +27,7 @@ import {
 import type { Config } from 'payload';
 import { linkField } from '@your-web-page/yourweb-core/payload/fields/link';
 import { macroEditor } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import { macroTextField } from '@your-web-page/yourweb-core/payload/fields/macroField';
 
 /** Builds the Lexical editor configuration used by the Posts collection. */
 export function postsEditor(): NonNullable<Config['editor']> {
@@ -58,7 +59,7 @@ export function postsEditor(): NonNullable<Config['editor']> {
         collections: {
           media: {
             fields: [
-              { name: 'caption', type: 'text' },
+              macroTextField({ name: 'caption' }),
               {
                 name: 'size',
                 type: 'select',
@@ -76,7 +77,7 @@ export function postsEditor(): NonNullable<Config['editor']> {
             labels: { singular: 'Media Block', plural: 'Media Blocks' },
             fields: [
               { name: 'image', type: 'upload', relationTo: 'media', required: true },
-              { name: 'caption', type: 'text' },
+              macroTextField({ name: 'caption' }),
               {
                 name: 'size',
                 type: 'select',

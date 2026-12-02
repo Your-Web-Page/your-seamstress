@@ -7,7 +7,7 @@ import { isAuthenticated } from '@your-web-page/yourweb-core/payload/access';
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
 import { macroEditor } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
-import { macroField } from '@your-web-page/yourweb-core/payload/fields/macroField';
+import { macroField, macroTextField } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { coerceMacroRichText } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
@@ -53,11 +53,7 @@ export const Faqs: CollectionConfig = {
       options: ['General', 'Tailoring', 'Embroidery'],
       admin: { hidden: true },
     },
-    {
-      name: 'question',
-      type: 'text',
-      required: true,
-    },
+    macroTextField({ name: 'question', required: true }),
     // Answers can link to the contact page or email, so this stays rich.
     // Plain strings from the short-lived text version are coerced on read.
     macroField({

@@ -45,11 +45,7 @@ export const Projects: CollectionConfig = {
         {
           label: 'Content',
           fields: [
-            {
-              name: 'title',
-              type: 'text',
-              required: true,
-            },
+            macroTextField({ name: 'title', required: true }),
             {
               name: 'image',
               type: 'upload',
@@ -69,13 +65,7 @@ export const Projects: CollectionConfig = {
               name: 'tags',
               type: 'array',
               required: true,
-              fields: [
-                {
-                  name: 'tag',
-                  type: 'text',
-                  required: true,
-                },
-              ],
+              fields: [macroTextField({ name: 'tag', required: true })],
             },
             macroTextField({ name: 'role', required: true }),
             macroTextareaField({ name: 'summary', required: true }),

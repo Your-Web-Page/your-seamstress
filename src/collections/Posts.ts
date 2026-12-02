@@ -10,7 +10,11 @@ import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-c
 import { makeSlugHook, slugField } from '@your-web-page/yourweb-core/payload/fields/slug';
 import { postsEditor } from './posts/editor';
 import { stampPostAuthor, stampPublishDate } from './posts/hooks';
-import { macroField, macroTextareaField } from '@your-web-page/yourweb-core/payload/fields/macroField';
+import {
+  macroField,
+  macroTextareaField,
+  macroTextField,
+} from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -49,11 +53,7 @@ export const Posts: CollectionConfig = {
         {
           label: 'Content',
           fields: [
-            {
-              name: 'title',
-              type: 'text',
-              required: true,
-            },
+            macroTextField({ name: 'title', required: true }),
             {
               name: 'image',
               type: 'upload',
@@ -80,23 +80,18 @@ export const Posts: CollectionConfig = {
               name: 'tags',
               type: 'array',
               required: true,
-              fields: [
-                {
-                  name: 'tag',
-                  type: 'text',
-                  required: true,
-                },
-              ],
+              fields: [macroTextField({ name: 'tag', required: true })],
             },
             {
               type: 'row',
               fields: [
-                {
+                // The published date is display copy; isoDate stays the
+                // machine-readable value feeds and <time> elements use.
+                macroTextField({
                   name: 'publishDate',
-                  type: 'text',
                   required: true,
                   admin: { width: '40%' },
-                },
+                }),
                 {
                   name: 'isoDate',
                   type: 'text',

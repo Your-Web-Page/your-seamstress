@@ -86,11 +86,7 @@ export const pageLayoutField: Field = {
               macroTextField({ name: 'eyebrow' }),
               macroTextField({ name: 'heading' }),
             ]),
-            {
-              name: 'content',
-              type: 'richText',
-              editor: macroEditor(),
-            },
+            macroField({ name: 'content', type: 'richText', editor: macroEditor() }),
             optionalSection('Layout', [
               { name: 'columns', type: 'select', options: ['one', 'two'] },
             ]),
@@ -200,7 +196,7 @@ export const pageLayoutField: Field = {
                         withLabel: false,
                         optional: true,
                       }),
-                      { name: 'number', type: 'text' },
+                      macroTextField({ name: 'number' }),
                     ]),
                   ],
                 },
@@ -272,11 +268,10 @@ export const pageLayoutField: Field = {
                   return !url || mapLinkUrl(url) ? true : 'Enter a full http:// or https:// URL.';
                 },
               }),
-              {
+              macroTextField({
                 name: 'googleMapsLabel',
-                type: 'text',
                 label: 'Google Maps button label',
-              },
+              }),
               urlField({
                 name: 'appleMapsUrl',
                 label: 'Apple Maps URL',
@@ -285,11 +280,10 @@ export const pageLayoutField: Field = {
                   return !url || mapLinkUrl(url) ? true : 'Enter a full http:// or https:// URL.';
                 },
               }),
-              {
+              macroTextField({
                 name: 'appleMapsLabel',
-                type: 'text',
                 label: 'Apple Maps button label',
-              },
+              }),
             ]),
           ],
         },
@@ -319,19 +313,17 @@ export const pageLayoutField: Field = {
                 {
                   type: 'row',
                   fields: [
-                    {
+                    macroTextField({
                       name: 'name',
-                      type: 'text',
                       label: 'Name',
                       required: true,
                       admin: { width: '50%' },
-                    },
-                    {
+                    }),
+                    macroTextareaField({
                       name: 'note',
-                      type: 'textarea',
                       label: 'Directions or note',
                       admin: { width: '50%' },
-                    },
+                    }),
                   ],
                 },
                 {
@@ -394,8 +386,8 @@ export const pageLayoutField: Field = {
               fields: [linkField({ name: 'link', label: 'Review link' })],
             },
             optionalSection('Button', [
-              { name: 'buttonLabel', type: 'text', required: true },
-              { name: 'note', type: 'text' },
+              macroTextField({ name: 'buttonLabel', required: true }),
+              macroTextField({ name: 'note' }),
             ]),
             optionalSection('Secondary link', [
               linkField({

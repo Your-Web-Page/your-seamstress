@@ -6,6 +6,7 @@ import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-c
 import { slugField, makeSlugHook } from '@your-web-page/yourweb-core/payload/fields/slug';
 import { macroEditor } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
 import {
+  macroField,
   macroTextareaField,
   macroTextField,
 } from '@your-web-page/yourweb-core/payload/fields/macroField';
@@ -40,11 +41,7 @@ export const Services: CollectionConfig = {
     beforeValidate: [makeSlugHook('title')],
   },
   fields: [
-    {
-      name: 'title',
-      type: 'text',
-      required: true,
-    },
+    macroTextField({ name: 'title', required: true }),
     {
       name: 'image',
       type: 'upload',
@@ -58,11 +55,11 @@ export const Services: CollectionConfig = {
       name: 'intro',
       required: true,
     }),
-    {
+    macroField({
       name: 'content',
       type: 'richText',
       editor: macroEditor(),
-    },
+    }),
     {
       name: 'overview',
       type: 'array',
