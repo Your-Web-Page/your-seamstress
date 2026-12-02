@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **CI runs on every push** — the `pull_request` trigger is gone. Changes land by
+  pushing straight to `main`, so the push itself runs `Validate`, then the Docker
+  smoke gate, then (on `main`) the release step and `Deploy`. A push to any other
+  branch runs the same gate once and stops before deploying.
 
 ## [2026.12.02.0] - 2026-12-02
 

@@ -11,9 +11,8 @@ the repositories: deployment credentials are repository secrets, and local
 
 ### CI (`ci.yml`)
 
-`CI` is the only entry point for checks. It runs on pull requests, on pushes to
-`main`, and on manual `workflow_dispatch` (on any branch; the gate runs without
-deploying).
+`CI` is the only entry point for checks. It runs on every push, on any branch,
+and on manual `workflow_dispatch`.
 
 1. `Validate` — authenticated frozen install, typecheck, lint and unit tests.
 2. `Docker smoke` — the reusable gate from `docker-smoke.yml`. It starts only
@@ -22,10 +21,10 @@ deploying).
 3. `Publish Release` — on `main` only, after the gate: records changelog
    entries and creates a GitHub Release.
 
-Pushes are configured for `main` alone, so a pull request produces one CI run
-instead of a second redundant run for its branch push beside it, and the smoke
-gate runs once. To exercise the gate on a feature branch, open or update its pull
-request, or dispatch `CI` manually; branches never deploy.
+There is no `pull_request` trigger: this repository ships by pushing straight to
+`main`, so the push is what runs the gate, and one push is one run. A push to
+`main` continues to the release step and then to `Deploy`; a push to any other
+branch stops after the smoke gate and never deploys.
 
 CI holds no deployment credentials: it never pushes an image, never reads the
 production `ENV` secret and never calls Dokploy.

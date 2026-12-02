@@ -2,7 +2,7 @@ name: CI
 
 # One entry point, in order:
 #
-#   pull request / push to main / manual dispatch
+#   push (any branch) / manual dispatch
 #     -> Validate        (frozen install, typecheck, lint, tests)
 #     -> Docker smoke    (the reusable gate in docker-smoke.yml)
 #     -> Publish Release (main only, after the gate passes)
@@ -10,13 +10,10 @@ name: CI
 # Deploy (deploy.yml) starts only once this whole run succeeds on main, so
 # nothing is published or deployed for a commit that failed the gate.
 #
-# Pushes are limited to main: a pull request already runs these checks on its
-# merge commit, so also triggering the branch push would run everything twice.
+# Changes land by pushing straight to main, so a push is the event that runs the
+# gate; there is no pull_request trigger that would run it a second time.
 on:
   push:
-    branches:
-      - main
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -28,8 +25,7 @@ permissions:
 concurrency:
   group: ci-${{ github.ref }}
   # Main is serialized so runs finish in order and the deploy workflow is
-  # triggered for the newest commit last; superseded branch and PR runs are
-  # dropped.
+  # triggered for the newest commit last; superseded non-main runs are dropped.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
