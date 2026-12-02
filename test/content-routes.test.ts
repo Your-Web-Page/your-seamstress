@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  CONTENT_SECTION_KEYS,
-  DEFAULT_CONTENT_ROUTES,
   cleanSectionSlug,
   contentRoutes,
+  contentSectionKeys,
   contentRoutesWithDefaults,
   disabledSectionForPath,
   newsSitemapPath,
@@ -17,6 +16,16 @@ import {
 } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { seedSettings } from '@/content/seed/globals';
+
+// The declared defaults for the fixture site in test/setup.ts. Kept literal
+// so the fixture is not asserted against itself.
+const expectedDefaults = {
+  projects: { enabled: true, label: 'Projects', singularLabel: 'Project', pluralLabel: 'Projects', slug: 'projects' },
+  posts: { enabled: true, label: 'Posts', singularLabel: 'Post', pluralLabel: 'Posts', slug: 'posts' },
+  services: { enabled: true, label: 'Services', singularLabel: 'Service', pluralLabel: 'Services', slug: 'services' },
+  testimonials: { enabled: true, label: 'Testimonials', singularLabel: 'Testimonial', pluralLabel: 'Testimonials', slug: 'testimonials' },
+  faqs: { enabled: true, label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
+};
 
 const custom = contentRoutes({
   contentRoutes: {
@@ -82,8 +91,8 @@ test('content routes require every Settings value and never fall back', () => {
 });
 
 test('missing section routes fall back to the seeded public paths', () => {
-  assert.deepEqual(contentRoutesWithDefaults(null), DEFAULT_CONTENT_ROUTES);
-  assert.deepEqual(contentRoutesWithDefaults({}), DEFAULT_CONTENT_ROUTES);
+  assert.deepEqual(contentRoutesWithDefaults(null), expectedDefaults);
+  assert.deepEqual(contentRoutesWithDefaults({}), expectedDefaults);
 
   assert.deepEqual(
     contentRoutesWithDefaults({
@@ -92,15 +101,12 @@ test('missing section routes fall back to the seeded public paths', () => {
       },
     }),
     {
-      projects: DEFAULT_CONTENT_ROUTES.projects,
+      ...expectedDefaults,
       posts: {
-        ...DEFAULT_CONTENT_ROUTES.posts,
+        ...expectedDefaults.posts,
         label: 'Journal',
         slug: 'journal',
       },
-      services: DEFAULT_CONTENT_ROUTES.services,
-      testimonials: DEFAULT_CONTENT_ROUTES.testimonials,
-      faqs: DEFAULT_CONTENT_ROUTES.faqs,
     },
   );
 
@@ -138,7 +144,7 @@ test('each section switch turns off only its own section', () => {
     faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq', enabled: false },
   };
   const off = contentRoutes({ contentRoutes: configured });
-  for (const section of CONTENT_SECTION_KEYS) {
+  for (const section of contentSectionKeys()) {
     assert.equal(off[section].enabled, false, `${section} switch`);
     // The route itself is kept so turning the section back on restores it.
     assert.equal(off[section].slug, section === 'faqs' ? 'faq' : section);
@@ -164,31 +170,9 @@ test('each section switch turns off only its own section', () => {
       faqs: { label: 'FAQs', singularLabel: 'FAQ', pluralLabel: 'FAQs', slug: 'faq' },
     },
   });
-  for (const section of CONTENT_SECTION_KEYS) {
+  for (const section of contentSectionKeys()) {
     assert.equal(missing[section].enabled, true, `${section} missing switch counts as on`);
   }
-
-  // The old single Posts switch still works until the Settings migration runs.
-  const legacyOff = contentRoutes({
-    contentRoutes: {
-      ...shop,
-      posts: { ...shop.posts, enabled: undefined },
-    },
-    postsEnabled: false,
-  });
-  assert.equal(legacyOff.posts.enabled, false);
-  assert.equal(legacyOff.projects.enabled, true);
-  assert.equal(legacyOff.testimonials.enabled, true);
-
-  // Once the per-section switch is saved, it wins over the stale legacy flag.
-  const legacyOn = contentRoutes({
-    contentRoutes: {
-      ...shop,
-      posts: { ...shop.posts, enabled: true },
-    },
-    postsEnabled: false,
-  });
-  assert.equal(legacyOn.posts.enabled, true);
 });
 
 test('disabled section paths are matched by path and ignore external URLs', () => {
@@ -241,10 +225,7 @@ test('section slugs are normalised and reserved routes are rejected', () => {
   // The FAQs section's own default slug is /faq, which is also reserved as a
   // legacy route, so Settings whitelists it for that section only.
   assert.match(String(validateSectionSlug('faq')), /already used/);
-  assert.equal(
-    validateSectionSlug('faq', ['faqs', DEFAULT_CONTENT_ROUTES.faqs.slug]),
-    true,
-  );
+  assert.equal(validateSectionSlug('faq', ['faqs', expectedDefaults.faqs.slug]), true);
 });
 
 test('reserved section slugs include configured and derived sitemap routes', () => {
@@ -304,9 +285,9 @@ test('the seed configures a complete, unique content route for every section', a
   const routes = contentRoutes(updates[0].data);
   const routeValues = Object.values(routes);
   assert.equal(new Set(routeValues.map((route) => route.slug)).size, routeValues.length);
-  assert.deepEqual(Object.keys(routes), [...CONTENT_SECTION_KEYS]);
+  assert.deepEqual(Object.keys(routes), [...contentSectionKeys()]);
 
-  for (const section of CONTENT_SECTION_KEYS) {
+  for (const section of contentSectionKeys()) {
     const route = routes[section];
     assert.ok(route.label.trim(), `${section} label`);
     assert.ok(route.singularLabel.trim(), `${section} singular label`);

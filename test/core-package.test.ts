@@ -10,7 +10,7 @@ import {
 import { getCmsPage } from '@your-web-page/yourweb-core/lib/cms';
 import { getPayloadSeedStatus, seedAllPayloadData } from '@your-web-page/yourweb-core/payload/seed';
 import { Pages } from '@/collections/Pages';
-import { DEFAULT_CONTENT_ROUTES, sectionPath } from '@your-web-page/yourweb-core/routing';
+import { contentRoutesWithDefaults, sectionPath } from '@your-web-page/yourweb-core/routing';
 
 test('the package exposes the backend implementation seamstress consumes', () => {
   assert.equal(typeof createPayloadConfig, 'function');
@@ -22,7 +22,8 @@ test('the package exposes the backend implementation seamstress consumes', () =>
   assert.equal(typeof cmsCollectionCacheHooks, 'function');
   assert.equal(typeof cmsGlobalCacheHooks, 'function');
   assert.ok(CMS_METADATA_REVALIDATE_PATHS.includes('/sitemap.xml'));
-  assert.equal(sectionPath('projects', DEFAULT_CONTENT_ROUTES), '/projects');
+  // test/setup.ts declares the fixture site before any module loads.
+  assert.equal(sectionPath('projects', contentRoutesWithDefaults(null)), '/projects');
 
   // The site owns its content schema; core must not quietly ship presets.
   for (const preset of [

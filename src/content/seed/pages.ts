@@ -16,7 +16,6 @@ import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from './lib
 import { PAGE_RICH_TEXT_FIELDS } from '@your-web-page/yourweb-core/lib/lexical/fields';
 import { SECTION_PAGE_GLOBALS } from '@/globals/SectionPages';
 import { SEED_CONTENT_ROUTES } from './globals';
-import { CONTENT_SECTION_KEYS } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
 /** PageBlueprint type. */
@@ -324,7 +323,11 @@ export async function seedSectionPages(
   macros?: MacroMap,
 ): Promise<number> {
   let count = 0;
-  for (const section of CONTENT_SECTION_KEYS) {
+  // The site's own landing-page map is the source of truth for its sections.
+  const sections = Object.keys(SECTION_PAGE_GLOBALS) as Array<
+    keyof typeof SECTION_PAGE_GLOBALS
+  >;
+  for (const section of sections) {
     const blueprint = SECTION_PAGE_BLUEPRINTS[section];
     const layout = buildSeedSectionLayout(blueprint, macros);
     await payload.updateGlobal({

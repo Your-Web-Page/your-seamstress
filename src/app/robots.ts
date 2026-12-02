@@ -2,8 +2,9 @@
 import type { MetadataRoute } from 'next';
 import { getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
 import {
-  CONTENT_SECTION_KEYS,
   contentRoutes,
+  contentSectionKeys,
+  feedRoute,
   newsSitemapPath,
   sectionSitemapPath,
 } from '@your-web-page/yourweb-core/lib/routing/content-routes';
@@ -19,6 +20,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = getBaseUrl();
   const settings = await getCmsSettings();
   const routes = contentRoutes(settings);
+  const newsSitemap = newsSitemapPath(routes);
+  const feedEnabled = feedRoute(routes)?.enabled !== false;
 
   return {
     rules: [
@@ -32,12 +35,12 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     ],
     sitemap: [
       `${base}/sitemap.xml`,
-      ...CONTENT_SECTION_KEYS.flatMap((section) =>
+      ...contentSectionKeys().flatMap((section) =>
         routes[section].enabled === false
           ? []
           : [`${base}${sectionSitemapPath(section, routes)}`],
       ),
-      ...(routes.posts.enabled === false ? [] : [`${base}${newsSitemapPath(routes)}`]),
+      ...(newsSitemap && feedEnabled ? [`${base}${newsSitemap}`] : []),
     ],
   };
 }

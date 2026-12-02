@@ -6,8 +6,8 @@ import { TextLink } from '@/components/content/TextLink';
 import { Card } from '@/components/ui/card';
 import { getCmsPages, getCmsProjects, getCmsServices, getCmsSettings, getCmsPosts } from '@your-web-page/yourweb-core/lib/cms';
 import {
-  CONTENT_SECTION_KEYS,
   contentRoutes,
+  contentSectionKeys,
   newsSitemapPath,
   publicPagePath,
   sectionPath,
@@ -85,17 +85,22 @@ export async function SitemapLinks({
     getCmsSettings(draft),
   ]);
   const routes = contentRoutes(settings);
+  const servicesRoute = routes.services;
+  const projectsRoute = routes.projects;
+  const postsRoute = routes.posts;
+  const newsSitemap = newsSitemapPath(routes);
 
   const pageLinks: GroupLink[] = [{ href: '/', label: 'Home' }];
   const seenPages = new Set(pageLinks.map((link) => link.href));
 
   // Section landing pages are globals; their labels and URLs come from Settings.
-  for (const section of CONTENT_SECTION_KEYS) {
-    if (routes[section].enabled === false) continue;
+  for (const section of contentSectionKeys()) {
+    const route = routes[section];
+    if (!route || route.enabled === false) continue;
     const href = sectionPath(section, routes);
     if (seenPages.has(href)) continue;
     seenPages.add(href);
-    pageLinks.push({ href, label: routes[section].label });
+    pageLinks.push({ href, label: route.label });
   }
 
   for (const page of pages as any[]) {
@@ -110,25 +115,25 @@ export async function SitemapLinks({
     });
   }
 
-  const serviceLinks: GroupLink[] = routes.services.enabled === false
+  const serviceLinks: GroupLink[] = !servicesRoute || servicesRoute.enabled === false
     ? []
     : services.map((service) => ({
         href: sectionPath('services', routes, service.slug),
         label: service.title,
       }));
-  const projectLinks: GroupLink[] = routes.projects.enabled === false
+  const projectLinks: GroupLink[] = !projectsRoute || projectsRoute.enabled === false
     ? []
     : projects.map((project) => ({
         href: sectionPath('projects', routes, project.slug),
         label: project.title,
       }));
-  const postLinks: GroupLink[] = routes.posts.enabled !== false
-    ? posts.map((entry) => ({
+  const postLinks: GroupLink[] = !postsRoute || postsRoute.enabled === false
+    ? []
+    : posts.map((entry) => ({
         href: sectionPath('posts', routes, entry.slug),
         label: entry.title,
         note: entry.publishDate || undefined,
-      }))
-    : [];
+      }));
   const informationLinks: GroupLink[] = [
     { href: '/accessibility', label: 'Accessibility' },
     { href: '/privacy', label: 'Privacy policy' },
@@ -139,10 +144,10 @@ export async function SitemapLinks({
     <>
       <div className="grid gap-5 md:grid-cols-2">
         <LinkGroup index="01" links={pageLinks} title="Pages" />
-        <LinkGroup index="02" links={serviceLinks} title={routes.services.label} />
-        <LinkGroup index="03" links={projectLinks} title={routes.projects.label} />
-        {routes.posts.enabled !== false ? (
-          <LinkGroup index="04" links={postLinks} title={routes.posts.label} />
+        <LinkGroup index="02" links={serviceLinks} title={servicesRoute?.label ?? 'Services'} />
+        <LinkGroup index="03" links={projectLinks} title={projectsRoute?.label ?? 'Projects'} />
+        {postsRoute && postsRoute.enabled !== false ? (
+          <LinkGroup index="04" links={postLinks} title={postsRoute.label} />
         ) : null}
         <LinkGroup index="05" links={informationLinks} title="Site information" />
       </div>
@@ -150,16 +155,14 @@ export async function SitemapLinks({
         <p className="mt-8 text-copy leading-relaxed text-muted-foreground">
           Looking for the machine-readable index?{' '}
           <TextLink href="/sitemap.xml">Open the full XML sitemap</TextLink>
-          {routes.posts.enabled !== false ? (
+          {postsRoute && postsRoute.enabled !== false && newsSitemap ? (
             <>
               {', the '}
               <TextLink href={sectionSitemapPath('posts', routes)}>
-                {routes.posts.label} sitemap
+                {postsRoute.label} sitemap
               </TextLink>
               {', or the '}
-              <TextLink href={newsSitemapPath(routes)}>
-                {routes.posts.label} news sitemap
-              </TextLink>
+              <TextLink href={newsSitemap}>{postsRoute.label} news sitemap</TextLink>
             </>
           ) : null}
           .

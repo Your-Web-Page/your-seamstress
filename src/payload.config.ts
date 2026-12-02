@@ -8,8 +8,6 @@
  */
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
 import { Faqs } from '@/collections/Faqs';
 import { Pages } from '@/collections/Pages';
@@ -30,7 +28,6 @@ import { seamstressSeedPack } from '@/content/seed';
 import { SITE_EMAIL } from '@/content/email/settings';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 
-const dirname = path.dirname(fileURLToPath(import.meta.url));
 const databaseURI = requireEnv('DATABASE_URI');
 
 export default createPayloadConfig(
@@ -58,6 +55,8 @@ export default createPayloadConfig(
         singularLabel: 'Thread',
         pluralLabel: 'Threads',
         slug: 'threads',
+        // Threads drive the dated surfaces: the news sitemap and RSS.
+        feed: true,
       },
       {
         key: 'services',
@@ -90,14 +89,7 @@ export default createPayloadConfig(
     admin: {
       // Core defaults to UTC; this site publishes and formats in Atlantic time.
       timezones: { ...coreTimezones, defaultTimezone: 'America/Halifax' },
-      importMap: {
-        baseDir: path.resolve(dirname),
-        // The admin route group now lives under the shared (core) backend group.
-        importMapFile: path.resolve(
-          dirname,
-          'app/(core)/(payload)/admin/importMap.js',
-        ),
-      },
+      // Core finds the admin import map under app/(core)/(payload)/admin.
       meta: {
         // Payload falls back to its own favicons unless `icons` is provided, so
         // point the admin tab at the site's icons. The title suffix comes from

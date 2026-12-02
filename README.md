@@ -173,6 +173,9 @@ It never signs in or writes CMS data.
   layers, caching, security boundaries, and verification.
 - [CI](./docs/ci.md) covers the public-repo Actions setup, GitHub Packages
 authentication, and the MongoDB-backed Docker smoke test.
+- [Core customization handoff](./docs/handoff-core-customization.md) records the
+  in-progress work to make core fully declaration-driven, including the current
+  failures and the remaining rollout steps. Read it before touching core.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.
 
 ## Build

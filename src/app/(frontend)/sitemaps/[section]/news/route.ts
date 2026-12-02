@@ -2,6 +2,7 @@
 import { getCmsPosts, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
 import {
   contentRoutes,
+  feedGroup,
   sectionForSegment,
   sectionPath,
 } from '@your-web-page/yourweb-core/lib/routing/content-routes';
@@ -23,8 +24,10 @@ export async function GET(
   const { section: segment } = await params;
   const [posts, settings] = await Promise.all([getCmsPosts(), getCmsSettings()]);
   const routes = contentRoutes(settings);
+  const feedKey = feedGroup()?.key;
+  const section = sectionForSegment(segment, routes);
 
-  if (sectionForSegment(segment, routes) !== 'posts' || routes.posts.enabled === false) {
+  if (!feedKey || section !== feedKey || routes[feedKey].enabled === false) {
     return new Response('Sitemap not found', { status: 404 });
   }
 
@@ -33,7 +36,7 @@ export async function GET(
     getBaseUrl(),
     settings?.seoName || settings?.brand || '',
     Date.now(),
-    sectionPath('posts', routes),
+    sectionPath(feedKey, routes),
   );
 
   return new Response(xml, {
