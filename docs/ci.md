@@ -11,44 +11,44 @@ the repositories: deployment credentials are repository secrets, and local
 
 ### CI (`ci.yml`)
 
-`CI` is the only entry point for checks. It runs on every push, on any branch,
-and on manual `workflow_dispatch`.
+`ci.yml` is the only workflow file and the only entry point for checks. It runs
+on every push, on any branch, and on manual `workflow_dispatch`. Everything lives
+in this file — validate, smoke, deploy and release — so there is no second run
+and no `workflow_run` handoff between workflows.
 
 1. `Validate` — authenticated frozen install, typecheck, lint and unit tests.
-2. `Docker smoke` — the reusable gate from `docker-smoke.yml`. It starts only
-   after `Validate` passes, and a failure fails the CI run, which blocks the
-   deploy workflow.
-3. `Publish Release` — on `main` only, after the gate: records changelog
-   entries and creates a GitHub Release. It works from the current tip of
-   `main` and retries there if another push moved it, so two pushes landing
-   close together cannot conflict over `CHANGELOG.md`. A run that finds nothing
-   left in the Unreleased section publishes nothing and still passes.
+2. `Docker smoke` — the gate. Starts the moment `Validate` passes, on every
+   trigger including a feature-branch dispatch.
+3. `Build and Deploy` — on `main` only, and **not after** the gate: it starts
+   together with `Docker smoke` as soon as `Validate` passes, because the two
+   jobs do not depend on each other and building the production image is the
+   slowest part of a run.
+   - Loads the production `ENV` secret, validates it and masks its values, then
+     rebuilds the image against the production database and S3 configuration.
+   - The image build reads CMS content while prerendering, so the job opens the
+     database tunnel on the runner for the length of the build.
+   - Pushes `latest` and the commit SHA to GHCR, triggers the Dokploy deployment
+     hook, waits until production serves the new commit, then closes the tunnel
+     and removes every credential.
+4. `Publish Release` — on `main` only, and only after `Build and Deploy`
+   succeeds, so a tag never points at a commit production did not receive.
+   Records the changelog entries and creates a GitHub Release. It works from the
+   current tip of `main` and retries there if another push moved it, so two
+   pushes landing close together cannot conflict over `CHANGELOG.md`. A run that
+   finds nothing left in the Unreleased section publishes nothing and still
+   passes.
 
 There is no `pull_request` trigger: this repository ships by pushing straight to
 `main`, so the push is what runs the gate, and one push is one run. A push to
-`main` continues to the release step and then to `Deploy`; a push to any other
-branch stops after the smoke gate and never deploys.
+`main` runs Validate, then smoke and the deploy build side by side, then the
+release; a push to any other branch stops after the smoke gate and never
+deploys.
 
-CI holds no deployment credentials: it never pushes an image, never reads the
-production `ENV` secret and never calls Dokploy.
+Deployment credentials live in the `Build and Deploy` job only, which is gated
+to `refs/heads/main` and to the `prod` environment. `Validate`, `Docker smoke`
+and `Publish Release` never read the production `ENV` secret.
 
-### Deploy (`deploy.yml`)
-
-- Started by `workflow_run` once `CI` completes successfully on `main`, for the
-  exact commit CI validated (`workflow_run.head_sha`). A failed or cancelled CI
-  run deploys nothing. It can also be dispatched manually on `main`.
-- Loads the production `ENV` secret, validates it and masks its values, then
-  rebuilds the image against the production database and S3 configuration.
-- The image build reads CMS content while prerendering, so the workflow opens
-  the database tunnel on the runner for the length of the build.
-- Pushes `latest` and the commit SHA to GHCR, triggers the Dokploy deployment
-  hook, then closes the tunnel and removes every credential.
-
-### Docker smoke (`docker-smoke.yml`)
-
-A reusable workflow (`workflow_call`) with no triggers of its own: `CI` calls it
-on every run, so feature branches, pull requests and `main` are gated by the same
-checks and nothing runs twice.
+#### Docker smoke steps
 
 1. Starts a `mongo:8` service with a health check.
 2. Derives the build, runtime and seed environment from
