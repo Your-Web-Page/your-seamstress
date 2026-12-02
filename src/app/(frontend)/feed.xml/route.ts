@@ -9,11 +9,11 @@ import {
 import { buildRssFeed } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 
-// Prerendered at build time; refreshed on CMS edits or a new deployment.
+// Rendered per request: a prerendered route handler cannot be invalidated at
+// runtime, so a new post would stay out of the feed until the next deploy. The
+// posts and settings it reads are still cached and revalidated by tag.
 /** dynamic. */
-export const dynamic = 'force-static';
-/** revalidate. */
-export const revalidate = false;
+export const dynamic = 'force-dynamic';
 
 /** GET. */
 export async function GET() {

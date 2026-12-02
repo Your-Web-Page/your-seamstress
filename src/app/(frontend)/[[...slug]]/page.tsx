@@ -9,6 +9,7 @@ import {
 } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { getSiteRuntime } from '@your-web-page/yourweb-core';
 import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
+import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 import { buildPageMetadata } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
 import { DetailPage } from '@/components/pages/DetailPage';
@@ -136,7 +137,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug?: st
           : settings?.seoName
             ? [settings.seoName]
             : undefined,
-        publishedTime: new Date(`${entry.isoDate}T09:00:00-04:00`).toISOString(),
+        publishedTime: entry.isoDate
+          ? getPostPublishedDate(entry.isoDate)?.toISOString()
+          : undefined,
         modifiedTime: entry.updatedAt,
         section: entry.category,
         rss: true,

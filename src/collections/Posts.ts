@@ -17,6 +17,7 @@ import {
 } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
+import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 
 /** Collection of blog posts with public read access restricted to published entries. */
 export const Posts: CollectionConfig = {
@@ -97,6 +98,12 @@ export const Posts: CollectionConfig = {
                   type: 'text',
                   required: true,
                   admin: { width: '35%' },
+                  // Feeds, structured data and <time> parse this as a date-only
+                  // value; a timestamp or typo throws in those renderers.
+                  validate: (value: string | null | undefined) =>
+                    !value || getPostPublishedDate(value)
+                      ? true
+                      : 'Use a real date in YYYY-MM-DD format.',
                 },
                 {
                   name: 'readTime',

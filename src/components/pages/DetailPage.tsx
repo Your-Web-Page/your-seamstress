@@ -32,6 +32,7 @@ import {
 } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@your-web-page/yourweb-core/lib/schema';
+import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 import { buildCanonicalUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 
 const SECTION_CLASS =
@@ -348,7 +349,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
               path: articlePath,
               title: item.title,
               description: item.excerpt,
-              datePublished: new Date(`${item.isoDate}T09:00:00-04:00`).toISOString(),
+              datePublished: getPostPublishedDate(item.isoDate)?.toISOString(),
               dateModified: item.updatedAt,
               breadcrumb: true,
               mainEntity: { '@id': `${buildCanonicalUrl(articlePath)}#article` },
