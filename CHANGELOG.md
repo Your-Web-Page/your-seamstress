@@ -6,7 +6,14 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **One CI run per change** — `CI` (`ci.yml`, formerly `build-and-deploy.yml`)
+  is now the single entry point for checks: `Validate`, then the reusable Docker
+  smoke gate, then the release step on `main`, and `Deploy` still starts only
+  once the whole run succeeds. Pushes are limited to `main`, so a pull request no
+  longer starts duplicate CI and Docker smoke runs for the same commit, and
+  `docker-smoke.yml` no longer matches events on its own.
 
 ## [2026.12.01.0] - 2026-12-01
 

@@ -1,7 +1,21 @@
 name: CI
 
+# One entry point, in order:
+#
+#   pull request / push to main / manual dispatch
+#     -> Validate        (frozen install, typecheck, lint, tests)
+#     -> Docker smoke    (the reusable gate in docker-smoke.yml)
+#     -> Publish Release (main only, after the gate passes)
+#
+# Deploy (deploy.yml) starts only once this whole run succeeds on main, so
+# nothing is published or deployed for a commit that failed the gate.
+#
+# Pushes are limited to main: a pull request already runs these checks on its
+# merge commit, so also triggering the branch push would run everything twice.
 on:
   push:
+    branches:
+      - main
   pull_request:
   workflow_dispatch:
 
@@ -12,9 +26,10 @@ permissions:
   packages: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   # Main is serialized so runs finish in order and the deploy workflow is
-  # triggered for the newest commit last; superseded branch runs are dropped.
+  # triggered for the newest commit last; superseded branch and PR runs are
+  # dropped.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -54,14 +69,16 @@ jobs:
 
   smoke:
     name: Docker smoke
-    # workflow_dispatch lets a feature branch run this non-deploying gate as a
-    # dry run; pushes and pull requests only run the standalone smoke workflow.
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    # The gate starts only after the fast checks pass, and runs for every
+    # trigger, including a manual dispatch on a feature branch.
+    needs: validate
     uses: ./.github/workflows/docker-smoke.yml
 
   release:
     name: Publish Release
-    needs: validate
+    needs:
+      - validate
+      - smoke
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

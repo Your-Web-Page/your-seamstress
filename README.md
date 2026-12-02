@@ -107,10 +107,10 @@ are used as substitutes.
 
 Both `your-seamstress` and `your-web-core` are public repositories, so GitHub
 Actions minutes are free. GitHub Actions runs checksum verification, typecheck,
-lint and tests on pushes and pull requests. A Docker smoke workflow builds the
-image, starts and seeds a MongoDB service, runs the container, and verifies the
-site, admin, REST API, settings global, sitemap, GraphQL, editor login, an
-authenticated write and public cache invalidation. On `main` the smoke test is
+lint and tests on pull requests and on pushes to `main`. A Docker smoke workflow
+builds the image, starts and seeds a MongoDB service, runs the container, and
+verifies the site, admin, REST API, settings global, sitemap, GraphQL, editor
+login, an authenticated write and public cache invalidation. On `main` the smoke test is
 required before the image is pushed to GitHub Container Registry or Dokploy is
 triggered. See [docs/ci.md](./docs/ci.md) for the workflow details and how to run
 the same checks locally. The image build connects to MongoDB through the configured

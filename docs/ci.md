@@ -9,16 +9,23 @@ the repositories: deployment credentials are repository secrets, and local
 
 ## Workflows
 
-### CI (`build-and-deploy.yml`)
+### CI (`ci.yml`)
 
-- `Validate` runs on every push and pull request: authenticated frozen install,
-  typecheck, lint and unit tests.
-- On `main`, `Docker smoke` runs as a gate. A failing smoke test leaves the run
-  unsuccessful, which blocks the deploy workflow. Feature branches and pull
-  requests never deploy.
-- A manual `workflow_dispatch` on any branch runs the same reusable smoke gate
-  without deploying, so the gate can be exercised before merging.
-- `Publish Release` records changelog entries on `main`.
+`CI` is the only entry point for checks. It runs on pull requests, on pushes to
+`main`, and on manual `workflow_dispatch` (on any branch; the gate runs without
+deploying).
+
+1. `Validate` — authenticated frozen install, typecheck, lint and unit tests.
+2. `Docker smoke` — the reusable gate from `docker-smoke.yml`. It starts only
+   after `Validate` passes, and a failure fails the CI run, which blocks the
+   deploy workflow.
+3. `Publish Release` — on `main` only, after the gate: records changelog
+   entries and creates a GitHub Release.
+
+Pushes are configured for `main` alone, so a pull request produces one CI run
+instead of a second redundant run for its branch push beside it, and the smoke
+gate runs once. To exercise the gate on a feature branch, open or update its pull
+request, or dispatch `CI` manually; branches never deploy.
 
 CI holds no deployment credentials: it never pushes an image, never reads the
 production `ENV` secret and never calls Dokploy.
@@ -37,8 +44,9 @@ production `ENV` secret and never calls Dokploy.
 
 ### Docker smoke (`docker-smoke.yml`)
 
-This workflow runs on feature branches and pull requests, and is also called by
-`Build and Deploy` on `main`, so production is gated by the same checks.
+A reusable workflow (`workflow_call`) with no triggers of its own: `CI` calls it
+on every run, so feature branches, pull requests and `main` are gated by the same
+checks and nothing runs twice.
 
 1. Starts a `mongo:8` service with a health check.
 2. Derives the build, runtime and seed environment from

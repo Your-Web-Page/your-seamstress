@@ -1,20 +1,14 @@
 name: Docker smoke
 
+# Reusable gate only: CI calls this on pull requests, on main and on manual
+# dispatch. It has no triggers of its own, so the image is built and probed once
+# per change instead of once per workflow whose triggers happen to match.
 on:
-  push:
-    branches-ignore:
-      - main
-  pull_request:
-  workflow_dispatch:
   workflow_call:
 
 permissions:
   contents: read
   packages: read
-
-concurrency:
-  group: docker-smoke-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
 
 jobs:
   image:
