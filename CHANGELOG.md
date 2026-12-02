@@ -6,7 +6,16 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Site-owned content taxonomies** — Project Types, Post Categories,
+  Testimonial Sources and FAQ Categories now live in the site and are passed
+  through `defineSite.collections`. Each group lists the taxonomy collections it
+  owns in `src/content/groups.ts`, and the site derives its taxonomy registry
+  from those groups. Core 0.20.2 ships only system collections, derives cache
+  tags, search labels, seed wiping and seed status from the declaration, rejects
+  an unregistered taxonomy at config build, and no longer ships generated types;
+  `pnpm generate:types` writes them to `src/payload-types.ts`.
 
 ## [2026.12.02.2] - 2026-12-02
 
