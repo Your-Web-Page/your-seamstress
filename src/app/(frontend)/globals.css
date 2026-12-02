@@ -425,7 +425,11 @@ video {
 /* The footer's rounded top edge is the only seam between the last section
    and the footer. Keeping the prior section's bottom border would draw a
    straight line across that curve. */
-main > section:last-of-type {
+main > section:last-of-type,
+/* Draft previews wrap each block in an editing element, so the last section
+   can sit one level deeper than the main element. Only that wrapper may match;
+   public pages never carry data-pve-block. */
+main > [data-pve-block]:last-child > section:last-of-type {
   border-bottom-width: 0 !important;
 }
 

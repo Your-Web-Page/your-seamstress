@@ -1,3 +1,4 @@
+import { MacroTextField as MacroTextField_a4dd643dec49e1611fa3959b81a91dfc } from '@your-web-page/yourweb-core/payload/components/admin/MacroTextField'
 import { SlugField as SlugField_38b2e07c12adb5a1be124e2a34211f8b } from '@your-web-page/yourweb-core/payload/components/SlugField'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -29,13 +30,13 @@ import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { VisualEditorBridge as VisualEditorBridge_dc47d8921b3de236d03a5e056b666f8a } from '@your-web-page/yourweb-core/payload/components/admin/VisualEditorBridge'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { HtmlRenderer as HtmlRenderer_057e73194d94d83de51584e07ab57d13 } from '@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { MacroTextField as MacroTextField_a4dd643dec49e1611fa3959b81a91dfc } from '@your-web-page/yourweb-core/payload/components/admin/MacroTextField'
 import { SeedBanner as SeedBanner_c801b333bbe1b1d26206e3e507a8dd69 } from '@your-web-page/yourweb-core/payload/components/admin/SeedBanner'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
@@ -56,6 +57,7 @@ import { UploadDropzoneCollectionsField as UploadDropzoneCollectionsField_3817bf
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@your-web-page/yourweb-core/payload/components/admin/MacroTextField#MacroTextField": MacroTextField_a4dd643dec49e1611fa3959b81a91dfc,
   "@your-web-page/yourweb-core/payload/components/SlugField#SlugField": SlugField_38b2e07c12adb5a1be124e2a34211f8b,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -87,13 +89,13 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/ui#LLMInstructionsMenuItem": LLMInstructionsMenuItem_3817bf644402e67bfe6577f60ef982de,
+  "@your-web-page/yourweb-core/payload/components/admin/VisualEditorBridge#VisualEditorBridge": VisualEditorBridge_dc47d8921b3de236d03a5e056b666f8a,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@your-web-page/yourweb-core/payload/components/admin/HtmlRenderer#HtmlRenderer": HtmlRenderer_057e73194d94d83de51584e07ab57d13,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
-  "@your-web-page/yourweb-core/payload/components/admin/MacroTextField#MacroTextField": MacroTextField_a4dd643dec49e1611fa3959b81a91dfc,
   "@your-web-page/yourweb-core/payload/components/admin/SeedBanner#SeedBanner": SeedBanner_c801b333bbe1b1d26206e3e507a8dd69,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,

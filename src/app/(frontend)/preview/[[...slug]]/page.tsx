@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { PreviewLivePreview } from '@/components/preview/PreviewLivePreview';
 import { getPreviewUser } from '@your-web-page/yourweb-core/lib/preview/preview-auth';
 import { toPreviewPath, toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
+import { VisualEditing } from '@your-web-page/yourweb-core/visual-editor';
 import { CmsPageLayout } from '@/components/pages/CmsPageLayout';
 import { DetailPage } from '@/components/pages/DetailPage';
 import { resolvePageContent } from '@your-web-page/yourweb-core/lib/cms/resolve-page';
@@ -51,6 +52,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ slug?:
         <DetailPage slug={slug} draft />
       )}
       <PreviewLivePreview />
+      <VisualEditing />
     </>
   );
 }
