@@ -19,7 +19,7 @@ export function PostCard({
       <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`${hrefBase}/${post.slug}`}>
         <Card className="h-full">
           <CardContent className="flex flex-1 flex-col gap-4">
-          <MediaFigure image={post.image} alt={post.title} />
+          <MediaFigure image={post.image} alt={post.title} preview />
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-label font-semibold uppercase leading-5 tracking-[0.08em]">
             <span className="text-primary-strong">{post.category}</span>
             <span className="font-medium text-muted-foreground">{post.readTime} min read</span>

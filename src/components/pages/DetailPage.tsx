@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { defaultJSXConverters } from '@payloadcms/richtext-lexical/react';
 import { CtaBand } from '@/components/content/CtaBand';
 import { Grid } from '@/components/layout/Grid';
 import { JsonLd } from '@/components/content/JsonLd';
@@ -11,7 +10,6 @@ import { MediaFigure } from '@/components/content/MediaFigure';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PostCard } from '@/components/posts/PostCard';
 import { PostLinkBlock } from '@/components/posts/PostLinkBlock';
-import { PostMediaBlock } from '@/components/posts/PostMediaBlock';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { Reveal } from '@/components/layout/Reveal';
 import { ServiceCard } from '@/components/services/ServiceCard';
@@ -76,22 +74,8 @@ function DetailHeroMedia({ image, alt }: { image: unknown; alt: string }) {
 
 /** Build Lexical JSX converters for rich-text post bodies, including embedded media and link blocks. */
 const makePostConverters = (routes: ContentRoutes) => ({
-  ...defaultJSXConverters,
-  upload: ({ node }: any) => (
-    <PostMediaBlock
-      image={node.value}
-      caption={node.fields?.caption}
-      size={node.fields?.size}
-    />
-  ),
+  // Upload/media-block nodes come from LexicalContent's shared converters.
   blocks: {
-    mediaBlock: ({ node }: any) => (
-      <PostMediaBlock
-        image={node.fields?.image}
-        caption={node.fields?.caption}
-        size={node.fields?.size}
-      />
-    ),
     linkBlock: ({ node }: any) => {
       const fields = node.fields ?? {};
       const link = resolveLink(fields.link, '', routes);

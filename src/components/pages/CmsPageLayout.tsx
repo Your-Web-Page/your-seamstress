@@ -49,6 +49,7 @@ import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@your-web-page
 import { resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { resolveMediaForDisplay, type PayloadMediaObject } from '@your-web-page/yourweb-core/lib/media/media';
 import { resolveParkingLocations } from '@your-web-page/yourweb-core/lib/maps/map';
+import { EditableBlock } from '@your-web-page/yourweb-core/visual-editor';
 import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@your-web-page/yourweb-core/lib/schema';
 
 const EYEBROW_CLASS = 'font-mono text-label font-medium uppercase leading-5 tracking-[0.14em]';
@@ -343,7 +344,7 @@ export async function CmsPageLayout({
             const heroTitle = plain(block.title);
             const heroImage = isHome
               ? resolveMediaForDisplay(block.image as PayloadMediaObject | null | undefined, 'wide')
-              : { src: null, alt: '' };
+              : { src: null, alt: '', kind: 'image' as const };
 
             if (isHome) {
               return (
@@ -393,14 +394,27 @@ export async function CmsPageLayout({
                       />
                       {heroImage.src ? (
                         <>
-                          <Image
-                            src={heroImage.src}
-                            alt=""
-                            fill
-                            priority
-                            sizes="(min-width: 1024px) 1024px, 100vw"
-                            className="pointer-events-none object-cover opacity-30 mix-blend-multiply dark:opacity-25 dark:mix-blend-soft-light"
-                          />
+                          {heroImage.kind === 'video' ? (
+                            <video
+                              aria-hidden="true"
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              preload="metadata"
+                              src={heroImage.src}
+                              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-multiply dark:opacity-25 dark:mix-blend-soft-light"
+                            />
+                          ) : (
+                            <Image
+                              src={heroImage.src}
+                              alt=""
+                              fill
+                              priority
+                              sizes="(min-width: 1024px) 1024px, 100vw"
+                              className="pointer-events-none object-cover opacity-30 mix-blend-multiply dark:opacity-25 dark:mix-blend-soft-light"
+                            />
+                          )}
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklch,var(--hero-cloth)_78%,transparent)_0%,color-mix(in_oklch,var(--hero-cloth)_45%,transparent)_100%)]"
@@ -603,6 +617,22 @@ export async function CmsPageLayout({
           default:
             return null;
         }
+      }).map((node: ReactNode, index: number) => {
+        const block = layout[index];
+        if (!node) return null;
+        // Draft previews mark each section so a click can open its block in the
+        // admin; public HTML stays exactly as the block rendered it.
+        return (
+          <EditableBlock
+            key={block.id || index}
+            field="layout"
+            index={index}
+            blockType={block.blockType}
+            enabled={draft}
+          >
+            {node}
+          </EditableBlock>
+        );
       })}
     </>
   );

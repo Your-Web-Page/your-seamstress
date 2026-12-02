@@ -37,7 +37,7 @@ export function ProjectShowcase({
             >
               <div className="relative overflow-hidden rounded-xl border border-border/70 bg-muted">
                 {project.image ? (
-                  <MediaFigure alt="" aspect="portrait" image={project.image} />
+                  <MediaFigure alt="" aspect="portrait" image={project.image} preview />
                 ) : (
                   <div
                     className={`relative flex aspect-[4/5] items-end overflow-hidden p-5 sm:p-6 ${plateTones[index % plateTones.length]}`}

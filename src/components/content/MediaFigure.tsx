@@ -1,26 +1,19 @@
-/** Responsive image figure wrapper for Payload media objects and flat asset URLs. */
+/** Responsive image/video figure wrapper for Payload media objects and flattened CMS assets. */
 
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import { resolveImageUrl, resolveMediaForDisplay, type PayloadMediaObject } from '@your-web-page/yourweb-core/lib/media/media';
+import type { MediaAsset } from '@your-web-page/yourweb-core/lib/cms';
+import {
+  resolveMediaForDisplay,
+  type MediaKind,
+  type PayloadMediaObject,
+} from '@your-web-page/yourweb-core/lib/media/media';
 
-/** Flat media shape returned by the CMS mappers. */
-interface FlatMediaAsset {
-  url: string;
-  alt?: string;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-
-/** MediaSource type. */
-type MediaSource = PayloadMediaObject | FlatMediaAsset | null | undefined;
-
-/** isFlatAsset. */
-function isFlatAsset(m: MediaSource): m is FlatMediaAsset {
-  return !!m && !('sizes' in m) && 'url' in m && typeof (m as FlatMediaAsset).url === 'string';
-}
+/**
+ * A raw Payload media document and the flattened CMS mapper shape carry the
+ * same fields the display helper reads, so either can be passed through it.
+ */
+type MediaSource = PayloadMediaObject | MediaAsset | null | undefined;
 
 /** Focal point as an `object-position` value, so crops keep the chosen part. */
 function focalStyle(image: MediaSource): CSSProperties | undefined {
@@ -44,7 +37,7 @@ interface MediaFigureProps {
    */
   aspect?: 'card' | 'wide' | 'thumb' | 'portrait' | 'full';
   className?: string;
-  /** Extra classes applied to the <img> itself. */
+  /** Extra classes applied to the <img> or <video> itself. */
   imageClassName?: string;
   /**
    * Next/Image sizes hint.
@@ -52,6 +45,14 @@ interface MediaFigureProps {
    */
   sizes?: string;
   priority?: boolean;
+  /** Rendered under the media inside the same figure. */
+  caption?: string | null;
+  /**
+   * Thumbnail inside a card link: a video previews silently, without controls,
+   * so it cannot swallow the card's navigation or nest a control in the link.
+   * Detail pages keep the full player.
+   */
+  preview?: boolean;
 }
 
 type Aspect = NonNullable<MediaFigureProps['aspect']>;
@@ -71,27 +72,21 @@ const ASPECT_CLASS: Record<Exclude<Aspect, 'full'>, string> = {
   portrait: 'aspect-[4/5]',
 };
 
-/** Resolve the display source and intrinsic size for either media shape. */
-function resolveSource(image: MediaSource, aspect: Aspect) {
-  if (isFlatAsset(image)) {
-    return {
-      src: resolveImageUrl(
-        image as PayloadMediaObject,
-        aspect === 'thumb' ? 'thumbnail' : aspect === 'full' ? 'large' : 'medium',
-      ),
-      width: image.width ?? undefined,
-      height: image.height ?? undefined,
-      alt: image.alt ?? '',
-    };
-  }
-
+/** Resolve the display source, intrinsic size and kind for a media source. */
+function resolveSource(image: MediaSource, aspect: Aspect): {
+  src: string | null;
+  width?: number;
+  height?: number;
+  alt: string;
+  kind: MediaKind;
+} {
   return resolveMediaForDisplay(
-    image,
+    image as PayloadMediaObject,
     aspect === 'thumb' ? 'thumb' : aspect === 'portrait' || aspect === 'card' ? 'card' : 'wide',
   );
 }
 
-/** Responsive image wrapper that resolves Payload media sizes and falls back to flat asset URLs. */
+/** Responsive figure that renders images through Next/Image and video natively. */
 export function MediaFigure({
   image,
   alt,
@@ -100,52 +95,68 @@ export function MediaFigure({
   imageClassName = '',
   sizes,
   priority = false,
+  caption,
+  preview = false,
 }: MediaFigureProps) {
   if (!image) return null;
 
-  const { src, width, height, alt: resolvedAlt } = resolveSource(image, aspect);
-  if (!src) return null;
+  const { src, width, height, alt: resolvedAlt, kind } = resolveSource(image, aspect);
+  if (!src || kind === 'file') return null;
 
-  const focus = focalStyle(image);
+  // Focal point and generated sizes only exist for images.
+  const focus = kind === 'image' ? focalStyle(image) : undefined;
+  const full = aspect === 'full';
 
   // 'full' keeps the photo's own ratio, so nothing is cropped away: the frame
-  // grows to the image height instead of forcing a wide banner crop.
-  if (aspect === 'full') {
-    const ratio = width && height ? `${width} / ${height}` : null;
+  // grows to the image height instead of forcing a wide banner crop. A video
+  // carries no intrinsic size in the CMS, so it gets a neutral 16:9 frame —
+  // a 21:9 banner would letterbox a portrait clip into a thin strip.
+  const ratio = full && width && height ? `${width} / ${height}` : null;
+  const frameClass = full
+    ? ratio
+      ? ''
+      : kind === 'video'
+        ? ASPECT_CLASS.card
+        : ASPECT_CLASS.wide
+    : ASPECT_CLASS[aspect];
+  const objectClass = full ? 'object-contain' : 'object-cover';
 
-    return (
-      <figure
-        className={`relative m-0 w-full overflow-hidden rounded-xl bg-muted ${
-          ratio ? '' : ASPECT_CLASS.wide
-        } ${className}`.trim()}
+  return (
+    <figure className={`m-0 w-full ${className}`.trim()}>
+      <div
+        className={`relative overflow-hidden rounded-xl bg-muted ${frameClass}`.trim()}
         style={ratio ? { aspectRatio: ratio } : undefined}
       >
+      {kind === 'video' ? (
+        <video
+          aria-hidden={preview ? true : undefined}
+          aria-label={preview ? undefined : resolvedAlt || alt || undefined}
+          className={`absolute inset-0 h-full w-full ${objectClass} ${imageClassName}${preview ? ' pointer-events-none' : ''}`.trim()}
+          controls={!preview}
+          loop={preview}
+          muted={preview}
+          playsInline
+          preload="metadata"
+          src={src}
+          tabIndex={preview ? -1 : undefined}
+        />
+      ) : (
         <Image
           src={src}
           alt={resolvedAlt || alt}
           fill
-          sizes={sizes ?? DEFAULT_SIZES.full}
-          className={`object-contain ${imageClassName}`.trim()}
+          sizes={sizes ?? DEFAULT_SIZES[aspect]}
+          className={`${objectClass} ${imageClassName}`.trim()}
           style={focus}
           priority={priority}
         />
-      </figure>
-    );
-  }
-
-  return (
-    <figure
-      className={`relative m-0 w-full overflow-hidden rounded-xl bg-muted ${ASPECT_CLASS[aspect]} ${className}`.trim()}
-    >
-      <Image
-        src={src}
-        alt={resolvedAlt || alt}
-        fill
-        sizes={sizes ?? DEFAULT_SIZES[aspect]}
-        className={`object-cover ${imageClassName}`.trim()}
-        style={focus}
-        priority={priority}
-      />
+      )}
+      </div>
+      {caption ? (
+        <figcaption className="mt-2 text-center font-mono text-label text-muted-foreground">
+          {caption}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

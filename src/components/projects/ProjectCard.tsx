@@ -19,7 +19,7 @@ export function ProjectCard({
       <Link className="group block h-full min-w-0 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`${hrefBase}/${project.slug}`}>
         <Card className="h-full">
           <CardContent className="flex flex-1 flex-col gap-4">
-          <MediaFigure image={project.image} alt={project.title} />
+          <MediaFigure image={project.image} alt={project.title} preview />
           <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.08em] text-primary-strong">{project.type}</p>
           <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-[1.05] tracking-[-0.03em] transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{project.title}</h3>
           <p className="break-words whitespace-pre-line text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{project.summary}</p>

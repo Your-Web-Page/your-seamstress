@@ -7,6 +7,7 @@ import {
   type JSXConverters,
 } from '@payloadcms/richtext-lexical/react';
 import { MacroText, type MacroLike } from '@/components/content/MacroText';
+import { RichTextMediaBlock } from '@/components/content/RichTextMediaBlock';
 import { TextLink } from '@/components/content/TextLink';
 
 /** Every explicit rich-text link gets the shared inline treatment. */
@@ -16,6 +17,28 @@ function richTextLink({ node, nodesToJSX }: any): ReactNode {
     <TextLink href={fields.url || '#'} newTab={Boolean(fields.newTab)}>
       {nodesToJSX({ nodes: node.children })}
     </TextLink>
+  );
+}
+
+/** Upload nodes (embedded images and video) render through the shared figure. */
+function uploadMedia({ node }: any): ReactNode {
+  return (
+    <RichTextMediaBlock
+      image={node.value}
+      caption={node.fields?.caption}
+      size={node.fields?.size}
+    />
+  );
+}
+
+/** The post editor's named media block uses the same figure. */
+function mediaBlock({ node }: any): ReactNode {
+  return (
+    <RichTextMediaBlock
+      image={node.fields?.image}
+      caption={node.fields?.caption}
+      size={node.fields?.size}
+    />
   );
 }
 
@@ -43,10 +66,14 @@ function inlineParagraph({ node, nodesToJSX }: any): ReactNode {
   return <span dir={node.direction === 'rtl' ? 'rtl' : undefined}>{nodesToJSX({ nodes: node.children })}</span>;
 }
 
-/** Shared link and macro converters used by every Lexical renderer. */
+/** Shared link, media and macro converters used by every Lexical renderer. */
 const SHARED_CONVERTERS = {
   autolink: richTextLink,
   link: richTextLink,
+  upload: uploadMedia,
+  blocks: {
+    mediaBlock,
+  },
   inlineBlocks: {
     macro: macroInlineBlock,
   },
@@ -83,6 +110,11 @@ export function LexicalContent({ data, converters, className }: LexicalContentPr
     ...defaultJSXConverters,
     ...(converters ?? {}),
     ...SHARED_CONVERTERS,
+    // Keep caller-specific block converters while always providing media.
+    blocks: {
+      ...SHARED_CONVERTERS.blocks,
+      ...(converters?.blocks ?? {}),
+    },
     inlineBlocks: {
       ...(converters?.inlineBlocks ?? {}),
       ...SHARED_CONVERTERS.inlineBlocks,

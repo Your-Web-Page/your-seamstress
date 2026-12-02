@@ -163,7 +163,7 @@ export function FileUpload({
           <UploadCloud aria-hidden="true" />
         </span>
         <span className="upload-dropzone-copy">
-          <span className="upload-dropzone-title">{title || 'Add images, PDFs, embroidery files or any file'}</span>
+          <span className="upload-dropzone-title">{title || 'Add images, videos, PDFs, embroidery files or any file'}</span>
           <span className="upload-dropzone-hint">
             Drag and drop, or click to browse. Up to {limit} {limit === 1 ? 'file' : 'files'}
             {maxFileSize ? `, ${formatBytes(maxFileSize)} each` : ''}.
