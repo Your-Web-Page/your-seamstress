@@ -7,10 +7,12 @@ import { SiteHeader } from '@/components/site-header/SiteHeader';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteBackground } from '@/components/layout/SiteBackground';
 import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
-import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { contentRoutes, disabledSectionForPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { organizationNode, websiteNode } from '@your-web-page/yourweb-core/lib/schema';
 import { JsonLd } from '@/components/content/JsonLd';
+import { buildNavItems } from '@/components/site-header/nav';
 import { AdminBarGate } from '@/components/preview/AdminBarGate';
 import '@/app/(frontend)/globals.css';
 
@@ -46,7 +48,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#fce6ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#1c040e' },
+    { media: '(prefers-color-scheme: dark)', color: '#2e0d1c' },
   ],
 };
 
@@ -125,6 +127,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   const routes = contentRoutes(settings);
   const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
+  // Core resolves internal links through its server runtime, which the browser
+  // bundle does not carry. Resolve here so the client header renders the same
+  // items the server does instead of filtering them all out on hydration.
+  const navItems = buildNavItems(navigation, routes);
+  const resolvedCta = resolveLink(navigation?.ctaLink, '', routes);
+  const ctaLink = resolvedCta && !disabledSectionForPath(resolvedCta.href, routes) ? resolvedCta : null;
 
   return (
     <html lang="en-CA" data-scroll-behavior="smooth" className={`${archivo.variable} ${jetbrainsMono.variable} ${alexBrush.variable}`} suppressHydrationWarning>
@@ -133,7 +141,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteBackground />
           <JsonLd nodes={structuredData} />
           <AdminBarGate />
-          <SiteHeader settings={settings} navigation={navigation} routes={routes} />
+          <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} />
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}
           </main>

@@ -11,7 +11,7 @@ const subscribeToHydration = () => () => {};
 const getClientHydrationSnapshot = () => true;
 const getServerHydrationSnapshot = () => false;
 
-/** Button cycling through light, dark, and system colour themes and syncing the meta theme-color. */
+/** Button cycling through light, dark, and system colour themes. */
 export function ThemeSwitcher() {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -20,12 +20,20 @@ export function ThemeSwitcher() {
     getServerHydrationSnapshot,
   );
 
+  // next-themes applies the class in its own effect, so read the paper token
+  // just after the commit and keep the browser chrome in step with the theme.
   useEffect(() => {
     if (!mounted || !resolvedTheme) return;
-    const color = getComputedStyle(document.documentElement)
-      .getPropertyValue('--paper')
-      .trim();
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+    const timer = window.setTimeout(() => {
+      const color = getComputedStyle(document.documentElement)
+        .getPropertyValue('--paper')
+        .trim();
+      if (!color) return;
+      document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => meta.setAttribute('content', color));
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [mounted, resolvedTheme]);
 
   const CurrentThemeIcon = !mounted || theme === 'system'

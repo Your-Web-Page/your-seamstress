@@ -56,7 +56,7 @@ export function DesktopNav({ items, pathname }: DesktopNavProps) {
     <nav
       ref={navRef}
       aria-label="Primary"
-      className="hidden max-w-none flex-1 justify-start lg:flex"
+      className="hidden max-w-none flex-1 justify-start xl:flex"
     >
       <ul className="m-0 flex list-none items-center justify-start gap-0.5 p-0 xl:gap-1">
         {items.map(({ id, link, children, dropdown }) => {

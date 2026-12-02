@@ -14,26 +14,25 @@ import { ThemeSwitcher } from '@/components/layout/ThemeSwitcher';
 import { Button } from '@/components/ui/button';
 import { DesktopNav } from '@/components/site-header/DesktopNav';
 import { MobileNav } from '@/components/site-header/MobileNav';
-import { buildNavItems } from '@/components/site-header/nav';
-import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
-import { resolveLink, type CmsLink } from '@your-web-page/yourweb-core/lib/routing/links';
+import type { NavItem } from '@/components/site-header/nav';
+import type { ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 
 /** Props for the `SiteHeader` component. */
 interface SiteHeaderProps {
-  navigation: Parameters<typeof buildNavItems>[0] & { ctaLink?: CmsLink | null };
-  routes: ContentRoutes;
+  /** Navigation resolved on the server; core's link resolver needs its server runtime. */
+  items: NavItem[];
+  ctaLink?: ResolvedLink | null;
   settings: {
     brand?: string | null;
   };
 }
 
 /** Sticky top navigation header with skip link, brand logo, desktop/mobile nav, and theme switcher. */
-export function SiteHeader({ settings, navigation, routes }: SiteHeaderProps) {
+export function SiteHeader({ settings, items, ctaLink = null }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navItems = buildNavItems(navigation, routes);
-  const resolvedCta = resolveLink(navigation?.ctaLink, '', routes);
-  const ctaLink = resolvedCta && !disabledSectionForPath(resolvedCta.href, routes) ? resolvedCta : null;
+  // Normalize once: the value feeds class strings and the active checks.
+  const currentPath = pathname ?? '';
   const brandName = settings.brand?.trim() ?? '';
 
   return (
@@ -62,9 +61,9 @@ export function SiteHeader({ settings, navigation, routes }: SiteHeaderProps) {
             </span>
           </Link>
 
-          <DesktopNav items={navItems} pathname={pathname} />
+          <DesktopNav items={items} pathname={currentPath} />
 
-          <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0 lg:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 xl:ml-0 xl:gap-2">
             <ThemeSwitcher />
             {ctaLink ? (
               <Button asChild className="hidden sm:inline-flex">
@@ -80,11 +79,11 @@ export function SiteHeader({ settings, navigation, routes }: SiteHeaderProps) {
             <MobileNav
               brand={brandName}
               ctaLink={ctaLink}
-              items={navItems}
+              items={items}
               open={mobileOpen}
               onOpenChange={setMobileOpen}
               onNavigate={() => setMobileOpen(false)}
-              pathname={pathname}
+              pathname={currentPath}
             />
           </div>
         </div>

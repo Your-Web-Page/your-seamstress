@@ -850,7 +850,10 @@ a.group:hover > [data-slot="card"] {
     border-color 180ms ease;
 }
 
-@media (min-width: 1280px) {
+/* The roomier item padding only applies once the wider header fits; below
+ * this the compact padding, together with the 1280px desktop nav breakpoint,
+ * keeps every CMS item clear of the CTA. */
+@media (min-width: 87.5rem) {
   .site-nav-item {
     padding-inline: 1rem;
     font-size: 0.8125rem;

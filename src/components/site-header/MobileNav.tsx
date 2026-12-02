@@ -71,6 +71,25 @@ export function MobileNav({
     }
   }, [open]);
 
+  // Crossing into the desktop header hides the burger, so an open drawer would
+  // sit over the nav and keep the page's scroll locked. Close it at the same
+  // 80rem (1280px) breakpoint that reveals the desktop nav.
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 80rem)');
+    const closeOnDesktop = () => {
+      if (query.matches) onOpenChange(false);
+    };
+    closeOnDesktop();
+    query.addEventListener('change', closeOnDesktop);
+    // Some embedded browsers update the viewport without a MediaQueryList
+    // change event, so re-check on resize as well.
+    window.addEventListener('resize', closeOnDesktop);
+    return () => {
+      query.removeEventListener('change', closeOnDesktop);
+      window.removeEventListener('resize', closeOnDesktop);
+    };
+  }, [onOpenChange]);
+
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
@@ -86,7 +105,7 @@ export function MobileNav({
         type="button"
         variant="outline"
         size="icon"
-        className="lg:hidden"
+        className="xl:hidden"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         aria-controls="mobile-navigation"
         aria-expanded={open}
