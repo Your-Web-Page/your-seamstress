@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.02.4] - 2026-12-02
+
 ### Changed
 
 - **Macro text replaces Lexical for plain CMS copy** — service summaries, project
@@ -325,7 +329,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.3...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.4...HEAD
+[2026.12.02.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.4
 [2026.12.02.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.3
 [2026.12.02.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.2
 [2026.12.02.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.1
