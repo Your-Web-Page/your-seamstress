@@ -209,14 +209,17 @@ test('normalizeCmsLinks turns the review secondary link into a Page relationship
 
   const report = await normalizeCmsLinks(payload, { apply: true });
   assert.equal(report.changes.length, 1);
-  assert.deepEqual(report.changes[0], {
-    collection: 'pages',
-    where: 'Home · reviewInvite 1 secondary link',
-    from: '/contact',
-    to: '/contact',
-    relationTo: 'pages',
-    id: 'page-contact',
-  });
+  assert.equal(report.changes[0].collection, 'pages');
+  assert.equal(report.changes[0].where, 'Home · layout[0].secondaryLink');
+  assert.deepEqual(
+    {
+      from: report.changes[0].from,
+      to: report.changes[0].to,
+      relationTo: report.changes[0].relationTo,
+      id: report.changes[0].id,
+    },
+    { from: '/contact', to: '/contact', relationTo: 'pages', id: 'page-contact' },
+  );
 
   const pageUpdate = updates.find((item) => item.collection === 'pages');
   const review = pageUpdate.data.layout[0];

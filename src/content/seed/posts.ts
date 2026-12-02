@@ -43,7 +43,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'what-to-bring-to-your-fitting',
     title: 'What to bring to your fitting',
-    metaTitle: 'What to Bring to Your Fitting | Your Seamstress and Embroidery PEI',
+    metaTitle: 'What to Bring to Your Fitting | {{macros-site-name}} PEI',
     metaDescription:
       'The shoes, undergarments and references that make a fitting run smoothly — and why each one matters before we pin a single seam.',
     excerpt:
@@ -95,7 +95,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'understanding-embroidery-thread',
     title: 'Understanding embroidery thread',
-    metaTitle: 'Understanding Embroidery Thread | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Understanding Embroidery Thread | {{macros-site-name}} PEI',
     metaDescription:
       'Rayon, polyester, cotton, wool — what each embroidery thread type is for, how they behave on fabric, and when to choose one over another.',
     excerpt:
@@ -154,7 +154,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'trying-on-clothes-what-to-pay-attention-to',
     title: 'Trying on clothes: what to pay attention to',
-    metaTitle: 'What to Check When Trying on Clothes | Your Seamstress and Embroidery PEI',
+    metaTitle: 'What to Check When Trying on Clothes | {{macros-site-name}} PEI',
     metaDescription:
       'Shoulder seams, seat room, button pull — the specific details that tell you whether a piece fits or whether an alteration will make it work.',
     excerpt:
@@ -212,7 +212,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'caring-for-embroidered-garments',
     title: 'Caring for embroidered garments',
-    metaTitle: 'How to Care for Embroidered Garments | Your Seamstress and Embroidery PEI',
+    metaTitle: 'How to Care for Embroidered Garments | {{macros-site-name}} PEI',
     metaDescription:
       'Washing, pressing and storing embroidered pieces without damaging the stitching — practical guidance for everyday workwear and special occasion garments.',
     excerpt:
@@ -263,7 +263,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'choosing-embroidery-thread-colours',
     title: 'Choosing embroidery thread colours',
-    metaTitle: 'Choosing Embroidery Thread Colours | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Choosing Embroidery Thread Colours | {{macros-site-name}} PEI',
     metaDescription:
       'Why thread colour shifts between the screen, the fabric swatch and the finished piece — and how to choose a shade you will be happy with.',
     excerpt:
@@ -315,7 +315,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'letting-out-and-taking-in-what-is-possible',
     title: 'Letting out and taking in: what is possible',
-    metaTitle: 'Letting Out and Taking In Garments | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Letting Out and Taking In Garments | {{macros-site-name}} PEI',
     metaDescription:
       'How much a garment can be taken in or let out depends on the seam allowance, the construction and the fabric. Here is what to check before you bring something in.',
     excerpt:
@@ -366,7 +366,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'machine-embroidery-digitising-explained',
     title: 'Machine embroidery: how digitising works',
-    metaTitle: 'How Embroidery Digitising Works | Your Seamstress and Embroidery PEI',
+    metaTitle: 'How Embroidery Digitising Works | {{macros-site-name}} PEI',
     metaDescription:
       'Digitising converts a logo or design into stitch instructions a machine can follow. Here is what happens, why it matters and what makes a file good quality.',
     excerpt:
@@ -418,7 +418,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'caring-for-wool-and-tailored-pieces',
     title: 'Caring for wool and tailored pieces',
-    metaTitle: 'How to Care for Wool and Tailored Pieces | Your Seamstress and Embroidery PEI',
+    metaTitle: 'How to Care for Wool and Tailored Pieces | {{macros-site-name}} PEI',
     metaDescription:
       'Brushing, airing, pressing and storing wool correctly keeps tailored garments looking good for years. What to do and what to avoid.',
     excerpt:
@@ -470,7 +470,7 @@ export const POSTS: PostEntry[] = [
   {
     slug: 'custom-embroidery-for-workwear-what-to-know',
     title: 'Custom embroidery for workwear: what to know',
-    metaTitle: 'Custom Embroidery for Workwear | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Custom Embroidery for Workwear | {{macros-site-name}} PEI',
     metaDescription:
       'File formats, minimum order quantities, turnaround times and placement: everything you need before ordering embroidered workwear for your team.',
     excerpt:

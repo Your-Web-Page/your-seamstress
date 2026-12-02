@@ -51,8 +51,8 @@ no code changes and no separate CMS deployment.
 The public site reads its content and branding from Payload. The backend lives
 in `@your-web-page/yourweb-core`: the config factory, collections, globals, fields, plugins,
 CMS read layer, cache policy, seed engine, email/forms, media and SEO helpers. This repository keeps the site config override in
-`src/payload.config.ts`, the content seed pack in `src/content/seed`, the
-branded admin components, frontend components and thin Next route bindings. All custom APIs
+`src/payload.config.ts`, the page layout in `src/payload/fields/pageLayout.ts`, the content
+seed pack in `src/content/seed`, the branded admin components, frontend components and thin Next route bindings. All custom APIs
 share one `src/app/(core)/api/core/[[...slug]]` dispatcher, and Payload REST +
 GraphQL share one `src/app/(core)/(payload)/api/[[...slug]]` binding. The admin
 layout and `src/app/(core)/(payload)/custom.css` stay here so the admin

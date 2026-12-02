@@ -76,7 +76,9 @@ The legacy custom API aliases are intentionally not mounted. Outside
   generated-types path and startup migrations through `createPayloadConfig`.
 - `src/collections/*` and `src/globals/SectionPages.ts` define the site's editing
   schema; core applies the page/group contracts and generates Settings around
-  the configs it is passed.
+  the configs it is passed. The page layout (`src/payload/fields/pageLayout.ts`)
+  and its field vocabulary are site-owned: core ships no blocks and does not
+  know block or field names.
 - `src/content/groups.ts` declares the landing-page/child-collection pairs. Each
   group lists the taxonomy collections its entries reference, for example
   `taxonomies: [ProjectTypes]`, in declared order; singular readers such as

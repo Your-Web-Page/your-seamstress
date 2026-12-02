@@ -32,7 +32,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'tailoring',
     title: 'Tailoring & Alterations',
-    metaTitle: 'Tailoring and Alterations in Charlottetown | Your Seamstress and Embroidery',
+    metaTitle: 'Tailoring and Alterations in Charlottetown | {{macros-site-name}}',
     short:
       'Everyday alterations, bridal and formal fitting, custom clothing and upholstery from the Charlottetown shop.',
     metaDescription:
@@ -99,7 +99,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'custom-sewing',
     title: 'Custom Sewing',
-    metaTitle: 'Custom Sewing in Charlottetown, PEI | Your Seamstress and Embroidery',
+    metaTitle: 'Custom Sewing in Charlottetown, PEI | {{macros-site-name}}',
     short:
       'Custom sewing made to your measurements, from one-off garments and linings to repairs that need a proper rebuild.',
     metaDescription:
@@ -166,7 +166,7 @@ export const SERVICES: Service[] = [
   {
     slug: 'embroidery',
     title: 'Embroidery',
-    metaTitle: 'Custom Embroidery in Charlottetown | Your Seamstress and Embroidery',
+    metaTitle: 'Custom Embroidery in Charlottetown | {{macros-site-name}}',
     short:
       'Custom machine embroidery for logos, monograms, gifts and uniforms, with 200+ thread colours and Canada-wide delivery.',
     metaDescription:

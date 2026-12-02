@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { COMPANY } from '@/content/seed/company';
 import { FORM_COUNT, contactAdminHtml, contactCustomerHtml, seedForms } from '@/content/seed/forms';
-import { seedSettings } from '@/content/seed/globals';
+import { seedSettings, SETTINGS_SEO } from '@/content/seed/globals';
 import { MACROS, getSeedMacroMap, seedMacros } from '@/content/seed/macros';
-import { PAGE_BLUEPRINTS } from '@/content/seed/pages';
+import { PAGE_BLUEPRINTS, SECTION_PAGE_BLUEPRINTS } from '@/content/seed/pages';
+import { POSTS } from '@/content/seed/posts';
+import { PROJECTS } from '@/content/seed/projects';
+import { SERVICES } from '@/content/seed/services';
 
 test('seed macros have unique keys and complete values', () => {
   assert.ok(MACROS.length > 0);
@@ -189,4 +192,25 @@ test('seedForms creates valid forms with wired contact emails', async () => {
   const htmlMessages = contact.data.emails.map((email: any) => email.htmlMessage);
   assert.ok(htmlMessages.includes(contactAdminHtml));
   assert.ok(htmlMessages.includes(contactCustomerHtml));
+});
+
+test('seed copy names the business through macros only', () => {
+  const authored = JSON.stringify({
+    pages: PAGE_BLUEPRINTS,
+    sectionPages: SECTION_PAGE_BLUEPRINTS,
+    services: SERVICES.map((service) => [service.metaTitle, service.metaDescription]),
+    projects: PROJECTS.map((project) => [project.metaTitle, project.metaDescription]),
+    posts: POSTS.map((post) => [post.metaTitle, post.metaDescription]),
+    settingsSeo: SETTINGS_SEO,
+  });
+
+  // COMPANY is the single source: no copy may spell the name out itself.
+  assert.equal(authored.includes(COMPANY.brand), false, 'short brand name is hardcoded');
+  assert.equal(authored.includes(COMPANY.seoName), false, 'full business name is hardcoded');
+  assert.ok(authored.includes('{{macros-brand}}'), 'short name macro is used');
+  assert.ok(authored.includes('{{macros-site-name}}'), 'full name macro is used');
+
+  const home = PAGE_BLUEPRINTS.find((page) => page.slug === 'home');
+  assert.equal(home?.meta.title.includes('{{macros-site-name}}'), true);
+  assert.equal(home?.layout[0].title, '{{macros-brand}}');
 });

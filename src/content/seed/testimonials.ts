@@ -25,7 +25,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: '1',
     quote:
-      'I had my cultural outfit altered at Your Seamstress. The length and cuff button were adjusted perfectly now it fits just right. Excellent, precise tailoring.',
+      'I had my cultural outfit altered at {{macros-brand}}. The length and cuff button were adjusted perfectly now it fits just right. Excellent, precise tailoring.',
     authorName: 'Muhammad Fayyaz',
     source: 'Yelp',
     location: 'Charlottetown, PE',
@@ -52,7 +52,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: '4',
     quote:
-      'Got an abaya altered here and couldn’t be happier. She shortened it by about 3 inches and did it so neatly; with hand sewing, no less! Quick, professional, and really knows her craft. Highly recommend Your Seamstress if you want your clothes in good hands.',
+      'Got an abaya altered here and couldn’t be happier. She shortened it by about 3 inches and did it so neatly; with hand sewing, no less! Quick, professional, and really knows her craft. Highly recommend {{macros-brand}} if you want your clothes in good hands.',
     authorName: 'Omair Imtiaz',
     source: 'Google',
     location: 'Charlottetown, PE',

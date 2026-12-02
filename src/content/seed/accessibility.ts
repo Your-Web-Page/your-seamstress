@@ -9,9 +9,9 @@ import type { LegalSection } from './page-content';
  * a normal Content block, edited the same way as Terms and Privacy.
  */
 export const ACCESSIBILITY_PAGE = {
-  metaTitle: 'Accessibility | Your Seamstress and Embroidery',
+  metaTitle: 'Accessibility | {{macros-site-name}}',
   metaDescription:
-    'The practical accessibility steps at Your Seamstress and Embroidery, what is still outside our control, and how to get help. We are not certified or accredited.',
+    'The practical accessibility steps at {{macros-site-name}}, what is still outside our control, and how to get help. We are not certified or accredited.',
   heroTitle: 'A site we keep improving.',
   lead: 'We do not have accessibility certification or accreditation. We do try our best to make this site easier to use for people who need extra support, and we want to hear when it still falls short.',
 };

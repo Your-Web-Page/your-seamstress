@@ -7,7 +7,7 @@ import type { GlobalConfig } from 'payload';
 import { cmsGlobalCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
 import { sectionPageLabel } from '@your-web-page/yourweb-core/lib/site/collection-labels';
-import { pageLayoutField } from '@your-web-page/yourweb-core/payload/fields/pageLayout';
+import { pageLayoutField } from '@/payload/fields/pageLayout';
 
 /** The landing-page global for each section. */
 export const SECTION_PAGE_GLOBALS = {

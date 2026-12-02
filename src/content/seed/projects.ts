@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'custom-indian-bridal-wear',
     title: 'Custom Indian Bridal Wear',
-    metaTitle: 'Custom Indian Bridal Wear | Your Seamstress and Embroidery in PEI',
+    metaTitle: 'Custom Indian Bridal Wear | {{macros-site-name}} in PEI',
     metaDescription:
       'How a custom Indian bridal outfit was fitted over several appointments in Charlottetown, with hand-finished details and room to move.',
     type: 'Tailoring',
@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'wildflower-grace-maxi-dress',
     title: 'Wildflower Grace Maxi Dress',
-    metaTitle: 'Custom Wildflower Grace Maxi Dress | Your Seamstress and Embroidery',
+    metaTitle: 'Custom Wildflower Grace Maxi Dress | {{macros-site-name}}',
     metaDescription:
       'A floral maxi with a shaped, lined bodice and an even hem, built and fitted at the Charlottetown shop.',
     type: 'Tailoring',
@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'magenta-gown-with-sheer-overlay',
     title: 'Magenta Gown with Sheer Overlay',
-    metaTitle: 'Magenta Gown with Sheer Overlay | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Magenta Gown with Sheer Overlay | {{macros-site-name}} PEI',
     metaDescription:
       'A sheer-overlay evening gown stabilised at the waist and re-hemmed so the layers move together, altered in Charlottetown.',
     type: 'Tailoring',
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'patterned-v-neck-tunic-dress',
     title: 'Patterned V-neck Tunic Dress',
-    metaTitle: 'Patterned V-Neck Tunic Dress | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Patterned V-Neck Tunic Dress | {{macros-site-name}} PEI',
     metaDescription:
       'A printed tunic dress taken in through the shoulders and sides while keeping the pattern aligned, altered in Charlottetown.',
     type: 'Tailoring',
@@ -109,7 +109,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'square-neck-floral-midi-dress',
     title: 'Square Neck Floral Midi Dress',
-    metaTitle: 'Square Neck Floral Midi Dress | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Square Neck Floral Midi Dress | {{macros-site-name}} PEI',
     metaDescription:
       'A square-neck floral midi with a test bodice, an adjusted neckline and a hem set for the customer’s shoes.',
     type: 'Tailoring',
@@ -130,7 +130,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'floral-jacket-maxi-dress',
     title: 'Floral Jacket Maxi Dress',
-    metaTitle: 'Custom Floral Jacket Maxi Dress | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Custom Floral Jacket Maxi Dress | {{macros-site-name}} PEI',
     metaDescription:
       'A matching floral maxi and jacket fitted as a two-piece so the print lines up and the jacket closes cleanly.',
     type: 'Tailoring',
@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'little-lady',
     title: 'Little Lady',
-    metaTitle: 'Little Lady Baby Onesie | Your Seamstress and Embroidery PEI',
+    metaTitle: 'Little Lady Baby Onesie | {{macros-site-name}} PEI',
     metaDescription:
       'A personalised baby onesie embroidered with ‘Little Lady’ in purple thread and small hearts, made at the Charlottetown shop.',
     type: 'Embroidery',

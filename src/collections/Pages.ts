@@ -7,7 +7,7 @@ import { publicReadAdminWrite } from '@your-web-page/yourweb-core/payload/access
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
 import { slugField, makeSlugHook } from '@your-web-page/yourweb-core/payload/fields/slug';
-import { pageLayoutField } from '@your-web-page/yourweb-core/payload/fields/pageLayout';
+import { pageLayoutField } from '@/payload/fields/pageLayout';
 
 /** Collection of block-based pages with draft, live-preview, and cache-invalidation support. */
 export const Pages: CollectionConfig = {

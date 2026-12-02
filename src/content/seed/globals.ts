@@ -7,7 +7,7 @@ import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
 /** SETTINGS_SEO. */
 export const SETTINGS_SEO = {
-  title: 'Seamstress in Charlottetown | Your Seamstress and Embroidery',
+  title: 'Seamstress in Charlottetown | {{macros-site-name}}',
   description:
     `Sana’s tailoring and embroidery shop in Charlottetown, PEI. Open ${COMPANY.hours}.`,
 };
