@@ -127,30 +127,30 @@ export function MediaFigure({
         className={`relative overflow-hidden rounded-xl bg-muted ${frameClass}`.trim()}
         style={ratio ? { aspectRatio: ratio } : undefined}
       >
-      {kind === 'video' ? (
-        <video
-          aria-hidden={preview ? true : undefined}
-          aria-label={preview ? undefined : resolvedAlt || alt || undefined}
-          className={`absolute inset-0 h-full w-full ${objectClass} ${imageClassName}${preview ? ' pointer-events-none' : ''}`.trim()}
-          controls={!preview}
-          loop={preview}
-          muted={preview}
-          playsInline
-          preload="metadata"
-          src={src}
-          tabIndex={preview ? -1 : undefined}
-        />
-      ) : (
-        <Image
-          src={src}
-          alt={resolvedAlt || alt}
-          fill
-          sizes={sizes ?? DEFAULT_SIZES[aspect]}
-          className={`${objectClass} ${imageClassName}`.trim()}
-          style={focus}
-          priority={priority}
-        />
-      )}
+        {kind === 'video' ? (
+          <video
+            aria-hidden={preview ? true : undefined}
+            aria-label={preview ? undefined : resolvedAlt || alt || undefined}
+            className={`absolute inset-0 h-full w-full ${objectClass} ${imageClassName}${preview ? ' pointer-events-none' : ''}`.trim()}
+            controls={!preview}
+            loop={preview}
+            muted={preview}
+            playsInline
+            preload="metadata"
+            src={src}
+            tabIndex={preview ? -1 : undefined}
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={resolvedAlt || alt}
+            fill
+            sizes={sizes ?? DEFAULT_SIZES[aspect]}
+            className={`${objectClass} ${imageClassName}`.trim()}
+            style={focus}
+            priority={priority}
+          />
+        )}
       </div>
       {caption ? (
         <figcaption className="mt-2 text-center font-mono text-label text-muted-foreground">
