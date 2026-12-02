@@ -86,81 +86,80 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Read unreleased changelog entries
-        id: notes
-        run: |
-          set -euo pipefail
-
-          awk '
-            /^## \[Unreleased\]/ { capture = 1; next }
-            capture && /^## / { exit }
-            capture { print }
-          ' CHANGELOG.md | sed '/./,$!d' > /tmp/release-notes.md
-
-          if ! grep -qE '^- ' /tmp/release-notes.md; then
-            echo "No unreleased changes; no release for this push."
-            echo "has_entries=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          echo "has_entries=true" >> "$GITHUB_OUTPUT"
-
-      - name: Determine release tag
-        id: tag
-        if: steps.notes.outputs.has_entries == 'true'
-        run: |
-          set -euo pipefail
-
-          DATE="$(date -u +%Y.%m.%d)"
-          LATEST="$(
-            git ls-remote --tags origin "refs/tags/${DATE}.*" \
-              | sed -n 's#.*refs/tags/##p' \
-              | sed "s/^${DATE}\.//" \
-              | grep -E '^[0-9]+$' \
-              | sort -n \
-              | tail -1
-          )" || true
-
-          if [ -z "$LATEST" ]; then
-            ITERATION=0
-          else
-            ITERATION=$((LATEST + 1))
-          fi
-
-          echo "tag=${DATE}.${ITERATION}" >> "$GITHUB_OUTPUT"
-          echo "Releasing ${DATE}.${ITERATION}."
-
+      # Two pushes to main can complete within a minute of each other, and each
+      # one runs this job. Working from the branch tip, rather than rebasing its
+      # own commit over whatever landed meanwhile, keeps that race harmless: a
+      # changelog rebase conflicts as soon as the earlier run recorded the same
+      # entries, and the failed rebase used to fail the whole run and skip the
+      # deploy. Here a run that finds nothing unreleased simply publishes nothing.
       - name: Record release in changelog
         id: record
-        if: steps.notes.outputs.has_entries == 'true'
         env:
-          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
 
-          node scripts/update-changelog.mjs "$RELEASE_TAG" "$REPO_URL" "$(date -u +%F)"
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md
-          git commit -m "docs: record $RELEASE_TAG in the changelog [skip ci]"
 
-          if ! git push origin "HEAD:$DEFAULT_BRANCH"; then
-            echo "Push rejected, rebasing on the latest $DEFAULT_BRANCH."
-            git fetch origin "$DEFAULT_BRANCH"
-            git rebase FETCH_HEAD
-            git push origin "HEAD:$DEFAULT_BRANCH"
-          fi
+          for attempt in 1 2 3; do
+            git fetch --quiet origin "$DEFAULT_BRANCH"
+            git reset --quiet --hard FETCH_HEAD
 
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            awk '
+              /^## \[Unreleased\]/ { capture = 1; next }
+              capture && /^## / { exit }
+              capture { print }
+            ' CHANGELOG.md | sed '/./,$!d' > /tmp/release-notes.md
+
+            if ! grep -qE '^- ' /tmp/release-notes.md; then
+              echo "Nothing unreleased on $DEFAULT_BRANCH; no release for this push."
+              echo "released=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            DATE="$(date -u +%Y.%m.%d)"
+            LATEST="$(
+              git ls-remote --tags origin "refs/tags/${DATE}.*" \
+                | sed -n 's#.*refs/tags/##p' \
+                | sed "s/^${DATE}\.//" \
+                | grep -E '^[0-9]+$' \
+                | sort -n \
+                | tail -1
+            )" || true
+
+            if [ -z "$LATEST" ]; then
+              ITERATION=0
+            else
+              ITERATION=$((LATEST + 1))
+            fi
+            TAG="${DATE}.${ITERATION}"
+
+            node scripts/update-changelog.mjs "$TAG" "$REPO_URL" "$(date -u +%F)"
+            git add CHANGELOG.md
+            git commit --quiet -m "docs: record $TAG in the changelog [skip ci]"
+
+            if git push --quiet origin "HEAD:$DEFAULT_BRANCH"; then
+              echo "Releasing $TAG."
+              echo "released=true" >> "$GITHUB_OUTPUT"
+              echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            echo "Attempt $attempt lost the race for $DEFAULT_BRANCH; retrying from its new tip."
+            sleep 5
+          done
+
+          echo "ERROR: the changelog was not recorded after 3 attempts."
+          exit 1
 
       - name: Create GitHub Release
-        if: steps.notes.outputs.has_entries == 'true'
+        if: steps.record.outputs.released == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          RELEASE_TAG: ${{ steps.record.outputs.tag }}
           RELEASE_COMMIT: ${{ steps.record.outputs.commit }}
         run: |
           gh release create "$RELEASE_TAG" \

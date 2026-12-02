@@ -6,7 +6,13 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **The release step no longer fails when `main` moves** — it records the
+  changelog from the current tip of `main` and retries there instead of rebasing
+  its own commit over a newer one, which conflicted in `CHANGELOG.md` and failed
+  the whole run, skipping the deploy. A run that finds the entries already
+  recorded publishes nothing and passes.
 
 ## [2026.12.02.1] - 2026-12-02
 

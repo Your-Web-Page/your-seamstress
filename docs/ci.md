@@ -19,7 +19,10 @@ and on manual `workflow_dispatch`.
    after `Validate` passes, and a failure fails the CI run, which blocks the
    deploy workflow.
 3. `Publish Release` — on `main` only, after the gate: records changelog
-   entries and creates a GitHub Release.
+   entries and creates a GitHub Release. It works from the current tip of
+   `main` and retries there if another push moved it, so two pushes landing
+   close together cannot conflict over `CHANGELOG.md`. A run that finds nothing
+   left in the Unreleased section publishes nothing and still passes.
 
 There is no `pull_request` trigger: this repository ships by pushing straight to
 `main`, so the push is what runs the gate, and one push is one run. A push to

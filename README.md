@@ -127,8 +127,9 @@ point `CLAMAV_HOST`/`CLAMAV_PORT` at an external clamd to use that instead.
 See [CHANGELOG.md](./CHANGELOG.md) for notable changes. Pushes to `main` run
 typecheck, lint and tests first. When the Unreleased section has entries, the release job
 moves them into a dated version, commits the changelog with `[skip ci]`, and
-creates a GitHub Release with those notes. Pull that changelog commit after the
-deployment.
+creates a GitHub Release with those notes. It reads the latest `main`, so if a
+push that landed meanwhile already recorded those entries it publishes nothing.
+Pull that changelog commit after the deployment.
 
 Configure a `prod` GitHub environment with an `ENV` secret containing a JSON
 object of the production environment variables. It must include `NEXT_PUBLIC_SERVER_URL`,
