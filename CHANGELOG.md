@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.02.2] - 2026-12-02
+
 ### Fixed
 
 - **The release step no longer fails when `main` moves** — it records the
@@ -296,7 +300,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.1...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.2...HEAD
+[2026.12.02.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.2
 [2026.12.02.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.1
 [2026.12.02.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.0
 [2026.12.01.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.01.0
