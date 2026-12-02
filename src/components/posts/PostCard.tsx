@@ -25,7 +25,7 @@ export function PostCard({
             <span className="font-medium text-muted-foreground">{post.readTime} min read</span>
           </div>
           <h3 className="break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-[1.05] tracking-[-0.03em] transition-colors duration-200 group-hover:text-primary-strong [overflow-wrap:anywhere]">{post.title}</h3>
-          <p className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{post.excerpt}</p>
+          <p className="break-words whitespace-pre-line text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{post.excerpt}</p>
           <span className="break-words font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">{post.publishDate}</span>
           <span className="mt-auto inline-flex items-center gap-2 pt-2 font-mono text-label font-semibold uppercase leading-5 tracking-[0.08em] text-foreground transition-colors duration-200 group-hover:text-primary-strong">Read <ArrowRight size={13} strokeWidth={2.5} aria-hidden="true" /></span>
           </CardContent>

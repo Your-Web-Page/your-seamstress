@@ -10,8 +10,7 @@ import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-c
 import { makeSlugHook, slugField } from '@your-web-page/yourweb-core/payload/fields/slug';
 import { postsEditor } from './posts/editor';
 import { stampPostAuthor, stampPublishDate } from './posts/hooks';
-import { macroRichText } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
-import { macroField } from '@your-web-page/yourweb-core/payload/fields/macroField';
+import { macroField, macroTextareaField } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -60,7 +59,7 @@ export const Posts: CollectionConfig = {
               type: 'upload',
               relationTo: 'media',
             },
-            macroRichText({ name: 'excerpt', required: true }),
+            macroTextareaField({ name: 'excerpt', required: true }),
             macroField({
               name: 'content',
               type: 'richText',

@@ -8,10 +8,10 @@ import { BrandLogo } from '@/components/site-footer/BrandLogo';
 import { FooterLink } from '@/components/site-footer/FooterLink';
 import { LexicalContent } from '@/components/content/LexicalContent';
 import { GoogleIcon } from '@/components/site-footer/GoogleIcon';
+import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { Button } from '@/components/ui/button';
 import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
-import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { resolveItemLink, resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 
@@ -38,6 +38,7 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = getSocialLinks(settings.social);
   const brandName = settings.brand?.trim() ?? '';
+  const contact = typeof footer.contact === 'string' ? footer.contact.trim() : '';
   const contactContent = lexicalValue(footer.contact);
   const credit = settings.credit;
   const creditLabel = credit?.label?.trim() ?? '';
@@ -68,6 +69,10 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
                   data={contactContent}
                   className="grid gap-1 font-sans text-copy font-normal text-muted-foreground [&_a]:font-normal [&_a]:text-muted-foreground [&_a]:decoration-transparent [&_a:hover]:text-primary-strong [&_a:hover]:decoration-current [&_p]:m-0"
                 />
+              </address>
+            ) : contact ? (
+              <address className="whitespace-pre-line font-sans text-copy font-normal not-italic text-muted-foreground">
+                {contact}
               </address>
             ) : null}
             {socialLinks.length > 0 ? (
@@ -131,7 +136,7 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
           <div className="flex flex-wrap justify-between gap-x-7 gap-y-2">
             <p>© {year} {settings.legal?.copyrightHolder} All rights reserved.</p>
             <p>{settings.legal?.tradeNameStatement}</p>
-            <p>{settings.location?.summary}</p>
+            <p className="whitespace-pre-line">{settings.location?.summary}</p>
             {hasCredit ? (
               <p>
                 {creditLabel}{' '}

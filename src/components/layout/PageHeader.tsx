@@ -58,7 +58,7 @@ export function PageHeader({
             leadContent ? (
               <LexicalContent data={leadContent} className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground" />
             ) : (
-              <p className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">
+              <p className="max-w-[58ch] whitespace-pre-line text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">
                 {normalizedLead}
               </p>
             )

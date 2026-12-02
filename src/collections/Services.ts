@@ -4,7 +4,11 @@ import { isAuthenticated } from '@your-web-page/yourweb-core/payload/access';
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
 import { slugField, makeSlugHook } from '@your-web-page/yourweb-core/payload/fields/slug';
-import { macroEditor, macroRichText } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import { macroEditor } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import {
+  macroTextareaField,
+  macroTextField,
+} from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -46,16 +50,14 @@ export const Services: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
     },
-    macroRichText({
+    macroTextareaField({
       name: 'short',
       required: true,
     }),
-    {
+    macroTextareaField({
       name: 'intro',
-      type: 'richText',
-      editor: macroEditor(),
       required: true,
-    },
+    }),
     {
       name: 'content',
       type: 'richText',
@@ -65,27 +67,27 @@ export const Services: CollectionConfig = {
       name: 'overview',
       type: 'array',
       required: true,
-      fields: [macroRichText({ name: 'text', required: true })],
+      fields: [macroTextareaField({ name: 'text', required: true })],
     },
     {
       name: 'included',
       type: 'array',
       required: true,
-      fields: [macroRichText({ name: 'text', required: true })],
+      fields: [macroTextareaField({ name: 'text', required: true })],
     },
     {
       name: 'forWho',
       type: 'array',
       required: true,
-      fields: [macroRichText({ name: 'text', required: true })],
+      fields: [macroTextareaField({ name: 'text', required: true })],
     },
     {
       name: 'steps',
       type: 'array',
       required: true,
       fields: [
-        macroRichText({ name: 'title', required: true }),
-        macroRichText({ name: 'description', required: true }),
+        macroTextField({ name: 'title', required: true }),
+        macroTextareaField({ name: 'description', required: true }),
       ],
     },
     slugField('title'),

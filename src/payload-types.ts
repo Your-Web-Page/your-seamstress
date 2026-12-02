@@ -337,23 +337,23 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
-  title: LexicalRichText<LexicalNodes_24EF28BF>;
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  highlight?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  lead?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  title: string;
+  eyebrow?: string | null;
+  highlight?: string | null;
+  lead?: string | null;
   /**
    * Optional photo shown softly behind the homepage hero title and used as the page metadata image if none is set in the SEO tab.
    */
   image?: (string | null) | Media;
   facts?:
     | {
-        text: LexicalRichText<LexicalNodes_24EF28BF>;
+        text: string;
         id?: string | null;
       }[]
     | null;
   primaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -386,7 +386,7 @@ export interface HeroBlock {
   };
   secondaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -612,12 +612,12 @@ export interface Project {
     tag: string;
     id?: string | null;
   }[];
-  role: LexicalRichText<LexicalNodes_24EF28BF>;
-  summary: LexicalRichText<LexicalNodes_24EF28BF>;
-  challenge: LexicalRichText<LexicalNodes_24EF28BF>;
-  approach: LexicalRichText<LexicalNodes_24EF28BF>;
+  role: string;
+  summary: string;
+  challenge: string;
+  approach: string;
   outcomes: {
-    text: LexicalRichText<LexicalNodes_24EF28BF>;
+    text: string;
     id?: string | null;
   }[];
   meta?: {
@@ -670,7 +670,7 @@ export interface Post {
   id: string;
   title: string;
   image?: (string | null) | Media;
-  excerpt: LexicalRichText<LexicalNodes_24EF28BF>;
+  excerpt: string;
   content: LexicalRichText<LexicalNodes_A30AD321>;
   category: string | PostCategory;
   tags: {
@@ -730,24 +730,24 @@ export interface Service {
   id: string;
   title: string;
   image?: (string | null) | Media;
-  short: LexicalRichText<LexicalNodes_24EF28BF>;
-  intro: LexicalRichText<LexicalNodes_24EF28BF>;
+  short: string;
+  intro: string;
   content?: LexicalRichText<LexicalNodes_24EF28BF> | null;
   overview: {
-    text: LexicalRichText<LexicalNodes_24EF28BF>;
+    text: string;
     id?: string | null;
   }[];
   included: {
-    text: LexicalRichText<LexicalNodes_24EF28BF>;
+    text: string;
     id?: string | null;
   }[];
   forWho: {
-    text: LexicalRichText<LexicalNodes_24EF28BF>;
+    text: string;
     id?: string | null;
   }[];
   steps: {
-    title: LexicalRichText<LexicalNodes_24EF28BF>;
-    description: LexicalRichText<LexicalNodes_24EF28BF>;
+    title: string;
+    description: string;
     id?: string | null;
   }[];
   slug: string;
@@ -780,7 +780,7 @@ export interface Testimonial {
   id: string;
   authorName: string;
   location: string;
-  quote: LexicalRichText<LexicalNodes_24EF28BF>;
+  quote: string;
   approved?: boolean | null;
   source?: (string | null) | TestimonialSource;
   keyId: string;
@@ -881,8 +881,8 @@ export interface FaqCategory {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
   content?: LexicalRichText<LexicalNodes_24EF28BF> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
@@ -894,12 +894,12 @@ export interface ContentBlock {
  * via the `definition` "CtaBlock".
  */
 export interface CtaBlock {
-  title: LexicalRichText<LexicalNodes_24EF28BF>;
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  text?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  title: string;
+  eyebrow?: string | null;
+  text?: string | null;
   primaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -932,7 +932,7 @@ export interface CtaBlock {
   };
   secondaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -972,9 +972,9 @@ export interface CtaBlock {
  * via the `definition` "CardGridBlock".
  */
 export interface CardGridBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  notice?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  notice?: string | null;
   source: 'services' | 'projects' | 'posts' | 'faqs' | 'testimonials' | 'process' | 'custom';
   limit?: number | null;
   selectedServices?: (string | Service)[] | null;
@@ -984,8 +984,8 @@ export interface CardGridBlock {
   selectedTestimonials?: (string | Testimonial)[] | null;
   cards?:
     | {
-        title: LexicalRichText<LexicalNodes_24EF28BF>;
-        eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+        title: string;
+        eyebrow?: string | null;
         description?: LexicalRichText<LexicalNodes_24EF28BF> | null;
         link?: {
           enabled?: boolean | null;
@@ -1041,9 +1041,9 @@ export interface PostsBlock {
  * via the `definition` "SitemapBlock".
  */
 export interface SitemapBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  notice?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  notice?: string | null;
   showXmlLink?: boolean | null;
   id?: string | null;
   blockName?: string | null;
@@ -1054,9 +1054,9 @@ export interface SitemapBlock {
  * via the `definition` "MapBlock".
  */
 export interface MapBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  address?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  address?: string | null;
   latitude?: number | null;
   longitude?: number | null;
   googleMapsUrl?: string | null;
@@ -1072,8 +1072,8 @@ export interface MapBlock {
  * via the `definition` "ParkingBlock".
  */
 export interface ParkingBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
   intro?: string | null;
   locations?:
     | {
@@ -1093,8 +1093,8 @@ export interface ParkingBlock {
  * via the `definition` "TestimonialsBlock".
  */
 export interface TestimonialsBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
   limit?: number | null;
   id?: string | null;
   blockName?: string | null;
@@ -1105,12 +1105,12 @@ export interface TestimonialsBlock {
  * via the `definition` "ReviewInviteBlock".
  */
 export interface ReviewInviteBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading: LexicalRichText<LexicalNodes_24EF28BF>;
-  description: LexicalRichText<LexicalNodes_24EF28BF>;
+  eyebrow?: string | null;
+  heading: string;
+  description: string;
   links: {
     link: {
-      label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+      label?: string | null;
       type: 'internal' | 'section' | 'external';
       internal?:
         | ({
@@ -1147,7 +1147,7 @@ export interface ReviewInviteBlock {
   note?: string | null;
   secondaryLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -1187,9 +1187,9 @@ export interface ReviewInviteBlock {
  * via the `definition` "FormBlock".
  */
 export interface FormBlock {
-  eyebrow?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  heading?: LexicalRichText<LexicalNodes_24EF28BF> | null;
-  description?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  description?: string | null;
   form: string | Form;
   id?: string | null;
   blockName?: string | null;
@@ -3289,7 +3289,7 @@ export interface Navigation {
   items?:
     | {
         link: {
-          label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+          label?: string | null;
           type: 'internal' | 'section' | 'external';
           internal?:
             | ({
@@ -3327,7 +3327,7 @@ export interface Navigation {
         children?:
           | {
               link: {
-                label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+                label?: string | null;
                 type: 'internal' | 'section' | 'external';
                 internal?:
                   | ({
@@ -3369,7 +3369,7 @@ export interface Navigation {
     | null;
   ctaLink?: {
     enabled?: boolean | null;
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type?: ('internal' | 'section' | 'external') | null;
     internal?:
       | ({
@@ -3426,7 +3426,7 @@ export interface Footer {
         items?:
           | {
               link: {
-                label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+                label?: string | null;
                 type: 'internal' | 'section' | 'external';
                 internal?:
                   | ({
@@ -3466,7 +3466,7 @@ export interface Footer {
   bottomLinks?:
     | {
         link: {
-          label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+          label?: string | null;
           type: 'internal' | 'section' | 'external';
           internal?:
             | ({
@@ -4085,7 +4085,7 @@ export interface PostLinkBlock {
   id: string;
   blockType: 'linkBlock';
   link: {
-    label?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    label?: string | null;
     type: 'internal' | 'section' | 'external';
     internal?:
       | ({

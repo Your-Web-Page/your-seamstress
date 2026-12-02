@@ -8,6 +8,7 @@ import { SERVICES } from './services';
 import { TESTIMONIALS, TESTIMONIAL_SOURCES } from './testimonials';
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+import { textToMacroString } from '@your-web-page/yourweb-core/payload/seed/lib/text';
 
 /**
  * seedServices.
@@ -22,16 +23,16 @@ export async function seedServices(payload: Payload, macros?: MacroMap): Promise
         slug: service.slug,
         sortOrder: index + 1,
         title: service.title,
-        short: textToLexical(service.short, macros),
+        short: textToMacroString(service.short, macros),
         meta: { title: service.metaTitle, description: service.metaDescription },
-        intro: textToLexical(service.intro, macros),
+        intro: textToMacroString(service.intro, macros),
         content: sectionsToLexical(service.content ?? [], macros),
-        overview: service.overview.map((text) => ({ text: textToLexical(text, macros) })),
-        included: service.included.map((text) => ({ text: textToLexical(text, macros) })),
-        forWho: service.forWho.map((text) => ({ text: textToLexical(text, macros) })),
+        overview: service.overview.map((text) => ({ text: textToMacroString(text, macros) })),
+        included: service.included.map((text) => ({ text: textToMacroString(text, macros) })),
+        forWho: service.forWho.map((text) => ({ text: textToMacroString(text, macros) })),
         steps: service.steps.map((step) => ({
-          title: textToLexical(step.title, macros),
-          description: textToLexical(step.description, macros),
+          title: textToMacroString(step.title, macros),
+          description: textToMacroString(step.description, macros),
         })),
         _status: 'published' as const,
       },
@@ -94,11 +95,11 @@ export async function seedProjects(
         meta: { title: project.metaTitle, description: project.metaDescription },
         type,
         tags: project.tags.map((tag) => ({ tag })),
-        role: textToLexical(project.role, macros),
-        summary: textToLexical(project.summary, macros),
-        challenge: textToLexical(project.challenge, macros),
-        approach: textToLexical(project.approach, macros),
-        outcomes: project.outcomes.map((text) => ({ text: textToLexical(text, macros) })),
+        role: textToMacroString(project.role, macros),
+        summary: textToMacroString(project.summary, macros),
+        challenge: textToMacroString(project.challenge, macros),
+        approach: textToMacroString(project.approach, macros),
+        outcomes: project.outcomes.map((text) => ({ text: textToMacroString(text, macros) })),
         _status: 'published' as const,
       },
       overrideAccess: true,
@@ -167,7 +168,7 @@ export async function seedPosts(
         author: authorId,
         title: post.title,
         meta: { title: post.metaTitle, description: post.metaDescription },
-        excerpt: textToLexical(post.excerpt, macros),
+        excerpt: textToMacroString(post.excerpt, macros),
         category,
         tags: post.tags.map((tag) => ({ tag })),
         publishDate: post.publishDate,
@@ -291,7 +292,7 @@ export async function seedTestimonials(
       collection: 'testimonials',
       data: {
         keyId: testimonial.id,
-        quote: textToLexical(testimonial.quote, macros),
+        quote: textToMacroString(testimonial.quote, macros),
         authorName: testimonial.authorName,
         source,
         location: testimonial.location,

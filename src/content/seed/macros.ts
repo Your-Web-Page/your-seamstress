@@ -4,6 +4,7 @@ import { COMPANY } from './company';
 import { macrosFromDocs } from '@your-web-page/yourweb-core/lib/cms/macros';
 import { googleMapsSearchUrl } from './lib/map';
 import { textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
 /** SeedMacro interface. */
@@ -104,7 +105,7 @@ export async function seedMacros(payload: Payload): Promise<number> {
       data: {
         ...fields,
         // Seed links are custom URLs, stored in the shared link field whose
-        // URL is rich text (so a Macro block can be embedded in it).
+        // URL is rich text so a Macro block can be embedded in it.
         ...(link
           ? {
               link: {

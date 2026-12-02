@@ -45,7 +45,7 @@ export async function CtaBand({
             <Reveal className="relative min-w-0">
               <p className="mb-4 font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong">Book a fitting</p>
               <h2 className="mb-5 max-w-[18ch] break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:anywhere]">{title}</h2>
-              <p className="max-w-[62ch] break-words leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
+              <p className="max-w-[62ch] break-words whitespace-pre-line leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
                 {text}
               </p>
             </Reveal>

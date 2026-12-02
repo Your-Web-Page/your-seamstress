@@ -172,7 +172,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             <Reveal className="h-full">
               <Card className={`${CARD_CELL_CLASS} h-full max-w-[68ch] text-base leading-[1.75]`}>
                 {item.overview.map((text) => (
-                  <p key={text}>{text}</p>
+                  <p className="whitespace-pre-line" key={text}>{text}</p>
                 ))}
               </Card>
             </Reveal>
@@ -192,7 +192,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                 <span className={EYEBROW_CLASS}>What is included</span>
                 <ul className="list-none space-y-2.5">
                   {item.included.map((text) => (
-                    <li className={BULLET_ITEM_CLASS} key={text}>
+                    <li className={`${BULLET_ITEM_CLASS} whitespace-pre-line`} key={text}>
                       {text}
                     </li>
                   ))}
@@ -204,7 +204,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                 <span className={EYEBROW_CLASS}>Who it is for</span>
                 <ul className="list-none space-y-2.5">
                   {item.forWho.map((text) => (
-                    <li className={BULLET_ITEM_CLASS} key={text}>
+                    <li className={`${BULLET_ITEM_CLASS} whitespace-pre-line`} key={text}>
                       {text}
                     </li>
                   ))}
@@ -221,7 +221,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                       key={step.title}
                     >
                       <b className="block font-semibold">{step.title}</b>
-                      {step.description}
+                      <span className="whitespace-pre-line">{step.description}</span>
                     </li>
                   ))}
                 </ol>
@@ -312,7 +312,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             </Reveal>
             <Reveal className="h-full">
               <Card className={`${CARD_CELL_CLASS} h-full max-w-[68ch] justify-center text-base leading-[1.75]`}>
-                <p>
+                <p className="whitespace-pre-line">
                   {item.approach}
                 </p>
               </Card>

@@ -12,11 +12,16 @@ import {
   TERMS_SECTIONS,
 } from './page-content';
 import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+import { textToMacroString } from '@your-web-page/yourweb-core/payload/seed/lib/text';
+import type { SeedText } from '@your-web-page/yourweb-core/payload/seed/lib/types';
 import { APPLE_MAPS_PLACE_URL, GOOGLE_MAPS_PLACE_URL, MAP_LOCATION } from './lib/map';
-import { PAGE_RICH_TEXT_FIELDS } from '@your-web-page/yourweb-core/lib/lexical/fields';
 import { SECTION_PAGE_GLOBALS } from '@/globals/SectionPages';
 import { SEED_CONTENT_ROUTES } from './globals';
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
+import {
+  PAGE_MACRO_TEXT_FIELDS,
+  PAGE_RICH_TEXT_FIELDS,
+} from '@your-web-page/yourweb-core/lib/lexical/fields';
 
 /** PageBlueprint type. */
 type PageBlueprint = {
@@ -221,41 +226,75 @@ function isLinkObject(value: any): boolean {
   );
 }
 
-/** Keep the seed read easily as strings or explicit macro parts while creating
- * Lexical for every field the CMS edits with the macro-capable rich-text editor.
- * Link labels and custom URLs use that editor; form-field labels stay strings. */
-function withPageRichText(value: any, key?: string, macros?: MacroMap, parentIsLink = false): any {
+/** True when a value is seed copy made of string and explicit macro parts. */
+function isSeedText(value: unknown): value is SeedText {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(
+      (part) =>
+        typeof part === 'string' ||
+        (part &&
+          typeof part === 'object' &&
+          typeof (part as { macro?: unknown }).macro === 'string'),
+    )
+  );
+}
+
+/**
+ * Keep the seed readable as strings or explicit macro parts while writing the
+ * shapes the CMS stores: plain macro token strings for copy, Lexical for the
+ * long-form content block and the copy that carries linked macros.
+ *
+ * `blockType` is the enclosing page block, because a card description is rich
+ * copy only in a card grid while the form and review descriptions are text.
+ */
+function withPageRichText(
+  value: any,
+  key?: string,
+  macros?: MacroMap,
+  blockType?: string,
+): any {
   // Already-built Lexical documents are left as they are.
   if (value && typeof value === 'object' && !Array.isArray(value) && 'root' in value) {
     return value;
   }
 
   if (key && PAGE_RICH_TEXT_FIELDS.has(key)) {
-    if (typeof value === 'string' && !value.trim()) return value;
-    if (key === 'content' && Array.isArray(value)) {
-      return sectionsToLexical(value, macros);
-    }
-    if (typeof value === 'string' || Array.isArray(value)) {
+    if (Array.isArray(value)) return sectionsToLexical(value, macros);
+    if (typeof value === 'string') return textToLexical(value, macros);
+  }
+
+  if (key === 'description' && blockType === 'cardGrid') {
+    if (typeof value === 'string' || isSeedText(value)) {
       return textToLexical(value, macros);
     }
   }
 
-  if (parentIsLink && (key === 'label' || key === 'url')) {
-    if (typeof value === 'string') return textToLexical(value, macros);
-    return value;
+  if (key && PAGE_MACRO_TEXT_FIELDS.has(key) && isSeedText(value)) {
+    return textToMacroString(value, macros);
   }
 
   if (typeof value === 'string') return value;
-  if (Array.isArray(value)) return value.map((item) => withPageRichText(item, undefined, macros));
+  if (Array.isArray(value)) {
+    return value.map((item) => withPageRichText(item, undefined, macros, blockType));
+  }
   if (!value || typeof value !== 'object') return value;
 
+  const nextBlockType =
+    typeof (value as { blockType?: unknown }).blockType === 'string'
+      ? String((value as { blockType: string }).blockType)
+      : blockType;
   const link = isLinkObject(value);
   const next = Object.fromEntries(
     Object.entries(value as Record<string, unknown>).map(([childKey, child]) => [
       childKey,
-      withPageRichText(child, childKey, macros, link),
+      withPageRichText(child, childKey, macros, nextBlockType),
     ]),
   );
+  if (link && typeof next.url === 'string') {
+    next.url = textToLexical(next.url, macros);
+  }
   return link && next.enabled === undefined ? { ...next, enabled: true } : next;
 }
 

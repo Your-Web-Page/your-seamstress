@@ -4,7 +4,10 @@ import { isAuthenticated } from '@your-web-page/yourweb-core/payload/access';
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
 import { slugField, makeSlugHook } from '@your-web-page/yourweb-core/payload/fields/slug';
-import { macroEditor, macroRichText } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import {
+  macroTextareaField,
+  macroTextField,
+} from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -74,30 +77,15 @@ export const Projects: CollectionConfig = {
                 },
               ],
             },
-            macroRichText({ name: 'role', required: true }),
-            {
-              name: 'summary',
-              type: 'richText',
-              editor: macroEditor(),
-              required: true,
-            },
-            {
-              name: 'challenge',
-              type: 'richText',
-              editor: macroEditor(),
-              required: true,
-            },
-            {
-              name: 'approach',
-              type: 'richText',
-              editor: macroEditor(),
-              required: true,
-            },
+            macroTextField({ name: 'role', required: true }),
+            macroTextareaField({ name: 'summary', required: true }),
+            macroTextareaField({ name: 'challenge', required: true }),
+            macroTextareaField({ name: 'approach', required: true }),
             {
               name: 'outcomes',
               type: 'array',
               required: true,
-              fields: [macroRichText({ name: 'text', required: true })],
+              fields: [macroTextareaField({ name: 'text', required: true })],
             },
           ],
         },

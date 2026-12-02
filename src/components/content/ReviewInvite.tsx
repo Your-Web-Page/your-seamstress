@@ -63,7 +63,7 @@ export function ReviewInvite({ block, routes }: { block: any; routes: ContentRou
                   className="max-w-[60ch] break-words leading-relaxed text-muted-foreground [overflow-wrap:anywhere] [&_p]:m-0 [&_p+p]:mt-3"
                 />
               ) : (
-                <p className="max-w-[60ch] break-words leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
+                <p className="max-w-[60ch] break-words whitespace-pre-line leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
                   {description}
                 </p>
               )}

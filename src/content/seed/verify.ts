@@ -13,10 +13,8 @@ import {
   getLinkTargets,
   internalPath,
 } from '@your-web-page/yourweb-core/payload/seed/lib/internal-links';
-import {
-  sectionsToLexical,
-  textToLexical,
-} from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+import { textToMacroString } from '@your-web-page/yourweb-core/payload/seed/lib/text';
 import { COMPANY } from './company';
 import { FAQ_GROUPS } from './faqs';
 import { buildFormSeedData, FORM_DEFINITIONS } from './forms';
@@ -205,7 +203,8 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     ]),
   );
   const normalizeSeed = (value: any) => normalize(value, '', pathById);
-  const expectedRich = (value: any) => normalizeSeed(textToLexical(value, macroMap));
+  const expectedMacro = (value: any) => textToMacroString(value, macroMap);
+  const expectedText = (value: any) => textToLexical(value, macroMap);
   const expectedSections = (value: any) =>
     normalizeSeed(sectionsToLexical(value, macroMap));
   const sameRich = (actual: any, expected: any) =>
@@ -225,26 +224,26 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     check(`service ${service.slug} title exact`, service.title === source.title);
     check(
       `service ${service.slug} short exact`,
-      sameRich(service.short, expectedRich(source.short)),
+      sameRich(service.short, expectedMacro(source.short)),
     );
     check(
       `service ${service.slug} intro exact`,
-      sameRich(service.intro, expectedRich(source.intro)),
+      sameRich(service.intro, expectedMacro(source.intro)),
     );
     check(
       `service ${service.slug} overview exact`,
       stableStringify(service.overview?.map((row: any) => normalizeSeed(row.text))) ===
-        stableStringify(source.overview.map(expectedRich)),
+        stableStringify(source.overview.map(expectedMacro)),
     );
     check(
       `service ${service.slug} included exact`,
       stableStringify(service.included?.map((row: any) => normalizeSeed(row.text))) ===
-        stableStringify(source.included.map(expectedRich)),
+        stableStringify(source.included.map(expectedMacro)),
     );
     check(
       `service ${service.slug} forWho exact`,
       stableStringify(service.forWho?.map((row: any) => normalizeSeed(row.text))) ===
-        stableStringify(source.forWho.map(expectedRich)),
+        stableStringify(source.forWho.map(expectedMacro)),
     );
     check(
       `service ${service.slug} steps exact`,
@@ -256,8 +255,8 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
       ) ===
         stableStringify(
           source.steps.map((step) => ({
-            title: expectedRich(step.title),
-            description: expectedRich(step.description),
+            title: expectedMacro(step.title),
+            description: expectedMacro(step.description),
           })),
         ),
     );
@@ -293,24 +292,24 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     check(`project ${project.slug} title exact`, project.title === source.title);
     check(
       `project ${project.slug} role exact`,
-      sameRich(project.role, expectedRich(source.role)),
+      sameRich(project.role, expectedMacro(source.role)),
     );
     check(
       `project ${project.slug} summary exact`,
-      sameRich(project.summary, expectedRich(source.summary)),
+      sameRich(project.summary, expectedMacro(source.summary)),
     );
     check(
       `project ${project.slug} challenge exact`,
-      sameRich(project.challenge, expectedRich(source.challenge)),
+      sameRich(project.challenge, expectedMacro(source.challenge)),
     );
     check(
       `project ${project.slug} approach exact`,
-      sameRich(project.approach, expectedRich(source.approach)),
+      sameRich(project.approach, expectedMacro(source.approach)),
     );
     check(
       `project ${project.slug} outcomes exact`,
       stableStringify(project.outcomes?.map((row: any) => normalizeSeed(row.text))) ===
-        stableStringify(source.outcomes.map(expectedRich)),
+        stableStringify(source.outcomes.map(expectedMacro)),
     );
     check(
       `project ${project.slug} tags exact`,
@@ -364,7 +363,7 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     check(`post ${post.slug} title exact`, post.title === source.title);
     check(
       `post ${post.slug} excerpt exact`,
-      sameRich(post.excerpt, expectedRich(source.excerpt)),
+      sameRich(post.excerpt, expectedMacro(source.excerpt)),
     );
     check(
       `post ${post.slug} content exact`,
@@ -416,7 +415,7 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     check(`faq ${faq.keyId} question exact`, faq.question === source.question);
     check(
       `faq ${faq.keyId} answer exact`,
-      sameRich(faq.answer, expectedRich(source.answer)),
+      sameRich(faq.answer, expectedText(source.answer)),
     );
     check(
       `faq ${faq.keyId} home flag exact`,
@@ -453,7 +452,7 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     check(`testimonial ${testimonial.keyId} source exact`, sourceName === seeded.source);
     check(
       `testimonial ${testimonial.keyId} quote exact`,
-      sameRich(testimonial.quote, expectedRich(seeded.quote)),
+      sameRich(testimonial.quote, expectedMacro(seeded.quote)),
     );
     check(
       `testimonial ${testimonial.keyId} author exact`,
@@ -759,15 +758,13 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
   );
   check(
     'footer contact exact',
-    stableStringify(
-      normalizeSeed(
-        sectionsToLexical(
-          [{ paragraphs: [[{ macro: 'email' }], [{ macro: 'phone' }]] }],
-          macroMap,
-        ),
+    sameRich(
+      (footer as any).contact,
+      sectionsToLexical(
+        [{ paragraphs: [[{ macro: 'email' }], [{ macro: 'phone' }]] }],
+        macroMap,
       ),
-    ) ===
-      stableStringify(normalizeSeed((footer as any).contact)),
+    ),
   );
 
   return failures;

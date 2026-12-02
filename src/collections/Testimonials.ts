@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload';
 import { isAuthenticated } from '@your-web-page/yourweb-core/payload/access';
 import { cmsCollectionCacheHooks } from '@your-web-page/yourweb-core/cache';
 import { livePreviewBreakpoints, livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
-import { macroRichText } from '@your-web-page/yourweb-core/payload/fields/macroEditor';
+import { macroTextareaField } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
 
@@ -44,7 +44,7 @@ export const Testimonials: CollectionConfig = {
       type: 'text',
       required: true,
     },
-    macroRichText({ name: 'quote', required: true }),
+    macroTextareaField({ name: 'quote', required: true }),
     {
       name: 'approved',
       type: 'checkbox',

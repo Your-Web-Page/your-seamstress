@@ -6,7 +6,19 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Macro text replaces Lexical for plain CMS copy** — service summaries, project
+  copy, testimonial quotes, post excerpts, page-builder headings and most
+  descriptions, and link labels now use core's macro-aware text and textarea
+  fields. Long-form bodies (Posts, Services, the page content block and
+  site-collection bodies) stay in the Lexical editor, as do the copy fields whose
+  inline macros carry links: footer contact, FAQ answers and contact-card
+  descriptions. Custom link URLs also stay rich because a
+  Macro block supplies the href. Core 0.21.8 adds a startup migration that
+  flattens existing Lexical values in the converted fields to
+  `{{macros-key}}` tokens, so the deployed content keeps working without a
+  reseed.
 
 ## [2026.12.02.3] - 2026-12-02
 

@@ -2,7 +2,7 @@
 import type { Payload } from 'payload';
 import { COMPANY } from './company';
 import { SERVICES } from './services';
-import { sectionsToLexical, textToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
+import { sectionsToLexical } from '@your-web-page/yourweb-core/payload/seed/lib/lexical';
 import type { MacroMap } from '@your-web-page/yourweb-core/lib/macros/macros';
 
 /** SETTINGS_SEO. */
@@ -114,14 +114,14 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
   const pageItem = (slug: string, label?: string) => {
     const doc = pageDocs.docs.find((candidate: any) => candidate.slug === slug);
     return doc
-      ? { link: { type: 'internal' as const, internal: { relationTo: 'pages' as const, value: String(doc.id) }, label: textToLexical(label ?? doc.title) } }
+      ? { link: { type: 'internal' as const, internal: { relationTo: 'pages' as const, value: String(doc.id) }, label: label ?? doc.title } }
       : null;
   };
 
   const serviceItem = (slug: string, label?: string) => {
     const doc = serviceDocs.docs.find((candidate: any) => candidate.slug === slug);
     return doc
-      ? { link: { type: 'internal' as const, internal: { relationTo: 'services' as const, value: String(doc.id) }, label: textToLexical(label ?? doc.title) } }
+      ? { link: { type: 'internal' as const, internal: { relationTo: 'services' as const, value: String(doc.id) }, label: label ?? doc.title } }
       : null;
   };
 
@@ -132,7 +132,7 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
     link: {
       type: 'section' as const,
       section,
-      label: textToLexical(label ?? SEED_CONTENT_ROUTES[section].label),
+      label: label ?? SEED_CONTENT_ROUTES[section].label,
     },
   });
 
@@ -149,7 +149,7 @@ export async function seedNavigationAndFooter(payload: Payload, macros?: MacroMa
         enabled: true,
         type: 'internal' as const,
         internal: { relationTo: 'pages' as const, value: String(contactPage.id) },
-        label: textToLexical('Book now'),
+        label: 'Book now',
         newTab: false,
       }
     : undefined;

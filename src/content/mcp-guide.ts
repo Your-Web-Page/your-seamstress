@@ -34,25 +34,28 @@ hyphens. Pages support nested paths such as about/team; Post slugs are flat.
   for example layout[0].blockType = "hero".
 - Available blocks: hero, content, cta, cardGrid, testimonials, map, parking,
   form.
-- map: optional eyebrow and heading; address (a Lexical field that can call the
-  address macro), latitude, longitude, Google/Apple Maps URLs and their button
-  labels all live on the block. Add it where the map should appear, and delete it
-  to remove the section.
+- map: optional eyebrow and heading; address (macro-aware text; use the
+  {{macros-address}} token to call the address macro), latitude, longitude,
+  Google/Apple Maps URLs and their button labels all live on the block. Add it
+  where the map should appear, and delete it to remove the section.
 - parking: optional eyebrow, heading and intro; and locations as an array of
   { name, latitude, longitude, note }. Each location is numbered in the list and
   links to Google and Apple Maps. The section renders a fixed map that cannot
   be panned or zoomed, so use one row per parking area.
 - hero: title required; eyebrow, highlight, lead optional; primaryLink and
-  secondaryLink are link groups; facts is an array of { text }. Editorial copy
-  fields in page blocks are Lexical rich text.
+  secondaryLink are link groups; facts is an array of { text }. Page-block copy
+  uses macro-aware text or textarea fields and stores {{macros-key}} tokens;
+  only the content block and card-grid card descriptions are Lexical.
 - content: content is lexical rich text; columns is "one" or "two". Use this for
   legal and policy pages too (privacy, terms, accessibility) instead of a
-  separate block.
+  separate block. This is the exception: short page copy is macro text.
 - cta: title required; eyebrow, text, primaryLink, secondaryLink optional.
 - cardGrid: source is required. Use services, projects, faqs, testimonials,
   process or custom. For Posts, pass the stored source value "posts".
   When source is "custom", fill cards with
-  { eyebrow, title (required), description, link, number }. limit defaults to 6.
+  { eyebrow, title (required), description, link, number }. description is
+  Lexical because card copy can embed a linked macro such as email or phone.
+  limit defaults to 6.
   For a collection source, selectedServices, selectedProjects, selectedPosts,
   selectedFaqs and selectedTestimonials take an ordered array of document ids;
   leave the matching field empty to show everything up to the limit. Only
@@ -74,8 +77,8 @@ feeds, sitemaps and llms.txt.
 
 ## Posts (collection: posts)
 All of these are required except image and slug:
-- title, excerpt (Lexical rich text), category, tags (array of { tag }), publishDate
-  (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
+- title, excerpt (macro-aware textarea), category, tags (array of { tag }),
+  publishDate (human-readable text, e.g. "March 4, 2026"), isoDate (YYYY-MM-DD),
   readTime (number, at least 1), content (lexical rich text).
 - category is a relationship to the post-categories collection: call
   findDocuments on post-categories first and pass the category document id.
@@ -83,15 +86,18 @@ All of these are required except image and slug:
   and then use its id.
 - image is an optional upload relationship to media.
 ## Projects (collection: projects)
-Projects: type (relationship to project-types), tags, role, summary,
-challenge, approach, outcomes. Each entry has an image field.
+Projects: type (relationship to project-types), tags, role (macro text),
+summary, challenge, approach and outcomes (macro-aware textareas). Each entry
+has an image field.
 ## Services, FAQs, testimonials
 - services: title, short, intro, overview[], included[], forWho[],
-  steps[{ title, description }] are all required. short, overview,
-  included, forWho and step copy are Lexical rich text.
+  steps[{ title, description }] are all required. short is macro text; intro,
+  overview, included, forWho and step copy are macro-aware textareas. The
+  service content field is the rich Lexical body.
 - faqs: keyId (unique string), category (relationship to faq-categories),
-  question and answer required. Look up or create a faq-categories entry first.
-- testimonials: keyId (unique), quote (Lexical rich text), authorName, source,
+  question and answer required. answer is Lexical because it can link to the
+  contact page or email. Look up or create a faq-categories entry first.
+- testimonials: keyId (unique), quote (macro-aware textarea), authorName, source,
   location required, approved checkbox. source is a required relationship to the
   testimonial-sources collection: look the source id up with findDocuments on
   testimonial-sources first. Never write a testimonial that is not a real,
@@ -106,7 +112,8 @@ challenge, approach, outcomes. Each entry has an image field.
 - internal: relationship to pages, services, projects or Posts - pass the
   document id. external: url is a Lexical field; enter a full URL or a value
   starting with /, mailto: or tel, or insert a Macro block to use its link URL.
-- label is optional (falls back to the linked document title); newTab is boolean.
+- label is optional macro text (falls back to the linked document title);
+  newTab is boolean.
 
 ## Global and macros
 - settings: brand, domain, location (city, province, provinceCode, country,
@@ -121,9 +128,10 @@ challenge, approach, outcomes. Each entry has an image field.
   Use a macro's link only for a URL starting with https://, http://, mailto:,
   tel: or /.
 - navigation and footer drive the public chrome on every page; change them only
-  when asked, because an edit is site-wide. Navigation.ctaLink is the header
-  button (also shown at the end of the mobile menu) and uses the same link group
-  as any other page or entry link.
+  when asked, because an edit is site-wide. Footer tagline is textarea and
+  contact is Lexical so email, phone and address macros keep their links.
+  Navigation.ctaLink is the header button (also shown at the end of the mobile
+  menu) and uses the same link group as any other page or entry link.
 ## SEO and social metadata
 Pages, services, projects, Posts and testimonials all have a meta group from
 the SEO plugin: { title, description, image }. image is an upload relationship to

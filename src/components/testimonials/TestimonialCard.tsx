@@ -14,7 +14,7 @@ export function TestimonialCard({ item }: { item: Testimonial }) {
         >
           “
         </span>
-        <blockquote className="break-words font-heading text-xl leading-snug [overflow-wrap:anywhere]">
+        <blockquote className="break-words whitespace-pre-line font-heading text-xl leading-snug [overflow-wrap:anywhere]">
           {item.quote}
         </blockquote>
       </CardContent>

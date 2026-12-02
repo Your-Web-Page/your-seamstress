@@ -82,7 +82,7 @@ function RichCopy({ value, className }: { value: unknown; className?: string }) 
   const content = lexicalValue(value);
   if (content) return <LexicalContent data={content} className={className} />;
   if (!value) return null;
-  return <p className={className}>{plain(value)}</p>;
+  return <p className={`${className ?? ''} whitespace-pre-line`.trim()}>{plain(value)}</p>;
 }
 
 /** Render inline Lexical rich text or plain text inside headings. */
@@ -860,7 +860,7 @@ async function CardGrid({
                   {lexicalValue(card.description) ? (
                     <LexicalContent data={card.description} />
                   ) : (
-                    <span>{cardDescription}</span>
+                    <span className="whitespace-pre-line">{cardDescription}</span>
                   )}
                 </div>
               </CardContent>
@@ -929,7 +929,7 @@ async function FormBlock({ block, tone }: { block: any; tone: string }) {
             label={plain(block.eyebrow)}
             title={plain(block.heading) || plain(form.title)}
             lead={lexicalToPlainText(block.description)}
-            leadContent={block.description}
+            leadContent={lexicalValue(block.description) ?? undefined}
             className="h-full bg-transparent !py-6 md:!py-8"
           />
         </Card>

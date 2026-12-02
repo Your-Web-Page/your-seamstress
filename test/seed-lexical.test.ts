@@ -90,7 +90,7 @@ test('seeded sections resolve contact macros inside paragraphs and bullets', () 
   );
 });
 
-test('review invitation seed uses macro rich text and navigation links', async () => {
+test('review invitation seed uses macro text and rich link URLs', async () => {
   const created: any[] = [];
   const payload: any = {
     create: async (args: any) => {
@@ -103,13 +103,25 @@ test('review invitation seed uses macro rich text and navigation links', async (
   const home = created.find((entry) => entry.data.slug === 'home');
   const review = home?.data.layout.find((block: any) => block.blockType === 'reviewInvite');
   assert.ok(review, 'review invitation block');
-  assert.ok(review.eyebrow.root);
-  assert.ok(review.heading.root);
-  assert.ok(review.description.root);
-  assert.ok(review.links[0].link.label.root);
-  assert.ok(review.links[0].link.url.root);
+  assert.equal(typeof review.eyebrow, 'string');
+  assert.equal(typeof review.heading, 'string');
+  assert.equal(typeof review.description, 'string');
+  assert.equal(review.links[0].link.label, 'Google');
   assert.equal(lexicalToPlainText(review.links[0].link.url), COMPANY.reviews.google);
   assert.equal(lexicalToPlainText(review.secondaryLink.url), '/contact');
+
+  const contact = created.find((entry) => entry.data.slug === 'contact');
+  const contactHero = contact?.data.layout.find((block: any) => block.blockType === 'hero');
+  assert.match(contactHero.lead, /\{\{macros-hours\}\}/);
+
+  const contactCards = contact?.data.layout.find(
+    (block: any) => block.blockType === 'cardGrid' && block.source === 'custom',
+  );
+  assert.ok(contactCards?.cards?.[0]?.description?.root, 'contact card copy stays rich');
+
+  const map = contact?.data.layout.find((block: any) => block.blockType === 'map');
+  assert.equal(typeof map?.address, 'string');
+  assert.match(map.address, /\{\{macros-address\}\}/);
 });
 
 test('optional page links hide only when disabled', () => {
