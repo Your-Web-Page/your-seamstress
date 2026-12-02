@@ -9,8 +9,11 @@ RUN corepack enable && corepack prepare pnpm@11.21.0 --activate
 FROM base AS dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-# The core is installed from GitHub Packages. The token is supplied as a
-# BuildKit secret so it never lands in an image layer or the build context.
+# Core is pinned to the vendored tarball, so the vendor folder must exist before
+# the install resolves. Remaining packages come from GitHub Packages; the token
+# is supplied as a BuildKit secret so it never lands in an image layer or the
+# build context.
+COPY vendor ./vendor
 RUN --mount=type=secret,id=NODE_AUTH_TOKEN,required=true \
     set -eu; \
     printf '//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/NODE_AUTH_TOKEN)" > /tmp/npmrc; \
