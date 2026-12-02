@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "next dev -p 3001",
     "generate:importmap": "payload generate:importmap",
+    "generate:types": "payload generate:types",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -49,7 +50,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@shadcn/react": "^0.3.1",
     "@types/nodemailer": "^8.0.2",
-    "@your-web-page/yourweb-core": "0.18.0",
+    "@your-web-page/yourweb-core": "0.20.2",
     "autoprefixer": "^10.7.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

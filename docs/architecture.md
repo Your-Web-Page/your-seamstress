@@ -77,6 +77,18 @@ The legacy custom API aliases are intentionally not mounted. Outside
 - `src/collections/*` and `src/globals/SectionPages.ts` define the site's editing
   schema; core applies the page/group contracts and generates Settings around
   the configs it is passed.
+- `src/content/groups.ts` declares the landing-page/child-collection pairs. Each
+  group lists the taxonomy collections its entries reference, for example
+  `taxonomies: [ProjectTypes]`, in declared order; singular readers such as
+  search labels and post categories use the first.
+- `src/collections/taxonomies.ts` registers the site-owned taxonomies
+  (`project-types`, `post-categories`, `testimonial-sources`, `faq-categories`)
+  through `defineSite.collections`. Core ships no content collections, so it
+  derives cache tags, search labels, admin labels, seed wiping and seed status
+  from the declared taxonomies and their relationships.
+- `src/payload-types.ts` is the site's generated Payload schema (`pnpm
+  generate:types`), committed and imported by site code. Core no longer ships
+  generated types; it writes them here through `coreTypescript()`.
 - `@your-web-page/yourweb-core/lib/cms` is the public read layer. It maps Payload documents
   into the shapes used by pages and wraps published reads in tagged caching.
 - `@your-web-page/yourweb-core/lib/site` contains cross-cutting settings: section visibility,

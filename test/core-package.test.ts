@@ -38,6 +38,10 @@ test('the package exposes the backend implementation seamstress consumes', () =>
     'PostsPage',
     'FaqsPage',
     'TestimonialsPage',
+    'ProjectTypes',
+    'PostCategories',
+    'TestimonialSources',
+    'FaqCategories',
   ]) {
     assert.ok(!(preset in corePackage), `core still exports ${preset}`);
   }

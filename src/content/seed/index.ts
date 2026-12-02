@@ -24,21 +24,24 @@ import { PAGE_COUNT, seedPages, seedSectionPages } from './pages';
 import { POST_CATEGORIES, POSTS } from './posts';
 import { PROJECT_TYPES, PROJECTS } from './projects';
 import { SERVICES } from './services';
-import { TESTIMONIALS } from './testimonials';
+import { TESTIMONIALS, TESTIMONIAL_SOURCES } from './testimonials';
 import { verifySeamstressSeed } from './verify';
 
 /** Counts the seed status endpoint compares against the database. */
 const totals = {
   services: SERVICES.length,
-  projectTypes: PROJECT_TYPES.length,
+  // Taxonomies are keyed by their collection slug: the site owns those
+  // collections, and core counts them from the declared relationships.
+  'project-types': PROJECT_TYPES.length,
   projects: PROJECTS.length,
-  postCategories: new Set([
+  'post-categories': new Set([
     ...POST_CATEGORIES.filter((title) => title !== 'All'),
     ...POSTS.map((post) => post.category),
   ]).size,
   posts: POSTS.length,
-  faqCategories: FAQ_GROUPS.length,
+  'faq-categories': FAQ_GROUPS.length,
   faqs: FAQ_GROUPS.reduce((sum, group) => sum + group.items.length, 0),
+  'testimonial-sources': TESTIMONIAL_SOURCES.length,
   testimonials: TESTIMONIALS.length,
   macros: MACROS.length,
   pages: PAGE_COUNT,

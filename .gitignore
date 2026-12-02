@@ -8,5 +8,6 @@ coverage/
 .env*
 !.env.example
 
-# Payload generates schema types in the core package, not the site root.
+# Payload writes the site's generated schema to src/payload-types.ts, which is
+# committed. Ignore a stray root-level file from an older config.
 /payload-types.ts

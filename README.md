@@ -63,6 +63,19 @@ Payload writes invalidate the related cache tags and routes. Settings changes
 additionally clear cached macro links and every section-page global, because
 section routes are resolved into those cached values.
 
+Core ships only system collections (`media`, `macros`, `form-uploads`,
+`users`), Settings, Navigation, Footer, its plugins and backend helpers. Every
+content collection is site-owned: the page collection and group pairs in
+`src/content/groups.ts`, plus the taxonomies in
+`src/collections/taxonomies.ts`. Each group lists the taxonomy collections it
+owns (`taxonomies: [ProjectTypes]`), and core derives cache tags, search
+labels, admin labels, seed wiping and seed status from that declaration and its
+relationships.
+
+The site also owns its generated Payload types: `pnpm generate:types` writes
+`src/payload-types.ts`, which is committed and augments Payload's collection
+slugs and document shapes.
+
 Live preview requires `NEXT_PUBLIC_SERVER_URL` to point to this site and an
 authenticated Payload session on the same origin. Preview links enable Next.js Draft Mode through
 `/api/core/draft/enable`; use `/api/core/draft/disable` to leave preview. Pages, services,

@@ -9,19 +9,9 @@
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb';
 import { createPayloadConfig, defineSite } from '@your-web-page/yourweb-core';
-import { Faqs } from '@/collections/Faqs';
 import { Pages } from '@/collections/Pages';
-import { Posts } from '@/collections/Posts';
-import { Projects } from '@/collections/Projects';
-import { Services } from '@/collections/Services';
-import { Testimonials } from '@/collections/Testimonials';
-import {
-  FaqsPage,
-  PostsPage,
-  ProjectsPage,
-  ServicesPage,
-  TestimonialsPage,
-} from '@/globals/SectionPages';
+import { siteTaxonomies } from '@/collections/taxonomies';
+import { siteGroups } from '@/content/groups';
 import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
@@ -37,55 +27,7 @@ export default createPayloadConfig(
     // site's configuration. Core applies the singular-slug contract and
     // generates Settings, routing, links, SEO and cache wiring around them.
     page: Pages,
-    groupCollection: [
-      {
-        key: 'projects',
-        page: ProjectsPage,
-        collection: Projects,
-        label: 'From the Shop',
-        singularLabel: 'From the Shop',
-        pluralLabel: 'From the Shop',
-        slug: 'from-the-shop',
-      },
-      {
-        key: 'posts',
-        page: PostsPage,
-        collection: Posts,
-        label: 'Threads',
-        singularLabel: 'Thread',
-        pluralLabel: 'Threads',
-        slug: 'threads',
-        // Threads drive the dated surfaces: the news sitemap and RSS.
-        feed: true,
-      },
-      {
-        key: 'services',
-        page: ServicesPage,
-        collection: Services,
-        label: 'Services',
-        singularLabel: 'Service',
-        pluralLabel: 'Services',
-        slug: 'services',
-      },
-      {
-        key: 'testimonials',
-        page: TestimonialsPage,
-        collection: Testimonials,
-        label: 'Kind Words',
-        singularLabel: 'Kind Word',
-        pluralLabel: 'Kind Words',
-        slug: 'kind-words',
-      },
-      {
-        key: 'faqs',
-        page: FaqsPage,
-        collection: Faqs,
-        label: 'FAQs',
-        singularLabel: 'FAQ',
-        pluralLabel: 'FAQs',
-        slug: 'faqs',
-      },
-    ],
+    groupCollection: siteGroups,
     admin: {
       // Core defaults to UTC; this site publishes and formats in Atlantic time.
       timezones: { ...coreTimezones, defaultTimezone: 'America/Halifax' },
@@ -112,6 +54,11 @@ export default createPayloadConfig(
         beforeNavLinks: ['@/payload/components/admin/BrandNav#BrandNav'],
       },
     },
+    // Site-owned taxonomies. Core ships no content collections, so the site
+    // registers the taxonomies its groups declare. Core derives cache tags,
+    // search labels and seed wiping from those declarations and the
+    // relationships they select.
+    collections: siteTaxonomies,
     db: mongooseAdapter({ url: databaseURI }),
     // The timezone is shared by post dates, feeds, structured data and
     // form-email timestamps.
