@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.02.1] - 2026-12-02
+
 ### Changed
 
 - **CI runs on every push** — the `pull_request` trigger is gone. Changes land by
@@ -286,7 +290,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.0...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.1...HEAD
+[2026.12.02.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.1
 [2026.12.02.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.0
 [2026.12.01.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.01.0
 [2026.11.30.10]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.11.30.10
