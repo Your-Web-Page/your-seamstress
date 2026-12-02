@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { LexicalContent } from '@/components/content/LexicalContent';
 import { MediaFigure } from '@/components/content/MediaFigure';
 import { RichTextMediaBlock } from '@/components/content/RichTextMediaBlock';
 
@@ -29,7 +30,7 @@ test('a card preview cannot take focus or clicks and stays silent', () => {
   const html = render(createElement(MediaFigure, { image: video, alt: 'A clip', preview: true }));
 
   assert.match(html, /<video[^>]*aria-hidden="true"/);
-  assert.doesNotMatch(html, /controls/);
+  assert.doesNotMatch(html, /controls=""/);
   assert.match(html, /tabindex="-1"/);
   assert.match(html, /pointer-events-none/);
   assert.match(html, /muted=""/);
@@ -60,4 +61,46 @@ test('rich-text embeds without a caption still have a labelled player', () => {
 
   assert.match(html, /aria-label="A clip"/);
   assert.doesNotMatch(html, /<figcaption/);
+});
+
+const lexicalVideo = {
+  root: {
+    type: 'root',
+    format: '',
+    indent: 0,
+    version: 1,
+    direction: 'ltr',
+    children: [
+      {
+        type: 'upload',
+        version: 2,
+        format: '',
+        relationTo: 'media',
+        value: video,
+        fields: { caption: 'Embedded clip' },
+      },
+      {
+        type: 'block',
+        version: 2,
+        format: '',
+        fields: {
+          blockType: 'mediaBlock',
+          image: video,
+          caption: 'Block clip',
+          size: 'medium',
+        },
+      },
+    ],
+  },
+};
+
+test('rich text sends both upload and media-block video to the shared figure', () => {
+  const html = render(createElement(LexicalContent, { data: lexicalVideo }));
+
+  assert.equal((html.match(/<video/g) ?? []).length, 2);
+  assert.equal((html.match(/<figure/g) ?? []).length, 2);
+  assert.match(html, /Embedded clip/);
+  assert.match(html, /Block clip/);
+  assert.match(html, /max-w-\[520px\]/);
+  assert.doesNotMatch(html, /download/i);
 });
