@@ -207,8 +207,11 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
   const expectedText = (value: any) => textToLexical(value, macroMap);
   const expectedSections = (value: any) =>
     normalizeSeed(sectionsToLexical(value, macroMap));
+  // Both sides are normalized: an inline macro block carries a generated id on
+  // each build, so an expected document built fresh can only match once those
+  // ids are dropped on its side too.
   const sameRich = (actual: any, expected: any) =>
-    stableStringify(normalizeSeed(actual)) === stableStringify(expected);
+    stableStringify(normalizeSeed(actual)) === stableStringify(normalizeSeed(expected));
 
   check('services match seed', services.length === SERVICES.length);
   check(
