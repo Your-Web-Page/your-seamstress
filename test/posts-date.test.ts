@@ -28,6 +28,14 @@ test('the post date is required even though a custom validator is set', () => {
   assert.equal(isoDate.validate('   ', {}), 'This field is required.');
 });
 
+test('padded dates are trimmed before they reach the stored value', () => {
+  const hook = isoDate.hooks?.beforeValidate?.[0];
+  assert.equal(typeof hook, 'function');
+  const trimmed = hook({ value: ' 2026-12-02 ' });
+  assert.equal(trimmed, '2026-12-02');
+  assert.equal(isoDate.validate(trimmed, {}), true);
+});
+
 test('the post date only accepts a real YYYY-MM-DD day', () => {
   assert.equal(isoDate.validate('2026-12-02', {}), true);
   assert.equal(isoDate.validate('2024-02-29', {}), true);

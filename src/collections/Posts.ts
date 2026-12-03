@@ -116,7 +116,14 @@ export const Posts: CollectionConfig = {
                   // Feeds, structured data and <time> parse this as a date-only
                   // value; a timestamp or typo throws in those renderers. The
                   // custom validator replaces Payload's required check, so it
-                  // has to reject empty values itself.
+                  // has to reject empty values itself, and the hook trims so the
+                  // stored value is what the renderers can parse.
+                  hooks: {
+                    beforeValidate: [
+                      ({ value }: { value?: unknown }) =>
+                        typeof value === 'string' ? value.trim() : value,
+                    ],
+                  },
                   validate: (value: string | null | undefined) => {
                     if (typeof value !== 'string' || !value.trim()) {
                       return 'This field is required.';
