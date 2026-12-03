@@ -1,4 +1,5 @@
 /** Opaque facts strip component used in hero and inner-page headers. */
+import type { EditableAttributes } from '@your-web-page/yourweb-core/visual-editor';
 
 /** A single fact item displayed in the strip. */
 export interface Fact {
@@ -10,10 +11,12 @@ export interface Fact {
 interface FactStripProps {
   facts?: Fact[] | null;
   className?: string;
+  /** Preview-only click-to-edit attributes for the whole list. */
+  attributes?: EditableAttributes;
 }
 
 /** Opaque facts band shared by the home hero and every inner-page header. */
-export function FactStrip({ facts, className = '' }: FactStripProps) {
+export function FactStrip({ facts, className = '', attributes }: FactStripProps) {
   if (!facts?.length) return null;
 
   const columns =
@@ -25,6 +28,7 @@ export function FactStrip({ facts, className = '' }: FactStripProps) {
 
   return (
     <div
+      {...attributes}
       className={`grid gap-px overflow-hidden rounded-xl border border-border bg-border font-mono text-label font-semibold uppercase leading-5 tracking-[0.08em] shadow-xs ${columns} ${className}`.trim()}
     >
       {facts.map((fact) => (

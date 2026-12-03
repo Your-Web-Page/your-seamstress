@@ -34,6 +34,11 @@ import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@your-web-page/yourweb-core/lib/schema';
 import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 import { buildCanonicalUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
+import {
+  blockEditingAttributes,
+  fieldEditingAttributes,
+  type EditableAttributes,
+} from '@your-web-page/yourweb-core/visual-editor';
 
 const SECTION_CLASS =
   'theme-band-wine relative overflow-x-clip border-b border-border py-8 md:py-10 lg:py-14';
@@ -44,6 +49,14 @@ const BULLET_ITEM_CLASS =
   "relative pl-6 before:absolute before:left-0 before:top-[0.68em] before:size-2 before:bg-primary before:content-['']";
 const PROSE_CLASS =
   "max-w-[68ch] text-base leading-[1.75] [&_h2]:mb-[0.7em] [&_h2]:mt-[2.2em] [&_h2]:text-[clamp(1.4rem,2.6vw,2rem)] [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2:first-child]:mt-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.68em] [&_li]:before:size-[7px] [&_li]:before:bg-primary [&_li]:before:content-[''] [&_p]:mb-4 [&_ul]:mb-5 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-2.5";
+
+/** Mark a detail page's document as one editable preview block. */
+const detailBlockAttrs = (draft: boolean, section: string, label: string): EditableAttributes =>
+  draft ? blockEditingAttributes({ field: 'document', index: 0, blockType: section, label }) : {};
+
+/** Mark one root document field on a detail page. */
+const detailFieldAttrs = (draft: boolean, name: string, label?: string): EditableAttributes =>
+  draft ? fieldEditingAttributes({ name, label }) : {};
 
 /** Shared section wrapper for detail pages. */
 function DetailSection({ children }: { children: ReactNode }) {
@@ -58,17 +71,27 @@ function DetailSection({ children }: { children: ReactNode }) {
  * Hero media section shared by service, project, and post detail pages. It uses
  * the full image at its own ratio, so opening a piece never crops the photo.
  */
-function DetailHeroMedia({ image, alt }: { image: unknown; alt: string }) {
+function DetailHeroMedia({
+  image,
+  alt,
+  attributes,
+}: {
+  image: unknown;
+  alt: string;
+  attributes?: EditableAttributes;
+}) {
   if (!image) return null;
   return (
     <DetailSection>
-      <MediaFigure
-        image={image as never}
-        alt={alt}
-        aspect="full"
-        priority
-        sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)"
-      />
+      <div {...attributes}>
+        <MediaFigure
+          image={image as never}
+          alt={alt}
+          aspect="full"
+          priority
+          sizes="(min-width: 1360px) 1280px, calc(100vw - 2rem)"
+        />
+      </div>
     </DetailSection>
   );
 }
@@ -116,7 +139,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
     ];
 
     return (
-      <>
+      <div {...detailBlockAttrs(draft, 'services', routes.services.label)}>
         <JsonLd
           nodes={[
             webPageNode({
@@ -136,6 +159,10 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           lead={item.intro}
           leadContent={item.introContent}
           breadcrumbs={serviceCrumbs}
+          fieldAttributes={{
+            title: detailFieldAttrs(draft, 'title', 'Title'),
+            lead: detailFieldAttrs(draft, 'intro', 'Intro'),
+          }}
         >
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -143,7 +170,11 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             </Button>
           </div>
         </PageHeader>
-        <DetailHeroMedia image={item.image} alt={item.title} />
+        <DetailHeroMedia
+          image={item.image}
+          alt={item.title}
+          attributes={detailFieldAttrs(draft, 'image', 'Image')}
+        />
         <DetailSection>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.8fr_1.2fr]">
             <Reveal className="h-full">
@@ -155,7 +186,10 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
               </Card>
             </Reveal>
             <Reveal className="h-full">
-              <Card className={`${CARD_CELL_CLASS} h-full max-w-[68ch] text-base leading-[1.75]`}>
+              <Card
+                className={`${CARD_CELL_CLASS} h-full max-w-[68ch] text-base leading-[1.75]`}
+                {...detailFieldAttrs(draft, 'overview', 'Overview')}
+              >
                 {item.overview.map((text) => (
                   <p className="whitespace-pre-line" key={text}>{text}</p>
                 ))}
@@ -166,7 +200,9 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
         {item.content ? (
           <DetailSection>
             <Reveal className={PROSE_CLASS}>
-              <LexicalContent data={item.content} />
+              <div {...detailFieldAttrs(draft, 'content', 'Content')}>
+                <LexicalContent data={item.content} />
+              </div>
             </Reveal>
           </DetailSection>
         ) : null}
@@ -175,7 +211,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             <Reveal className="h-full">
               <Card className={CARD_CELL_CLASS}>
                 <span className={EYEBROW_CLASS}>What is included</span>
-                <ul className="list-none space-y-2.5">
+                <ul {...detailFieldAttrs(draft, 'included', 'What is included')} className="list-none space-y-2.5">
                   {item.included.map((text) => (
                     <li className={`${BULLET_ITEM_CLASS} whitespace-pre-line`} key={text}>
                       {text}
@@ -187,7 +223,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             <Reveal className="h-full">
               <Card className={CARD_CELL_CLASS}>
                 <span className={EYEBROW_CLASS}>Who it is for</span>
-                <ul className="list-none space-y-2.5">
+                <ul {...detailFieldAttrs(draft, 'forWho', 'Who it is for')} className="list-none space-y-2.5">
                   {item.forWho.map((text) => (
                     <li className={`${BULLET_ITEM_CLASS} whitespace-pre-line`} key={text}>
                       {text}
@@ -199,7 +235,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             <Reveal className="h-full">
               <Card className={CARD_CELL_CLASS}>
                 <span className={EYEBROW_CLASS}>The process</span>
-                <ol className="[counter-reset:steps] space-y-3.5">
+                <ol {...detailFieldAttrs(draft, 'steps', 'Process steps')} className="[counter-reset:steps] space-y-3.5">
                   {item.steps.map((step) => (
                     <li
                       className="relative [counter-increment:steps] pl-11 before:absolute before:left-0 before:top-0 before:grid before:size-[30px] before:place-items-center before:bg-primary/10 before:font-mono before:text-label before:font-bold before:text-primary-strong before:content-[counter(steps)]"
@@ -230,7 +266,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           </Grid>
         </DetailSection>
         <CtaBand />
-      </>
+      </div>
     );
   }
 
@@ -254,7 +290,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
     ];
 
     return (
-      <>
+      <div {...detailBlockAttrs(draft, 'projects', routes.projects.label)}>
         <JsonLd
           nodes={[
             webPageNode({
@@ -274,8 +310,16 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           lead={item.summary}
           leadContent={item.summaryContent}
           breadcrumbs={projectCrumbs}
+          fieldAttributes={{
+            title: detailFieldAttrs(draft, 'title', 'Title'),
+            lead: detailFieldAttrs(draft, 'summary', 'Summary'),
+          }}
         />
-        <DetailHeroMedia image={item.image} alt={item.title} />
+        <DetailHeroMedia
+          image={item.image}
+          alt={item.title}
+          attributes={detailFieldAttrs(draft, 'image', 'Image')}
+        />
         <DetailSection>
           <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[0.8fr_1.2fr]">
             <Reveal className="h-full">
@@ -297,7 +341,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             </Reveal>
             <Reveal className="h-full">
               <Card className={`${CARD_CELL_CLASS} h-full max-w-[68ch] justify-center text-base leading-[1.75]`}>
-                <p className="whitespace-pre-line">
+                <p {...detailFieldAttrs(draft, 'approach', 'Approach')} className="whitespace-pre-line">
                   {item.approach}
                 </p>
               </Card>
@@ -323,7 +367,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           </Grid>
         </DetailSection>
         <CtaBand />
-      </>
+      </div>
     );
   }
 
@@ -342,7 +386,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
     ];
 
     return (
-      <>
+      <div {...detailBlockAttrs(draft, 'posts', routes.posts.label)}>
         <JsonLd
           nodes={[
             webPageNode({
@@ -363,6 +407,10 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           title={item.title}
           lead={item.excerpt}
           breadcrumbs={articleCrumbs}
+          fieldAttributes={{
+            title: detailFieldAttrs(draft, 'title', 'Title'),
+            lead: detailFieldAttrs(draft, 'excerpt', 'Excerpt'),
+          }}
         >
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-label font-medium uppercase leading-5 tracking-[0.08em] text-muted-foreground">
             <span>{item.publishDate}</span>
@@ -370,10 +418,14 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             {item.tags.length ? <span>{item.tags.join(' · ')}</span> : null}
           </div>
         </PageHeader>
-        <DetailHeroMedia image={item.image} alt={item.title} />
+        <DetailHeroMedia
+          image={item.image}
+          alt={item.title}
+          attributes={detailFieldAttrs(draft, 'image', 'Image')}
+        />
         <DetailSection>
           <Reveal className={PROSE_CLASS}>
-            <article>
+            <article {...detailFieldAttrs(draft, 'content', 'Content')}>
               {item.content ? (
                 <LexicalContent data={item.content} converters={makePostConverters(routes) as any} />
               ) : null}
@@ -399,7 +451,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
           </Grid>
         </DetailSection>
         <CtaBand />
-      </>
+      </div>
     );
   }
 

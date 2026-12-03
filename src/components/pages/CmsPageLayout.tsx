@@ -49,7 +49,11 @@ import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@your-web-page
 import { resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { resolveMediaForDisplay, type PayloadMediaObject } from '@your-web-page/yourweb-core/lib/media/media';
 import { resolveParkingLocations } from '@your-web-page/yourweb-core/lib/maps/map';
-import { EditableBlock } from '@your-web-page/yourweb-core/visual-editor';
+import {
+  EditableBlock,
+  fieldEditingAttributes,
+  type EditableAttributes,
+} from '@your-web-page/yourweb-core/visual-editor';
 import { breadcrumbNode, faqNode, faqQuestions, itemListNode, webPageNode } from '@your-web-page/yourweb-core/lib/schema';
 
 const EYEBROW_CLASS = 'font-mono text-label font-medium uppercase leading-5 tracking-[0.14em]';
@@ -71,6 +75,10 @@ const OWN_COLLECTION_BY_PATH: Record<string, string> = {
 };
 
 const plain = (value: unknown): string => lexicalToPlainText(value);
+
+/** Mark one field inside a block for the draft-preview editor. */
+const fieldAttrs = (draft: boolean, name: string, label?: string): EditableAttributes =>
+  draft ? fieldEditingAttributes({ name, label }) : {};
 
 /** The stitched grid is a home-page flourish; inner pages keep the calmer bands. */
 const bandFor = (index: number, isHome: boolean) => {
@@ -117,19 +125,24 @@ function SectionHeader({
   heading,
   action,
   tightTracking = false,
+  eyebrowAttributes,
+  headingAttributes,
 }: {
   eyebrow?: string;
   heading?: string;
   action?: ReactNode;
   tightTracking?: boolean;
+  eyebrowAttributes?: EditableAttributes;
+  headingAttributes?: EditableAttributes;
 }) {
   if (!eyebrow && !heading) return null;
   return (
     <Reveal className={`${action ? 'mb-10' : 'mb-8'} flex flex-wrap items-end justify-between gap-6`}>
       <div>
-        {eyebrow ? <span className={EYEBROW_CLASS}>{eyebrow}</span> : null}
+        {eyebrow ? <span {...eyebrowAttributes} className={EYEBROW_CLASS}>{eyebrow}</span> : null}
         {heading ? (
           <h2
+            {...headingAttributes}
             className={`mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight ${
               tightTracking ? 'tracking-[-0.04em]' : 'tracking-tight'
             } [overflow-wrap:anywhere]`}
@@ -148,15 +161,18 @@ function HeroActionButton({
   link,
   variant = 'default',
   withArrow = false,
+  attributes,
 }: {
   link: ResolvedLink | null | undefined;
   variant?: 'default' | 'outline';
   withArrow?: boolean;
+  attributes?: EditableAttributes;
 }) {
   if (!link) return null;
   return (
     <Button asChild variant={variant} size="lg">
       <Link
+        {...attributes}
         href={link.href}
         target={link.newTab ? '_blank' : undefined}
         rel={link.newTab ? 'noopener noreferrer' : undefined}
@@ -427,11 +443,12 @@ export async function CmsPageLayout({
                       />
                       <div className="relative">
                         {block.eyebrow ? (
-                          <p className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">
+                          <p {...fieldAttrs(draft, 'eyebrow', 'Eyebrow')} className="font-mono text-label font-semibold uppercase leading-5 tracking-[0.16em] text-primary-strong">
                             {plain(block.eyebrow)}
                           </p>
                         ) : null}
                         <h1
+                          {...fieldAttrs(draft, 'title', 'Title')}
                           aria-label={heroTitle}
                           className="mt-4 whitespace-nowrap font-script text-[clamp(2.4rem,8.5vw,7rem)] font-normal leading-[0.8] tracking-[-0.01em] text-primary-strong"
                         >
@@ -443,18 +460,28 @@ export async function CmsPageLayout({
                           </span>
                         </h1>
                         {block.highlight ? (
-                          <p className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">
+                          <p {...fieldAttrs(draft, 'highlight', 'Highlight')} className="mt-4 font-heading text-[clamp(1.15rem,2.4vw,1.7rem)] italic leading-tight text-foreground">
                             “{plain(block.highlight)}”
                           </p>
                         ) : null}
                         <ThreadRule className="mx-auto my-6 h-3 w-60 text-primary/70" />
-                        <RichCopy
-                          value={block.lead}
-                          className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90"
-                        />
+                        <div {...fieldAttrs(draft, 'lead', 'Lead')}>
+                          <RichCopy
+                            value={block.lead}
+                            className="mx-auto max-w-[58ch] text-[clamp(1rem,1.45vw,1.15rem)] font-medium leading-[1.75] text-foreground/90"
+                          />
+                        </div>
                         <div className="mt-8 flex flex-wrap justify-center gap-3">
-                          <HeroActionButton link={primary} withArrow />
-                          <HeroActionButton link={secondary} variant="outline" />
+                          <HeroActionButton
+                            link={primary}
+                            withArrow
+                            attributes={fieldAttrs(draft, 'primaryLink', 'Primary link')}
+                          />
+                          <HeroActionButton
+                            link={secondary}
+                            variant="outline"
+                            attributes={fieldAttrs(draft, 'secondaryLink', 'Secondary link')}
+                          />
                         </div>
                         {settings?.hours ? (
                           <p className="mt-7 font-heading text-[clamp(0.95rem,1.5vw,1.2rem)] font-semibold leading-tight text-foreground">
@@ -463,7 +490,11 @@ export async function CmsPageLayout({
                         ) : null}
                       </div>
                     </div>
-                    <FactStrip facts={richFacts(block.facts)} className="mt-8" />
+                    <FactStrip
+                      facts={richFacts(block.facts)}
+                      className="mt-8"
+                      attributes={fieldAttrs(draft, 'facts', 'Stats / facts')}
+                    />
                   </div>
                 </section>
               );
@@ -479,11 +510,26 @@ export async function CmsPageLayout({
                 leadContent={lexicalValue(block.lead) ?? undefined}
                 breadcrumbs={pageCrumbs}
                 facts={richFacts(block.facts)}
+                fieldAttributes={{
+                  label: fieldAttrs(draft, 'eyebrow', 'Eyebrow'),
+                  title: fieldAttrs(draft, 'title', 'Title'),
+                  highlight: fieldAttrs(draft, 'highlight', 'Highlight'),
+                  lead: fieldAttrs(draft, 'lead', 'Lead'),
+                  facts: fieldAttrs(draft, 'facts', 'Stats / facts'),
+                }}
                 actions={
                   primary || secondary ? (
                     <>
-                      <HeroActionButton link={primary} withArrow />
-                      <HeroActionButton link={secondary} variant="outline" />
+                      <HeroActionButton
+                        link={primary}
+                        withArrow
+                        attributes={fieldAttrs(draft, 'primaryLink', 'Primary link')}
+                      />
+                      <HeroActionButton
+                        link={secondary}
+                        variant="outline"
+                        attributes={fieldAttrs(draft, 'secondaryLink', 'Secondary link')}
+                      />
                     </>
                   ) : undefined
                 }
@@ -494,9 +540,14 @@ export async function CmsPageLayout({
           case 'content':
             return (
               <PageSection key={key} tone={tone}>
-                <SectionHeader eyebrow={plain(block.eyebrow)} heading={plain(block.heading)} />
+                <SectionHeader
+                  eyebrow={plain(block.eyebrow)}
+                  heading={plain(block.heading)}
+                  eyebrowAttributes={fieldAttrs(draft, 'eyebrow', 'Eyebrow')}
+                  headingAttributes={fieldAttrs(draft, 'heading', 'Heading')}
+                />
                 <Reveal>
-                  <div className={PROSE_CLASS}>
+                  <div {...fieldAttrs(draft, 'content', 'Content')} className={PROSE_CLASS}>
                     <LexicalContent data={block.content} />
                   </div>
                 </Reveal>
@@ -511,26 +562,37 @@ export async function CmsPageLayout({
                 text={plain(block.text)}
                 primaryLink={block.primaryLink}
                 secondaryLink={block.secondaryLink}
+                fieldAttributes={{
+                  title: fieldAttrs(draft, 'title', 'Title'),
+                  text: fieldAttrs(draft, 'text', 'Text'),
+                  primaryLink: fieldAttrs(draft, 'primaryLink', 'Primary link'),
+                  secondaryLink: fieldAttrs(draft, 'secondaryLink', 'Secondary link'),
+                }}
               />
             );
 
           case 'testimonials':
             if (routes.testimonials.enabled === false) return null;
             return (
-              <TestimonialsSection
-                key={key}
-                draft={draft}
-                showEmpty={ownCollection === 'testimonials'}
-                eyebrow={plain(block.eyebrow)}
-                heading={plain(block.heading)}
-                limit={Number(block.limit)}
-                paginate={ownCollection === 'testimonials'}
-                sectionLabel={routes.testimonials.label}
-              />
+              <div {...fieldAttrs(draft, 'heading', 'Heading')} key={key}>
+                <TestimonialsSection
+                  draft={draft}
+                  showEmpty={ownCollection === 'testimonials'}
+                  eyebrow={plain(block.eyebrow)}
+                  heading={plain(block.heading)}
+                  limit={Number(block.limit)}
+                  paginate={ownCollection === 'testimonials'}
+                  sectionLabel={routes.testimonials.label}
+                />
+              </div>
             );
 
           case 'reviewInvite':
-            return <ReviewInvite key={key} block={block} routes={routes} />;
+            return (
+              <div {...fieldAttrs(draft, 'heading', 'Heading')} key={key}>
+                <ReviewInvite block={block} routes={routes} />
+              </div>
+            );
 
           case 'cardGrid':
             return (
@@ -547,7 +609,7 @@ export async function CmsPageLayout({
             );
 
           case 'form':
-            return <FormBlock key={key} block={block} tone={tone} />;
+            return <FormBlock key={key} block={block} tone={tone} draft={draft} />;
 
           case 'posts':
             if (routes.posts.enabled === false) return null;
@@ -566,18 +628,20 @@ export async function CmsPageLayout({
                 {block.eyebrow || block.heading || block.notice ? (
                   <Reveal className="mb-10">
                     {block.eyebrow ? (
-                      <span className={EYEBROW_CLASS}>{plain(block.eyebrow)}</span>
+                      <span {...fieldAttrs(draft, 'eyebrow', 'Eyebrow')} className={EYEBROW_CLASS}>{plain(block.eyebrow)}</span>
                     ) : null}
                     {block.heading ? (
-                      <h2 className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">
+                      <h2 {...fieldAttrs(draft, 'heading', 'Heading')} className="mt-3 break-words font-heading text-[clamp(2rem,4.6vw,4rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]">
                         {plain(block.heading)}
                       </h2>
                     ) : null}
                     {block.notice ? (
-                      <RichCopy
-                        value={block.notice}
-                        className="mt-4 max-w-[68ch] text-copy leading-relaxed text-muted-foreground"
-                      />
+                      <div {...fieldAttrs(draft, 'notice', 'Notice')}>
+                        <RichCopy
+                          value={block.notice}
+                          className="mt-4 max-w-[68ch] text-copy leading-relaxed text-muted-foreground"
+                        />
+                      </div>
                     ) : null}
                   </Reveal>
                 ) : null}
@@ -587,31 +651,33 @@ export async function CmsPageLayout({
 
           case 'map':
             return (
-              <ContactMap
-                key={key}
-                brand={settings?.brand}
-                eyebrow={plain(block.eyebrow)}
-                heading={plain(block.heading)}
-                address={plain(block.address) || settings?.address}
-                latitude={block.latitude}
-                longitude={block.longitude}
-                googleMapsUrl={block.googleMapsUrl}
-                googleMapsLabel={block.googleMapsLabel}
-                appleMapsUrl={block.appleMapsUrl}
-                appleMapsLabel={block.appleMapsLabel}
-              />
+              <div {...fieldAttrs(draft, 'heading', 'Heading')} key={key}>
+                <ContactMap
+                  brand={settings?.brand}
+                  eyebrow={plain(block.eyebrow)}
+                  heading={plain(block.heading)}
+                  address={plain(block.address) || settings?.address}
+                  latitude={block.latitude}
+                  longitude={block.longitude}
+                  googleMapsUrl={block.googleMapsUrl}
+                  googleMapsLabel={block.googleMapsLabel}
+                  appleMapsUrl={block.appleMapsUrl}
+                  appleMapsLabel={block.appleMapsLabel}
+                />
+              </div>
             );
 
           case 'parking':
             return (
-              <ParkingSection
-                key={key}
-                eyebrow={plain(block.eyebrow)}
-                heading={plain(block.heading)}
-                intro={typeof block.intro === 'string' ? block.intro : null}
-                locations={resolveParkingLocations(block.locations)}
-                draft={draft}
-              />
+              <div {...fieldAttrs(draft, 'heading', 'Heading')} key={key}>
+                <ParkingSection
+                  eyebrow={plain(block.eyebrow)}
+                  heading={plain(block.heading)}
+                  intro={typeof block.intro === 'string' ? block.intro : null}
+                  locations={resolveParkingLocations(block.locations)}
+                  draft={draft}
+                />
+              </div>
             );
 
           default:
@@ -660,7 +726,14 @@ async function CardGrid({
   const eyebrow = plain(block.eyebrow);
   const headingText = plain(block.heading);
   const header = (action?: ReactNode) => (
-    <SectionHeader eyebrow={eyebrow} heading={headingText} action={action} tightTracking />
+    <SectionHeader
+      eyebrow={eyebrow}
+      heading={headingText}
+      action={action}
+      tightTracking
+      eyebrowAttributes={fieldAttrs(draft, 'eyebrow', 'Eyebrow')}
+      headingAttributes={fieldAttrs(draft, 'heading', 'Heading')}
+    />
   );
 
   if (block.source === 'services') {
@@ -880,13 +953,14 @@ async function CardGrid({
                   {card.number}
                 </span>
                 <h3
+                  {...fieldAttrs(draft, 'cards', 'Cards')}
                   className={`break-words font-heading text-[clamp(1.4rem,2vw,1.9rem)] font-medium leading-tight tracking-tight [overflow-wrap:anywhere]${
                     wrapWithLink ? ' transition-colors duration-200 group-hover:text-primary-strong' : ''
                   }`}
                 >
                   <InlineRichCopy value={card.title} />
                 </h3>
-                <div className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere] [&_p]:m-0 [&_p+p]:mt-3">
+                <div {...fieldAttrs(draft, 'cards', 'Cards')} className="break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere] [&_p]:m-0 [&_p+p]:mt-3">
                   {lexicalValue(card.description) ? (
                     <LexicalContent data={card.description} />
                   ) : (
@@ -948,20 +1022,22 @@ async function PostsBlock({
 }
 
 /** Render a Form Builder block alongside its intro card. */
-async function FormBlock({ block, tone }: { block: any; tone: string }) {
+async function FormBlock({ block, tone, draft }: { block: any; tone: string; draft: boolean }) {
   const form = typeof block.form === 'object' ? block.form : null;
   if (!form) return null;
   return (
     <PageSection tone={tone}>
       <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr]">
         <Card className="h-full gap-0 overflow-hidden py-0">
-          <PageHeader
-            label={plain(block.eyebrow)}
-            title={plain(block.heading) || plain(form.title)}
-            lead={lexicalToPlainText(block.description)}
-            leadContent={lexicalValue(block.description) ?? undefined}
-            className="h-full bg-transparent !py-6 md:!py-8"
-          />
+          <div {...fieldAttrs(draft, 'heading', 'Heading')}>
+            <PageHeader
+              label={plain(block.eyebrow)}
+              title={plain(block.heading) || plain(form.title)}
+              lead={lexicalToPlainText(block.description)}
+              leadContent={lexicalValue(block.description) ?? undefined}
+              className="h-full bg-transparent !py-6 md:!py-8"
+            />
+          </div>
         </Card>
         <PayloadForm form={form} />
       </div>

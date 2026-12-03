@@ -1,5 +1,6 @@
 /** Module for page header (components/layout/PageHeader.tsx). */
 import type { ReactNode } from 'react';
+import type { EditableAttributes } from '@your-web-page/yourweb-core/visual-editor';
 import { LexicalContent } from '@/components/content/LexicalContent';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/layout/Breadcrumbs';
 import { FactStrip, type Fact } from '@/components/content/FactStrip';
@@ -17,6 +18,14 @@ interface PageHeaderProps {
   preTitle?: ReactNode;
   actions?: ReactNode;
   facts?: Fact[];
+  /** Preview-only attributes that make one part of the header click-to-edit. */
+  fieldAttributes?: {
+    label?: EditableAttributes;
+    title?: EditableAttributes;
+    highlight?: EditableAttributes;
+    lead?: EditableAttributes;
+    facts?: EditableAttributes;
+  };
   children?: ReactNode;
   className?: string;
 }
@@ -36,6 +45,7 @@ export function PageHeader({
   preTitle,
   actions,
   facts,
+  fieldAttributes,
   children,
   className = '',
 }: PageHeaderProps) {
@@ -49,23 +59,25 @@ export function PageHeader({
         {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
         {preTitle}
         <div className="w-full">
-          {label ? <p className="mb-4 font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong [overflow-wrap:anywhere]">{label}</p> : null}
-          <h1 className="my-4 max-w-none break-words font-heading text-[clamp(3rem,7.5vw,7.3rem)] font-medium leading-[0.88] tracking-[-0.06em] [overflow-wrap:anywhere]">
+          {label ? <p {...fieldAttributes?.label} className="mb-4 font-mono text-label font-semibold uppercase leading-5 tracking-[0.12em] text-primary-strong [overflow-wrap:anywhere]">{label}</p> : null}
+          <h1 {...fieldAttributes?.title} className="my-4 max-w-none break-words font-heading text-[clamp(3rem,7.5vw,7.3rem)] font-medium leading-[0.88] tracking-[-0.06em] [overflow-wrap:anywhere]">
             {normalizedTitle}
-            {normalizedHighlight ? <> <mark className="bg-transparent italic text-primary-strong">{normalizedHighlight}</mark></> : null}
+            {normalizedHighlight ? <> <mark {...fieldAttributes?.highlight} className="bg-transparent italic text-primary-strong">{normalizedHighlight}</mark></> : null}
           </h1>
           {normalizedLead ? (
-            leadContent ? (
-              <LexicalContent data={leadContent} className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground" />
-            ) : (
-              <p className="max-w-[58ch] whitespace-pre-line text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">
-                {normalizedLead}
-              </p>
-            )
+            <div {...fieldAttributes?.lead}>
+              {leadContent ? (
+                <LexicalContent data={leadContent} className="max-w-[58ch] text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground" />
+              ) : (
+                <p className="max-w-[58ch] whitespace-pre-line text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium leading-[1.7] text-foreground">
+                  {normalizedLead}
+                </p>
+              )}
+            </div>
           ) : null}
           {children}
           {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
-          <FactStrip facts={facts} className="mt-8" />
+          <FactStrip facts={facts} className="mt-8" attributes={fieldAttributes?.facts} />
         </div>
       </Reveal>
     </section>

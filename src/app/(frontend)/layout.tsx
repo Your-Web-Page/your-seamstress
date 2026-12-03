@@ -7,7 +7,7 @@ import { SiteHeader } from '@/components/site-header/SiteHeader';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteBackground } from '@/components/layout/SiteBackground';
 import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
-import { contentRoutes, disabledSectionForPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { contentRoutesWithDefaults, disabledSectionForPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { organizationNode, websiteNode } from '@your-web-page/yourweb-core/lib/schema';
@@ -83,7 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
     referrer: 'origin-when-cross-origin',
     alternates: {
       canonical: buildCanonicalUrl('/'),
-      types: contentRoutes(settings).posts.enabled !== false
+      types: contentRoutesWithDefaults(settings).posts?.enabled !== false
         ? { 'application/rss+xml': buildCanonicalUrl('/feed.xml') }
         : undefined,
     },
@@ -125,7 +125,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     getCmsServices(),
   ]);
 
-  const routes = contentRoutes(settings);
+  const routes = contentRoutesWithDefaults(settings);
   const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
   // Core resolves internal links through its server runtime, which the browser
   // bundle does not carry. Resolve here so the client header renders the same

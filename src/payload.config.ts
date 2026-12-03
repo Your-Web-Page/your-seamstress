@@ -17,6 +17,7 @@ import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
 import { SITE_EMAIL } from '@/content/email/settings';
 import { seamstressContentGuide } from '@/content/mcp-guide';
+import { VisualEditorSettings } from '@/globals/VisualEditorSettings';
 
 const databaseURI = requireEnv('DATABASE_URI');
 
@@ -59,6 +60,7 @@ export default createPayloadConfig(
     // search labels and seed wiping from those declarations and the
     // relationships they select.
     collections: siteTaxonomies,
+    globals: [VisualEditorSettings],
     db: mongooseAdapter({ url: databaseURI }),
     // The timezone is shared by post dates, feeds, structured data and
     // form-email timestamps.

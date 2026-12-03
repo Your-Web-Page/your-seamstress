@@ -240,6 +240,7 @@ export interface Config {
     'faqs-page': FaqsPage;
     navigation: Navigation;
     footer: Footer;
+    'visual-editor': VisualEditor;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -251,6 +252,7 @@ export interface Config {
     'faqs-page': FaqsPageSelect<false> | FaqsPageSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'visual-editor': VisualEditorSelect<false> | VisualEditorSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -3513,6 +3515,29 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Control click-to-edit while reviewing draft previews.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visual-editor".
+ */
+export interface VisualEditor {
+  id: string;
+  /**
+   * When off, clicking text and blocks in the admin live preview or the standalone /preview page does nothing. Reload an open preview after changing this. The public website is unaffected.
+   */
+  enabled?: boolean | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
@@ -3920,6 +3945,18 @@ export interface FooterSelect<T extends boolean = true> {
   createdBy?: T;
   updatedBy?: T;
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visual-editor_select".
+ */
+export interface VisualEditorSelect<T extends boolean = true> {
+  enabled?: T;
+  createdBy?: T;
+  updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
