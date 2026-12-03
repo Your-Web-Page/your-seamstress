@@ -27,14 +27,15 @@ no code changes and no separate CMS deployment.
 - FAQ categories with their own collection and sort order, plus a form-builder contact form.
 - A newsletter signup in the footer with double opt-in, confirmation and
   one-click unsubscribe; confirmed addresses and their consent dates live in
-  the admin under Forms & Audience.
+  the admin's **Site tools** page.
 - A contact-form inbox with new/read/replied/archived statuses, internal notes,
   an automatic handled date and authenticated CSV downloads for both the inbox
   and newsletter audience.
 - An editor-managed announcement bar with an optional schedule, three tones and
   a dismissible notice.
 - Signed outbound content webhooks for other apps and automations, plus a
-  public `/api/core/health` readiness endpoint for uptime monitors.
+  public `/api/core/health` readiness endpoint for uptime monitors. Each new
+  feature opens from **Site tools**, so the sidebar keeps its existing shape.
 - Live preview and draft mode, so editors can review changes before publishing.
 - Prerendered public pages stay cached until a CMS write invalidates them.
   Publishing, updating, unpublishing or deleting content clears the affected

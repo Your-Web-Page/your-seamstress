@@ -261,6 +261,7 @@ export interface Config {
     'faqs-page': FaqsPage;
     navigation: Navigation;
     footer: Footer;
+    'site-tools': SiteTool;
     'social-settings': SocialSetting;
     'projects-social': ProjectsSocial;
     'posts-social': PostsSocial;
@@ -279,6 +280,7 @@ export interface Config {
     'faqs-page': FaqsPageSelect<false> | FaqsPageSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'site-tools': SiteToolsSelect<false> | SiteToolsSelect<true>;
     'social-settings': SocialSettingsSelect<false> | SocialSettingsSelect<true>;
     'projects-social': ProjectsSocialSelect<false> | ProjectsSocialSelect<true>;
     'posts-social': PostsSocialSelect<false> | PostsSocialSelect<true>;
@@ -4081,6 +4083,25 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
+ * Audience, inbox, webhooks, announcement settings and health in one place. This page stores no content.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-tools".
+ */
+export interface SiteTool {
+  id: string;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "social-settings".
  */
@@ -5680,6 +5701,17 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-tools_select".
+ */
+export interface SiteToolsSelect<T extends boolean = true> {
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "social-settings_select".
  */
 export interface SocialSettingsSelect<T extends boolean = true> {
@@ -6360,9 +6392,6 @@ export interface CollectionQueryWidget {
       | 'macros'
       | 'media'
       | 'form-uploads'
-      | 'newsletter-subscribers'
-      | 'webhooks'
-      | 'webhook-deliveries'
       | 'users'
       | 'social-posts'
       | 'project-types'
@@ -6405,9 +6434,6 @@ export interface ActivityWidget {
           | 'macros'
           | 'media'
           | 'form-uploads'
-          | 'newsletter-subscribers'
-          | 'webhooks'
-          | 'webhook-deliveries'
           | 'users'
           | 'social-posts'
           | 'project-types'
