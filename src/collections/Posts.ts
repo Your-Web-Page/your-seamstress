@@ -17,7 +17,22 @@ import {
 } from '@your-web-page/yourweb-core/payload/fields/macroField';
 import { collectionLabels } from '@your-web-page/yourweb-core/lib/site/collection-labels';
 import { isSectionEnabled } from '@your-web-page/yourweb-core/lib/site/section-flags';
-import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';
+
+
+/** A date-only value that survives a UTC round-trip, so Feb 30 is rejected. */
+function isRealIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
 
 /** Collection of blog posts with public read access restricted to published entries. */
 export const Posts: CollectionConfig = {
@@ -99,11 +114,17 @@ export const Posts: CollectionConfig = {
                   required: true,
                   admin: { width: '35%' },
                   // Feeds, structured data and <time> parse this as a date-only
-                  // value; a timestamp or typo throws in those renderers.
-                  validate: (value: string | null | undefined) =>
-                    !value || getPostPublishedDate(value)
+                  // value; a timestamp or typo throws in those renderers. The
+                  // custom validator replaces Payload's required check, so it
+                  // has to reject empty values itself.
+                  validate: (value: string | null | undefined) => {
+                    if (typeof value !== 'string' || !value.trim()) {
+                      return 'This field is required.';
+                    }
+                    return isRealIsoDate(value.trim())
                       ? true
-                      : 'Use a real date in YYYY-MM-DD format.',
+                      : 'Use a real date in YYYY-MM-DD format.';
+                  },
                 },
                 {
                   name: 'readTime',
