@@ -101,7 +101,6 @@ export const siteGroups: GroupCollectionDefinition[] = [
     taxonomies: [TestimonialSources],
     social: {
       facebookPost: true,
-      instagramPost: true,
       googleUpdate: true,
       linkedinFeed: true,
       email: true,

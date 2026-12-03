@@ -3887,90 +3887,42 @@ export interface ProjectsSocial {
     body: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  facebookStory: {
+  facebookStory?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Project;
     /**
-     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     * Stories publish this one image only (1080 × 1920). Meta’s API cannot add text to a photo story.
      */
-    text?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -3988,90 +3940,42 @@ export interface ProjectsSocial {
      */
     hashtags?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  instagramStory: {
+  instagramStory?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Project;
     /**
-     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     * Stories publish this one image only (1080 × 1920). Meta’s API cannot add text to a photo story.
      */
-    text?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4090,88 +3994,47 @@ export interface ProjectsSocial {
      */
     ctaUrl?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  googlePhoto: {
+  googlePhoto?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Project;
-    category?:
-      ('COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK' | 'OTHER') | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * “Other photo” adds the picture without replacing your cover, logo or profile photo.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    category?:
+      ('OTHER' | 'COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK') | null;
+    /**
+     * This photo is added to your Google Business Profile. No text is published with it.
+     */
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4186,40 +4049,18 @@ export interface ProjectsSocial {
     commentary: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4247,6 +4088,9 @@ export interface ProjectsSocial {
      * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
      */
     consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    /**
+     * The image is already in the message. This also attaches a resized copy to the email.
+     */
     includeImages?: boolean | null;
     /**
      * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
@@ -4261,40 +4105,18 @@ export interface ProjectsSocial {
      */
     text?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4329,90 +4151,42 @@ export interface PostsSocial {
     body: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  facebookStory: {
+  facebookStory?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Post;
     /**
-     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     * Stories publish this one image only (1080 × 1920). Meta’s API cannot add text to a photo story.
      */
-    text?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4430,90 +4204,42 @@ export interface PostsSocial {
      */
     hashtags?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  instagramStory: {
+  instagramStory?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Post;
     /**
-     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     * Stories publish this one image only (1080 × 1920). Meta’s API cannot add text to a photo story.
      */
-    text?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4532,88 +4258,47 @@ export interface PostsSocial {
      */
     ctaUrl?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  googlePhoto: {
+  googlePhoto?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Post;
-    category?:
-      ('COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK' | 'OTHER') | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * “Other photo” adds the picture without replacing your cover, logo or profile photo.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    category?:
+      ('OTHER' | 'COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK') | null;
+    /**
+     * This photo is added to your Google Business Profile. No text is published with it.
+     */
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4628,40 +4313,18 @@ export interface PostsSocial {
     commentary: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4689,6 +4352,9 @@ export interface PostsSocial {
      * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
      */
     consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    /**
+     * The image is already in the message. This also attaches a resized copy to the email.
+     */
     includeImages?: boolean | null;
     /**
      * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
@@ -4703,40 +4369,18 @@ export interface PostsSocial {
      */
     text?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4771,90 +4415,42 @@ export interface ServicesSocial {
     body: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  facebookStory: {
+  facebookStory?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Service;
     /**
-     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     * Stories publish this one image only (1080 × 1920). Meta’s API cannot add text to a photo story.
      */
-    text?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4872,90 +4468,42 @@ export interface ServicesSocial {
      */
     hashtags?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  instagramStory: {
+  instagramStory?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Service;
     /**
-     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     * Stories publish this one image only (1080 × 1920). Meta’s API cannot add text to a photo story.
      */
-    text?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -4974,88 +4522,47 @@ export interface ServicesSocial {
      */
     ctaUrl?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
      */
     autoPublish?: boolean | null;
   };
-  googlePhoto: {
+  googlePhoto?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
     previewItem?: (string | null) | Service;
-    category?:
-      ('COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK' | 'OTHER') | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * “Other photo” adds the picture without replacing your cover, logo or profile photo.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    category?:
+      ('OTHER' | 'COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK') | null;
+    /**
+     * This photo is added to your Google Business Profile. No text is published with it.
+     */
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5070,40 +4577,18 @@ export interface ServicesSocial {
     commentary: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5131,6 +4616,9 @@ export interface ServicesSocial {
      * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
      */
     consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    /**
+     * The image is already in the message. This also attaches a resized copy to the email.
+     */
     includeImages?: boolean | null;
     /**
      * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
@@ -5145,40 +4633,18 @@ export interface ServicesSocial {
      */
     text?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: ('image' | 'meta.image') | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: ('image' | 'meta.image') | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5213,91 +4679,18 @@ export interface TestimonialsSocial {
     body: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
-    };
-    /**
-     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
-     */
-    autoPublish?: boolean | null;
-  };
-  instagramPost: {
-    /**
-     * Choose a real document to resolve every token in this tab.
-     */
-    previewItem?: (string | null) | Testimonial;
-    caption: string;
-    /**
-     * Plain hashtags, for example #tailoring #halifax.
-     */
-    hashtags?: string | null;
-    /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
-     */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5316,40 +4709,18 @@ export interface TestimonialsSocial {
      */
     ctaUrl?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5364,40 +4735,18 @@ export interface TestimonialsSocial {
     commentary: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5425,6 +4774,9 @@ export interface TestimonialsSocial {
      * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
      */
     consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    /**
+     * The image is already in the message. This also attaches a resized copy to the email.
+     */
     includeImages?: boolean | null;
     /**
      * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
@@ -5439,40 +4791,18 @@ export interface TestimonialsSocial {
      */
     text?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5507,40 +4837,18 @@ export interface FaqsSocial {
     body: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5559,40 +4867,18 @@ export interface FaqsSocial {
      */
     ctaUrl?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5607,40 +4893,18 @@ export interface FaqsSocial {
     commentary: string;
     link?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -5668,6 +4932,9 @@ export interface FaqsSocial {
      * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
      */
     consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    /**
+     * The image is already in the message. This also attaches a resized copy to the email.
+     */
     includeImages?: boolean | null;
     /**
      * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
@@ -5682,40 +4949,18 @@ export interface FaqsSocial {
      */
     text?: string | null;
     /**
-     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     * Automatic uses the first image on the item, then its SEO image, the section page image and the site SEO image.
      */
-    image: {
-      primary: {
-        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-        /**
-         * Discovered from this group’s collection, including array and block fields.
-         */
-        field?: 'meta.image' | null;
-        mode?: ('first' | 'position' | 'all') | null;
-        position?: number | null;
-        media?: (string | null) | Media;
-        /**
-         * Optional. Otherwise the image’s own alt text is used.
-         */
-        altOverride?: string | null;
-      };
-      fallbacks?:
-        | {
-            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
-            /**
-             * Discovered from this group’s collection, including array and block fields.
-             */
-            field?: 'meta.image' | null;
-            mode?: ('first' | 'position' | 'all') | null;
-            position?: number | null;
-            media?: (string | null) | Media;
-            /**
-             * Optional. Otherwise the image’s own alt text is used.
-             */
-            altOverride?: string | null;
-            id?: string | null;
-          }[]
-        | null;
+    image?: {
+      source?: ('auto' | 'media' | 'none') | null;
+      /**
+       * Scaled to the size this channel publishes.
+       */
+      media?: (string | null) | Media;
+      /**
+       * Optional. Otherwise the image’s own alt text is used.
+       */
+      alt?: string | null;
     };
     /**
      * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
@@ -6216,27 +5461,9 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6244,31 +5471,12 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
     | T
     | {
         previewItem?: T;
-        text?: T;
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6281,27 +5489,9 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6309,31 +5499,12 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
     | T
     | {
         previewItem?: T;
-        text?: T;
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6347,27 +5518,9 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6379,27 +5532,9 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6412,27 +5547,9 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6457,27 +5574,9 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6502,27 +5601,9 @@ export interface PostsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6530,31 +5611,12 @@ export interface PostsSocialSelect<T extends boolean = true> {
     | T
     | {
         previewItem?: T;
-        text?: T;
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6567,27 +5629,9 @@ export interface PostsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6595,31 +5639,12 @@ export interface PostsSocialSelect<T extends boolean = true> {
     | T
     | {
         previewItem?: T;
-        text?: T;
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6633,27 +5658,9 @@ export interface PostsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6665,27 +5672,9 @@ export interface PostsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6698,27 +5687,9 @@ export interface PostsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6743,27 +5714,9 @@ export interface PostsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6788,27 +5741,9 @@ export interface ServicesSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6816,31 +5751,12 @@ export interface ServicesSocialSelect<T extends boolean = true> {
     | T
     | {
         previewItem?: T;
-        text?: T;
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6853,27 +5769,9 @@ export interface ServicesSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6881,31 +5779,12 @@ export interface ServicesSocialSelect<T extends boolean = true> {
     | T
     | {
         previewItem?: T;
-        text?: T;
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6919,27 +5798,9 @@ export interface ServicesSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6951,27 +5812,9 @@ export interface ServicesSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -6984,27 +5827,9 @@ export interface ServicesSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7029,27 +5854,9 @@ export interface ServicesSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7074,60 +5881,9 @@ export interface TestimonialsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
-            };
-        autoPublish?: T;
-      };
-  instagramPost?:
-    | T
-    | {
-        previewItem?: T;
-        caption?: T;
-        hashtags?: T;
-        image?:
-          | T
-          | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7141,27 +5897,9 @@ export interface TestimonialsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7174,27 +5912,9 @@ export interface TestimonialsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7219,27 +5939,9 @@ export interface TestimonialsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7264,27 +5966,9 @@ export interface FaqsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7298,27 +5982,9 @@ export interface FaqsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7331,27 +5997,9 @@ export interface FaqsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
@@ -7376,27 +6024,9 @@ export interface FaqsSocialSelect<T extends boolean = true> {
         image?:
           | T
           | {
-              primary?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                  };
-              fallbacks?:
-                | T
-                | {
-                    type?: T;
-                    field?: T;
-                    mode?: T;
-                    position?: T;
-                    media?: T;
-                    altOverride?: T;
-                    id?: T;
-                  };
+              source?: T;
+              media?: T;
+              alt?: T;
             };
         autoPublish?: T;
       };
