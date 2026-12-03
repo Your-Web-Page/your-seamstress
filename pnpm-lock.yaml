@@ -90,7 +90,7 @@ importers:
         specifier: ^8.0.2
         version: 8.0.2
       '@your-web-page/yourweb-core':
-        specifier: file:vendor/your-web-page-yourweb-core-0.28.13.tgz
+        specifier: file:./vendor/your-web-page-yourweb-core-0.28.13.tgz
         version: file:vendor/your-web-page-yourweb-core-0.28.13.tgz(395fac263810d52920b2e388e5a3bb6c)
       autoprefixer:
         specifier: ^10.7.1
