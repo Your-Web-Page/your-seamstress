@@ -10,6 +10,7 @@ import { LexicalContent } from '@/components/content/LexicalContent';
 import { GoogleIcon } from '@/components/site-footer/GoogleIcon';
 import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
+import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Button } from '@/components/ui/button';
 import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveItemLink, resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
@@ -63,6 +64,7 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
               </span>
             </Link>
             <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
+            <NewsletterForm />
             {contactContent ? (
               <address className="not-italic">
                 <LexicalContent

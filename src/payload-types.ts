@@ -99,18 +99,18 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_69791136".
+ * via the `definition` "LexicalNodes_7D5F79AD".
  */
-export type LexicalNodes_69791136 =
+export type LexicalNodes_7D5F79AD =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_69791136>
+  | SerializedParagraphNode<LexicalNodes_7D5F79AD>
   | SerializedInlineBlockNode<MacroInlineBlock>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
   | SerializedUploadNode<'form-uploads'>
-  | SerializedQuoteNode<LexicalNodes_69791136>
+  | SerializedQuoteNode<LexicalNodes_7D5F79AD>
   | SerializedRelationshipNode<
       | 'pages'
       | 'projects'
@@ -119,6 +119,9 @@ export type LexicalNodes_69791136 =
       | 'testimonials'
       | 'faqs'
       | 'macros'
+      | 'newsletter-subscribers'
+      | 'webhooks'
+      | 'webhook-deliveries'
       | 'users'
       | 'social-connections'
       | 'social-posts'
@@ -135,11 +138,11 @@ export type LexicalNodes_69791136 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_69791136, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_69791136, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_69791136>
-  | SerializedListItemNode<LexicalNodes_69791136>
-  | SerializedHeadingNode<LexicalNodes_69791136>;
+  | SerializedAutoLinkNode<LexicalNodes_7D5F79AD, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_7D5F79AD, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_7D5F79AD>
+  | SerializedListItemNode<LexicalNodes_7D5F79AD>
+  | SerializedHeadingNode<LexicalNodes_7D5F79AD>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_A30AD321".
@@ -188,6 +191,9 @@ export interface Config {
     macros: Macro;
     media: Media;
     'form-uploads': FormUpload;
+    'newsletter-subscribers': NewsletterSubscriber;
+    webhooks: Webhook;
+    'webhook-deliveries': WebhookDelivery;
     users: User;
     'social-connections': SocialConnection;
     'social-posts': SocialPost;
@@ -219,6 +225,9 @@ export interface Config {
     macros: MacrosSelect<false> | MacrosSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
+    'newsletter-subscribers': NewsletterSubscribersSelect<false> | NewsletterSubscribersSelect<true>;
+    webhooks: WebhooksSelect<false> | WebhooksSelect<true>;
+    'webhook-deliveries': WebhookDeliveriesSelect<false> | WebhookDeliveriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'social-connections': SocialConnectionsSelect<false> | SocialConnectionsSelect<true>;
     'social-posts': SocialPostsSelect<false> | SocialPostsSelect<true>;
@@ -291,6 +300,7 @@ export interface Config {
   jobs: {
     tasks: {
       'social-publish': TaskSocialPublish;
+      'webhook-deliver': TaskWebhookDeliver;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -408,7 +418,7 @@ export interface HeroBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
@@ -441,7 +451,7 @@ export interface HeroBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -759,7 +769,7 @@ export interface Service {
   image?: (string | null) | Media;
   short: string;
   intro: string;
-  content?: LexicalRichText<LexicalNodes_69791136> | null;
+  content?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
   overview: {
     text: string;
     id?: string | null;
@@ -859,7 +869,7 @@ export interface Faq {
   category: string | FaqCategory;
   groupTitle?: ('General' | 'Tailoring' | 'Embroidery') | null;
   question: string;
-  answer: LexicalRichText<LexicalNodes_69791136>;
+  answer: LexicalRichText<LexicalNodes_7D5F79AD>;
   keyId: string;
   featuredOnHome?: boolean | null;
   sortOrder?: number | null;
@@ -910,7 +920,7 @@ export interface FaqCategory {
 export interface ContentBlock {
   eyebrow?: string | null;
   heading?: string | null;
-  content?: LexicalRichText<LexicalNodes_69791136> | null;
+  content?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -954,7 +964,7 @@ export interface CtaBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
@@ -987,7 +997,7 @@ export interface CtaBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1013,7 +1023,7 @@ export interface CardGridBlock {
     | {
         title: string;
         eyebrow?: string | null;
-        description?: LexicalRichText<LexicalNodes_69791136> | null;
+        description?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
         link?: {
           enabled?: boolean | null;
           type?: ('internal' | 'section' | 'external') | null;
@@ -1043,7 +1053,7 @@ export interface CardGridBlock {
                 value: string | Faq;
               } | null);
           section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-          url?: LexicalRichText<LexicalNodes_69791136> | null;
+          url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
           newTab?: boolean | null;
         };
         number?: string | null;
@@ -1165,7 +1175,7 @@ export interface ReviewInviteBlock {
             value: string | Faq;
           } | null);
       section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-      url?: LexicalRichText<LexicalNodes_69791136> | null;
+      url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
       newTab?: boolean | null;
     };
     id?: string | null;
@@ -1202,7 +1212,7 @@ export interface ReviewInviteBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1232,7 +1242,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date | Time)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_69791136>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_7D5F79AD>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -1257,7 +1267,7 @@ export interface Form {
          */
         includeAttachments?: boolean | null;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_69791136> | null;
+        message?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -1318,7 +1328,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_69791136> | null;
+  message?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1485,7 +1495,7 @@ export interface Macro {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -1539,6 +1549,106 @@ export interface FormUpload {
   };
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Double opt-in email subscribers. Confirmation and unsubscribe links are signed and expire independently of the social publishing keys. Signed-in admins can download confirmed addresses from /api/core/newsletter/export.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers".
+ */
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  name?: string | null;
+  status: 'pending' | 'subscribed' | 'unsubscribed';
+  /**
+   * Where the signup came from, for example the site footer.
+   */
+  source?: string | null;
+  consentAt?: string | null;
+  confirmedAt?: string | null;
+  unsubscribedAt?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Send signed content events to an HTTPS endpoint such as an automation tool or another app. Set WEBHOOK_SECRET in the server environment.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhooks".
+ */
+export interface Webhook {
+  id: string;
+  name: string;
+  /**
+   * Public HTTPS endpoint only. Redirects are not followed.
+   */
+  url: string;
+  enabled?: boolean | null;
+  /**
+   * At least one event. Draft-only edits are not sent.
+   */
+  events: ('entry.created' | 'entry.updated' | 'entry.published' | 'entry.deleted' | 'global.updated')[];
+  description?: string | null;
+  lastStatus?: ('never' | 'success' | 'failed') | null;
+  lastDeliveredAt?: string | null;
+  lastError?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Read-only delivery history. Retries are attempted automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhook-deliveries".
+ */
+export interface WebhookDelivery {
+  id: string;
+  webhook: string | Webhook;
+  event: 'entry.created' | 'entry.updated' | 'entry.published' | 'entry.deleted' | 'global.updated';
+  collection?: string | null;
+  globalSlug?: string | null;
+  documentId?: string | null;
+  status: 'queued' | 'delivering' | 'delivered' | 'failed';
+  attempts?: number | null;
+  responseStatus?: number | null;
+  responseBody?: string | null;
+  error?: string | null;
+  payload:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1817,6 +1927,8 @@ export interface Search {
   createdAt: string;
 }
 /**
+ * Read enquiries, mark them read, replied or archived, keep internal notes, and export the inbox as CSV.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */
@@ -1840,6 +1952,18 @@ export interface FormSubmission {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Track whether this enquiry has been read, answered or archived.
+   */
+  status: 'new' | 'read' | 'replied' | 'archived';
+  /**
+   * Only visible in the admin panel. Never included in customer email.
+   */
+  adminNotes?: string | null;
+  /**
+   * Set automatically when the status becomes replied or archived.
+   */
+  handledAt?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -1929,7 +2053,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'social-publish' | 'schedulePublish';
+        taskSlug: 'inline' | 'social-publish' | 'webhook-deliver' | 'schedulePublish';
         taskID: string;
         input:
           | {
@@ -1960,13 +2084,13 @@ export interface PayloadJob {
           | boolean
           | null;
         parent?: {
-          taskSlug?: ('inline' | 'social-publish' | 'schedulePublish') | null;
+          taskSlug?: ('inline' | 'social-publish' | 'webhook-deliver' | 'schedulePublish') | null;
           taskID?: string | null;
         };
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'social-publish' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'social-publish' | 'webhook-deliver' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processingUntil?: string | null;
@@ -2020,6 +2144,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'form-uploads';
         value: string | FormUpload;
+      } | null)
+    | ({
+        relationTo: 'newsletter-subscribers';
+        value: string | NewsletterSubscriber;
       } | null)
     | ({
         relationTo: 'users';
@@ -2768,6 +2896,62 @@ export interface FormUploadsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletter-subscribers_select".
+ */
+export interface NewsletterSubscribersSelect<T extends boolean = true> {
+  email?: T;
+  name?: T;
+  status?: T;
+  source?: T;
+  consentAt?: T;
+  confirmedAt?: T;
+  unsubscribedAt?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhooks_select".
+ */
+export interface WebhooksSelect<T extends boolean = true> {
+  name?: T;
+  url?: T;
+  enabled?: T;
+  events?: T;
+  description?: T;
+  lastStatus?: T;
+  lastDeliveredAt?: T;
+  lastError?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhook-deliveries_select".
+ */
+export interface WebhookDeliveriesSelect<T extends boolean = true> {
+  webhook?: T;
+  event?: T;
+  collection?: T;
+  globalSlug?: T;
+  documentId?: T;
+  status?: T;
+  attempts?: T;
+  responseStatus?: T;
+  responseBody?: T;
+  error?: T;
+  payload?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -3185,6 +3369,9 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  status?: T;
+  adminNotes?: T;
+  handledAt?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -3309,6 +3496,64 @@ export interface Setting {
     countryCode: string;
     postalCode?: string | null;
     summary: string;
+  };
+  announcement?: {
+    /**
+     * Turn this on to show a short message above the page. Turn it off to hide the bar without deleting its text.
+     */
+    enabled?: boolean | null;
+    /**
+     * Keep it short: one or two sentences. The bar is shown above the page content and wraps on small screens.
+     */
+    message?: string | null;
+    tone?: ('info' | 'success' | 'warning') | null;
+    /**
+     * Optional. Leave empty to show as soon as the bar is enabled. Uses the site timezone.
+     */
+    startAt?: string | null;
+    /**
+     * Optional. The bar hides automatically after this time. Uses the site timezone.
+     */
+    endAt?: string | null;
+    /**
+     * A dismissible bar remembers the choice in the visitor’s browser until the message or start time changes.
+     */
+    dismissible?: boolean | null;
+    /**
+     * Optional action shown with the message. Pick a page, a section or a custom URL. Leave the link type empty when there is no link.
+     */
+    link?: {
+      label?: string | null;
+      type?: ('internal' | 'section' | 'external') | null;
+      internal?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'projects';
+            value: string | Project;
+          } | null)
+        | ({
+            relationTo: 'posts';
+            value: string | Post;
+          } | null)
+        | ({
+            relationTo: 'services';
+            value: string | Service;
+          } | null)
+        | ({
+            relationTo: 'testimonials';
+            value: string | Testimonial;
+          } | null)
+        | ({
+            relationTo: 'faqs';
+            value: string | Faq;
+          } | null);
+      section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
+      url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
+      newTab?: boolean | null;
+    };
   };
   social?: {
     facebook?: string | null;
@@ -3640,7 +3885,7 @@ export interface Navigation {
                 value: string | Faq;
               } | null);
           section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-          url?: LexicalRichText<LexicalNodes_69791136> | null;
+          url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
           newTab?: boolean | null;
         };
         /**
@@ -3678,7 +3923,7 @@ export interface Navigation {
                       value: string | Faq;
                     } | null);
                 section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-                url?: LexicalRichText<LexicalNodes_69791136> | null;
+                url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3720,7 +3965,7 @@ export interface Navigation {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -3742,7 +3987,7 @@ export interface Navigation {
 export interface Footer {
   id: string;
   tagline: string;
-  contact?: LexicalRichText<LexicalNodes_69791136> | null;
+  contact?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
   columns?:
     | {
         label: string;
@@ -3777,7 +4022,7 @@ export interface Footer {
                       value: string | Faq;
                     } | null);
                 section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-                url?: LexicalRichText<LexicalNodes_69791136> | null;
+                url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3817,7 +4062,7 @@ export interface Footer {
                 value: string | Faq;
               } | null);
           section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-          url?: LexicalRichText<LexicalNodes_69791136> | null;
+          url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
           newTab?: boolean | null;
         };
         id?: string | null;
@@ -4099,7 +4344,7 @@ export interface ProjectsSocial {
     /**
      * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
      */
-    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    richText?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     /**
      * Leave empty to generate a plain-text version from the HTML.
      */
@@ -4363,7 +4608,7 @@ export interface PostsSocial {
     /**
      * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
      */
-    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    richText?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     /**
      * Leave empty to generate a plain-text version from the HTML.
      */
@@ -4627,7 +4872,7 @@ export interface ServicesSocial {
     /**
      * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
      */
-    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    richText?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     /**
      * Leave empty to generate a plain-text version from the HTML.
      */
@@ -4785,7 +5030,7 @@ export interface TestimonialsSocial {
     /**
      * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
      */
-    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    richText?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     /**
      * Leave empty to generate a plain-text version from the HTML.
      */
@@ -4943,7 +5188,7 @@ export interface FaqsSocial {
     /**
      * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
      */
-    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    richText?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     /**
      * Leave empty to generate a plain-text version from the HTML.
      */
@@ -5040,6 +5285,26 @@ export interface SettingsSelect<T extends boolean = true> {
         countryCode?: T;
         postalCode?: T;
         summary?: T;
+      };
+  announcement?:
+    | T
+    | {
+        enabled?: T;
+        message?: T;
+        tone?: T;
+        startAt?: T;
+        endAt?: T;
+        dismissible?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              type?: T;
+              internal?: T;
+              section?: T;
+              url?: T;
+              newTab?: T;
+            };
       };
   social?:
     | T
@@ -6095,6 +6360,9 @@ export interface CollectionQueryWidget {
       | 'macros'
       | 'media'
       | 'form-uploads'
+      | 'newsletter-subscribers'
+      | 'webhooks'
+      | 'webhook-deliveries'
       | 'users'
       | 'social-posts'
       | 'project-types'
@@ -6137,6 +6405,9 @@ export interface ActivityWidget {
           | 'macros'
           | 'media'
           | 'form-uploads'
+          | 'newsletter-subscribers'
+          | 'webhooks'
+          | 'webhook-deliveries'
           | 'users'
           | 'social-posts'
           | 'project-types'
@@ -6169,6 +6440,16 @@ export interface UploadDropzoneWidget {
 export interface TaskSocialPublish {
   input: {
     postId: string;
+  };
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskWebhook-deliver".
+ */
+export interface TaskWebhookDeliver {
+  input: {
+    deliveryId: string;
   };
   output?: unknown;
 }
@@ -6249,7 +6530,7 @@ export interface PostLinkBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_69791136> | null;
+    url?: LexicalRichText<LexicalNodes_7D5F79AD> | null;
     newTab?: boolean | null;
   };
   style?: ('button' | 'link') | null;

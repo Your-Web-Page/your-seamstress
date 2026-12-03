@@ -4,6 +4,7 @@ import { Alex_Brush, Archivo, JetBrains_Mono } from 'next/font/google';
 import { ScrollReset } from '@/components/layout/ScrollReset';
 import { SiteFooter } from '@/components/site-footer/SiteFooter';
 import { SiteHeader } from '@/components/site-header/SiteHeader';
+import { SiteAnnouncement } from '@/components/announcement/SiteAnnouncement';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteBackground } from '@/components/layout/SiteBackground';
 import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
@@ -148,6 +149,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <JsonLd nodes={structuredData} />
           <AdminBarGate />
           <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} />
+          <SiteAnnouncement settings={settings} routes={routes} />
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}
           </main>

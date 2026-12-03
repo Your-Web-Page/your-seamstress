@@ -47,6 +47,7 @@ import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/paylo
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
 import { ClearAdminBarCache as ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c } from '@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache'
 import { SectionsNavVisibility as SectionsNavVisibility_96a8820ca138c94f51e33de37540e375 } from '@your-web-page/yourweb-core/payload/components/admin/SectionsNavVisibility'
+import { ExportSubmissions as ExportSubmissions_83d118154e832be5a6fd407eacbe296d } from '@your-web-page/yourweb-core/payload/components/admin/ExportSubmissions'
 import { BrandNav as BrandNav_b50e6353c9084be0bf766d05e1f6c4bd } from '@/payload/components/admin/BrandNav'
 import { ViewSiteLink as ViewSiteLink_72fec29275929b24899b0727a870ee66 } from '@your-web-page/yourweb-core/payload/components/admin/ViewSiteLink'
 import { MCPAuthorizeView as MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2 } from '@payloadcms/plugin-mcp/rsc'
@@ -111,6 +112,7 @@ export const importMap = {
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
   "@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c,
   "@your-web-page/yourweb-core/payload/components/admin/SectionsNavVisibility#SectionsNavVisibility": SectionsNavVisibility_96a8820ca138c94f51e33de37540e375,
+  "@your-web-page/yourweb-core/payload/components/admin/ExportSubmissions#ExportSubmissions": ExportSubmissions_83d118154e832be5a6fd407eacbe296d,
   "@/payload/components/admin/BrandNav#BrandNav": BrandNav_b50e6353c9084be0bf766d05e1f6c4bd,
   "@your-web-page/yourweb-core/payload/components/admin/ViewSiteLink#ViewSiteLink": ViewSiteLink_72fec29275929b24899b0727a870ee66,
   "@payloadcms/plugin-mcp/rsc#MCPAuthorizeView": MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2,
