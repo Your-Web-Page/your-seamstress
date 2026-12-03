@@ -21,6 +21,7 @@ import { organizationNode, websiteNode } from '@your-web-page/yourweb-core/lib/s
 import { JsonLd } from '@/components/content/JsonLd';
 import { buildNavItems } from '@/components/site-header/nav';
 import { AdminBarGate } from '@/components/preview/AdminBarGate';
+import { PreviewDraftGuard } from '@/components/preview/PreviewDraftGuard';
 import { getPreviewUser } from '@your-web-page/yourweb-core/lib/preview/preview-auth';
 import '@/app/(frontend)/globals.css';
 
@@ -166,6 +167,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteBackground />
           <JsonLd nodes={structuredData} />
           <AdminBarGate />
+          <PreviewDraftGuard />
           <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} />
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}

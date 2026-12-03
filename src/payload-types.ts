@@ -99,18 +99,18 @@ export type SupportedTimezones =
   | 'UTC';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_24EF28BF".
+ * via the `definition` "LexicalNodes_69791136".
  */
-export type LexicalNodes_24EF28BF =
+export type LexicalNodes_69791136 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_24EF28BF>
+  | SerializedParagraphNode<LexicalNodes_69791136>
   | SerializedInlineBlockNode<MacroInlineBlock>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'media'>
   | SerializedUploadNode<'form-uploads'>
-  | SerializedQuoteNode<LexicalNodes_24EF28BF>
+  | SerializedQuoteNode<LexicalNodes_69791136>
   | SerializedRelationshipNode<
       | 'pages'
       | 'projects'
@@ -120,6 +120,10 @@ export type LexicalNodes_24EF28BF =
       | 'faqs'
       | 'macros'
       | 'users'
+      | 'social-connections'
+      | 'social-posts'
+      | 'social-oauth-states'
+      | 'social-email-suppressions'
       | 'project-types'
       | 'post-categories'
       | 'testimonial-sources'
@@ -131,11 +135,11 @@ export type LexicalNodes_24EF28BF =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_24EF28BF, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_24EF28BF, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_24EF28BF>
-  | SerializedListItemNode<LexicalNodes_24EF28BF>
-  | SerializedHeadingNode<LexicalNodes_24EF28BF>;
+  | SerializedAutoLinkNode<LexicalNodes_69791136, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_69791136, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_69791136>
+  | SerializedListItemNode<LexicalNodes_69791136>
+  | SerializedHeadingNode<LexicalNodes_69791136>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_A30AD321".
@@ -185,6 +189,10 @@ export interface Config {
     media: Media;
     'form-uploads': FormUpload;
     users: User;
+    'social-connections': SocialConnection;
+    'social-posts': SocialPost;
+    'social-oauth-states': SocialOauthState;
+    'social-email-suppressions': SocialEmailSuppression;
     'project-types': ProjectType;
     'post-categories': PostCategory;
     'testimonial-sources': TestimonialSource;
@@ -212,6 +220,10 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'form-uploads': FormUploadsSelect<false> | FormUploadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'social-connections': SocialConnectionsSelect<false> | SocialConnectionsSelect<true>;
+    'social-posts': SocialPostsSelect<false> | SocialPostsSelect<true>;
+    'social-oauth-states': SocialOauthStatesSelect<false> | SocialOauthStatesSelect<true>;
+    'social-email-suppressions': SocialEmailSuppressionsSelect<false> | SocialEmailSuppressionsSelect<true>;
     'project-types': ProjectTypesSelect<false> | ProjectTypesSelect<true>;
     'post-categories': PostCategoriesSelect<false> | PostCategoriesSelect<true>;
     'testimonial-sources': TestimonialSourcesSelect<false> | TestimonialSourcesSelect<true>;
@@ -240,6 +252,12 @@ export interface Config {
     'faqs-page': FaqsPage;
     navigation: Navigation;
     footer: Footer;
+    'social-settings': SocialSetting;
+    'projects-social': ProjectsSocial;
+    'posts-social': PostsSocial;
+    'services-social': ServicesSocial;
+    'testimonials-social': TestimonialsSocial;
+    'faqs-social': FaqsSocial;
     'visual-editor': VisualEditor;
     'payload-jobs-stats': PayloadJobsStat;
   };
@@ -252,6 +270,12 @@ export interface Config {
     'faqs-page': FaqsPageSelect<false> | FaqsPageSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'social-settings': SocialSettingsSelect<false> | SocialSettingsSelect<true>;
+    'projects-social': ProjectsSocialSelect<false> | ProjectsSocialSelect<true>;
+    'posts-social': PostsSocialSelect<false> | PostsSocialSelect<true>;
+    'services-social': ServicesSocialSelect<false> | ServicesSocialSelect<true>;
+    'testimonials-social': TestimonialsSocialSelect<false> | TestimonialsSocialSelect<true>;
+    'faqs-social': FaqsSocialSelect<false> | FaqsSocialSelect<true>;
     'visual-editor': VisualEditorSelect<false> | VisualEditorSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
@@ -266,6 +290,7 @@ export interface Config {
   user: User;
   jobs: {
     tasks: {
+      'social-publish': TaskSocialPublish;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -383,7 +408,7 @@ export interface HeroBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
@@ -416,7 +441,7 @@ export interface HeroBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -734,7 +759,7 @@ export interface Service {
   image?: (string | null) | Media;
   short: string;
   intro: string;
-  content?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  content?: LexicalRichText<LexicalNodes_69791136> | null;
   overview: {
     text: string;
     id?: string | null;
@@ -834,7 +859,7 @@ export interface Faq {
   category: string | FaqCategory;
   groupTitle?: ('General' | 'Tailoring' | 'Embroidery') | null;
   question: string;
-  answer: LexicalRichText<LexicalNodes_24EF28BF>;
+  answer: LexicalRichText<LexicalNodes_69791136>;
   keyId: string;
   featuredOnHome?: boolean | null;
   sortOrder?: number | null;
@@ -885,7 +910,7 @@ export interface FaqCategory {
 export interface ContentBlock {
   eyebrow?: string | null;
   heading?: string | null;
-  content?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  content?: LexicalRichText<LexicalNodes_69791136> | null;
   columns?: ('one' | 'two') | null;
   id?: string | null;
   blockName?: string | null;
@@ -929,7 +954,7 @@ export interface CtaBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   secondaryLink?: {
@@ -962,7 +987,7 @@ export interface CtaBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -988,7 +1013,7 @@ export interface CardGridBlock {
     | {
         title: string;
         eyebrow?: string | null;
-        description?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+        description?: LexicalRichText<LexicalNodes_69791136> | null;
         link?: {
           enabled?: boolean | null;
           type?: ('internal' | 'section' | 'external') | null;
@@ -1018,7 +1043,7 @@ export interface CardGridBlock {
                 value: string | Faq;
               } | null);
           section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-          url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+          url?: LexicalRichText<LexicalNodes_69791136> | null;
           newTab?: boolean | null;
         };
         number?: string | null;
@@ -1140,7 +1165,7 @@ export interface ReviewInviteBlock {
             value: string | Faq;
           } | null);
       section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-      url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+      url?: LexicalRichText<LexicalNodes_69791136> | null;
       newTab?: boolean | null;
     };
     id?: string | null;
@@ -1177,7 +1202,7 @@ export interface ReviewInviteBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   id?: string | null;
@@ -1207,7 +1232,7 @@ export interface Form {
   fields?: (Checkbox | Country | Email | Message | Number | Select | Text | Textarea | Upload | Date | Time)[] | null;
   submitButtonLabel?: string | null;
   confirmationType?: ('message' | 'redirect') | null;
-  confirmationMessage?: LexicalRichText<LexicalNodes_24EF28BF>;
+  confirmationMessage?: LexicalRichText<LexicalNodes_69791136>;
   redirect?: {
     type?: ('reference' | 'custom') | null;
     reference?: {
@@ -1232,7 +1257,7 @@ export interface Form {
          */
         includeAttachments?: boolean | null;
         messageType: 'rich_text' | 'html';
-        message?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+        message?: LexicalRichText<LexicalNodes_69791136> | null;
         htmlMessage?: string | null;
         id?: string | null;
       }[]
@@ -1293,7 +1318,7 @@ export interface Email {
  * via the `definition` "Message".
  */
 export interface Message {
-  message?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  message?: LexicalRichText<LexicalNodes_69791136> | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'message';
@@ -1460,7 +1485,7 @@ export interface Macro {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -1514,6 +1539,194 @@ export interface FormUpload {
   };
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-connections".
+ */
+export interface SocialConnection {
+  id: string;
+  provider: 'meta' | 'google' | 'linkedin' | 'email';
+  status?: ('connected' | 'needs-reconnect' | 'disconnected') | null;
+  mode?: ('oauth' | 'mock') | null;
+  displayName?: string | null;
+  externalUserId?: string | null;
+  accessToken?: string | null;
+  refreshToken?: string | null;
+  tokenExpiresAt?: string | null;
+  scopes?: string | null;
+  lastError?: string | null;
+  lastCheckedAt?: string | null;
+  accounts?:
+    | {
+        kind:
+          | 'facebookPage'
+          | 'instagram'
+          | 'googleAccount'
+          | 'googleLocation'
+          | 'linkedinProfile'
+          | 'linkedinOrganization';
+        remoteId: string;
+        name: string;
+        username?: string | null;
+        parentId?: string | null;
+        avatarUrl?: string | null;
+        accessToken?: string | null;
+        refreshToken?: string | null;
+        metadata?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  selected?: {
+    pageId?: string | null;
+    instagramId?: string | null;
+    googleAccountId?: string | null;
+    googleLocationId?: string | null;
+    linkedinUrn?: string | null;
+    linkedinKind?: ('profile' | 'organization') | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Every create, preview, publish, retry and failure. Posts are created from a group document or the social template globals.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-posts".
+ */
+export interface SocialPost {
+  id: string;
+  title: string;
+  idempotencyKey: string;
+  groupKey: string;
+  groupLabel?: string | null;
+  documentCollection: string;
+  documentId: string;
+  documentTitle?: string | null;
+  channel:
+    | 'facebookPost'
+    | 'facebookStory'
+    | 'instagramPost'
+    | 'instagramStory'
+    | 'googleUpdate'
+    | 'googlePhoto'
+    | 'linkedinFeed'
+    | 'email';
+  provider: string;
+  status:
+    'draft' | 'queued' | 'scheduled' | 'publishing' | 'published' | 'failed' | 'needs-check' | 'cancelled' | 'skipped';
+  rendered?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  images?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  imageSource?: string | null;
+  warnings?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  error?: string | null;
+  attempts?: number | null;
+  scheduledAt?: string | null;
+  publishedAt?: string | null;
+  remoteId?: string | null;
+  remoteUrl?: string | null;
+  providerResponse?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  auto?: boolean | null;
+  jobId?: string | null;
+  lockedAt?: string | null;
+  createdBy?: (string | null) | User;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-oauth-states".
+ */
+export interface SocialOauthState {
+  id: string;
+  stateHash: string;
+  provider: string;
+  user: string | User;
+  codeVerifier?: string | null;
+  expiresAt: string;
+  usedAt?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-email-suppressions".
+ */
+export interface SocialEmailSuppression {
+  id: string;
+  email: string;
+  reason?: string | null;
+  source?: string | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1716,7 +1929,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'schedulePublish';
+        taskSlug: 'inline' | 'social-publish' | 'schedulePublish';
         taskID: string;
         input:
           | {
@@ -1747,13 +1960,13 @@ export interface PayloadJob {
           | boolean
           | null;
         parent?: {
-          taskSlug?: ('inline' | 'schedulePublish') | null;
+          taskSlug?: ('inline' | 'social-publish' | 'schedulePublish') | null;
           taskID?: string | null;
         };
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'social-publish' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processingUntil?: string | null;
@@ -2589,6 +2802,114 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-connections_select".
+ */
+export interface SocialConnectionsSelect<T extends boolean = true> {
+  provider?: T;
+  status?: T;
+  mode?: T;
+  displayName?: T;
+  externalUserId?: T;
+  accessToken?: T;
+  refreshToken?: T;
+  tokenExpiresAt?: T;
+  scopes?: T;
+  lastError?: T;
+  lastCheckedAt?: T;
+  accounts?:
+    | T
+    | {
+        kind?: T;
+        remoteId?: T;
+        name?: T;
+        username?: T;
+        parentId?: T;
+        avatarUrl?: T;
+        accessToken?: T;
+        refreshToken?: T;
+        metadata?: T;
+        id?: T;
+      };
+  selected?:
+    | T
+    | {
+        pageId?: T;
+        instagramId?: T;
+        googleAccountId?: T;
+        googleLocationId?: T;
+        linkedinUrn?: T;
+        linkedinKind?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-posts_select".
+ */
+export interface SocialPostsSelect<T extends boolean = true> {
+  title?: T;
+  idempotencyKey?: T;
+  groupKey?: T;
+  groupLabel?: T;
+  documentCollection?: T;
+  documentId?: T;
+  documentTitle?: T;
+  channel?: T;
+  provider?: T;
+  status?: T;
+  rendered?: T;
+  images?: T;
+  imageSource?: T;
+  warnings?: T;
+  error?: T;
+  attempts?: T;
+  scheduledAt?: T;
+  publishedAt?: T;
+  remoteId?: T;
+  remoteUrl?: T;
+  providerResponse?: T;
+  auto?: T;
+  jobId?: T;
+  lockedAt?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-oauth-states_select".
+ */
+export interface SocialOauthStatesSelect<T extends boolean = true> {
+  stateHash?: T;
+  provider?: T;
+  user?: T;
+  codeVerifier?: T;
+  expiresAt?: T;
+  usedAt?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-email-suppressions_select".
+ */
+export interface SocialEmailSuppressionsSelect<T extends boolean = true> {
+  email?: T;
+  reason?: T;
+  source?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "project-types_select".
  */
 export interface ProjectTypesSelect<T extends boolean = true> {
@@ -3319,7 +3640,7 @@ export interface Navigation {
                 value: string | Faq;
               } | null);
           section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-          url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+          url?: LexicalRichText<LexicalNodes_69791136> | null;
           newTab?: boolean | null;
         };
         /**
@@ -3357,7 +3678,7 @@ export interface Navigation {
                       value: string | Faq;
                     } | null);
                 section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-                url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+                url?: LexicalRichText<LexicalNodes_69791136> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3399,7 +3720,7 @@ export interface Navigation {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   createdBy?: {
@@ -3421,7 +3742,7 @@ export interface Navigation {
 export interface Footer {
   id: string;
   tagline: string;
-  contact?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+  contact?: LexicalRichText<LexicalNodes_69791136> | null;
   columns?:
     | {
         label: string;
@@ -3456,7 +3777,7 @@ export interface Footer {
                       value: string | Faq;
                     } | null);
                 section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-                url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+                url?: LexicalRichText<LexicalNodes_69791136> | null;
                 newTab?: boolean | null;
               };
               id?: string | null;
@@ -3496,7 +3817,7 @@ export interface Footer {
                 value: string | Faq;
               } | null);
           section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-          url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+          url?: LexicalRichText<LexicalNodes_69791136> | null;
           newTab?: boolean | null;
         };
         id?: string | null;
@@ -3511,6 +3832,1904 @@ export interface Footer {
     value: string | User;
   } | null;
   _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-settings".
+ */
+export interface SocialSetting {
+  id: string;
+  channels?: {
+    facebookPost?: boolean | null;
+    facebookStory?: boolean | null;
+    instagramPost?: boolean | null;
+    instagramStory?: boolean | null;
+    googleUpdate?: boolean | null;
+    googlePhoto?: boolean | null;
+    linkedinFeed?: boolean | null;
+    email?: boolean | null;
+  };
+  email?: {
+    brand?: string | null;
+    fromName?: string | null;
+    fromAddress?: string | null;
+    replyTo?: string | null;
+    recipients?: string[] | null;
+    postalAddress?: string | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Templates, previews and publishing settings for posts created from From the Shop.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects-social".
+ */
+export interface ProjectsSocial {
+  id: string;
+  facebookPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    heading: string;
+    body: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  facebookStory: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    /**
+     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    caption: string;
+    /**
+     * Plain hashtags, for example #tailoring #halifax.
+     */
+    hashtags?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramStory: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    /**
+     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googleUpdate: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    summary: string;
+    ctaType?: ('NONE' | 'BOOK' | 'ORDER' | 'SHOP' | 'LEARN_MORE' | 'SIGN_UP' | 'CALL') | null;
+    /**
+     * Required unless the call to action is None.
+     */
+    ctaUrl?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googlePhoto: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    category?:
+      ('COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK' | 'OTHER') | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  linkedinFeed: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    commentary: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  email: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Project;
+    messageType?: ('html' | 'rich_text') | null;
+    subject: string;
+    previewText?: string | null;
+    fromName?: string | null;
+    fromAddress?: string | null;
+    replyTo?: string | null;
+    /**
+     * Comma-separated recipients. Document tokens are not resolved here, so a document cannot change who receives the email.
+     */
+    to?: string | null;
+    cc?: string | null;
+    bcc?: string | null;
+    /**
+     * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
+     */
+    consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    includeImages?: boolean | null;
+    /**
+     * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
+     */
+    html?: string | null;
+    /**
+     * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
+     */
+    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    /**
+     * Leave empty to generate a plain-text version from the HTML.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Templates, previews and publishing settings for posts created from Threads.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts-social".
+ */
+export interface PostsSocial {
+  id: string;
+  facebookPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    heading: string;
+    body: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  facebookStory: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    /**
+     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    caption: string;
+    /**
+     * Plain hashtags, for example #tailoring #halifax.
+     */
+    hashtags?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramStory: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    /**
+     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googleUpdate: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    summary: string;
+    ctaType?: ('NONE' | 'BOOK' | 'ORDER' | 'SHOP' | 'LEARN_MORE' | 'SIGN_UP' | 'CALL') | null;
+    /**
+     * Required unless the call to action is None.
+     */
+    ctaUrl?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googlePhoto: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    category?:
+      ('COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK' | 'OTHER') | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  linkedinFeed: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    commentary: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  email: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Post;
+    messageType?: ('html' | 'rich_text') | null;
+    subject: string;
+    previewText?: string | null;
+    fromName?: string | null;
+    fromAddress?: string | null;
+    replyTo?: string | null;
+    /**
+     * Comma-separated recipients. Document tokens are not resolved here, so a document cannot change who receives the email.
+     */
+    to?: string | null;
+    cc?: string | null;
+    bcc?: string | null;
+    /**
+     * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
+     */
+    consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    includeImages?: boolean | null;
+    /**
+     * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
+     */
+    html?: string | null;
+    /**
+     * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
+     */
+    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    /**
+     * Leave empty to generate a plain-text version from the HTML.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Templates, previews and publishing settings for posts created from Services.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-social".
+ */
+export interface ServicesSocial {
+  id: string;
+  facebookPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    heading: string;
+    body: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  facebookStory: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    /**
+     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    caption: string;
+    /**
+     * Plain hashtags, for example #tailoring #halifax.
+     */
+    hashtags?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramStory: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    /**
+     * Meta’s photo story API does not support text rendered onto the image. This is saved for reference and will not appear in the story.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googleUpdate: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    summary: string;
+    ctaType?: ('NONE' | 'BOOK' | 'ORDER' | 'SHOP' | 'LEARN_MORE' | 'SIGN_UP' | 'CALL') | null;
+    /**
+     * Required unless the call to action is None.
+     */
+    ctaUrl?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googlePhoto: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    category?:
+      ('COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK' | 'OTHER') | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  linkedinFeed: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    commentary: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  email: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Service;
+    messageType?: ('html' | 'rich_text') | null;
+    subject: string;
+    previewText?: string | null;
+    fromName?: string | null;
+    fromAddress?: string | null;
+    replyTo?: string | null;
+    /**
+     * Comma-separated recipients. Document tokens are not resolved here, so a document cannot change who receives the email.
+     */
+    to?: string | null;
+    cc?: string | null;
+    bcc?: string | null;
+    /**
+     * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
+     */
+    consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    includeImages?: boolean | null;
+    /**
+     * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
+     */
+    html?: string | null;
+    /**
+     * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
+     */
+    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    /**
+     * Leave empty to generate a plain-text version from the HTML.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: ('image' | 'meta.image') | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: ('image' | 'meta.image') | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Templates, previews and publishing settings for posts created from Kind Words.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials-social".
+ */
+export interface TestimonialsSocial {
+  id: string;
+  facebookPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Testimonial;
+    heading: string;
+    body: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  instagramPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Testimonial;
+    caption: string;
+    /**
+     * Plain hashtags, for example #tailoring #halifax.
+     */
+    hashtags?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googleUpdate: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Testimonial;
+    summary: string;
+    ctaType?: ('NONE' | 'BOOK' | 'ORDER' | 'SHOP' | 'LEARN_MORE' | 'SIGN_UP' | 'CALL') | null;
+    /**
+     * Required unless the call to action is None.
+     */
+    ctaUrl?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  linkedinFeed: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Testimonial;
+    commentary: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  email: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Testimonial;
+    messageType?: ('html' | 'rich_text') | null;
+    subject: string;
+    previewText?: string | null;
+    fromName?: string | null;
+    fromAddress?: string | null;
+    replyTo?: string | null;
+    /**
+     * Comma-separated recipients. Document tokens are not resolved here, so a document cannot change who receives the email.
+     */
+    to?: string | null;
+    cc?: string | null;
+    bcc?: string | null;
+    /**
+     * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
+     */
+    consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    includeImages?: boolean | null;
+    /**
+     * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
+     */
+    html?: string | null;
+    /**
+     * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
+     */
+    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    /**
+     * Leave empty to generate a plain-text version from the HTML.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Templates, previews and publishing settings for posts created from FAQs.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs-social".
+ */
+export interface FaqsSocial {
+  id: string;
+  facebookPost: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Faq;
+    heading: string;
+    body: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  googleUpdate: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Faq;
+    summary: string;
+    ctaType?: ('NONE' | 'BOOK' | 'ORDER' | 'SHOP' | 'LEARN_MORE' | 'SIGN_UP' | 'CALL') | null;
+    /**
+     * Required unless the call to action is None.
+     */
+    ctaUrl?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  linkedinFeed: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Faq;
+    commentary: string;
+    link?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  email: {
+    /**
+     * Choose a real document to resolve every token in this tab.
+     */
+    previewItem?: (string | null) | Faq;
+    messageType?: ('html' | 'rich_text') | null;
+    subject: string;
+    previewText?: string | null;
+    fromName?: string | null;
+    fromAddress?: string | null;
+    replyTo?: string | null;
+    /**
+     * Comma-separated recipients. Document tokens are not resolved here, so a document cannot change who receives the email.
+     */
+    to?: string | null;
+    cc?: string | null;
+    bcc?: string | null;
+    /**
+     * Required for Canadian anti-spam compliance. The footer identifies the sender and includes a working unsubscribe link.
+     */
+    consentBasis?: ('Explicit opt-in' | 'Existing customer' | 'Inquiry or request' | 'Event registration') | null;
+    includeImages?: boolean | null;
+    /**
+     * Use {{doc.field}} tokens, {{macros-key}} macros, conditionals such as {{#if doc.url}}, and loops such as {{#each doc.steps}}. Token values are escaped.
+     */
+    html?: string | null;
+    /**
+     * Rich text is rendered to HTML when the email is previewed. Use HTML mode when the message needs document tokens.
+     */
+    richText?: LexicalRichText<LexicalNodes_69791136> | null;
+    /**
+     * Leave empty to generate a plain-text version from the HTML.
+     */
+    text?: string | null;
+    /**
+     * The first source with a usable image wins. Drag fallback rows to reorder them.
+     */
+    image: {
+      primary: {
+        type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+        /**
+         * Discovered from this group’s collection, including array and block fields.
+         */
+        field?: 'meta.image' | null;
+        mode?: ('first' | 'position' | 'all') | null;
+        position?: number | null;
+        media?: (string | null) | Media;
+        /**
+         * Optional. Otherwise the image’s own alt text is used.
+         */
+        altOverride?: string | null;
+      };
+      fallbacks?:
+        | {
+            type: 'document' | 'documentSeo' | 'pageSeo' | 'settingsSeo' | 'media';
+            /**
+             * Discovered from this group’s collection, including array and block fields.
+             */
+            field?: 'meta.image' | null;
+            mode?: ('first' | 'position' | 'all') | null;
+            position?: number | null;
+            media?: (string | null) | Media;
+            /**
+             * Optional. Otherwise the image’s own alt text is used.
+             */
+            altOverride?: string | null;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    /**
+     * Off by default. Auto-posts are created only when a draft becomes published, never on a re-save.
+     */
+    autoPublish?: boolean | null;
+  };
+  createdBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: string | User;
+  } | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3951,6 +6170,1244 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-settings_select".
+ */
+export interface SocialSettingsSelect<T extends boolean = true> {
+  channels?:
+    | T
+    | {
+        facebookPost?: T;
+        facebookStory?: T;
+        instagramPost?: T;
+        instagramStory?: T;
+        googleUpdate?: T;
+        googlePhoto?: T;
+        linkedinFeed?: T;
+        email?: T;
+      };
+  email?:
+    | T
+    | {
+        brand?: T;
+        fromName?: T;
+        fromAddress?: T;
+        replyTo?: T;
+        recipients?: T;
+        postalAddress?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects-social_select".
+ */
+export interface ProjectsSocialSelect<T extends boolean = true> {
+  facebookPost?:
+    | T
+    | {
+        previewItem?: T;
+        heading?: T;
+        body?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  facebookStory?:
+    | T
+    | {
+        previewItem?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramPost?:
+    | T
+    | {
+        previewItem?: T;
+        caption?: T;
+        hashtags?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramStory?:
+    | T
+    | {
+        previewItem?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googleUpdate?:
+    | T
+    | {
+        previewItem?: T;
+        summary?: T;
+        ctaType?: T;
+        ctaUrl?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googlePhoto?:
+    | T
+    | {
+        previewItem?: T;
+        category?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  linkedinFeed?:
+    | T
+    | {
+        previewItem?: T;
+        commentary?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  email?:
+    | T
+    | {
+        previewItem?: T;
+        messageType?: T;
+        subject?: T;
+        previewText?: T;
+        fromName?: T;
+        fromAddress?: T;
+        replyTo?: T;
+        to?: T;
+        cc?: T;
+        bcc?: T;
+        consentBasis?: T;
+        includeImages?: T;
+        html?: T;
+        richText?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts-social_select".
+ */
+export interface PostsSocialSelect<T extends boolean = true> {
+  facebookPost?:
+    | T
+    | {
+        previewItem?: T;
+        heading?: T;
+        body?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  facebookStory?:
+    | T
+    | {
+        previewItem?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramPost?:
+    | T
+    | {
+        previewItem?: T;
+        caption?: T;
+        hashtags?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramStory?:
+    | T
+    | {
+        previewItem?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googleUpdate?:
+    | T
+    | {
+        previewItem?: T;
+        summary?: T;
+        ctaType?: T;
+        ctaUrl?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googlePhoto?:
+    | T
+    | {
+        previewItem?: T;
+        category?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  linkedinFeed?:
+    | T
+    | {
+        previewItem?: T;
+        commentary?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  email?:
+    | T
+    | {
+        previewItem?: T;
+        messageType?: T;
+        subject?: T;
+        previewText?: T;
+        fromName?: T;
+        fromAddress?: T;
+        replyTo?: T;
+        to?: T;
+        cc?: T;
+        bcc?: T;
+        consentBasis?: T;
+        includeImages?: T;
+        html?: T;
+        richText?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-social_select".
+ */
+export interface ServicesSocialSelect<T extends boolean = true> {
+  facebookPost?:
+    | T
+    | {
+        previewItem?: T;
+        heading?: T;
+        body?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  facebookStory?:
+    | T
+    | {
+        previewItem?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramPost?:
+    | T
+    | {
+        previewItem?: T;
+        caption?: T;
+        hashtags?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramStory?:
+    | T
+    | {
+        previewItem?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googleUpdate?:
+    | T
+    | {
+        previewItem?: T;
+        summary?: T;
+        ctaType?: T;
+        ctaUrl?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googlePhoto?:
+    | T
+    | {
+        previewItem?: T;
+        category?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  linkedinFeed?:
+    | T
+    | {
+        previewItem?: T;
+        commentary?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  email?:
+    | T
+    | {
+        previewItem?: T;
+        messageType?: T;
+        subject?: T;
+        previewText?: T;
+        fromName?: T;
+        fromAddress?: T;
+        replyTo?: T;
+        to?: T;
+        cc?: T;
+        bcc?: T;
+        consentBasis?: T;
+        includeImages?: T;
+        html?: T;
+        richText?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials-social_select".
+ */
+export interface TestimonialsSocialSelect<T extends boolean = true> {
+  facebookPost?:
+    | T
+    | {
+        previewItem?: T;
+        heading?: T;
+        body?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  instagramPost?:
+    | T
+    | {
+        previewItem?: T;
+        caption?: T;
+        hashtags?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googleUpdate?:
+    | T
+    | {
+        previewItem?: T;
+        summary?: T;
+        ctaType?: T;
+        ctaUrl?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  linkedinFeed?:
+    | T
+    | {
+        previewItem?: T;
+        commentary?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  email?:
+    | T
+    | {
+        previewItem?: T;
+        messageType?: T;
+        subject?: T;
+        previewText?: T;
+        fromName?: T;
+        fromAddress?: T;
+        replyTo?: T;
+        to?: T;
+        cc?: T;
+        bcc?: T;
+        consentBasis?: T;
+        includeImages?: T;
+        html?: T;
+        richText?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs-social_select".
+ */
+export interface FaqsSocialSelect<T extends boolean = true> {
+  facebookPost?:
+    | T
+    | {
+        previewItem?: T;
+        heading?: T;
+        body?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  googleUpdate?:
+    | T
+    | {
+        previewItem?: T;
+        summary?: T;
+        ctaType?: T;
+        ctaUrl?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  linkedinFeed?:
+    | T
+    | {
+        previewItem?: T;
+        commentary?: T;
+        link?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  email?:
+    | T
+    | {
+        previewItem?: T;
+        messageType?: T;
+        subject?: T;
+        previewText?: T;
+        fromName?: T;
+        fromAddress?: T;
+        replyTo?: T;
+        to?: T;
+        cc?: T;
+        bcc?: T;
+        consentBasis?: T;
+        includeImages?: T;
+        html?: T;
+        richText?: T;
+        text?: T;
+        image?:
+          | T
+          | {
+              primary?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                  };
+              fallbacks?:
+                | T
+                | {
+                    type?: T;
+                    field?: T;
+                    mode?: T;
+                    position?: T;
+                    media?: T;
+                    altOverride?: T;
+                    id?: T;
+                  };
+            };
+        autoPublish?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "visual-editor_select".
  */
 export interface VisualEditorSelect<T extends boolean = true> {
@@ -4009,6 +7466,7 @@ export interface CollectionQueryWidget {
       | 'media'
       | 'form-uploads'
       | 'users'
+      | 'social-posts'
       | 'project-types'
       | 'post-categories'
       | 'testimonial-sources'
@@ -4050,6 +7508,7 @@ export interface ActivityWidget {
           | 'media'
           | 'form-uploads'
           | 'users'
+          | 'social-posts'
           | 'project-types'
           | 'post-categories'
           | 'testimonial-sources'
@@ -4072,6 +7531,16 @@ export interface UploadDropzoneWidget {
     excludedCollections?: ('media' | 'form-uploads')[] | null;
   };
   width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSocial-publish".
+ */
+export interface TaskSocialPublish {
+  input: {
+    postId: string;
+  };
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -4150,7 +7619,7 @@ export interface PostLinkBlock {
           value: string | Faq;
         } | null);
     section?: ('projects' | 'posts' | 'services' | 'testimonials' | 'faqs') | null;
-    url?: LexicalRichText<LexicalNodes_24EF28BF> | null;
+    url?: LexicalRichText<LexicalNodes_69791136> | null;
     newTab?: boolean | null;
   };
   style?: ('button' | 'link') | null;

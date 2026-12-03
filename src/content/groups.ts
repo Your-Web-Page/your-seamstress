@@ -35,6 +35,16 @@ export const siteGroups: GroupCollectionDefinition[] = [
     pluralLabel: 'From the Shop',
     slug: 'from-the-shop',
     taxonomies: [ProjectTypes],
+    social: {
+      facebookPost: true,
+      facebookStory: true,
+      instagramPost: true,
+      instagramStory: true,
+      googleUpdate: true,
+      googlePhoto: true,
+      linkedinFeed: true,
+      email: true,
+    },
   },
   {
     key: 'posts',
@@ -47,6 +57,16 @@ export const siteGroups: GroupCollectionDefinition[] = [
     taxonomies: [PostCategories],
     // Threads drive the dated surfaces: the news sitemap and RSS.
     feed: true,
+    social: {
+      facebookPost: true,
+      facebookStory: true,
+      instagramPost: true,
+      instagramStory: true,
+      googleUpdate: true,
+      googlePhoto: true,
+      linkedinFeed: true,
+      email: true,
+    },
   },
   {
     key: 'services',
@@ -59,6 +79,16 @@ export const siteGroups: GroupCollectionDefinition[] = [
     // Services have no vocabulary of their own. An explicit empty list keeps
     // the group from falling back to any relationship a future field adds.
     taxonomies: [],
+    social: {
+      facebookPost: true,
+      facebookStory: true,
+      instagramPost: true,
+      instagramStory: true,
+      googleUpdate: true,
+      googlePhoto: true,
+      linkedinFeed: true,
+      email: true,
+    },
   },
   {
     key: 'testimonials',
@@ -69,6 +99,13 @@ export const siteGroups: GroupCollectionDefinition[] = [
     pluralLabel: 'Kind Words',
     slug: 'kind-words',
     taxonomies: [TestimonialSources],
+    social: {
+      facebookPost: true,
+      instagramPost: true,
+      googleUpdate: true,
+      linkedinFeed: true,
+      email: true,
+    },
   },
   {
     key: 'faqs',
@@ -79,5 +116,11 @@ export const siteGroups: GroupCollectionDefinition[] = [
     pluralLabel: 'FAQs',
     slug: 'faqs',
     taxonomies: [FaqCategories],
+    social: {
+      facebookPost: true,
+      googleUpdate: true,
+      linkedinFeed: true,
+      email: true,
+    },
   },
 ];

@@ -9,9 +9,10 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
-import { Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus } from 'lucide-react';
+import { Eye, EyeOff, LayoutDashboard, Loader2, Lock, Pencil, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { usePreviewSelection, writePreviewSelection } from './preview-selection';
 
 /** Props for the `PayloadAdminBarClient` component. */
 interface PayloadAdminBarClientProps {
@@ -99,6 +100,34 @@ export function PayloadAdminBarClient({
   const isLoading = resolvedState.path !== publicPath;
   const docInfo = resolvedState.path === publicPath ? resolvedState.doc : null;
 
+  // Whether the site allows click-to-edit at all (Settings → Live editing).
+  // `null` keeps the switch hidden while the read is in flight; a failed read
+  // assumes editing is on so the way out of selection mode stays available.
+  const [selectionAvailable, setSelectionAvailable] = useState<boolean | null>(null);
+  const selecting = usePreviewSelection();
+
+  useEffect(() => {
+    if (!draftEnabled) return;
+    let cancelled = false;
+    fetch('/api/core/admin/live-editing', {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      // A hung read must not leave editing active with no way to turn it off.
+      signal: AbortSignal.timeout(5_000),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        setSelectionAvailable(typeof data?.enabled === 'boolean' ? data.enabled : true);
+      })
+      .catch(() => {
+        if (!cancelled) setSelectionAvailable(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [draftEnabled]);
+
   const exitPreviewHref = `/api/core/draft/disable?path=${encodeURIComponent(publicPath)}`;
   const controlLabel = 'font-mono uppercase tracking-wider';
 
@@ -148,6 +177,30 @@ export function PayloadAdminBarClient({
 
         {/* Right Side: Edit current page button, Preview toggle, New page */}
         <div className="flex flex-wrap items-center gap-2">
+          {draftEnabled && selectionAvailable === true ? (
+            <Button
+              type="button"
+              variant={selecting ? 'outline' : 'secondary'}
+              size="xs"
+              aria-label="Selection mode for this tab"
+              aria-pressed={selecting}
+              onClick={() => writePreviewSelection(!selecting)}
+              title={
+                selecting
+                  ? 'Turn off selection and just view this preview (only this tab)'
+                  : 'Turn selection on to edit content by clicking it (only this tab)'
+              }
+              className={`${controlLabel} ${selecting ? '' : 'text-muted-foreground'}`}
+            >
+              {selecting ? (
+                <Pencil aria-hidden="true" className="size-3" />
+              ) : (
+                <Lock aria-hidden="true" className="size-3" />
+              )}
+              <span>{selecting ? 'Selecting on' : 'View only'}</span>
+            </Button>
+          ) : null}
+
           {isLoading ? (
             <Button
               type="button"
