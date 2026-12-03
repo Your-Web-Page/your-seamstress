@@ -16,6 +16,7 @@ import {
   VISUAL_EDITING_SOURCE,
   type VisualEditingSelection,
 } from '@your-web-page/yourweb-core/visual-editor';
+import { usePreviewSelection } from './preview-selection';
 
 /** The admin edit screens this site can host in the preview overlay. */
 interface PreviewEditingProps {
@@ -41,6 +42,7 @@ function editorUrl(adminUrl: string, selection: VisualEditingSelection): string 
 /** Render the preview runtime and, when standalone, a compact admin editor. */
 export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: PreviewEditingProps) {
   const [selection, setSelection] = useState<VisualEditingSelection | null>(null);
+  const selecting = usePreviewSelection();
   const [loaded, setLoaded] = useState(false);
   const [editorReady, setEditorReady] = useState(false);
   const [editorHeight, setEditorHeight] = useState<number | null>(null);
@@ -87,7 +89,6 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
     window.location.reload();
   }, []);
 
-
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
@@ -104,6 +105,12 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
           window.clearTimeout(closeStalledTimerRef.current);
           closeStalledTimerRef.current = null;
         }
+        setCloseStalled(false);
+        reloadPage();
+      }
+      if (message.type === 'refresh') {
+        // Escape closes the editor with a draft save, so the page has to show
+        // what was just written instead of the version it loaded with.
         setCloseStalled(false);
         reloadPage();
       }
@@ -211,12 +218,14 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
 
   return (
     <>
-      <VisualEditing
-        enabled={enabled}
-        onStandaloneSelect={(next) => {
-          if (adminUrl) setSelection(next);
-        }}
-      />
+      {enabled && selecting ? (
+        <VisualEditing
+          enabled
+          onStandaloneSelect={(next) => {
+            if (adminUrl) setSelection(next);
+          }}
+        />
+      ) : null}
 
       {open && selection && adminUrl ? createPortal(
         <div

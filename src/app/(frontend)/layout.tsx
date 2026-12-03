@@ -14,6 +14,8 @@ import { organizationNode, websiteNode } from '@your-web-page/yourweb-core/lib/s
 import { JsonLd } from '@/components/content/JsonLd';
 import { buildNavItems } from '@/components/site-header/nav';
 import { AdminBarGate } from '@/components/preview/AdminBarGate';
+import { PreviewDraftGuard } from '@/components/preview/PreviewDraftGuard';
+import { PREVIEW_DRAFT_GUARD } from '@/components/preview/preview-draft';
 import '@/app/(frontend)/globals.css';
 
 const archivo = Archivo({
@@ -137,6 +139,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-CA" data-scroll-behavior="smooth" className={`${archivo.variable} ${jetbrainsMono.variable} ${alexBrush.variable}`} suppressHydrationWarning>
       <body className="min-h-screen font-sans text-foreground" suppressHydrationWarning>
+        {/* A preview tab that lands on a public page goes straight back to its
+            preview route, before this page's scripts or data are used. */}
+        <script dangerouslySetInnerHTML={{ __html: PREVIEW_DRAFT_GUARD }} />
+        <PreviewDraftGuard />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <SiteBackground />
           <JsonLd nodes={structuredData} />

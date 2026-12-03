@@ -12,6 +12,7 @@ import { toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-pa
 import { Eye, EyeOff, LayoutDashboard, Loader2, Lock, Pencil, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { usePreviewSelection, writePreviewSelection } from './preview-selection';
 
 /** Props for the `PayloadAdminBarClient` component. */
 interface PayloadAdminBarClientProps {
@@ -99,58 +100,33 @@ export function PayloadAdminBarClient({
   const isLoading = resolvedState.path !== publicPath;
   const docInfo = resolvedState.path === publicPath ? resolvedState.doc : null;
 
-  // The site's live-editing switch, shown only in the draft preview where it
-  // changes what the page does. `null` means the setting is still loading.
-  const [liveEditEnabled, setLiveEditEnabled] = useState<boolean | null>(null);
-  const [savingSwitch, setSavingSwitch] = useState(false);
-  const [switchError, setSwitchError] = useState<string | null>(null);
+  // Whether the site allows click-to-edit at all (Settings → Live editing).
+  // `null` keeps the switch hidden while the read is in flight; a failed read
+  // assumes editing is on so the way out of selection mode stays available.
+  const [selectionAvailable, setSelectionAvailable] = useState<boolean | null>(null);
+  const selecting = usePreviewSelection();
 
   useEffect(() => {
     if (!draftEnabled) return;
     let cancelled = false;
-    fetch('/api/core/admin/live-editing', { cache: 'no-store', credentials: 'same-origin' })
+    fetch('/api/core/admin/live-editing', {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      // A hung read must not leave editing active with no way to turn it off.
+      signal: AbortSignal.timeout(5_000),
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (cancelled || !data || typeof data.enabled !== 'boolean') return;
-        setLiveEditEnabled(data.enabled);
+        if (cancelled) return;
+        setSelectionAvailable(typeof data?.enabled === 'boolean' ? data.enabled : true);
       })
       .catch(() => {
-        /* The switch stays hidden when the setting cannot be read. */
+        if (!cancelled) setSelectionAvailable(true);
       });
     return () => {
       cancelled = true;
     };
   }, [draftEnabled]);
-
-  const toggleLiveEdit = () => {
-    if (liveEditEnabled === null || savingSwitch) return;
-    const next = !liveEditEnabled;
-    setLiveEditEnabled(next);
-    setSavingSwitch(true);
-    setSwitchError(null);
-    fetch('/api/core/admin/live-editing', {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ enabled: next }),
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(`Could not save live editing (${res.status}).`);
-        return res.json() as Promise<{ enabled?: unknown }>;
-      })
-      .then((data) => {
-        if (typeof data.enabled !== 'boolean') throw new Error('Invalid live-editing response.');
-        // The preview renders its click-to-edit runtime from this setting on the
-        // server, so a reload is what makes the change take effect immediately.
-        setLiveEditEnabled(data.enabled);
-        window.location.reload();
-      })
-      .catch((cause: unknown) => {
-        setLiveEditEnabled(next ? false : true);
-        setSavingSwitch(false);
-        setSwitchError(cause instanceof Error ? cause.message : 'Could not save live editing.');
-      });
-  };
 
   const exitPreviewHref = `/api/core/draft/disable?path=${encodeURIComponent(publicPath)}`;
   const controlLabel = 'font-mono uppercase tracking-wider';
@@ -201,28 +177,27 @@ export function PayloadAdminBarClient({
 
         {/* Right Side: Edit current page button, Preview toggle, New page */}
         <div className="flex flex-wrap items-center gap-2">
-          {draftEnabled && liveEditEnabled !== null ? (
+          {draftEnabled && selectionAvailable === true ? (
             <Button
               type="button"
-              variant={liveEditEnabled ? 'outline' : 'secondary'}
+              variant={selecting ? 'outline' : 'secondary'}
               size="xs"
-              aria-pressed={liveEditEnabled}
-              disabled={savingSwitch}
-              onClick={toggleLiveEdit}
+              aria-label="Selection mode for this tab"
+              aria-pressed={selecting}
+              onClick={() => writePreviewSelection(!selecting)}
               title={
-                switchError ??
-                (liveEditEnabled
-                  ? 'Turn off click-to-edit for this preview'
-                  : 'Turn on click-to-edit for this preview')
+                selecting
+                  ? 'Turn off selection and just view this preview (only this tab)'
+                  : 'Turn selection on to edit content by clicking it (only this tab)'
               }
-              className={`${controlLabel} ${liveEditEnabled ? '' : 'text-muted-foreground'}`}
+              className={`${controlLabel} ${selecting ? '' : 'text-muted-foreground'}`}
             >
-              {liveEditEnabled ? (
+              {selecting ? (
                 <Pencil aria-hidden="true" className="size-3" />
               ) : (
                 <Lock aria-hidden="true" className="size-3" />
               )}
-              <span>{liveEditEnabled ? 'Live edit on' : 'Live edit off'}</span>
+              <span>{selecting ? 'Selecting on' : 'View only'}</span>
             </Button>
           ) : null}
 
