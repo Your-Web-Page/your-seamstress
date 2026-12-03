@@ -1,4 +1,0 @@
-# The packaged @your-web-page/yourweb-core build this site installs.
-# Only the one tarball in package.json is tracked; release copies stay untracked.
-*.tgz
-!your-web-page-yourweb-core-0.28.13.tgz

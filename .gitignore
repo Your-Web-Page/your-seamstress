@@ -11,3 +11,6 @@ coverage/
 # Payload writes the site's generated schema to src/payload-types.ts, which is
 # committed. Ignore a stray root-level file from an older config.
 /payload-types.ts
+
+# The packaged core comes from the registry now.
+vendor/
