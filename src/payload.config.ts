@@ -16,6 +16,8 @@ import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
 import { SITE_EMAIL } from '@/content/email/settings';
+import { socialEmailDocument } from '@/content/email/social';
+import { COMPANY } from '@/content/seed/company';
 import { seamstressContentGuide } from '@/content/mcp-guide';
 import { VisualEditorSettings } from '@/globals/VisualEditorSettings';
 
@@ -67,6 +69,22 @@ export default createPayloadConfig(
     timeZone: SITE_EMAIL.timeZone,
     defaultToEmail: '{{macros-email}}',
     seedPack: seamstressSeedPack,
+    social: {
+      // The prototype runs safely without provider credentials. Live mode is
+      // opt-in and still requires the app approvals listed in the docs.
+      mock: process.env.SOCIAL_MODE !== 'live',
+      email: {
+        brand: COMPANY.seoName,
+        fromName: process.env.EMAIL_FROM_NAME || COMPANY.brand,
+        fromAddress: process.env.EMAIL_FROM || COMPANY.email,
+        replyTo: COMPANY.email,
+        recipients: [COMPANY.email],
+        postalAddress: COMPANY.mapAddress,
+        // Every social email uses the same masthead, card and footer as the
+        // contact-form notifications.
+        document: socialEmailDocument,
+      },
+    },
     mcp: {
       contentGuide: seamstressContentGuide,
       serverName: 'yourseamstress.ca CMS',
