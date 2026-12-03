@@ -1580,7 +1580,7 @@ export interface NewsletterSubscriber {
   createdAt: string;
 }
 /**
- * Send signed content events to an HTTPS endpoint such as an automation tool or another app. Set WEBHOOK_SECRET in the server environment.
+ * Send signed content events to an HTTPS endpoint such as an automation tool or another app. Set WEBHOOK_SECRET in the server environment; without it, saves continue but no deliveries are created.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "webhooks".

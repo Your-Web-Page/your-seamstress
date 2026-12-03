@@ -3,14 +3,17 @@
 import Link from 'next/link';
 import { X } from 'lucide-react';
 import { useCallback, useState, useSyncExternalStore } from 'react';
+import { announcementIsLive } from '@your-web-page/yourweb-core/lib/announcement/schedule';
 
 type AnnouncementTone = 'info' | 'success' | 'warning';
 
 interface AnnouncementBarProps {
   message: string;
   href?: string;
+  endAt?: string | null;
   linkLabel?: string;
   newTab?: boolean;
+  startAt?: string | null;
   tone?: AnnouncementTone | string | null;
   dismissible: boolean;
   /** Changes when the message or schedule changes, so a new notice shows again. */
@@ -55,14 +58,50 @@ function subscribeToDismiss(key: string, onChange: () => void): () => void {
   };
 }
 
-/** A dismissible, site-wide notice. The server decides whether it is active. */
+// A single clock shared by every announcement on the page. Public pages are
+// cached, so the schedule cannot be decided once during server render; this
+// store updates the browser at each check and the bar re-evaluates then.
+let clockNow = Date.now();
+let clockTimer: ReturnType<typeof setInterval> | null = null;
+const clockListeners = new Set<() => void>();
+
+function subscribeClock(onChange: () => void): () => void {
+  if (clockListeners.size === 0) clockNow = Date.now();
+  clockListeners.add(onChange);
+  if (!clockTimer) {
+    clockTimer = setInterval(() => {
+      clockNow = Date.now();
+      for (const listener of clockListeners) listener();
+    }, 15_000);
+  }
+  return () => {
+    clockListeners.delete(onChange);
+    if (clockListeners.size === 0 && clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  };
+}
+
+function getClockSnapshot(): number {
+  return clockNow;
+}
+
+/** The server cannot know when a cached page will be viewed. */
+function getServerClockSnapshot(): number {
+  return 0;
+}
+
+/** A site-wide notice; the browser applies its schedule and dismissal. */
 export function AnnouncementBar({
   dismissible,
   dismissKey,
+  endAt,
   href,
   linkLabel,
   message,
   newTab = false,
+  startAt,
   tone,
 }: AnnouncementBarProps) {
   const [dismissedNow, setDismissedNow] = useState(false);
@@ -72,8 +111,15 @@ export function AnnouncementBar({
   );
   const getSnapshot = useCallback(() => isDismissed(dismissKey), [dismissKey]);
   const dismissedBefore = useSyncExternalStore(subscribe, getSnapshot, () => false);
+  const now = useSyncExternalStore(
+    subscribeClock,
+    getClockSnapshot,
+    getServerClockSnapshot,
+  );
+  const withinSchedule =
+    now === 0 || announcementIsLive({ startAt, endAt }, now);
 
-  if (!dismissible || dismissedNow || dismissedBefore) return null;
+  if (!withinSchedule || (dismissible && (dismissedNow || dismissedBefore))) return null;
 
   function dismiss() {
     try {

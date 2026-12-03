@@ -2,11 +2,25 @@
 import { AnnouncementBar } from '@/components/announcement/AnnouncementBar';
 import {
   resolveLink,
+  type CmsLink,
 } from '@your-web-page/yourweb-core/lib/routing/links';
 import type { ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 
+/** The Settings slice this gate reads; link resolution accepts any CMS link. */
+interface SiteAnnouncementSettings {
+  announcement?: {
+    enabled?: boolean | null;
+    message?: string | null;
+    tone?: 'info' | 'success' | 'warning' | null;
+    startAt?: string | null;
+    endAt?: string | null;
+    dismissible?: boolean | null;
+    link?: unknown;
+  } | null;
+}
+
 interface SiteAnnouncementProps {
-  settings: any;
+  settings: SiteAnnouncementSettings | null | undefined;
   routes: ContentRoutes;
 }
 
@@ -19,37 +33,27 @@ function dismissFingerprint(message: string, startAt: string): string {
   return (hash >>> 0).toString(36);
 }
 
-/** Whether the announcement's optional schedule includes this instant. */
-export function announcementIsLive(
-  announcement: { startAt?: unknown; endAt?: unknown },
-  now = Date.now(),
-): boolean {
-  const start = announcement.startAt ? Date.parse(String(announcement.startAt)) : Number.NaN;
-  const end = announcement.endAt ? Date.parse(String(announcement.endAt)) : Number.NaN;
-  if (!Number.isNaN(start) && start > now) return false;
-  if (!Number.isNaN(end) && end < now) return false;
-  return true;
-}
-
-/** Render the announcement only while it is enabled and inside its schedule. */
+/** Render the announcement and let the browser apply its schedule. */
 export function SiteAnnouncement({ settings, routes }: SiteAnnouncementProps) {
   const announcement = settings?.announcement;
   const message = typeof announcement?.message === 'string' ? announcement.message.trim() : '';
 
   if (!announcement?.enabled || !message) return null;
 
-  if (!announcementIsLive(announcement)) return null;
-
-  const link = resolveLink(announcement.link, '', routes);
+  // Generated Payload relation values are broader than the routing view model;
+  // resolveLink reads only the fields it needs from the stored link.
+  const link = resolveLink(announcement.link as CmsLink | null | undefined, '', routes);
 
   return (
     <AnnouncementBar
       dismissible={announcement.dismissible !== false}
       dismissKey={dismissFingerprint(message, String(announcement.startAt ?? ''))}
       href={link?.href}
+      endAt={announcement.endAt}
       linkLabel={link?.label}
       message={message}
       newTab={link?.newTab}
+      startAt={announcement.startAt}
       tone={announcement.tone}
     />
   );
