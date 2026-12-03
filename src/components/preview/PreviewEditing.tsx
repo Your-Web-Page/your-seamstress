@@ -114,6 +114,12 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
         setCloseStalled(false);
         reloadPage();
       }
+      if (message.type === 'refresh') {
+        // Escape or the top-right close saves a draft; reload so the page
+        // shows what was just written instead of the version it loaded with.
+        setCloseStalled(false);
+        reloadPage();
+      }
       if (message.type === 'editor-size') {
         const height = Number((message as { height?: unknown }).height);
         if (Number.isFinite(height) && height > 0) {
