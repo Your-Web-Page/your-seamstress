@@ -1622,7 +1622,7 @@ export interface WebhookDelivery {
   id: string;
   webhook: string | Webhook;
   event: 'entry.created' | 'entry.updated' | 'entry.published' | 'entry.deleted' | 'global.updated';
-  collection?: string | null;
+  collectionSlug?: string | null;
   globalSlug?: string | null;
   documentId?: string | null;
   status: 'queued' | 'delivering' | 'delivered' | 'failed';
@@ -2936,7 +2936,7 @@ export interface WebhooksSelect<T extends boolean = true> {
 export interface WebhookDeliveriesSelect<T extends boolean = true> {
   webhook?: T;
   event?: T;
-  collection?: T;
+  collectionSlug?: T;
   globalSlug?: T;
   documentId?: T;
   status?: T;
