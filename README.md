@@ -10,6 +10,12 @@ testimonials, and get answers from the FAQ before sending the contact form. The
 studio edits every one of those pages from a branded admin panel at `/admin` -
 no code changes and no separate CMS deployment.
 
+The admin's **Site tools** page is the single entry point for the newsletter
+audience, contact inbox, webhooks, announcement settings, health check and CSV
+downloads. The newsletter and webhook collections keep direct admin URLs but
+are hidden from the sidebar, so the existing navigation does not grow when
+those tools change.
+
 ## What the site includes
 
 - CMS-composed pages: Home, About, Contact, Privacy, plus any new page an
