@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { toPublicPath } from '@your-web-page/yourweb-core/lib/preview/preview-paths';
-import { Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus } from 'lucide-react';
+import { Eye, EyeOff, LayoutDashboard, Loader2, Lock, Pencil, Plus } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
@@ -99,6 +99,59 @@ export function PayloadAdminBarClient({
   const isLoading = resolvedState.path !== publicPath;
   const docInfo = resolvedState.path === publicPath ? resolvedState.doc : null;
 
+  // The site's live-editing switch, shown only in the draft preview where it
+  // changes what the page does. `null` means the setting is still loading.
+  const [liveEditEnabled, setLiveEditEnabled] = useState<boolean | null>(null);
+  const [savingSwitch, setSavingSwitch] = useState(false);
+  const [switchError, setSwitchError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!draftEnabled) return;
+    let cancelled = false;
+    fetch('/api/core/admin/live-editing', { cache: 'no-store', credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data || typeof data.enabled !== 'boolean') return;
+        setLiveEditEnabled(data.enabled);
+      })
+      .catch(() => {
+        /* The switch stays hidden when the setting cannot be read. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [draftEnabled]);
+
+  const toggleLiveEdit = () => {
+    if (liveEditEnabled === null || savingSwitch) return;
+    const next = !liveEditEnabled;
+    setLiveEditEnabled(next);
+    setSavingSwitch(true);
+    setSwitchError(null);
+    fetch('/api/core/admin/live-editing', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled: next }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Could not save live editing (${res.status}).`);
+        return res.json() as Promise<{ enabled?: unknown }>;
+      })
+      .then((data) => {
+        if (typeof data.enabled !== 'boolean') throw new Error('Invalid live-editing response.');
+        // The preview renders its click-to-edit runtime from this setting on the
+        // server, so a reload is what makes the change take effect immediately.
+        setLiveEditEnabled(data.enabled);
+        window.location.reload();
+      })
+      .catch((cause: unknown) => {
+        setLiveEditEnabled(next ? false : true);
+        setSavingSwitch(false);
+        setSwitchError(cause instanceof Error ? cause.message : 'Could not save live editing.');
+      });
+  };
+
   const exitPreviewHref = `/api/core/draft/disable?path=${encodeURIComponent(publicPath)}`;
   const controlLabel = 'font-mono uppercase tracking-wider';
 
@@ -148,6 +201,31 @@ export function PayloadAdminBarClient({
 
         {/* Right Side: Edit current page button, Preview toggle, New page */}
         <div className="flex flex-wrap items-center gap-2">
+          {draftEnabled && liveEditEnabled !== null ? (
+            <Button
+              type="button"
+              variant={liveEditEnabled ? 'outline' : 'secondary'}
+              size="xs"
+              aria-pressed={liveEditEnabled}
+              disabled={savingSwitch}
+              onClick={toggleLiveEdit}
+              title={
+                switchError ??
+                (liveEditEnabled
+                  ? 'Turn off click-to-edit for this preview'
+                  : 'Turn on click-to-edit for this preview')
+              }
+              className={`${controlLabel} ${liveEditEnabled ? '' : 'text-muted-foreground'}`}
+            >
+              {liveEditEnabled ? (
+                <Pencil aria-hidden="true" className="size-3" />
+              ) : (
+                <Lock aria-hidden="true" className="size-3" />
+              )}
+              <span>{liveEditEnabled ? 'Live edit on' : 'Live edit off'}</span>
+            </Button>
+          ) : null}
+
           {isLoading ? (
             <Button
               type="button"

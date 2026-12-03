@@ -8,7 +8,6 @@
  * opens the document's admin editor in a compact popup iframe here instead of
  * silently doing nothing.
  */
-import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -41,7 +40,6 @@ function editorUrl(adminUrl: string, selection: VisualEditingSelection): string 
 
 /** Render the preview runtime and, when standalone, a compact admin editor. */
 export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: PreviewEditingProps) {
-  const router = useRouter();
   const [selection, setSelection] = useState<VisualEditingSelection | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [editorReady, setEditorReady] = useState(false);
@@ -82,7 +80,14 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
   }, [close, editorReady]);
 
   // The admin editor posts `saved` after a successful save and `closed` when it
-  // is dismissed, so this page can refresh and reveal the change.
+  // is dismissed, so this page can refetch and reveal the change. A full load
+  // is deliberate: the editor is an iframe on this page, and a router refresh
+  // of the parent did not reliably repaint the server-rendered blocks.
+  const reloadPage = useCallback(() => {
+    window.location.reload();
+  }, []);
+
+
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
@@ -100,7 +105,7 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
           closeStalledTimerRef.current = null;
         }
         setCloseStalled(false);
-        router.refresh();
+        reloadPage();
       }
       if (message.type === 'editor-size') {
         const height = Number((message as { height?: unknown }).height);
@@ -121,7 +126,7 @@ export function PreviewEditing({ adminUrl, documentTitle, enabled = true }: Prev
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [close, router]);
+  }, [close, reloadPage]);
 
   // Restore focus to the element that opened the popup when it closes.
   useEffect(() => {
