@@ -10,11 +10,12 @@ testimonials, and get answers from the FAQ before sending the contact form. The
 studio edits every one of those pages from a branded admin panel at `/admin` -
 no code changes and no separate CMS deployment.
 
-The admin's **Site tools** page is the single entry point for the newsletter
+The admin's **Site tools** page is the entry point for the newsletter
 audience, contact inbox, webhooks, announcement settings, health check and CSV
 downloads. The newsletter and webhook collections keep direct admin URLs but
 are hidden from the sidebar, so the existing navigation does not grow when
-those tools change.
+those tools change. The pre-existing Form Submissions collection remains in
+the sidebar; the dashboard links to the same inbox.
 
 ## What the site includes
 
@@ -80,9 +81,10 @@ Payload writes invalidate the related cache tags and routes. Settings changes
 additionally clear cached macro links and every section-page global, because
 section routes are resolved into those cached values.
 
-Core ships only system collections (`media`, `macros`, `form-uploads`,
-`users`), Settings, Navigation, Footer, its plugins and backend helpers. Every
-content collection is site-owned: the page collection and group pairs in
+Core ships system collections (`media`, `macros`, `form-uploads`,
+`newsletter-subscribers`, `webhooks`, `webhook-deliveries`, `users`), Settings,
+Navigation, Footer, Site tools, its plugins and backend helpers. Every content
+collection is site-owned: the page collection and group pairs in
 `src/content/groups.ts`, plus the taxonomies in
 `src/collections/taxonomies.ts`. Each group lists the taxonomy collections it
 owns (`taxonomies: [ProjectTypes]`), and core derives cache tags, search
