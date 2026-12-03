@@ -72,7 +72,7 @@ export default createPayloadConfig(
     social: {
       // The prototype runs safely without provider credentials. Live mode is
       // opt-in and still requires the app approvals listed in the docs.
-      mock: process.env.SOCIAL_MODE !== 'live',
+      mock: (process.env.SOCIAL_MODE ?? '').trim() !== 'live',
       email: {
         brand: COMPANY.seoName,
         fromName: process.env.EMAIL_FROM_NAME || COMPANY.brand,

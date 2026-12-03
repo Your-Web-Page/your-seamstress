@@ -4018,10 +4018,10 @@ export interface ProjectsSocial {
      */
     previewItem?: (string | null) | Project;
     /**
-     * “Other photo” adds the picture without replacing your cover, logo or profile photo.
+     * “Additional photo” adds the picture without replacing your cover, logo or profile photo.
      */
     category?:
-      ('OTHER' | 'COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK') | null;
+      ('ADDITIONAL' | 'COVER' | 'PROFILE' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAMS' | 'FOOD_AND_DRINK') | null;
     /**
      * This photo is added to your Google Business Profile. No text is published with it.
      */
@@ -4282,10 +4282,10 @@ export interface PostsSocial {
      */
     previewItem?: (string | null) | Post;
     /**
-     * “Other photo” adds the picture without replacing your cover, logo or profile photo.
+     * “Additional photo” adds the picture without replacing your cover, logo or profile photo.
      */
     category?:
-      ('OTHER' | 'COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK') | null;
+      ('ADDITIONAL' | 'COVER' | 'PROFILE' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAMS' | 'FOOD_AND_DRINK') | null;
     /**
      * This photo is added to your Google Business Profile. No text is published with it.
      */
@@ -4546,10 +4546,10 @@ export interface ServicesSocial {
      */
     previewItem?: (string | null) | Service;
     /**
-     * “Other photo” adds the picture without replacing your cover, logo or profile photo.
+     * “Additional photo” adds the picture without replacing your cover, logo or profile photo.
      */
     category?:
-      ('OTHER' | 'COVER' | 'PROFILE' | 'LOGO' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAM' | 'FOOD_AND_DRINK') | null;
+      ('ADDITIONAL' | 'COVER' | 'PROFILE' | 'EXTERIOR' | 'INTERIOR' | 'PRODUCT' | 'TEAMS' | 'FOOD_AND_DRINK') | null;
     /**
      * This photo is added to your Google Business Profile. No text is published with it.
      */

@@ -6,9 +6,10 @@ Profile Update, Google Business Profile Photo, LinkedIn Feed and Email. Every
 attempt is stored in **Social publishing → Social posts**; nothing is sent until
 an administrator publishes, schedules or retries a row.
 
-The prototype defaults to mock mode. Mock mode exercises connection flows,
-templates, previews, validation, jobs and test email, but it never contacts a
-provider and never sends mail.
+The site defaults to mock mode. Mock mode exercises connection flows, templates,
+previews, validation, jobs and test email, but it never contacts a provider and
+never sends mail. Setting `SOCIAL_MODE=live` switches every path to the real
+provider APIs, so nothing else in the code has a separate publish implementation.
 
 ## Enabling a channel
 
@@ -57,20 +58,31 @@ The token picker inserts a token at the caret. Unknown tokens, empty values and
 character-limit overflow are warnings; required fields and hard provider limits
 are errors. Empty-value warnings only name tokens the template actually uses.
 
-Image settings are a primary source plus ordered fallbacks. A source can be the
-document's own image field, its SEO image, the section landing page's SEO image,
-the Settings SEO image, or a specific Media image. The first usable image wins.
-Array image fields can use the first image, a specific position or all images
-for a carousel. The resolved image source is stored on each post.
+Each channel has one image choice:
+
+- **Automatic** uses the item's first image field, then its SEO image, then the
+  section landing page's SEO image, then the Settings SEO image.
+- **Media library** uses one image chosen on the tab.
+- **None** publishes without an image.
+
+Templates saved before this choice existed keep their old primary/fallback chain
+until they are saved again. Every channel publishes one image, and a gallery
+skips PDFs or videos until it finds a usable photo. The resolved image source
+and a signed JPEG rendition are stored on each post; the providers fetch that
+public HTTPS rendition. A custom alt override applies to every image choice.
 
 Channel-specific notes:
 
-- Facebook and Instagram stories do not render text supplied through their
-  photo-story APIs; their text fields are saved as reference only.
-- Google Photo publishes to a chosen category (cover, profile, product, etc.).
+- Facebook and Instagram stories are image-only: their photo-story APIs do not
+  render text, so there are no text fields to fill in.
+- Google Photo publishes to a chosen category (cover, profile, product, etc.),
+  and defaults to **Additional photo** when the category is missing. The
+  optional values match Google's Media category enum (`ADDITIONAL`, `TEAMS`).
 - Email renders custom HTML with document tokens. The site wraps the body in
   its existing branded shell and appends a CASL footer with the business
   mailing address, consent basis and a signed unsubscribe link.
+- The email image is always part of the message. **Attach the image as a file**
+  also attaches a resized copy; it never removes the inline image.
 
 ## Publishing
 
@@ -86,6 +98,16 @@ switch back on lets you publish that row. The same rule covers automatic and
 reconciled posts, and the email test send. Rows with an unknown provider outcome are
 marked `needs-check` and require an explicit confirmation after checking the
 provider, because retrying blindly could publish twice.
+
+The actual publish happens in `runSocialPublish`: it loads the selected
+connection, decrypts its tokens, calls the provider adapter for the row's channel,
+and stores the provider's remote id, URL and response. Facebook and Google photo
+stories and posts upload the image first; Instagram uses Meta's container/publish
+flow; LinkedIn initializes an image upload on the versioned REST API and publishes
+through `/rest/posts`; email sends
+through the site's Payload email adapter. Every provider call has a 20 second
+network timeout (image uploads have 60 seconds), and a timeout after a write is
+`needs-check`, not an automatic retry.
 
 Publishing is a Payload job (`social-publish`, one job per post). A retryable
 failure is retried at 1, 5 and 15 minutes after the first attempt (four attempts
@@ -131,10 +153,34 @@ Copy the social block from `.env.example`:
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Business Profile OAuth client. |
 | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn app credentials. |
 
+Generate a token key with:
+
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
+```
+
+Keep `SOCIAL_TOKEN_KEY` stable after a provider is connected: it encrypts every
+saved access and refresh token. Changing it makes existing connections
+unreadable and they must be reconnected.
+
 Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 `LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`, `SOCIAL_MOCK`.
 
 ## Live mode
+
+1. Set `SOCIAL_MODE=live` and `SOCIAL_TOKEN_KEY` in the deployment environment
+   (not in a committed file), then redeploy. Settings shows **Live publishing**
+   instead of the mock banner.
+2. Register the exact callback URLs from Settings in each provider app.
+3. Connect each provider from Settings, then choose the Page, Instagram account,
+   Google account/location or LinkedIn profile/page in the same card.
+4. Turn on the channel switches for the sections that should publish, save an
+   Email identity if email is used, and create a post from a published document.
+5. For email, use **Send test to me** first. It goes only to the signed-in admin
+   and never to the template's CC/BCC lists. Then publish a row and check the log.
+
+If Settings shows a missing credential name, that environment variable is not
+visible to the server process; add it to the deployment, not to a source file.
 
 Live publishing also needs provider-side setup this repository cannot supply:
 
@@ -147,7 +193,9 @@ Live publishing also needs provider-side setup this repository cannot supply:
   flow review.
 
 Without those credentials, leave `SOCIAL_MODE=mock`. Mock mode is intentionally
-the default because it cannot post or email.
+the default because it cannot post or email; live mode never silently falls back.
+Connections made in mock mode are marked `needs-reconnect` as soon as live mode
+is on, so a fake token can never reach a real provider.
 
 ## Verification
 
@@ -161,8 +209,12 @@ pnpm lint
 pnpm build
 ```
 
-The prototype was exercised locally against MongoDB in mock mode: Settings,
-connection/account pickers, channel switches, the generated global previews,
-document drafts, the post log, Publish now, scheduling and a mock email test.
-Real provider OAuth and live publishing remain unverified until credentials and
-app approvals exist.
+The provider adapters, OAuth exchange, token encryption, retry policy, image
+renditions and email rendering are covered by unit tests, including the Page
+token used for Instagram, LinkedIn token refresh, CC/BCC fan-out and mock/live
+connection separation. The admin was exercised locally against MongoDB in mock
+mode: Settings, connection/account pickers, channel switches, generated global
+previews, document drafts, the post log, Publish now, scheduling and a mock email
+test. Real provider OAuth and live publishing still need each site's app
+credentials and app approvals; no test can supply those, and the first live
+publish should be checked in the provider's own UI.
