@@ -107,10 +107,42 @@ export function MediaFigure({
   const focus = kind === 'image' ? focalStyle(image) : undefined;
   const full = aspect === 'full';
 
-  // 'full' keeps the photo's own ratio, so nothing is cropped away: the frame
-  // grows to the image height instead of forcing a wide banner crop. A video
-  // carries no intrinsic size in the CMS, so it gets a neutral 16:9 frame —
-  // a 21:9 banner would letterbox a portrait clip into a thin strip.
+  // 'full' keeps the photo's own ratio, so nothing is cropped away. It is also
+  // drawn at the photo's own size instead of being stretched to the column: a
+  // portrait shot at full width ran for thousands of pixels down a page, which
+  // made gallery and detail photos look wildly out of proportion. Portrait
+  // photos get a narrow lookbook card, landscape ones a broad band, and both sit
+  // centred in the section.
+  if (full && kind === 'image' && width && height) {
+    const portrait = height > width;
+    return (
+      <figure className={`m-0 w-full ${className}`.trim()}>
+        <Image
+          src={src}
+          alt={resolvedAlt || alt}
+          width={width}
+          height={height}
+          sizes={
+            sizes ??
+            (portrait
+              ? '(min-width: 640px) 384px, calc(100vw - 2rem)'
+              : '(min-width: 1360px) 832px, calc(100vw - 2rem)')
+          }
+          className={`mx-auto block h-auto w-auto max-w-full rounded-xl ${imageClassName}`.trim()}
+          style={{ ...focus, maxWidth: portrait ? '24rem' : '52rem' }}
+          priority={priority}
+        />
+        {caption ? (
+          <figcaption className="mt-2 text-center font-mono text-label text-muted-foreground">
+            {caption}
+          </figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+
+  // A video carries no intrinsic size in the CMS, so it gets a neutral 16:9
+  // frame — a 21:9 banner would letterbox a portrait clip into a thin strip.
   const ratio = full && width && height ? `${width} / ${height}` : null;
   const frameClass = full
     ? ratio

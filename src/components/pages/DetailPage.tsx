@@ -315,37 +315,49 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
             lead: detailFieldAttrs(draft, 'summary', 'Summary'),
           }}
         />
-        <DetailHeroMedia
-          image={item.image}
-          alt={item.title}
-          attributes={detailFieldAttrs(draft, 'image', 'Image')}
-        />
         <DetailSection>
-          <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[0.8fr_1.2fr]">
-            <Reveal className="h-full">
-              <Card className={`${CARD_CELL_CLASS} h-full`}>
-                <dl className="m-0 grid gap-0">
-                  {details.map(([label, value], index) => (
-                    <div
-                      className={`border-t border-border py-4 ${index === 0 ? 'border-t-0 pt-0' : ''}`}
-                      key={label}
-                    >
-                      <dt className={`${EYEBROW_CLASS} mb-1 text-muted-foreground`}>{label}</dt>
-                      <dd className="m-0 break-words font-semibold [overflow-wrap:anywhere]">
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </Card>
-            </Reveal>
-            <Reveal className="h-full">
-              <Card className={`${CARD_CELL_CLASS} h-full max-w-[68ch] justify-center text-base leading-[1.75]`}>
-                <p {...detailFieldAttrs(draft, 'approach', 'Approach')} className="whitespace-pre-line">
-                  {item.approach}
-                </p>
-              </Card>
-            </Reveal>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:items-start">
+            {item.image ? (
+              <Reveal className="mx-auto w-full max-w-[24rem] lg:mx-0">
+                <Card className={`${CARD_CELL_CLASS} overflow-hidden p-0 md:p-0`}>
+                  <div {...detailFieldAttrs(draft, 'image', 'Image')}>
+                    <MediaFigure
+                      image={item.image}
+                      alt={item.title}
+                      aspect="full"
+                      priority
+                      sizes="(min-width: 1024px) 384px, calc(100vw - 2rem)"
+                    />
+                  </div>
+                </Card>
+              </Reveal>
+            ) : null}
+            <div className="grid gap-4">
+              <Reveal>
+                <Card className={CARD_CELL_CLASS}>
+                  <dl className="m-0 grid gap-0">
+                    {details.map(([label, value], index) => (
+                      <div
+                        className={`border-t border-border py-4 ${index === 0 ? 'border-t-0 pt-0' : ''}`}
+                        key={label}
+                      >
+                        <dt className={`${EYEBROW_CLASS} mb-1 text-muted-foreground`}>{label}</dt>
+                        <dd className="m-0 break-words font-semibold [overflow-wrap:anywhere]">
+                          {value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </Card>
+              </Reveal>
+              <Reveal>
+                <Card className={`${CARD_CELL_CLASS} max-w-[68ch] text-base leading-[1.75]`}>
+                  <p {...detailFieldAttrs(draft, 'approach', 'Approach')} className="whitespace-pre-line">
+                    {item.approach}
+                  </p>
+                </Card>
+              </Reveal>
+            </div>
           </div>
         </DetailSection>
         <DetailSection>
