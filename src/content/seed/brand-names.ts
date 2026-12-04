@@ -447,7 +447,6 @@ function migrateSettingsVersion(value: Record<string, unknown>): Record<string, 
     if (
       (legal.tradeNameStatement === undefined ||
         legal.tradeNameStatement === LEGACY_TRADE_NAME_STATEMENT ||
-        legal.tradeNameStatement === COMPANY.legal.tradeNameStatement ||
         legal.tradeNameStatement === BRAND_TOKEN ||
         legal.tradeNameStatement === SITE_NAME_TOKEN ||
         legal.tradeNameStatement === TOKENIZED_TRADE_NAME_STATEMENT) &&
@@ -736,7 +735,6 @@ export async function synchronizeBrandNames(payload: Payload): Promise<void> {
       ...currentLegal,
       ...(!currentStatement ||
       currentStatement === LEGACY_TRADE_NAME_STATEMENT ||
-      currentStatement === COMPANY.legal.tradeNameStatement ||
       currentStatement === TOKENIZED_TRADE_NAME_STATEMENT
         ? { tradeNameStatement: TOKENIZED_TRADE_NAME_STATEMENT }
         : {}),

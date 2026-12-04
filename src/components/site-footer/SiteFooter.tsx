@@ -4,7 +4,7 @@
  */
 import Link from 'next/link';
 import { Facebook, Github, Instagram, Linkedin, X } from 'lucide-react';
-import { BrandLogo } from '@/components/site-footer/BrandLogo';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { FooterLink } from '@/components/site-footer/FooterLink';
 import { LexicalContent } from '@/components/content/LexicalContent';
 import { GoogleIcon } from '@/components/site-footer/GoogleIcon';

@@ -8,7 +8,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { SiteWordmark } from '@/components/site-header/SiteWordmark';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { ThreadRule } from '@/components/layout/ThreadRule';
 import { ThemeSwitcher } from '@/components/layout/ThemeSwitcher';
 import { Button } from '@/components/ui/button';
@@ -56,7 +56,7 @@ export function SiteHeader({ settings, items, ctaLink = null }: SiteHeaderProps)
             aria-label={brandName ? `${brandName} home` : 'Home'}
             onClick={() => setMobileOpen(false)}
           >
-            <SiteWordmark name={brandName} />
+            <BrandLogo className="h-9 sm:h-11" />
           </Link>
 
           <DesktopNav items={items} pathname={currentPath} />

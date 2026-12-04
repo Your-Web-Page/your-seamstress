@@ -6,7 +6,15 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Shared brand wordmark** — the header and the mobile drawer render the
+  light/dark wordmark from `src/components/brand/BrandLogo.tsx`, the same
+  component the footer uses; the text header lockup and its component were
+  removed.
+- **Trade-name statement dropped from the seed** — `COMPANY.legal` no longer
+  carries a trade-name statement and the name migration no longer matches
+  against that value.
 
 ## [2026.12.04.0] - 2026-12-04
 

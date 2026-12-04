@@ -38,7 +38,6 @@ export const COMPANY = {
   },
   legal: {
     entity: 'Your Seamstress',
-    tradeNameStatement: 'Your Seamstress and Embroidery is a trade name of Your Seamstress.',
     copyrightHolder: 'Your Seamstress',
     jurisdiction:
       'the laws of Prince Edward Island and the federal laws of Canada that apply there',

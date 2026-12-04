@@ -14,7 +14,8 @@ const LOGO_SIZES = '(min-width: 640px) 134px, 109px';
  * Theme-aware wordmark from the supplied logo sets: set 2 (magenta) on light
  * backgrounds and set 1 (pale pink) on dark ones. Both files are the
  * transparent versions, cropped to the artwork, so no plate or box is drawn
- * behind them. The link wrapping the logo supplies the accessible name.
+ * behind them. The header link and footer link wrapping the logo supply the
+ * accessible name; the images themselves are decorative.
  *
  * The wordmark always loads eagerly: native lazy loading previously left it
  * showing a placeholder until the image arrived (the browser's "images loaded

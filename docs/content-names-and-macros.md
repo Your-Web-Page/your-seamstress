@@ -5,8 +5,8 @@ each one has a defined place on the site.
 
 | Name | Value | Where it appears |
 | --- | --- | --- |
-| Site name | `Your Seamstress and Embroidery` | Header, About and ordinary page copy, page titles, SEO, structured data |
-| Legal name | `Your Seamstress` | Footer wordmark, copyright and trade-name statement, Terms, Privacy, home-page script hero |
+| Site name | `Your Seamstress and Embroidery` | About and ordinary page copy, page titles, SEO, structured data, the header link's accessible name |
+| Legal name | `Your Seamstress` | Header and footer wordmark, copyright and trade-name statement, Terms, Privacy, home-page script hero |
 
 The names live in two macros:
 
@@ -77,8 +77,8 @@ The relevant code paths are:
   revalidation plans.
 - `src/content/seed/brand-names.ts` — migration and canonical macro setup.
 - `src/content/seed/brand-name-versions.ts` — paged version rewrite boundary.
-- `src/components/site-header/SiteWordmark.tsx` — full-name header lockup.
-- `src/components/site-footer/BrandLogo.tsx` — legal-name footer wordmark.
+- `src/components/brand/BrandLogo.tsx` — legal-name wordmark shared by the header and footer.
+- `src/components/site-header/SiteHeader.tsx` — the wrapper links and the site-name `aria-label`.
 
 A macro or Settings write clears the pages, section globals and metadata routes
 that can contain the value. Core owns the cache tags, timing and save-validation
@@ -135,7 +135,7 @@ pnpm test
 
 When changing names or macros, also build with the real CMS database and check:
 
-- `/` — full name in the title and header, legal name in the script hero;
+- `/` — full name in the title, legal name in the header wordmark and the script hero;
 - `/about` — full site name;
 - `/privacy` and `/terms` — legal name in the body and footer;
 - Settings — raw tokens in the database, with the field preview resolving on demand;

@@ -12,7 +12,7 @@ import Link from 'next/link';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { SiteWordmark } from '@/components/site-header/SiteWordmark';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { ThreadRule } from '@/components/layout/ThreadRule';
 import { cn } from '@your-web-page/yourweb-core/lib/utils';
 import type { ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
@@ -150,8 +150,8 @@ export function MobileNav({
 
           <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
           <div className="mobile-nav-sheet-header">
-            <h2 id="mobile-navigation-title" className="mt-1 flex items-center">
-              <SiteWordmark name={brand} />
+            <h2 id="mobile-navigation-title" aria-label={brand || undefined} className="mt-1 flex items-center">
+              <BrandLogo className="h-9" />
             </h2>
             <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
           </div>
