@@ -6,7 +6,23 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core 1.0.4 keeps social links valid** — setting or rotating `SOCIAL_TOKEN_KEY`
+  no longer changes the signature on a draft image or an unsubscribe link, because
+  signing now always derives from `PAYLOAD_SECRET`; the key is used only to
+  encrypt provider tokens.
+
+### Fixed
+
+- **Social Settings can be read at a glance** — the NEEDS RECONNECT badge and the
+  "Connecting needs …" guidance use the admin theme colours, so they are amber
+  instead of blending into body text, and the live banner only appears once the
+  server can encrypt tokens and every provider has credentials.
+- **A draft with an image renders on the live site again** — core 1.0.2 restored
+  the signing key that removal of mock mode had dropped.
+- **A failed connection is visibly an error** — its card edge uses a real colour
+  token instead of one this admin never defined.
 
 ## [2026.12.04.8] - 2026-12-04
 
