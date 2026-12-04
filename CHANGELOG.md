@@ -15,6 +15,11 @@ versions.
 - **Trade-name statement dropped from the seed** — `COMPANY.legal` no longer
   carries a trade-name statement and the name migration no longer matches
   against that value.
+- **Site tools owns the admin actions** — the Site tools dashboard is rebuilt
+  from Payload's admin components (`Card`, `Button`, `Banner`, `CheckboxInput`),
+  and the live-editing switch, the content reseed and the cache clear all live
+  there. The `visual-editor` global leaves the sidebar and Settings no longer
+  carries the seed/cache panel.
 
 ## [2026.12.04.0] - 2026-12-04
 

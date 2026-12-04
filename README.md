@@ -12,10 +12,13 @@ no code changes and no separate CMS deployment.
 
 The admin's **Site tools** page is the entry point for the newsletter
 audience, contact inbox, webhooks, announcement settings, health check and CSV
-downloads. The newsletter and webhook collections keep direct admin URLs but
+downloads, and it owns the live-editing switch, the content reseed and the
+cache clear. The newsletter and webhook collections keep direct admin URLs but
 are hidden from the sidebar, so the existing navigation does not grow when
-those tools change. The pre-existing Form Submissions collection remains in
-the sidebar; the dashboard links to the same inbox.
+those tools change. The Live editing global stays registered for previews but
+is hidden from the sidebar for the same reason. The pre-existing Form
+Submissions collection remains in the sidebar; the dashboard links to the same
+inbox.
 
 ## What the site includes
 
@@ -48,8 +51,8 @@ the sidebar; the dashboard links to the same inbox.
   Publishing, updating, unpublishing or deleting content clears the affected
   pages, listings, sitemaps, feed, `llms.txt` and `robots.txt`; macro and
   Settings edits clear every route that embeds a resolved macro or section URL,
-  and deletes clear every prerendered route. The admin also has a
-  "Clear All Cache" button.
+  and deletes clear every prerendered route. **Site tools** also has a
+  "Clear all cache" button and the content reseed.
 - SEO plumbing: sitemap, robots, canonical URLs, structured data, and generated
   Open Graph images.
 - An MCP endpoint at `/api/mcp`, so an agent with an API token can manage content

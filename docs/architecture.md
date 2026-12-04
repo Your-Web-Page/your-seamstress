@@ -102,11 +102,14 @@ The legacy custom API aliases are intentionally not mounted. Outside
 - `@your-web-page/yourweb-core/payload/seed` contains the generic seed engine. This site's
   content pack lives in `src/content/seed` and is passed to the seed endpoint.
   It is never a runtime fallback for missing CMS content.
-- The remaining admin TSX in `src/payload/components` is site branding: the
-  logo, nav icon and sidebar wordmark. The shared controls (slug,
-  HTML preview, seed/cache tools and default sidebar links) come
-  from `@your-web-page/yourweb-core/payload/components`, so a new site does not
-  copy them.
+- The remaining admin TSX in `src/payload/components` is site-owned: the logo,
+  nav icon and sidebar wordmark, plus the Site tools dashboard. The dashboard is
+  built from Payload's admin components and replaces core's cards, because this
+  site also hosts the live-editing switch, the content reseed and the cache
+  clear there; `src/payload/site-globals.ts` rebinds those globals. The other
+  shared controls (slug, HTML preview and default sidebar links) come from
+  `@your-web-page/yourweb-core/payload/components`, so a new site does not copy
+  them.
 - `src/app/(core)/(payload)/custom.css` is deliberately site-owned. It overrides the
   Payload admin palette and canvas. The sibling `layout.tsx` stays here too:
   Next requires its server action to be compiled in the app, and the layout is

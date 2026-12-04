@@ -20,6 +20,7 @@ import { SITE_EMAIL } from '@/content/email/settings';
 import { socialEmailDocument } from '@/content/email/social';
 import { COMPANY } from '@/content/seed/company';
 import { seamstressContentGuide } from '@/content/mcp-guide';
+import { extendSiteGlobals } from '@/payload/site-globals';
 import { VisualEditorSettings } from '@/globals/VisualEditorSettings';
 
 const databaseURI = requireEnv('DATABASE_URI');
@@ -63,7 +64,12 @@ export default createPayloadConfig(
     // search labels and seed wiping from those declarations and the
     // relationships they select.
     collections: siteTaxonomies,
+    // The live-editing global stays registered because core's preview routes
+    // read it, but it is hidden from the sidebar: Site tools owns its switch.
     globals: [VisualEditorSettings],
+    // Core's Site tools dashboard, the seed/cache panel inside Settings and the
+    // live-editing global are rebound so one site-owned dashboard owns all three.
+    extendGlobals: extendSiteGlobals,
     db: mongooseAdapter({ url: databaseURI }),
     // The timezone is shared by post dates, feeds, structured data and
     // form-email timestamps.

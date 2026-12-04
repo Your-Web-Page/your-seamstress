@@ -39,9 +39,8 @@ import { HtmlRenderer as HtmlRenderer_057e73194d94d83de51584e07ab57d13 } from '@
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { SeedBanner as SeedBanner_c801b333bbe1b1d26206e3e507a8dd69 } from '@your-web-page/yourweb-core/payload/components/admin/SeedBanner'
 import { SocialSettings as SocialSettings_1dddaaefe4d4419e28456a155f4db159 } from '@your-web-page/yourweb-core/payload/components/admin/SocialSettings'
-import { SiteTools as SiteTools_008dffa1cd311841cefb7a360d5e99e9 } from '@your-web-page/yourweb-core/payload/components/admin/SiteTools'
+import { SiteTools as SiteTools_1bc985b59d640bba41ec24c78364bb71 } from '@/payload/components/admin/SiteTools'
 import { SocialTokenField as SocialTokenField_55b73357c668f2e91a85513b77f58cf9 } from '@your-web-page/yourweb-core/payload/components/admin/SocialTokenField'
 import { SocialPreview as SocialPreview_05d933d02e9ccf01c5719169be23bdf3 } from '@your-web-page/yourweb-core/payload/components/admin/SocialPreview'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
@@ -104,9 +103,8 @@ export const importMap = {
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
-  "@your-web-page/yourweb-core/payload/components/admin/SeedBanner#SeedBanner": SeedBanner_c801b333bbe1b1d26206e3e507a8dd69,
   "@your-web-page/yourweb-core/payload/components/admin/SocialSettings#SocialSettings": SocialSettings_1dddaaefe4d4419e28456a155f4db159,
-  "@your-web-page/yourweb-core/payload/components/admin/SiteTools#SiteTools": SiteTools_008dffa1cd311841cefb7a360d5e99e9,
+  "@/payload/components/admin/SiteTools#SiteTools": SiteTools_1bc985b59d640bba41ec24c78364bb71,
   "@your-web-page/yourweb-core/payload/components/admin/SocialTokenField#SocialTokenField": SocialTokenField_55b73357c668f2e91a85513b77f58cf9,
   "@your-web-page/yourweb-core/payload/components/admin/SocialPreview#SocialPreview": SocialPreview_05d933d02e9ccf01c5719169be23bdf3,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
