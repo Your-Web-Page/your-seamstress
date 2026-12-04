@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **The footer signup is named after the section** — the block above the email
+  field prints the feed section's Settings label (`Threads`) instead of a
+  hardcoded "Newsletter", so renaming that section there carries through to
+  the site.
 
 ## [2026.12.04.5] - 2026-12-04
 

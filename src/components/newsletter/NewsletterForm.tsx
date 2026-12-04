@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 /** Footer signup form. The API records consent and sends the confirmation email. */
-export function NewsletterForm() {
+export function NewsletterForm({ title = 'Newsletter' }: { title?: string }) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<FormState>('idle');
   const [message, setMessage] = useState('');
@@ -57,7 +57,7 @@ export function NewsletterForm() {
   return (
     <div className="w-full max-w-[34ch] border-t border-border/60 pt-5">
       <p className="m-0 font-mono text-label font-bold uppercase tracking-[0.12em] text-foreground">
-        Newsletter
+        {title}
       </p>
       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
         A note when there is something worth sharing.

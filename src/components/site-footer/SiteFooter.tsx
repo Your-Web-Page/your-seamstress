@@ -12,7 +12,7 @@ import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Button } from '@/components/ui/button';
-import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { disabledSectionForPath, feedRoute, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveItemLink, resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 
@@ -49,6 +49,9 @@ export function SiteFooter({ settings, footer, routes, logoName = '' }: SiteFoot
   const creditName = credit?.name?.trim() ?? '';
   const creditUrl = credit?.url?.trim() ?? '';
   const hasCredit = Boolean(creditLabel && creditName && creditUrl);
+  // The signup is the site's own updates, so it takes the feed section's name
+  // from Settings rather than a label of its own that can drift from it.
+  const updatesLabel = feedRoute(routes)?.label ?? '';
   const bottomLinks = (footer.bottomLinks || [])
     .map((item: any) => resolveLink(item.link ?? item, '', routes))
     .filter(
@@ -65,7 +68,7 @@ export function SiteFooter({ settings, footer, routes, logoName = '' }: SiteFoot
               <BrandLogo name={logoName} />
             </Link>
             <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
-            <NewsletterForm />
+            <NewsletterForm title={updatesLabel} />
             {contactContent ? (
               <address className="not-italic">
                 <LexicalContent
