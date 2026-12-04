@@ -174,7 +174,9 @@ not also add it to the environment later: the environment would win and the
 tokens saved under the stored key would need reconnecting. Stored credentials
 are also unreadable if `PAYLOAD_SECRET` changes; paste them again if that happens.
 
-A stored credential can be removed from the same card, and the token key must be at least 16 characters. When the stored values cannot be decrypted (for example after a `PAYLOAD_SECRET` change) the card says so and only replaces them after you save again.
+A stored credential can be removed from the same card, and the token key must be at least 16 characters.
+
+A stored copy that an environment variable shadows is still listed and can be removed without touching the environment. The card re-reads the stored values each time it loads, so a database hiccup does not make them look corrupted. The loaded values live in the server process: another replica keeps its own copy until it restarts (this site runs one container). When the stored values cannot be decrypted (for example after a `PAYLOAD_SECRET` change) the card says so and only replaces them after you save again.
 
 Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 `LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`.
