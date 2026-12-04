@@ -60,11 +60,11 @@ document. Validation also accepts a pasted `{{macros-…}}` token in rich text
 for legacy and imported content, but do not insert one: a token inside a text
 node is not a block and loses the block's picker and relationship behavior.
 
-Older content that contains a text token is upgraded by
-`src/content/seed/brand-names.ts`. The migration splits the text node and
-creates a Macro block, preserving the words around it. This is why an existing
-page can be exported, restored or re-edited without turning the name back into
-a Handlebars helper.
+Older content that contains a text token was upgraded by the startup migration
+that has since been retired; the deployed content already uses Macro blocks. A
+migration split the text node and created a Macro block, preserving the words
+around it, so an existing page can be exported, restored or re-edited without
+turning the name back into a Handlebars helper.
 
 ### Prefix and suffix copy
 
@@ -83,8 +83,6 @@ The relevant code paths are:
 - `@your-web-page/yourweb-core/lib/macros` — token parsing and rendering.
 - `@your-web-page/yourweb-core/cache/cms-cache.ts` — cache tags and
   revalidation plans.
-- `src/content/seed/brand-names.ts` — migration and canonical macro setup.
-- `src/content/seed/brand-name-versions.ts` — paged version rewrite boundary.
 - `src/components/brand/BrandLogo.tsx` — logo-name wordmark shared by the header, mobile drawer and footer.
 - `src/components/site-header/SiteHeader.tsx` — the wrapper links and the site-name `aria-label`.
 

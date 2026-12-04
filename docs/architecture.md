@@ -122,7 +122,7 @@ place.
 
 ## Settings-driven routes
 
-`@your-web-page/yourweb-core/lib/routing/content-routes.ts` is the single source of truth for section
+`@your-web-page/yourweb-core/routing` is the single source of truth for section
 slugs, labels, visibility, detail paths, sitemap paths and section-to-document
 resolution. Do not hardcode `/projects`, `/posts`, `/services`, `/testimonials`
 or `/faq` in new code. Use `contentRoutes`, `sectionPath`,
@@ -138,7 +138,7 @@ Public pages and metadata routes are prerendered and have no time-based TTL.
 Published CMS reads use cache tags. Each collection and global has a tag such as
 `collection-posts` or `global-settings`.
 
-`@your-web-page/yourweb-core/lib/cache/cms-cache.ts` builds a revalidation plan for every write:
+`@your-web-page/yourweb-core/cache` builds a revalidation plan for every write:
 
 - the changed collection/global tag;
 - the changed document's route and its previous route after a rename;
