@@ -99,19 +99,63 @@ index 35dbb53240d0f55b0e1cd74ef085ccd1e8a21825..365197ae2db1aa9d2494c21f77f39324
              },
          ],
 diff --git a/dist/lib/http/routes/newsletter.js b/dist/lib/http/routes/newsletter.js
-index b7a82e608d84f35268b62495542b5089cb72a264..29f08082a2a341f6dd0f5eada7ab3ace4cc2cbf3 100644
+index b7a82e608d84f35268b62495542b5089cb72a264..29f3e77f7361351a7c71a1d4e7dff5ef161a8a04 100644
 --- a/dist/lib/http/routes/newsletter.js
 +++ b/dist/lib/http/routes/newsletter.js
-@@ -7,6 +7,8 @@
+@@ -7,7 +7,10 @@
   */
  import { NextResponse } from 'next/server';
  import { getPayloadClient } from '../../cms/client.js';
 +import { queryMacroMap } from '../../cms/macros.js';
 +import { resolveMacrosInValue } from '../../macros/macros.js';
  import { getRequestOrigin } from '../request-origin.js';
++import { feedGroup } from '../../../routing/content-routes.js';
  import { allowNewsletterAttempt, confirmSubscriber, escapeHtml, findSubscriber, recordSignup, sendConfirmationEmail, subscribersCsv, unsubscribeSubscriber, } from '../../newsletter/subscription.js';
  import { isNewsletterEmail, normalizeEmail, verifyConfirmationToken, verifyUnsubscribeToken, } from '../../newsletter/tokens.js';
-@@ -47,7 +49,7 @@ function requestKey(request) {
+ import { NEWSLETTER_SUBSCRIBERS_SLUG } from '../../../payload/collections/NewsletterSubscribers.js';
+@@ -19,13 +22,39 @@ const noStoreHeaders = {
+ function json(body, status = 200, headers = {}) {
+     return NextResponse.json(body, { status, headers: { ...noStoreHeaders, ...headers } });
+ }
++/**
++ * What this site calls its updates.
++ *
++ * The feed section is the site's dated content and Settings owns its label, so
++ * a site that calls the section "Threads" — or renames it there — sees that
++ * name on the confirmation pages instead of one core chose for it.
++ */
++async function updatesName() {
++    try {
++        const group = feedGroup();
++        if (!group)
++            return '';
++        const payload = await getPayloadClient();
++        const settings = (await payload.findGlobal({
++            slug: 'settings',
++            depth: 0,
++            overrideAccess: true,
++        }));
++        const label = settings?.contentRoutes?.[group.key]?.label;
++        return typeof label === 'string' && label.trim() ? label.trim() : group.label;
++    }
++    catch {
++        return '';
++    }
++}
+ /** A tiny self-contained result page; no site route is required. */
+-function page(args) {
++async function page(args) {
++    const eyebrow = await updatesName();
+     const html = `<!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(args.title)}</title></head>
+ <body style="margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f7f2ec;color:#241a16;font-family:Georgia,serif;">
+   <main style="width:100%;max-width:520px;padding:36px 32px;background:#fffdf9;border:1px solid #e6d9cd;box-sizing:border-box;">
+-    <p style="margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a44;">Newsletter</p>
++    ${eyebrow ? `<p style="margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a44;">${escapeHtml(eyebrow)}</p>` : ''}
+     <h1 style="margin:0 0 14px;font-size:30px;line-height:1.2;">${escapeHtml(args.title)}</h1>
+     <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#4d413b;">${escapeHtml(args.message)}</p>
+     ${args.confirmToken
+@@ -47,7 +76,7 @@ function requestKey(request) {
      const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
      return forwarded || request.headers.get('x-real-ip')?.trim() || 'unknown';
  }
@@ -120,7 +164,7 @@ index b7a82e608d84f35268b62495542b5089cb72a264..29f08082a2a341f6dd0f5eada7ab3ace
  async function brandFor(payload) {
      try {
          const settings = (await payload.findGlobal({
-@@ -55,7 +57,15 @@ async function brandFor(payload) {
+@@ -55,7 +84,15 @@ async function brandFor(payload) {
              depth: 0,
              overrideAccess: true,
          }));

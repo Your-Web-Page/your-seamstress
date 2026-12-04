@@ -12,7 +12,9 @@ files in the installed package:
 - `dist/cache/cms-cache.js` — post-commit macro/global refresh passes.
 - `dist/lib/macros/validation.js` — relationship wrappers and fresh reads.
 - `dist/lib/http/routes/newsletter.js` — the confirmation email resolves the
-  site brand's macro token before sending.
+  site brand's macro token before sending, and the confirmation and unsubscribe
+  pages name the list from the feed section's Settings label instead of a
+  hardcoded word.
 - `dist/payload/collections/Macros.js` — post-commit macro invalidation.
 - `dist/payload/components/admin/MacroTextField.js` — uncached, fresh picker.
 - `dist/payload/globals/Settings.js` — Site name / Legal name labels.

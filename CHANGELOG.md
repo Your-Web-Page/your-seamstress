@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Confirmation pages use the site's name for the list** — the newsletter
+  confirmation and unsubscribe pages print the feed section's Settings label
+  (`Threads`) instead of a hardcoded "Newsletter", so renaming that section in
+  Settings carries through to the pages a subscriber lands on.
 
 ## [2026.12.04.2] - 2026-12-04
 
