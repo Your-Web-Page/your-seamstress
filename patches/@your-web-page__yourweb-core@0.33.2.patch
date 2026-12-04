@@ -99,7 +99,7 @@ index 35dbb53240d0f55b0e1cd74ef085ccd1e8a21825..365197ae2db1aa9d2494c21f77f39324
              },
          ],
 diff --git a/dist/lib/http/routes/newsletter.js b/dist/lib/http/routes/newsletter.js
-index b7a82e608d84f35268b62495542b5089cb72a264..29f3e77f7361351a7c71a1d4e7dff5ef161a8a04 100644
+index b7a82e608d84f35268b62495542b5089cb72a264..ec5dd141acb61446e6283841ca6bad0fde4efd12 100644
 --- a/dist/lib/http/routes/newsletter.js
 +++ b/dist/lib/http/routes/newsletter.js
 @@ -7,7 +7,10 @@
@@ -181,6 +181,24 @@ index b7a82e608d84f35268b62495542b5089cb72a264..29f3e77f7361351a7c71a1d4e7dff5ef
      }
      catch {
          return '';
+@@ -202,7 +239,7 @@ export async function unsubscribe(request) {
+     if (!verified) {
+         return page({
+             title: 'This unsubscribe link is not valid',
+-            message: 'You can unsubscribe from any newsletter email using its footer link.',
++            message: 'You can unsubscribe from any of these emails using the link in its footer.',
+             origin,
+             status: 400,
+         });
+@@ -212,7 +249,7 @@ export async function unsubscribe(request) {
+         await unsubscribeSubscriber(payload, verified.email);
+         return page({
+             title: 'You are unsubscribed',
+-            message: 'That address will not receive the newsletter. You can subscribe again at any time.',
++            message: 'That address will not receive any more of these emails. You can subscribe again at any time.',
+             origin,
+         });
+     }
 diff --git a/dist/lib/macros/validation.js b/dist/lib/macros/validation.js
 index 8f4adaa4dceaecb0d757e0853bc9f20ae69a5493..11073dbe4a8c18033a32b5ff599441502d3bc5cb 100644
 --- a/dist/lib/macros/validation.js

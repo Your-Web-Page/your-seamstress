@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core's unsubscribe pages stop naming the list** — they now talk about
+  "these emails", so a site that calls its updates something else never shows a
+  subscriber the word "newsletter". Delivered through the core patch bridge; the
+  source change and changeset live in `your-web-core`.
 
 ## [2026.12.04.6] - 2026-12-04
 
