@@ -6,7 +6,13 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **Stored credentials are safe to manage** — the token key can be saved even
+  with rows left by the old mock mode present, unsafe key changes and keys under
+  16 characters are refused, a stored credential can be removed (including one
+  shadowed by an environment variable), unreadable values are only replaced after
+  confirmation, and two sessions can no longer overwrite each other's save.
 
 ## [2026.12.04.9] - 2026-12-04
 

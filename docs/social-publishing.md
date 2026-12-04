@@ -176,7 +176,7 @@ are also unreadable if `PAYLOAD_SECRET` changes; paste them again if that happen
 
 A stored credential can be removed from the same card, and the token key must be at least 16 characters.
 
-A stored copy that an environment variable shadows is still listed and can be removed without touching the environment. The card re-reads the stored values each time it loads, so a database hiccup does not make them look corrupted. The loaded values live in the server process: another replica keeps its own copy until it restarts (this site runs one container). When the stored values cannot be decrypted (for example after a `PAYLOAD_SECRET` change) the card says so and only replaces them after you save again.
+A stored copy that an environment variable shadows is still listed and can be removed without touching the environment. The card re-reads the stored values each time it loads, so a database hiccup does not make them look corrupted. The loaded values live in the server process: another replica keeps its own copy until it restarts (this site runs one container). A save from a Settings page that was open while another session changed the credentials is refused; reload the page and try again. When the stored values cannot be decrypted (for example after a `PAYLOAD_SECRET` change) the card says so and only replaces them after you save again.
 
 Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 `LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`.
