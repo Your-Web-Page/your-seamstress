@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.0] - 2026-12-04
+
 ### Added
 
 - **Content name and macro guide** — `docs/content-names-and-macros.md` defines
@@ -369,7 +373,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.02.4...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.0...HEAD
+[2026.12.04.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.0
 [2026.12.02.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.4
 [2026.12.02.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.3
 [2026.12.02.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.2
