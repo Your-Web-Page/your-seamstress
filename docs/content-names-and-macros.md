@@ -6,7 +6,7 @@ each one has a defined place on the site.
 | Name | Value | Where it appears |
 | --- | --- | --- |
 | Site name | `Your Seamstress and Embroidery` | About and ordinary page copy, page titles, SEO, structured data, the header link's accessible name |
-| Legal name | `Your Seamstress` | Header and footer wordmark, copyright and trade-name statement, Terms, Privacy, home-page script hero |
+| Legal name | `Your Seamstress` | Copyright, Terms, Privacy, home-page script hero |
 
 The names live in two macros:
 
@@ -36,8 +36,8 @@ Plain-text fields store the token:
 {{macros-legal-name}}
 ```
 
-This covers Settings' **Site name**, SEO name, legal entity, copyright holder
-and trade-name statement, plus macro-aware descriptions and headings. A token
+This covers Settings' **Site name**, SEO name, legal entity and copyright
+holder, plus macro-aware descriptions and headings. A token
 is the only form these fields can hold, so the macro picker is the safe way to
 insert it.
 
@@ -77,7 +77,7 @@ The relevant code paths are:
   revalidation plans.
 - `src/content/seed/brand-names.ts` — migration and canonical macro setup.
 - `src/content/seed/brand-name-versions.ts` — paged version rewrite boundary.
-- `src/components/brand/BrandLogo.tsx` — legal-name wordmark shared by the header and footer.
+- `src/components/brand/BrandLogo.tsx` — site-name wordmark shared by the header, mobile drawer and footer.
 - `src/components/site-header/SiteHeader.tsx` — the wrapper links and the site-name `aria-label`.
 
 A macro or Settings write clears the pages, section globals and metadata routes

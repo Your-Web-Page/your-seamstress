@@ -56,7 +56,7 @@ export function SiteHeader({ settings, items, ctaLink = null }: SiteHeaderProps)
             aria-label={brandName ? `${brandName} home` : 'Home'}
             onClick={() => setMobileOpen(false)}
           >
-            <BrandLogo className="h-9 sm:h-11" />
+            <BrandLogo name={brandName} />
           </Link>
 
           <DesktopNav items={items} pathname={currentPath} />

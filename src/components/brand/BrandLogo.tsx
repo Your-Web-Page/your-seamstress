@@ -1,73 +1,44 @@
 /**
- * Theme-aware brand wordmark component rendering light or dark logo variants.
+ * The site's brand wordmark, drawn from the site name in the site's own fonts.
+ *
+ * One component renders in the header, the mobile drawer and the footer, so
+ * those surfaces cannot drift apart. It also means the wordmark takes its
+ * colour from the surface it sits on instead of shipping light/dark image
+ * variants generated from the logo sets. Those `/brand` crops remain the admin
+ * panel's logo only.
  */
+import { COMPANY } from '@/content/seed/company';
+
 /** Props for the `BrandLogo` component. */
 interface BrandLogoProps {
-  className?: string;
+  /** Site name to draw; falls back to the seeded brand name. */
+  name?: string;
 }
 
-// The wordmark is at most 134px wide at the largest header size. These
-// sources cover 1x-3x displays without shipping the 1467px original.
-const LOGO_SIZES = '(min-width: 640px) 134px, 109px';
-
 /**
- * Theme-aware wordmark from the supplied logo sets: set 2 (magenta) on light
- * backgrounds and set 1 (pale pink) on dark ones. Both files are the
- * transparent versions, cropped to the artwork, so no plate or box is drawn
- * behind them. The header link and footer link wrapping the logo supply the
- * accessible name; the images themselves are decorative.
- *
- * The wordmark always loads eagerly: native lazy loading previously left it
- * showing a placeholder until the image arrived (the browser's "images loaded
- * lazily" intervention).
+ * Split "Your Seamstress and Embroidery" into the script lead and the smaller
+ * qualifier. Falls back to one line when the owner renames the shop without an
+ * "and" clause.
  */
-export function BrandLogo({ className = '' }: BrandLogoProps) {
+function splitSiteName(name: string): [string, string] {
+  const match = name.trim().match(/^(.*?)\s+and\s+(.+)$/i);
+  return match ? [match[1], `and ${match[2]}`] : [name.trim(), ''];
+}
+
+/** Site-name wordmark shared by the header, mobile drawer and footer. */
+export function BrandLogo({ name = COMPANY.brand }: BrandLogoProps) {
+  const [lead, qualifier] = splitSiteName(name || COMPANY.brand);
+
   return (
-    <>
-      <picture className="contents">
-        <source
-          type="image/avif"
-          srcSet="/brand/your-seamstress-on-light-320.avif 320w, /brand/your-seamstress-on-light-360.avif 360w, /brand/your-seamstress-on-light-480.avif 480w"
-          sizes={LOGO_SIZES}
-        />
-        <source
-          type="image/webp"
-          srcSet="/brand/your-seamstress-on-light-320.webp 320w, /brand/your-seamstress-on-light-360.webp 360w, /brand/your-seamstress-on-light-480.webp 480w"
-          sizes={LOGO_SIZES}
-        />
-        <img
-          src="/brand/your-seamstress-on-light.png"
-          alt=""
-          aria-hidden="true"
-          width={480}
-          height={158}
-          loading="eager"
-          decoding="async"
-          className={`w-auto dark:hidden ${className}`.trim()}
-        />
-      </picture>
-      <picture className="contents">
-        <source
-          type="image/avif"
-          srcSet="/brand/your-seamstress-on-dark-320.avif 320w, /brand/your-seamstress-on-dark-360.avif 360w, /brand/your-seamstress-on-dark-480.avif 480w"
-          sizes={LOGO_SIZES}
-        />
-        <source
-          type="image/webp"
-          srcSet="/brand/your-seamstress-on-dark-320.webp 320w, /brand/your-seamstress-on-dark-360.webp 360w, /brand/your-seamstress-on-dark-480.webp 480w"
-          sizes={LOGO_SIZES}
-        />
-        <img
-          src="/brand/your-seamstress-on-dark.png"
-          alt=""
-          aria-hidden="true"
-          width={480}
-          height={158}
-          loading="eager"
-          decoding="async"
-          className={`hidden w-auto dark:block ${className}`.trim()}
-        />
-      </picture>
-    </>
+    <span className="grid min-w-0 max-w-[48vw] gap-0.5 break-words leading-none sm:max-w-56">
+      <span className="font-script text-[1.65rem] font-normal tracking-[-0.01em] text-primary-strong sm:text-[2.15rem]">
+        {lead}
+      </span>
+      {qualifier ? (
+        <span className="font-heading text-[0.62rem] italic leading-none tracking-[0.08em] text-muted-foreground sm:text-[0.7rem]">
+          {qualifier}
+        </span>
+      ) : null}
+    </span>
   );
 }

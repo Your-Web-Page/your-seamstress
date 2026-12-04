@@ -151,7 +151,7 @@ export function MobileNav({
           <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
           <div className="mobile-nav-sheet-header">
             <h2 id="mobile-navigation-title" aria-label={brand || undefined} className="mt-1 flex items-center">
-              <BrandLogo className="h-9" />
+              <BrandLogo name={brand} />
             </h2>
             <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
           </div>

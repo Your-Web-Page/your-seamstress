@@ -129,7 +129,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   ]);
 
   const routes = contentRoutesWithDefaults(settings);
-  const structuredData = [organizationNode(settings, { services }), websiteNode(settings)];
+  // The trade-name statement is not published any more. Core still keeps the
+  // required Settings field, so it is blanked for the structured-data builders,
+  // which skip an empty value.
+  const structuredData = [
+    organizationNode({ ...settings, legal: { ...settings.legal, tradeNameStatement: '' } }, { services }),
+    websiteNode(settings),
+  ];
   // Core resolves internal links through its server runtime, which the browser
   // bundle does not carry. Resolve here so the client header renders the same
   // items the server does instead of filtering them all out on hydration.

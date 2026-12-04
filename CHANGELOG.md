@@ -8,10 +8,13 @@ versions.
 
 ### Changed
 
-- **Shared brand wordmark** — the header and the mobile drawer render the
-  light/dark wordmark from `src/components/brand/BrandLogo.tsx`, the same
-  component the footer uses; the text header lockup and its component were
-  removed.
+- **Trade-name statement off the page** — the footer no longer prints it and the
+  structured data omits it. Core still keeps the required Settings field; the
+  site just stops publishing the value.
+- **One brand wordmark everywhere** — the header, the mobile drawer and the
+  footer all render the code-drawn wordmark from
+  `src/components/brand/BrandLogo.tsx`, so the public site no longer picks
+  between the light/dark images generated from the logo sets.
 - **Trade-name statement dropped from the seed** — `COMPANY.legal` no longer
   carries a trade-name statement and the name migration no longer matches
   against that value.
