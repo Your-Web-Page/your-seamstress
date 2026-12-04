@@ -18,7 +18,7 @@ import {
 import {
   contentRoutes,
   sectionForSegment,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { SECTION_PAGE_GLOBALS } from '@/globals/SectionPages';
 import { isVisualEditingEnabled } from '@/lib/visual-editor-settings';
 

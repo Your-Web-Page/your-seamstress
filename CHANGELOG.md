@@ -6,7 +6,16 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Removed
+
+- **The finished brand-name migration** — the startup step that moved the old
+  `brand` macro into the site-name and legal-name macros has been deleted, along
+  with its stored-version pager. The deployed content already uses the new
+  macros, and a fresh seed creates them.
+- **Compatibility import paths** — the site now imports core's public `/routing`
+  and `/cache` entry points; the deep `lib/routing` and `lib/cache` shims are
+  gone from core 2.0.0. The social `mode` field, mock-mode guards and any mock
+  connection rows are gone too; boot deletes rows the old mock mode left.
 
 ## [2026.12.04.10] - 2026-12-04
 

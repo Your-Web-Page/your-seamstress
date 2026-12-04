@@ -12,7 +12,7 @@ import {
   publicPagePath,
   sectionPath,
   sectionSitemapPath,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 
 /** GroupLink type. */
 type GroupLink = {

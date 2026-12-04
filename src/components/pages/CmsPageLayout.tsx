@@ -44,7 +44,7 @@ import {
   sectionPath,
   type ContentRoutes,
   type ContentSectionKey,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { hasLexicalLink, lexicalToPlainText, lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { resolveMediaForDisplay, type PayloadMediaObject } from '@your-web-page/yourweb-core/lib/media/media';

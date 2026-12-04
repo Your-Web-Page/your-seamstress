@@ -5,7 +5,7 @@ import {
   feedGroup,
   sectionForSegment,
   sectionPath,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { buildNewsSitemap } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 

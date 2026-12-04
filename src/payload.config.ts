@@ -15,7 +15,6 @@ import { siteGroups } from '@/content/groups';
 import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
-import { synchronizeBrandNames } from '@/content/seed/brand-names';
 import { SITE_EMAIL } from '@/content/email/settings';
 import { socialEmailDocument } from '@/content/email/social';
 import { COMPANY } from '@/content/seed/company';
@@ -76,7 +75,6 @@ export default createPayloadConfig(
     timeZone: SITE_EMAIL.timeZone,
     defaultToEmail: '{{macros-email}}',
     seedPack: seamstressSeedPack,
-    onInit: synchronizeBrandNames,
     // Social publishing always talks to the real provider APIs; connecting an
     // account needs that provider's app credentials and the approvals listed in
     // docs/social-publishing.md.

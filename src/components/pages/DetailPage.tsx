@@ -29,7 +29,7 @@ import {
   sectionForSegment,
   sectionPath,
   type ContentRoutes,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { articleNode, breadcrumbNode, projectNode, serviceNode, webPageNode } from '@your-web-page/yourweb-core/lib/schema';
 import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';

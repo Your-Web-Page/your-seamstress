@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { formatPostalAddress, resolveContact, telHref } from '@your-web-page/yourweb-core/lib/site/contact';
 import { buildNavItems } from '../src/components/site-header/nav';
-import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { contentRoutes } from '@your-web-page/yourweb-core/routing';
 import { normalizeEmailAddress } from '@your-web-page/yourweb-core/lib/site/contact';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { getAllowedOrigins, getServerSideURL } from '@your-web-page/yourweb-core/lib/http/get-url';

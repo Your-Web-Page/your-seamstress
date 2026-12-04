@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { livePreviewUrl } from '@your-web-page/yourweb-core/lib/preview/live-preview';
-import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { contentRoutes } from '@your-web-page/yourweb-core/routing';
 import { canonicalPagePath, canonicalPageSlug } from '@your-web-page/yourweb-core/lib/routing/links';
 import { buildCanonicalUrl, buildPageMetadata, buildSeoTitle, getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { getServerSideURL } from '@your-web-page/yourweb-core/lib/http/get-url';

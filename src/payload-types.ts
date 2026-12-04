@@ -1660,7 +1660,6 @@ export interface SocialConnection {
   id: string;
   provider: 'meta' | 'google' | 'linkedin' | 'email';
   status?: ('connected' | 'needs-reconnect' | 'disconnected') | null;
-  mode?: ('oauth' | 'mock') | null;
   displayName?: string | null;
   externalUserId?: string | null;
   accessToken?: string | null;
@@ -2993,7 +2992,6 @@ export interface UsersSelect<T extends boolean = true> {
 export interface SocialConnectionsSelect<T extends boolean = true> {
   provider?: T;
   status?: T;
-  mode?: T;
   displayName?: T;
   externalUserId?: T;
   accessToken?: T;

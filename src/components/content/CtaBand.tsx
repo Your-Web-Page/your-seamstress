@@ -6,7 +6,7 @@ import type { EditableAttributes } from '@your-web-page/yourweb-core/visual-edit
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { getCmsMacros, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
-import { contentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { contentRoutes } from '@your-web-page/yourweb-core/routing';
 import { resolveLink, type CmsLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { MacroText } from '@/components/content/MacroText';
 import { Reveal } from '@/components/layout/Reveal';

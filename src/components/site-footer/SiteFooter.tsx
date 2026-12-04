@@ -12,7 +12,7 @@ import { lexicalValue } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { YelpIcon } from '@/components/site-footer/YelpIcon';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { Button } from '@/components/ui/button';
-import { disabledSectionForPath, feedRoute, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { disabledSectionForPath, feedRoute, type ContentRoutes } from '@your-web-page/yourweb-core/routing';
 import { resolveItemLink, resolveLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-links';
 

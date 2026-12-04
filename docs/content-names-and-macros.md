@@ -96,29 +96,14 @@ before reporting a reference missing, so a save that commits between validators
 is not a false “macro no longer exists” error; a genuinely missing reference
 still rejects the save.
 
-## Startup migration
+## Existing content
 
-`src/content/seed/brand-names.ts` runs after core's startup migrations and
-before the build prerenders. It is idempotent and writes only known legacy
-values, so it does not rewrite arbitrary copy the owner has added. Paging and
-saving stored versions are isolated in
-`src/content/seed/brand-name-versions.ts`.
-
-The migration covers:
-
-- current published documents and their drafts;
-- section-page globals and Settings;
-- stored page, collection and global versions;
-- rich-text tokens, inline Macro blocks, SEO fields, titles and plain text.
-
-The delete is gated on a complete version pass. That keeps a restored revision
-from containing a dead macro id. A version API failure is logged and the boot
-continues, so treat a `[brand-names] could not read` or `could not update`
-message as an incomplete migration and investigate before restoring or
-deploying.
-
-`SKIP_BRAND_NAMES_MIGRATION=1` is a local build escape hatch for reading a
-deployed database without writing to it. Do not set it in production.
+The one-time migration from the old `brand` macro to the site-name and legal-name
+macros ran on every boot while the two-name model was being rolled out, and has
+been retired now that the deployed content uses the new macros. The seed creates
+`site-name`, `legal-name` and `logo-name` on a fresh install, so no startup step
+is needed. If an older database is ever restored, reseed or update the names in
+the admin; do not reintroduce a permanent migration for it.
 
 ## Adding a name surface
 
@@ -126,10 +111,11 @@ Before shipping a new field or page block:
 
 1. Decide whether it belongs to the site name, the logo name or the legal name.
 2. Use a macro-aware field for plain text, or the Macro block for rich text.
-3. If the field already exists in deployed content, add an idempotent
-   migration rule for current documents and versions.
-4. Add a test for the migration and, when the surface is public, a rendered
-   check that the token or block resolves.
+3. If the field already exists in deployed content, update those documents once
+   by hand or with a short one-off script; the site does not keep a permanent
+   startup migration for old copies.
+4. When the surface is public, add a rendered check that the token or block
+   resolves.
 5. Keep the legal name out of ordinary marketing copy and page titles; core
    already appends the site name to SEO titles.
 
@@ -147,4 +133,4 @@ When changing names or macros, also build with the real CMS database and check:
 - `/about` — full site name;
 - `/privacy` and `/terms` — legal name in the body and footer;
 - Settings — raw tokens in the database, with the field preview resolving on demand;
-- MongoDB — no `macros-brand` references and no `brand` macro.
+- MongoDB — only the `site-name`, `legal-name` and `logo-name` macros.

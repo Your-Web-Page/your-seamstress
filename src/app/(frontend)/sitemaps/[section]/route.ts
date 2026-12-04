@@ -3,7 +3,7 @@ import { getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
 import {
   contentRoutes,
   sectionForSegment,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { buildSitemapEntries, renderSitemapXml } from '@your-web-page/yourweb-core/lib/seo/sitemap';
 
 /** dynamic. */

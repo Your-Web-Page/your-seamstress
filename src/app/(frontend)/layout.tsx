@@ -14,7 +14,7 @@ import {
   getCmsServices,
   getCmsSettings,
 } from '@your-web-page/yourweb-core/lib/cms';
-import { contentRoutesWithDefaults, disabledSectionForPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { contentRoutesWithDefaults, disabledSectionForPath } from '@your-web-page/yourweb-core/routing';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 import { organizationNode, websiteNode } from '@your-web-page/yourweb-core/lib/schema';

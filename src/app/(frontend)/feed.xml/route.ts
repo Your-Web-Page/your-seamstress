@@ -5,7 +5,7 @@ import {
   feedGroup,
   feedRoute,
   sectionPath,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { buildRssFeed } from '@your-web-page/yourweb-core/lib/seo/news-feed';
 import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 

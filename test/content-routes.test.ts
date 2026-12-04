@@ -13,7 +13,7 @@ import {
   sectionPath,
   sectionSitemapPath,
   validateSectionSlug,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { seedSettings } from '@/content/seed/globals';
 

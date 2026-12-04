@@ -208,9 +208,9 @@ Live publishing also needs provider-side setup this repository cannot supply:
   flow review.
 
 Without those credentials the Connect buttons stay disabled and name the missing
-variables: nothing publishes until a provider is connected for real. A connection
-saved by the old mock mode reads as `needs-reconnect`, so a token no provider ever
-issued can never reach one.
+variables: nothing publishes until a provider is connected for real. Rows saved
+by the old mock mode are deleted at boot, so a token no provider ever issued can
+never reach one.
 
 ## Verification
 

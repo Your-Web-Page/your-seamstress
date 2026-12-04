@@ -1,7 +1,7 @@
 /**
  * Navigation data transformation and active-section matching helpers for the site header.
  */
-import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import { disabledSectionForPath, type ContentRoutes } from '@your-web-page/yourweb-core/routing';
 import { resolveItemLink, type CmsLink, type ResolvedLink } from '@your-web-page/yourweb-core/lib/routing/links';
 
 /** Resolved child link entry inside a navigation dropdown. */

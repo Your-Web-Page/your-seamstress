@@ -7,7 +7,7 @@ import {
   feedRoute,
   newsSitemapPath,
   sectionSitemapPath,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { getBaseUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
 
 /** dynamic. */

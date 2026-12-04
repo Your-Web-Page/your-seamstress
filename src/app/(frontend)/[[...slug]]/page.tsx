@@ -6,7 +6,7 @@ import {
   contentRoutes,
   sectionForSegment,
   sectionPath,
-} from '@your-web-page/yourweb-core/lib/routing/content-routes';
+} from '@your-web-page/yourweb-core/routing';
 import { getSiteRuntime } from '@your-web-page/yourweb-core';
 import { lexicalToPlainText } from '@your-web-page/yourweb-core/lib/lexical/text';
 import { getPostPublishedDate } from '@your-web-page/yourweb-core/lib/seo/news-feed';

@@ -30,7 +30,7 @@ should be written.
   the TypeScript signature.
 - Comments should explain a constraint, a reason, or a non-obvious ordering
   rule. Examples: why a transaction is disabled, why a fresh read is needed,
-  why versions are migrated before the legacy macro is deleted.
+  why a cache is cleared after the database commit.
 - Remove stale comments when behavior changes.
 
 ## Module boundaries
@@ -63,6 +63,9 @@ should be written.
 
 - Migrations must be idempotent: a second boot with the same data writes
   nothing and does not create versions.
+- Prefer a one-off script over a permanent startup migration once the deployed
+  content has moved; a migration that has completed should be deleted rather
+  than carried forever.
 - Read both published and draft views when the collection supports drafts.
   Deduplicate by id and status because Payload can return the published view for
   a `draft: true` read when no draft exists.

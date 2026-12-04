@@ -4,7 +4,7 @@ import {
   resolveLink,
   type CmsLink,
 } from '@your-web-page/yourweb-core/lib/routing/links';
-import type { ContentRoutes } from '@your-web-page/yourweb-core/lib/routing/content-routes';
+import type { ContentRoutes } from '@your-web-page/yourweb-core/routing';
 
 /** The Settings slice this gate reads; link resolution accepts any CMS link. */
 interface SiteAnnouncementSettings {
