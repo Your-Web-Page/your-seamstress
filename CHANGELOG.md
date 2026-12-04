@@ -12,16 +12,18 @@ No unreleased changes yet.
 
 ### Changed
 
-- **Core 2.0.3** — the shared backend now closes social reads when the one-time
-  mock cleanup fails and reports that state as degraded, keeps the consent row
-  inside full-HTML social emails that have no table of their own, and gives
-  every email recipient a plain-text part with their own unsubscribe link.
+- **Core 2.0.4** — the shared backend closes social reads when the one-time
+  mock cleanup fails and reports that state as degraded, and gives every email
+  recipient a plain-text part with their own unsubscribe link. The compliance
+  row is now added to the finished document, so a site wrapper that returns
+  full HTML without a table still carries it inside one.
 
 ### Fixed
 
 - **Email consent for every recipient** — a multi-recipient social email's
   plain-text part no longer carries the preview address's unsubscribe link, and
   a custom text template gets the consent and unsubscribe paragraph appended.
+  A draft saved before those flags existed keeps the text its author wrote.
 
 ## [2026.12.04.11] - 2026-12-04
 
