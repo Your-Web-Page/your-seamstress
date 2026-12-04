@@ -41,8 +41,8 @@ import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e0
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { SocialSettings as SocialSettings_1dddaaefe4d4419e28456a155f4db159 } from '@your-web-page/yourweb-core/payload/components/admin/SocialSettings'
 import { SiteTools as SiteTools_1bc985b59d640bba41ec24c78364bb71 } from '@/payload/components/admin/SiteTools'
-import { SocialTokenField as SocialTokenField_55b73357c668f2e91a85513b77f58cf9 } from '@your-web-page/yourweb-core/payload/components/admin/SocialTokenField'
 import { SocialPreview as SocialPreview_05d933d02e9ccf01c5719169be23bdf3 } from '@your-web-page/yourweb-core/payload/components/admin/SocialPreview'
+import { SocialTokenField as SocialTokenField_55b73357c668f2e91a85513b77f58cf9 } from '@your-web-page/yourweb-core/payload/components/admin/SocialTokenField'
 import { BrandIcon as BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0 } from '@/payload/components/admin/BrandIcon'
 import { BrandLogo as BrandLogo_10c80d84a54349ee639badb168538cca } from '@/payload/components/admin/BrandLogo'
 import { ClearAdminBarCache as ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c } from '@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache'
@@ -105,8 +105,8 @@ export const importMap = {
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
   "@your-web-page/yourweb-core/payload/components/admin/SocialSettings#SocialSettings": SocialSettings_1dddaaefe4d4419e28456a155f4db159,
   "@/payload/components/admin/SiteTools#SiteTools": SiteTools_1bc985b59d640bba41ec24c78364bb71,
-  "@your-web-page/yourweb-core/payload/components/admin/SocialTokenField#SocialTokenField": SocialTokenField_55b73357c668f2e91a85513b77f58cf9,
   "@your-web-page/yourweb-core/payload/components/admin/SocialPreview#SocialPreview": SocialPreview_05d933d02e9ccf01c5719169be23bdf3,
+  "@your-web-page/yourweb-core/payload/components/admin/SocialTokenField#SocialTokenField": SocialTokenField_55b73357c668f2e91a85513b77f58cf9,
   "@/payload/components/admin/BrandIcon#BrandIcon": BrandIcon_0bbb81102bb3edc33671e6f54fe6c2e0,
   "@/payload/components/admin/BrandLogo#BrandLogo": BrandLogo_10c80d84a54349ee639badb168538cca,
   "@your-web-page/yourweb-core/payload/components/admin/ClearAdminBarCache#ClearAdminBarCache": ClearAdminBarCache_3fcdc7bf93f10e6fc3bb6677fc53650c,

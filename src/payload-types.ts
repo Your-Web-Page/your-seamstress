@@ -4148,14 +4148,14 @@ export interface SocialSetting {
   createdAt?: string | null;
 }
 /**
- * Templates, previews and publishing settings for posts created from From the Shop.
+ * Templates, previews and publishing settings for posts created from From the Shop. A channel appears once it is switched on in Settings and its account is connected.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "projects-social".
  */
 export interface ProjectsSocial {
   id: string;
-  facebookPost: {
+  facebookPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4206,7 +4206,7 @@ export interface ProjectsSocial {
      */
     autoPublish?: boolean | null;
   };
-  instagramPost: {
+  instagramPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4259,7 +4259,7 @@ export interface ProjectsSocial {
      */
     autoPublish?: boolean | null;
   };
-  googleUpdate: {
+  googleUpdate?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4318,7 +4318,7 @@ export interface ProjectsSocial {
      */
     autoPublish?: boolean | null;
   };
-  linkedinFeed: {
+  linkedinFeed?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4344,7 +4344,7 @@ export interface ProjectsSocial {
      */
     autoPublish?: boolean | null;
   };
-  email: {
+  email?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4400,6 +4400,18 @@ export interface ProjectsSocial {
      */
     autoPublish?: boolean | null;
   };
+  /**
+   * Written by the server: the channels that are switched on and connected.
+   */
+  availableChannels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -4412,14 +4424,14 @@ export interface ProjectsSocial {
   createdAt?: string | null;
 }
 /**
- * Templates, previews and publishing settings for posts created from Threads.
+ * Templates, previews and publishing settings for posts created from Threads. A channel appears once it is switched on in Settings and its account is connected.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts-social".
  */
 export interface PostsSocial {
   id: string;
-  facebookPost: {
+  facebookPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4470,7 +4482,7 @@ export interface PostsSocial {
      */
     autoPublish?: boolean | null;
   };
-  instagramPost: {
+  instagramPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4523,7 +4535,7 @@ export interface PostsSocial {
      */
     autoPublish?: boolean | null;
   };
-  googleUpdate: {
+  googleUpdate?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4582,7 +4594,7 @@ export interface PostsSocial {
      */
     autoPublish?: boolean | null;
   };
-  linkedinFeed: {
+  linkedinFeed?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4608,7 +4620,7 @@ export interface PostsSocial {
      */
     autoPublish?: boolean | null;
   };
-  email: {
+  email?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4664,6 +4676,18 @@ export interface PostsSocial {
      */
     autoPublish?: boolean | null;
   };
+  /**
+   * Written by the server: the channels that are switched on and connected.
+   */
+  availableChannels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -4676,14 +4700,14 @@ export interface PostsSocial {
   createdAt?: string | null;
 }
 /**
- * Templates, previews and publishing settings for posts created from Services.
+ * Templates, previews and publishing settings for posts created from Services. A channel appears once it is switched on in Settings and its account is connected.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services-social".
  */
 export interface ServicesSocial {
   id: string;
-  facebookPost: {
+  facebookPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4734,7 +4758,7 @@ export interface ServicesSocial {
      */
     autoPublish?: boolean | null;
   };
-  instagramPost: {
+  instagramPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4787,7 +4811,7 @@ export interface ServicesSocial {
      */
     autoPublish?: boolean | null;
   };
-  googleUpdate: {
+  googleUpdate?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4846,7 +4870,7 @@ export interface ServicesSocial {
      */
     autoPublish?: boolean | null;
   };
-  linkedinFeed: {
+  linkedinFeed?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4872,7 +4896,7 @@ export interface ServicesSocial {
      */
     autoPublish?: boolean | null;
   };
-  email: {
+  email?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4928,6 +4952,18 @@ export interface ServicesSocial {
      */
     autoPublish?: boolean | null;
   };
+  /**
+   * Written by the server: the channels that are switched on and connected.
+   */
+  availableChannels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -4940,14 +4976,14 @@ export interface ServicesSocial {
   createdAt?: string | null;
 }
 /**
- * Templates, previews and publishing settings for posts created from Kind Words.
+ * Templates, previews and publishing settings for posts created from Kind Words. A channel appears once it is switched on in Settings and its account is connected.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials-social".
  */
 export interface TestimonialsSocial {
   id: string;
-  facebookPost: {
+  facebookPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -4974,7 +5010,7 @@ export interface TestimonialsSocial {
      */
     autoPublish?: boolean | null;
   };
-  googleUpdate: {
+  googleUpdate?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5004,7 +5040,7 @@ export interface TestimonialsSocial {
      */
     autoPublish?: boolean | null;
   };
-  linkedinFeed: {
+  linkedinFeed?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5030,7 +5066,7 @@ export interface TestimonialsSocial {
      */
     autoPublish?: boolean | null;
   };
-  email: {
+  email?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5086,6 +5122,18 @@ export interface TestimonialsSocial {
      */
     autoPublish?: boolean | null;
   };
+  /**
+   * Written by the server: the channels that are switched on and connected.
+   */
+  availableChannels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -5098,14 +5146,14 @@ export interface TestimonialsSocial {
   createdAt?: string | null;
 }
 /**
- * Templates, previews and publishing settings for posts created from FAQs.
+ * Templates, previews and publishing settings for posts created from FAQs. A channel appears once it is switched on in Settings and its account is connected.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faqs-social".
  */
 export interface FaqsSocial {
   id: string;
-  facebookPost: {
+  facebookPost?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5132,7 +5180,7 @@ export interface FaqsSocial {
      */
     autoPublish?: boolean | null;
   };
-  googleUpdate: {
+  googleUpdate?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5162,7 +5210,7 @@ export interface FaqsSocial {
      */
     autoPublish?: boolean | null;
   };
-  linkedinFeed: {
+  linkedinFeed?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5188,7 +5236,7 @@ export interface FaqsSocial {
      */
     autoPublish?: boolean | null;
   };
-  email: {
+  email?: {
     /**
      * Choose a real document to resolve every token in this tab.
      */
@@ -5244,6 +5292,18 @@ export interface FaqsSocial {
      */
     autoPublish?: boolean | null;
   };
+  /**
+   * Written by the server: the channels that are switched on and connected.
+   */
+  availableChannels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -5889,6 +5949,7 @@ export interface ProjectsSocialSelect<T extends boolean = true> {
             };
         autoPublish?: T;
       };
+  availableChannels?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -6029,6 +6090,7 @@ export interface PostsSocialSelect<T extends boolean = true> {
             };
         autoPublish?: T;
       };
+  availableChannels?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -6169,6 +6231,7 @@ export interface ServicesSocialSelect<T extends boolean = true> {
             };
         autoPublish?: T;
       };
+  availableChannels?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -6254,6 +6317,7 @@ export interface TestimonialsSocialSelect<T extends boolean = true> {
             };
         autoPublish?: T;
       };
+  availableChannels?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -6339,6 +6403,7 @@ export interface FaqsSocialSelect<T extends boolean = true> {
             };
         autoPublish?: T;
       };
+  availableChannels?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

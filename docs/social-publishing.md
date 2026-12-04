@@ -23,6 +23,10 @@ from new drafts but keeps its template and history. The generated global for a
 group has one tab per opted-in channel (`projects-social`, `threads-social`,
 and so on).
 
+A tab appears only while its channel is switched on here and its provider
+account is connected, so a channel that cannot publish stays out of the group's
+social screen.
+
 ## Connections
 
 **Settings → Social publishing** connects Meta, Google Business Profile and
@@ -44,8 +48,12 @@ included in a rendered post.
 
 Templates live with their content section in the sidebar, for example **From
 the Shop social**. Each channel tab has a **Preview item** picker. Selecting a
-real document resolves every token, image fallback, character count and warning
-without saving anything.
+real document resolves every token and image without saving anything, and the
+preview names the item it used.
+
+The tab opens on the platform's own post — a Facebook card, a story frame, an
+Instagram post, a LinkedIn card, a Google Business update or the email as an
+inbox renders it — with the template fields in a collapsed section underneath.
 
 Tokens come from the group's live collection schema:
 
