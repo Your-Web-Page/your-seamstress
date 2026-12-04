@@ -78,11 +78,13 @@ for check in 'faqs&q=what' 'projects&q=Little' 'projects&category=Embroidery' 'p
  done
 
 curl -fsS --max-time 10 "$BASE/admin/login" -o "$WORK_DIR/admin-login.html"
-grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin-login.html" || fail "the admin login page did not render."
+# Core derives the admin title suffix from the site brand, so match the CMS title
+# itself instead of one brand spelling.
+grep -qiE '<title>[^<]*CMS</title>' "$WORK_DIR/admin-login.html" || fail "the admin login page did not render."
 
 ADMIN_STATUS="$(curl -sL --max-time 10 -o "$WORK_DIR/admin.html" -w '%{http_code}' "$BASE/admin")"
 [ "$ADMIN_STATUS" = "200" ] || fail "/admin returned $ADMIN_STATUS."
-grep -qi 'Your Seamstress CMS' "$WORK_DIR/admin.html" || fail "the admin page did not render."
+grep -qiE '<title>[^<]*CMS</title>' "$WORK_DIR/admin.html" || fail "the admin page did not render."
 
 curl -fsS --max-time 10 "$BASE/api/pages?limit=100&depth=0" -o "$WORK_DIR/pages.json"
 jq -e --arg slug "$PAGE_SLUG" '.totalDocs > 0 and ([.docs[] | select(.slug == $slug)] | length == 1)' \

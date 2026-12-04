@@ -29,8 +29,17 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# pnpm re-verifies the dependency state before it runs a script and falls back to
+# an install when that check trips, which happens once a cached dependency layer
+# is restored. Mount the dependency stage's token here too so that re-check can
+# authenticate against GitHub Packages; the throwaway npmrc is removed in this
+# same layer, so the token never reaches an image layer.
 RUN --mount=type=secret,id=BUILD_ENV,required=true \
-    node <<'NODE'
+    --mount=type=secret,id=NODE_AUTH_TOKEN,required=true \
+    set -eu; \
+    trap 'rm -f /tmp/npmrc' EXIT; \
+    printf '//npm.pkg.github.com/:_authToken=%s\n' "$(cat /run/secrets/NODE_AUTH_TOKEN)" > /tmp/npmrc; \
+    NPM_CONFIG_USERCONFIG=/tmp/npmrc node <<'NODE'
 const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');
 
