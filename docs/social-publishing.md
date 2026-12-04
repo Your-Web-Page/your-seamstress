@@ -174,6 +174,8 @@ not also add it to the environment later: the environment would win and the
 tokens saved under the stored key would need reconnecting. Stored credentials
 are also unreadable if `PAYLOAD_SECRET` changes; paste them again if that happens.
 
+A stored credential can be removed from the same card, and the token key must be at least 16 characters. When the stored values cannot be decrypted (for example after a `PAYLOAD_SECRET` change) the card says so and only replaces them after you save again.
+
 Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 `LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`.
 
