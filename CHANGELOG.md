@@ -6,7 +6,20 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **Site tools cards no longer collide** — the tool cards are laid out by the
+  dashboard itself instead of Payload's `Card`, whose action slot is an absolute
+  overlay, so every description printed on top of its own title. The cards now
+  stack the title, description and button, and take their colours from the
+  admin theme tokens instead of the `--theme-elevation-*` names this admin build
+  does not define.
+
+### Changed
+
+- **Site tools calls the list Subscribers** — the card that opens the
+  `newsletter-subscribers` collection no longer says "Newsletter", matching what
+  the site calls its updates.
 
 ## [2026.12.04.7] - 2026-12-04
 

@@ -3,13 +3,13 @@
 /**
  * Site Tools dashboard, rendered inside the `site-tools` global.
  *
- * Built from Payload's admin components (Card, Button, Banner, CheckboxInput)
+ * Built from Payload's admin components (Button, Banner, CheckboxInput)
  * so the page follows the panel theme instead of carrying its own markup and
  * palette. This dashboard also owns the three controls that used to live
  * elsewhere: the live-editing switch (formerly its own global), the content
  * reseed and the cache clear (both formerly a panel inside Settings).
  */
-import { Banner, Button, Card, CheckboxInput, toast, useConfig } from '@payloadcms/ui';
+import { Banner, Button, CheckboxInput, toast, useConfig } from '@payloadcms/ui';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -38,9 +38,28 @@ const cardGridStyle = {
 } as const;
 const sectionStyle = { display: 'grid', gap: '10px' } as const;
 const actionsStyle = { display: 'flex', flexWrap: 'wrap', gap: '10px' } as const;
+// Payload's `Card` puts its `actions` slot in an absolutely positioned overlay,
+// which suits a title plus one button but not body copy: a description there
+// lands on top of the title. Tool cards lay their own parts out instead.
+const toolCardStyle = {
+  display: 'grid',
+  alignContent: 'start',
+  gap: '10px',
+  padding: '16px',
+  background: 'var(--color-bg-secondary, transparent)',
+  border: '1px solid var(--color-border, #d8d8d8)',
+  borderRadius: '6px',
+} as const;
+const toolTitleLinkStyle = {
+  color: 'var(--color-text, inherit)',
+  fontSize: '15px',
+  fontWeight: 600,
+  textDecoration: 'underline',
+  textUnderlineOffset: '2px',
+} as const;
 const mutedStyle = {
   margin: 0,
-  color: 'var(--theme-elevation-600, #6b6b6b)',
+  color: 'var(--color-text-secondary, #6b6b6b)',
   fontSize: '13px',
   lineHeight: 1.5,
 } as const;
@@ -166,10 +185,10 @@ export function SiteTools() {
       title: 'Form submissions',
     },
     {
-      body: 'Confirmed subscribers only. The public form uses double opt-in.',
+      body: 'Confirmed subscribers only. The public signup uses double opt-in.',
       href: `${adminBase}/collections/newsletter-subscribers`,
       secondary: { href: `${CORE_API}/newsletter/export`, label: 'Download subscribers CSV' },
-      title: 'Newsletter',
+      title: 'Subscribers',
     },
     {
       body: 'Send signed content events to other apps and inspect every delivery attempt.',
@@ -194,29 +213,19 @@ export function SiteTools() {
 
       <section aria-label="Tools" style={cardGridStyle}>
         {tools.map((tool) => (
-          <Card
-            actions={
-              <div style={{ display: 'grid', gap: '10px' }}>
-                <p style={mutedStyle}>{tool.body}</p>
-                {tool.secondary ? (
-                  <div>
-                    <Button
-                      el="anchor"
-                      url={tool.secondary.href}
-                      buttonStyle="secondary"
-                      size="medium"
-                    >
-                      {tool.secondary.label}
-                    </Button>
-                  </div>
-                ) : null}
+          <article key={tool.title} style={toolCardStyle}>
+            <a href={tool.href} style={toolTitleLinkStyle}>
+              {tool.title}
+            </a>
+            <p style={mutedStyle}>{tool.body}</p>
+            {tool.secondary ? (
+              <div>
+                <Button el="anchor" url={tool.secondary.href} buttonStyle="secondary" size="medium">
+                  {tool.secondary.label}
+                </Button>
               </div>
-            }
-            buttonAriaLabel={`Open ${tool.title}`}
-            href={tool.href}
-            key={tool.title}
-            title={tool.title}
-          />
+            ) : null}
+          </article>
         ))}
       </section>
 
