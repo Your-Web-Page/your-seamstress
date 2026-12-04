@@ -6,7 +6,10 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Core 2.0.2** — the shared backend now closes social reads when the one-time
+  mock cleanup fails, and keeps the consent row inside full-HTML social emails.
 
 ## [2026.12.04.11] - 2026-12-04
 
