@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.4] - 2026-12-04
+
 ### Fixed
 
 - **Header wordmark no longer snaps on load** — the script face behind the
@@ -418,7 +422,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.3...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.4...HEAD
+[2026.12.04.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.4
 [2026.12.04.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.3
 [2026.12.04.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.2
 [2026.12.04.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.1
