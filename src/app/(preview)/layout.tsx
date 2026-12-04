@@ -48,10 +48,10 @@ const alexBrush = Alex_Brush({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-alex-brush',
-  display: 'swap',
-  // The header wordmark is above the fold on every page, so this face has to
-  // arrive with the document. Without the preload the first paint uses the
-  // metrics fallback and then snaps to the script face on refresh.
+  // Same as the public layout: `block` keeps the metrics fallback off the
+  // screen while the script face loads, so the wordmark cannot switch on
+  // refresh. The preload makes that blocked paint a frame, not a wait.
+  display: 'block',
   preload: true,
 });
 

@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **The wordmark stops switching face on refresh** — the script face is
+  preloaded and now uses `font-display: block` instead of `swap`, so the
+  metrics fallback is never painted first; the header, drawer, footer and hero
+  draw Alex Brush from the first frame in both the public and preview layouts.
 
 ## [2026.12.04.4] - 2026-12-04
 
