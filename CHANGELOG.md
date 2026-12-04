@@ -10,6 +10,19 @@ No unreleased changes yet.
 
 ## [2026.12.04.8] - 2026-12-04
 
+### Changed
+
+- **Social publishing connects for real** — mock mode is gone. Connecting a
+  provider runs its OAuth flow and stores the encrypted tokens in the
+  `social-connections` collection, so Settings, the account pickers, the post log
+  and publishing all talk to the provider APIs. It needs `SOCIAL_TOKEN_KEY` and
+  that provider's app credentials; without them the Connect buttons say which
+  variable is missing instead of simulating a connection.
+- **Core 1.0.1 replaces the patch bridge** — the site now installs the published
+  package, so the six-file patch is deleted along with its runbook. The macro
+  save, cache refresh, newsletter naming and admin label fixes it carried are in
+  the release itself.
+
 ### Fixed
 
 - **Site tools cards no longer collide** — the tool cards are laid out by the

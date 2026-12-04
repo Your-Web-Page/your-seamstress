@@ -99,9 +99,6 @@ should be written.
 - Keep links relative and verify they point to files that exist.
 - A core behavior change needs a changeset in `your-web-core`; a site-only
   change belongs in the site changelog.
-- If a temporary package patch is keeping production working, follow
-  [the core patch runbook](./core-patch.md), document its removal condition and
-  keep the patch reproducible.
 
 ## Verification
 

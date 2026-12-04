@@ -215,8 +215,6 @@ It never signs in or writes CMS data.
   are stored and migrated.
 - [Coding standards](./docs/coding-standards.md) covers TypeScript, module
   boundaries, migrations, tests, documentation and the review checklist.
-- [Temporary core patch](./docs/core-patch.md) explains the pinned core patch,
-  how to regenerate it and when to remove it.
 - [Social publishing](./docs/social-publishing.md) covers the publishing flow
   and its provider setup.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.

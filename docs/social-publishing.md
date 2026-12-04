@@ -6,10 +6,10 @@ Profile Update, Google Business Profile Photo, LinkedIn Feed and Email. Every
 attempt is stored in **Social publishing → Social posts**; nothing is sent until
 an administrator publishes, schedules or retries a row.
 
-The site defaults to mock mode. Mock mode exercises connection flows, templates,
-previews, validation, jobs and test email, but it never contacts a provider and
-never sends mail. Setting `SOCIAL_MODE=live` switches every path to the real
-provider APIs, so nothing else in the code has a separate publish implementation.
+Connecting a provider runs its OAuth flow and stores the encrypted tokens in the
+`social-connections` collection, so previews, publishing, test email and the post
+log all speak to the provider APIs. There is no mock path: a channel whose
+provider is not connected cannot publish.
 
 ## Enabling a channel
 
@@ -137,9 +137,9 @@ Sender identity, recipients and the compliance footer are captured when the row
 is drafted, so a scheduled email keeps exactly what was previewed. Editing the
 Settings identity affects new drafts and **Send test**; create the post again to
 refresh an older row. Publishing re-checks that the row still has a mailing
-address and consent basis and refuses to send without them. **Send test to me** validates the exact preview with the signed-in
-administrator's address; in mock mode it reports what it validated and sends
-nothing.
+address and consent basis and refuses to send without them. **Send test to me**
+validates the exact preview with the signed-in administrator's address and sends
+it through the site email adapter.
 
 ## Environment
 
@@ -147,8 +147,7 @@ Copy the social block from `.env.example`:
 
 | Variable | Purpose |
 | --- | --- |
-| `SOCIAL_MODE` | `mock` (default) or `live`. |
-| `SOCIAL_TOKEN_KEY` | AES key for provider tokens. Required in production; falls back to `PAYLOAD_SECRET` only outside production or in mock mode. |
+| `SOCIAL_TOKEN_KEY` | AES key for provider tokens, and the switch that makes social publishing usable. Required in production; falls back to `PAYLOAD_SECRET` only outside production. |
 | `META_APP_ID`, `META_APP_SECRET` | Meta app credentials. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Business Profile OAuth client. |
 | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn app credentials. |
@@ -164,13 +163,13 @@ saved access and refresh token. Changing it makes existing connections
 unreadable and they must be reconnected.
 
 Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
-`LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`, `SOCIAL_MOCK`.
+`LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`.
 
-## Live mode
+## Connecting
 
-1. Set `SOCIAL_MODE=live` and `SOCIAL_TOKEN_KEY` in the deployment environment
-   (not in a committed file), then redeploy. Settings shows **Live publishing**
-   instead of the mock banner.
+1. Set `SOCIAL_TOKEN_KEY` and the provider credentials in the deployment
+   environment (not in a committed file), then redeploy. Settings shows
+   **Live publishing** once the server can encrypt tokens.
 2. Register the exact callback URLs from Settings in each provider app.
 3. Connect each provider from Settings, then choose the Page, Instagram account,
    Google account/location or LinkedIn profile/page in the same card.
@@ -192,10 +191,10 @@ Live publishing also needs provider-side setup this repository cannot supply:
 - An SMTP adapter for real email, plus a real CASL consent basis and unsubscribe
   flow review.
 
-Without those credentials, leave `SOCIAL_MODE=mock`. Mock mode is intentionally
-the default because it cannot post or email; live mode never silently falls back.
-Connections made in mock mode are marked `needs-reconnect` as soon as live mode
-is on, so a fake token can never reach a real provider.
+Without those credentials the Connect buttons stay disabled and name the missing
+variables: nothing publishes until a provider is connected for real. A connection
+saved by the old mock mode reads as `needs-reconnect`, so a token no provider ever
+issued can never reach one.
 
 ## Verification
 
@@ -211,10 +210,9 @@ pnpm build
 
 The provider adapters, OAuth exchange, token encryption, retry policy, image
 renditions and email rendering are covered by unit tests, including the Page
-token used for Instagram, LinkedIn token refresh, CC/BCC fan-out and mock/live
-connection separation. The admin was exercised locally against MongoDB in mock
-mode: Settings, connection/account pickers, channel switches, generated global
-previews, document drafts, the post log, Publish now, scheduling and a mock email
-test. Real provider OAuth and live publishing still need each site's app
-credentials and app approvals; no test can supply those, and the first live
-publish should be checked in the provider's own UI.
+token used for Instagram, LinkedIn token refresh, CC/BCC fan-out and provider
+connection state. The admin was exercised locally against MongoDB: Settings,
+connection readiness, channel switches, generated global previews, document
+drafts and the post log. Real provider OAuth and publishing still need each
+site's app credentials and app approvals; no test can supply those, and the first
+live publish should be checked in the provider's own UI.

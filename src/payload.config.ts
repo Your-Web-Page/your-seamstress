@@ -77,10 +77,10 @@ export default createPayloadConfig(
     defaultToEmail: '{{macros-email}}',
     seedPack: seamstressSeedPack,
     onInit: synchronizeBrandNames,
+    // Social publishing always talks to the real provider APIs; connecting an
+    // account needs that provider's app credentials and the approvals listed in
+    // docs/social-publishing.md.
     social: {
-      // The prototype runs safely without provider credentials. Live mode is
-      // opt-in and still requires the app approvals listed in the docs.
-      mock: (process.env.SOCIAL_MODE ?? '').trim() !== 'live',
       email: {
         brand: COMPANY.seoName,
         fromName: process.env.EMAIL_FROM_NAME || COMPANY.brand,
