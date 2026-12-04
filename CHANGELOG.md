@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.2] - 2026-12-04
+
 ### Changed
 
 - **Logo name macro** — the header, mobile drawer and footer wordmark render the
@@ -400,7 +404,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.1...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.2...HEAD
+[2026.12.04.2]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.2
 [2026.12.04.1]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.1
 [2026.12.04.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.0
 [2026.12.02.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.02.4
