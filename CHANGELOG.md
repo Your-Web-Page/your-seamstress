@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.8] - 2026-12-04
+
 ### Fixed
 
 - **Site tools cards no longer collide** — the tool cards are laid out by the
@@ -462,7 +466,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.7...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.8...HEAD
+[2026.12.04.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.8
 [2026.12.04.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.7
 [2026.12.04.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.6
 [2026.12.04.5]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.5
