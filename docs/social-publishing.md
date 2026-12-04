@@ -141,13 +141,22 @@ address and consent basis and refuses to send without them. **Send test to me**
 validates the exact preview with the signed-in administrator's address and sends
 it through the site email adapter.
 
-## Environment
+## Credentials
 
-Copy the social block from `.env.example`:
+Every credential can be stored in the CMS, in **Settings → Social publishing →
+Server secrets**. A pasted value is sealed with a key derived from
+`PAYLOAD_SECRET` before it is written to the `social-settings` global, is never
+returned to the browser, and is loaded on boot, so no redeploy is needed after
+saving. The card reports whether each credential is set, stored or managed by
+the server.
+
+Environment variables still win. A credential present in the deployment
+environment is shown as managed by the server and cannot be replaced from that
+form; remove it from the environment if you want to manage it in the CMS.
 
 | Variable | Purpose |
 | --- | --- |
-| `SOCIAL_TOKEN_KEY` | AES key for provider tokens. Required in production before any account can be connected; outside production one is derived from `PAYLOAD_SECRET`. Link signing always uses `PAYLOAD_SECRET`, so adding this key never invalidates an existing link. |
+| `SOCIAL_TOKEN_KEY` | AES key for provider tokens. Required before any account can be connected; outside production one is derived from `PAYLOAD_SECRET`. Link signing always uses `PAYLOAD_SECRET`, so adding this key never invalidates an existing link. |
 | `META_APP_ID`, `META_APP_SECRET` | Meta app credentials. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Business Profile OAuth client. |
 | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn app credentials. |
@@ -167,9 +176,9 @@ Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 
 ## Connecting
 
-1. Set `SOCIAL_TOKEN_KEY` and the provider credentials in the deployment
-   environment (not in a committed file), then redeploy. Settings shows
-   **Live publishing** once the server can encrypt tokens and every provider has its credentials.
+1. Store `SOCIAL_TOKEN_KEY` and the provider credentials in Server secrets, or
+   supply them in the deployment environment. Settings shows **Live publishing**
+   once the server can encrypt tokens and every provider has its credentials.
 2. Register the exact callback URLs from Settings in each provider app.
 3. Connect each provider from Settings, then choose the Page, Instagram account,
    Google account/location or LinkedIn profile/page in the same card.

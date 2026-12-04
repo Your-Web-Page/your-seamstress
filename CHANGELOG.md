@@ -12,6 +12,13 @@ No unreleased changes yet.
 
 ### Changed
 
+- **Social credentials can live in the CMS** — Social publishing now has a
+  Server secrets card for the token key and the Meta, Google and LinkedIn app
+  credentials. Values are encrypted with a `PAYLOAD_SECRET`-derived key, never
+  returned to the browser, and loaded on boot, so connecting no longer needs a
+  redeploy. Environment variables still win, and the token key is locked while
+  accounts are connected because their tokens are encrypted with it.
+
 - **Core 1.0.4 keeps social links valid** — setting or rotating `SOCIAL_TOKEN_KEY`
   no longer changes the signature on a draft image or an unsubscribe link, because
   signing now always derives from `PAYLOAD_SECRET`; the key is used only to
