@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.9] - 2026-12-04
+
 ### Changed
 
 - **Core 1.0.4 keeps social links valid** — setting or rotating `SOCIAL_TOKEN_KEY`
@@ -495,7 +499,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.8...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.9...HEAD
+[2026.12.04.9]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.9
 [2026.12.04.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.8
 [2026.12.04.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.7
 [2026.12.04.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.6
