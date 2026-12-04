@@ -147,7 +147,7 @@ Copy the social block from `.env.example`:
 
 | Variable | Purpose |
 | --- | --- |
-| `SOCIAL_TOKEN_KEY` | AES key for provider tokens, and the switch that makes social publishing usable. Required in production; falls back to `PAYLOAD_SECRET` only outside production. |
+| `SOCIAL_TOKEN_KEY` | AES key for provider tokens. Required in production before any account can be connected; outside production one is derived from `PAYLOAD_SECRET`. Link signing always uses `PAYLOAD_SECRET`, so adding this key never invalidates an existing link. |
 | `META_APP_ID`, `META_APP_SECRET` | Meta app credentials. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Business Profile OAuth client. |
 | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | LinkedIn app credentials. |
