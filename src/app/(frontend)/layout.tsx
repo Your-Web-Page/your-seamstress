@@ -7,7 +7,13 @@ import { SiteHeader } from '@/components/site-header/SiteHeader';
 import { SiteAnnouncement } from '@/components/announcement/SiteAnnouncement';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteBackground } from '@/components/layout/SiteBackground';
-import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
+import {
+  getCmsFooter,
+  getCmsMacros,
+  getCmsNavigation,
+  getCmsServices,
+  getCmsSettings,
+} from '@your-web-page/yourweb-core/lib/cms';
 import { contentRoutesWithDefaults, disabledSectionForPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
@@ -121,14 +127,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** RootLayout. */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, navigation, footer, services] = await Promise.all([
+  const [settings, navigation, footer, services, macros] = await Promise.all([
     getCmsSettings(),
     getCmsNavigation(),
     getCmsFooter(),
     getCmsServices(),
+    getCmsMacros(),
   ]);
 
   const routes = contentRoutesWithDefaults(settings);
+  // The wordmark has its own macro; an install that has not migrated yet
+  // falls back to the seeded logo name inside BrandLogo.
+  const logoName = macros['logo-name']?.value ?? '';
   // The trade-name statement is not published any more. Core still keeps the
   // required Settings field, so it is blanked for the structured-data builders,
   // which skip an empty value.
@@ -154,12 +164,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteBackground />
           <JsonLd nodes={structuredData} />
           <AdminBarGate />
-          <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} />
+          <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} logoName={logoName} />
           <SiteAnnouncement settings={settings} routes={routes} />
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}
           </main>
-          <SiteFooter settings={settings} footer={footer} routes={routes} />
+          <SiteFooter settings={settings} footer={footer} routes={routes} logoName={logoName} />
         </ThemeProvider>
       </body>
     </html>

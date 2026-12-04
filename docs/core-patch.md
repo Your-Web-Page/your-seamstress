@@ -6,11 +6,13 @@ delivery bridge, not a second copy of core.
 
 ## What it touches
 
-`patches/@your-web-page__yourweb-core@0.33.2.patch` changes five compiled
+`patches/@your-web-page__yourweb-core@0.33.2.patch` changes six compiled
 files in the installed package:
 
 - `dist/cache/cms-cache.js` — post-commit macro/global refresh passes.
 - `dist/lib/macros/validation.js` — relationship wrappers and fresh reads.
+- `dist/lib/http/routes/newsletter.js` — the confirmation email resolves the
+  site brand's macro token before sending.
 - `dist/payload/collections/Macros.js` — post-commit macro invalidation.
 - `dist/payload/components/admin/MacroTextField.js` — uncached, fresh picker.
 - `dist/payload/globals/Settings.js` — Site name / Legal name labels.
@@ -31,7 +33,7 @@ reviewed core source.
 
 ## Regenerate the patch
 
-Do this when one of the five core files changes, or when a new core release is
+Do this when one of the six core files changes, or when a new core release is
 not yet available.
 
 1. Start from a clean install of the exact version:

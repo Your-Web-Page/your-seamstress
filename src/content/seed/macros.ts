@@ -23,6 +23,14 @@ export const MACROS: SeedMacro[] = [
     value: COMPANY.legal.entity,
   },
   {
+    title: 'Logo name',
+    key: 'logo-name',
+    // The wordmark is its own name: shorter than the site name so the header
+    // and footer logo can stay one line. It starts as the legal name because
+    // that is what the shop signs, and the owner edits it here from then on.
+    value: COMPANY.legal.entity,
+  },
+  {
     title: 'Phone',
     key: 'phone',
     value: COMPANY.phone,

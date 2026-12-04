@@ -21,6 +21,8 @@ import { isSectionActive, type NavItem } from '@/components/site-header/nav';
 /** Props for the `MobileNav` component. */
 type MobileNavProps = {
   brand: string;
+  /** Resolved `logo-name` macro for the drawer wordmark. */
+  logoName?: string;
   ctaLink?: ResolvedLink | null;
   items: NavItem[];
   onNavigate: () => void;
@@ -32,6 +34,7 @@ type MobileNavProps = {
 /** Slide-over mobile navigation drawer with native sub-menus. */
 export function MobileNav({
   brand,
+  logoName = '',
   ctaLink,
   items,
   onNavigate,
@@ -151,7 +154,7 @@ export function MobileNav({
           <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-border/80" aria-hidden="true" />
           <div className="mobile-nav-sheet-header">
             <h2 id="mobile-navigation-title" aria-label={brand || undefined} className="mt-1 flex items-center">
-              <BrandLogo name={brand} />
+              <BrandLogo name={logoName} />
             </h2>
             <ThreadRule className="mt-3 h-2 w-32 text-primary/55" />
           </div>

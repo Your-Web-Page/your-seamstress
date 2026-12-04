@@ -6,7 +6,14 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- **Logo name macro** — the header, mobile drawer and footer wordmark render the
+  new `logo-name` macro (`Your Seamstress`), which the name migration creates on
+  existing installs, so the logo text is edited in the CMS instead of code.
+- **Newsletter confirmation emails resolve macros** — the core patch now resolves
+  `settings.brand` before the confirmation email is built, so subscribers get
+  the site name instead of `{{macros-site-name}}`.
 
 ## [2026.12.04.1] - 2026-12-04
 

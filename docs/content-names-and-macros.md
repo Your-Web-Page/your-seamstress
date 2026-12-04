@@ -1,17 +1,25 @@
 # Content names and macros
 
-Your Seamstress uses two names. They are deliberately different values, and
+Your Seamstress uses three names. They are deliberately different values, and
 each one has a defined place on the site.
 
 | Name | Value | Where it appears |
 | --- | --- | --- |
 | Site name | `Your Seamstress and Embroidery` | About and ordinary page copy, page titles, SEO, structured data, the header link's accessible name |
+| Logo name | `Your Seamstress` | The header, mobile drawer and footer wordmark |
 | Legal name | `Your Seamstress` | Copyright, Terms, Privacy, home-page script hero |
 
-The names live in two macros:
+The names live in three macros:
 
 - `site-name` — the full public name.
+- `logo-name` — the wordmark, kept short so the logo stays on one line.
 - `legal-name` — the registered legal entity.
+
+The logo name is its own macro rather than a shortened site name: the wordmark
+is a design surface, so it can be retitled without renaming the shop or the
+legal entity. The layouts resolve it with `getCmsMacros()` and pass it to
+`BrandLogo`, which falls back to the seeded logo name when the macro is
+missing.
 
 The old `brand` macro is retired. Startup migration moves known references to
 one of the two canonical macros. It deletes `brand` only when every current
@@ -77,7 +85,7 @@ The relevant code paths are:
   revalidation plans.
 - `src/content/seed/brand-names.ts` — migration and canonical macro setup.
 - `src/content/seed/brand-name-versions.ts` — paged version rewrite boundary.
-- `src/components/brand/BrandLogo.tsx` — site-name wordmark shared by the header, mobile drawer and footer.
+- `src/components/brand/BrandLogo.tsx` — logo-name wordmark shared by the header, mobile drawer and footer.
 - `src/components/site-header/SiteHeader.tsx` — the wrapper links and the site-name `aria-label`.
 
 A macro or Settings write clears the pages, section globals and metadata routes
@@ -116,7 +124,7 @@ deployed database without writing to it. Do not set it in production.
 
 Before shipping a new field or page block:
 
-1. Decide whether it belongs to the site name or the legal name.
+1. Decide whether it belongs to the site name, the logo name or the legal name.
 2. Use a macro-aware field for plain text, or the Macro block for rich text.
 3. If the field already exists in deployed content, add an idempotent
    migration rule for current documents and versions.
@@ -135,7 +143,7 @@ pnpm test
 
 When changing names or macros, also build with the real CMS database and check:
 
-- `/` — full name in the title, legal name in the header wordmark and the script hero;
+- `/` — full name in the title, logo name in the header wordmark and the legal name in the script hero;
 - `/about` — full site name;
 - `/privacy` and `/terms` — legal name in the body and footer;
 - Settings — raw tokens in the database, with the field preview resolving on demand;

@@ -403,6 +403,11 @@ test('the startup migration retries failed version and collection reads and upda
   assert.equal(state.macros.find((macro: any) => macro.key === 'brand'), undefined);
   assert.equal(state.macros.find((macro: any) => macro.key === 'site-name').value, 'Your Seamstress and Embroidery');
   assert.equal(state.macros.find((macro: any) => macro.key === 'legal-name').value, 'Your Seamstress');
+  assert.equal(
+    state.macros.find((macro: any) => macro.key === 'logo-name').value,
+    'Your Seamstress',
+    'the migration must create the logo-name macro for existing installs',
+  );
   assert.equal(state.settings.brand, SITE);
   assert.equal(state.settings.seoName, SITE);
   assert.equal(state.settings.legal.entity, LEGAL);

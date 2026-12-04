@@ -22,13 +22,15 @@ interface SiteHeaderProps {
   /** Navigation resolved on the server; core's link resolver needs its server runtime. */
   items: NavItem[];
   ctaLink?: ResolvedLink | null;
+  /** Resolved `logo-name` macro for the wordmark. */
+  logoName?: string;
   settings: {
     brand?: string | null;
   };
 }
 
 /** Sticky top navigation header with skip link, brand logo, desktop/mobile nav, and theme switcher. */
-export function SiteHeader({ settings, items, ctaLink = null }: SiteHeaderProps) {
+export function SiteHeader({ settings, items, ctaLink = null, logoName = '' }: SiteHeaderProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   // Normalize once: the value feeds class strings and the active checks.
@@ -56,7 +58,7 @@ export function SiteHeader({ settings, items, ctaLink = null }: SiteHeaderProps)
             aria-label={brandName ? `${brandName} home` : 'Home'}
             onClick={() => setMobileOpen(false)}
           >
-            <BrandLogo name={brandName} />
+            <BrandLogo name={logoName} />
           </Link>
 
           <DesktopNav items={items} pathname={currentPath} />
@@ -76,6 +78,7 @@ export function SiteHeader({ settings, items, ctaLink = null }: SiteHeaderProps)
             ) : null}
             <MobileNav
               brand={brandName}
+              logoName={logoName}
               ctaLink={ctaLink}
               items={items}
               open={mobileOpen}

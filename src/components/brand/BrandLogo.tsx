@@ -1,5 +1,6 @@
 /**
- * The site's brand wordmark, drawn from the site name in the site's own fonts.
+ * The site's brand wordmark, drawn from the `logo-name` macro in the site's own
+ * fonts.
  *
  * One component renders in the header, the mobile drawer and the footer, so
  * those surfaces cannot drift apart. It also means the wordmark takes its
@@ -11,23 +12,23 @@ import { COMPANY } from '@/content/seed/company';
 
 /** Props for the `BrandLogo` component. */
 interface BrandLogoProps {
-  /** Site name to draw; falls back to the seeded brand name. */
+  /** Resolved `logo-name` macro; falls back to the seeded logo name. */
   name?: string;
 }
 
 /**
- * Split "Your Seamstress and Embroidery" into the script lead and the smaller
- * qualifier. Falls back to one line when the owner renames the shop without an
- * "and" clause.
+ * Split a name into the script lead and the smaller qualifier, so a name that
+ * gains an "and …" clause stays on two lines. The seeded logo name has no
+ * clause and renders on one line.
  */
 function splitSiteName(name: string): [string, string] {
   const match = name.trim().match(/^(.*?)\s+and\s+(.+)$/i);
   return match ? [match[1], `and ${match[2]}`] : [name.trim(), ''];
 }
 
-/** Site-name wordmark shared by the header, mobile drawer and footer. */
-export function BrandLogo({ name = COMPANY.brand }: BrandLogoProps) {
-  const [lead, qualifier] = splitSiteName(name || COMPANY.brand);
+/** Logo wordmark shared by the header, mobile drawer and footer. */
+export function BrandLogo({ name = COMPANY.legal.entity }: BrandLogoProps) {
+  const [lead, qualifier] = splitSiteName(name || COMPANY.legal.entity);
 
   return (
     <span className="grid min-w-0 max-w-[48vw] gap-0.5 break-words leading-none sm:max-w-56">

@@ -1,7 +1,7 @@
 diff --git a/dist/cache/cms-cache.js b/dist/cache/cms-cache.js
 index 35dbb53240d0f55b0e1cd74ef085ccd1e8a21825..365197ae2db1aa9d2494c21f77f393243feb6264 100644
 --- a/dist/cache/cms-cache.js
-+++ b/dist/cache/cms-cache.js	
++++ b/dist/cache/cms-cache.js
 @@ -9,6 +9,13 @@ import { getSiteRuntime, relatedCollectionsFor } from '../payload/site-runtime.j
  let cacheRefresh = null;
  let cacheRefreshTimer = null;
@@ -98,10 +98,49 @@ index 35dbb53240d0f55b0e1cd74ef085ccd1e8a21825..365197ae2db1aa9d2494c21f77f39324
                  return doc;
              },
          ],
+diff --git a/dist/lib/http/routes/newsletter.js b/dist/lib/http/routes/newsletter.js
+index b7a82e608d84f35268b62495542b5089cb72a264..29f08082a2a341f6dd0f5eada7ab3ace4cc2cbf3 100644
+--- a/dist/lib/http/routes/newsletter.js
++++ b/dist/lib/http/routes/newsletter.js
+@@ -7,6 +7,8 @@
+  */
+ import { NextResponse } from 'next/server';
+ import { getPayloadClient } from '../../cms/client.js';
++import { queryMacroMap } from '../../cms/macros.js';
++import { resolveMacrosInValue } from '../../macros/macros.js';
+ import { getRequestOrigin } from '../request-origin.js';
+ import { allowNewsletterAttempt, confirmSubscriber, escapeHtml, findSubscriber, recordSignup, sendConfirmationEmail, subscribersCsv, unsubscribeSubscriber, } from '../../newsletter/subscription.js';
+ import { isNewsletterEmail, normalizeEmail, verifyConfirmationToken, verifyUnsubscribeToken, } from '../../newsletter/tokens.js';
+@@ -47,7 +49,7 @@ function requestKey(request) {
+     const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+     return forwarded || request.headers.get('x-real-ip')?.trim() || 'unknown';
+ }
+-/** Site brand for the confirmation email. */
++/** Site brand for the confirmation email, with macro tokens resolved. */
+ async function brandFor(payload) {
+     try {
+         const settings = (await payload.findGlobal({
+@@ -55,7 +57,15 @@ async function brandFor(payload) {
+             depth: 0,
+             overrideAccess: true,
+         }));
+-        return typeof settings?.brand === 'string' ? settings.brand.trim() : '';
++        const brand = typeof settings?.brand === 'string' ? settings.brand.trim() : '';
++        if (!brand || !/\{\{\s*macros-/i.test(brand))
++            return brand;
++        // Settings store the site name as a macro token. The confirmation email is
++        // built in the route rather than by the Next renderer, so resolve the
++        // token here instead of sending `{{macros-site-name}}` to the subscriber.
++        const macros = await queryMacroMap(payload);
++        const resolved = resolveMacrosInValue(brand, macros);
++        return typeof resolved === 'string' && resolved.trim() ? resolved.trim() : brand;
+     }
+     catch {
+         return '';
 diff --git a/dist/lib/macros/validation.js b/dist/lib/macros/validation.js
 index 8f4adaa4dceaecb0d757e0853bc9f20ae69a5493..11073dbe4a8c18033a32b5ff599441502d3bc5cb 100644
 --- a/dist/lib/macros/validation.js
-+++ b/dist/lib/macros/validation.js	
++++ b/dist/lib/macros/validation.js
 @@ -2,6 +2,24 @@ import { normalizeMacroKey } from './macros.js';
  /** The token form accepted in macro-aware text and textarea fields. */
  const MACRO_TOKEN_PATTERN = /\{\{\s*macros-([a-z0-9][a-z0-9_-]*)\s*\}\}/gi;
@@ -244,7 +283,7 @@ index 8f4adaa4dceaecb0d757e0853bc9f20ae69a5493..11073dbe4a8c18033a32b5ff59944150
 diff --git a/dist/payload/collections/Macros.js b/dist/payload/collections/Macros.js
 index b2084bcd6515d6d7fb217b428e37ab10333a4624..ebb6e5c42b2d8476c4744a4d723a673b05cb9ea1 100644
 --- a/dist/payload/collections/Macros.js
-+++ b/dist/payload/collections/Macros.js	
++++ b/dist/payload/collections/Macros.js
 @@ -4,7 +4,7 @@
   */
  import { APIError } from 'payload';
@@ -275,7 +314,7 @@ index b2084bcd6515d6d7fb217b428e37ab10333a4624..ebb6e5c42b2d8476c4744a4d723a673b
 diff --git a/dist/payload/components/admin/MacroTextField.js b/dist/payload/components/admin/MacroTextField.js
 index 7de1c66e71c7c8acccfa6aebb771a5187ae9cd2e..28179da8b13c1f483549f2a55f39d332be9f4caf 100644
 --- a/dist/payload/components/admin/MacroTextField.js
-+++ b/dist/payload/components/admin/MacroTextField.js	
++++ b/dist/payload/components/admin/MacroTextField.js
 @@ -20,19 +20,23 @@ function loadMacros(api) {
      if (macroRequest)
          return macroRequest;
@@ -397,7 +436,7 @@ index 7de1c66e71c7c8acccfa6aebb771a5187ae9cd2e..28179da8b13c1f483549f2a55f39d332
 diff --git a/dist/payload/globals/Settings.js b/dist/payload/globals/Settings.js
 index b1024df91e964b1688fd68e90bb45f6c23a40c9f..f6738e385da94aaaca626698d9cf2d3915af6bb8 100644
 --- a/dist/payload/globals/Settings.js
-+++ b/dist/payload/globals/Settings.js	
++++ b/dist/payload/globals/Settings.js
 @@ -120,11 +120,19 @@ function settingsConfig(groups) {
                                  label: 'Business details',
                                  admin: { initCollapsed: true },

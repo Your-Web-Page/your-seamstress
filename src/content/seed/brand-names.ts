@@ -697,6 +697,9 @@ export async function synchronizeBrandNames(payload: Payload): Promise<void> {
       'Legal name',
       COMPANY.legal.entity,
     );
+    // The wordmark's own macro. Created for existing installs too, so the
+    // header and footer logo do not wait for a reseed; an edited value is kept.
+    await ensureMacro(payload, 'logo-name', 'Logo name', COMPANY.legal.entity);
 
     // Both names are now required macro blocks in rich text. Writing a token
     // whose macro failed to load would leave raw Handlebars on the page, so

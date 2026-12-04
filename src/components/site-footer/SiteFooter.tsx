@@ -20,6 +20,8 @@ import { getSocialLinks } from '@your-web-page/yourweb-core/lib/site/social-link
 interface SiteFooterProps {
   settings: any;
   footer: any;
+  /** Resolved `logo-name` macro for the wordmark. */
+  logoName?: string;
   routes: ContentRoutes;
 }
 
@@ -35,7 +37,7 @@ const socialIcons = {
 };
 
 /** Site-wide footer with brand wordmark, contact details, navigation columns, and social links. */
-export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
+export function SiteFooter({ settings, footer, routes, logoName = '' }: SiteFooterProps) {
   const year = new Date().getFullYear();
   const socialLinks = getSocialLinks(settings.social);
   const brandName = settings.brand?.trim() ?? '';
@@ -60,7 +62,7 @@ export function SiteFooter({ settings, footer, routes }: SiteFooterProps) {
         <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))]">
           <div className="flex min-w-0 flex-col items-start gap-4 py-6 sm:pr-6 lg:py-8 lg:pr-10">
             <Link aria-label={legalName ? `${legalName} home` : 'Home'} className="flex items-center no-underline" href="/">
-              <BrandLogo name={brandName} />
+              <BrandLogo name={logoName} />
             </Link>
             <p className="max-w-[34ch] break-words text-copy leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{footer.tagline}</p>
             <NewsletterForm />

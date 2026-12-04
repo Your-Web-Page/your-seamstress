@@ -13,7 +13,13 @@ import { SiteFooter } from '@/components/site-footer/SiteFooter';
 import { SiteHeader } from '@/components/site-header/SiteHeader';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { SiteBackground } from '@/components/layout/SiteBackground';
-import { getCmsFooter, getCmsNavigation, getCmsServices, getCmsSettings } from '@your-web-page/yourweb-core/lib/cms';
+import {
+  getCmsFooter,
+  getCmsMacros,
+  getCmsNavigation,
+  getCmsServices,
+  getCmsSettings,
+} from '@your-web-page/yourweb-core/lib/cms';
 import { contentRoutesWithDefaults, disabledSectionForPath } from '@your-web-page/yourweb-core/lib/routing/content-routes';
 import { resolveLink } from '@your-web-page/yourweb-core/lib/routing/links';
 import { buildCanonicalUrl, DEFAULT_OG_IMAGE_PATH, getBaseUrl, resolveOgImageUrl } from '@your-web-page/yourweb-core/lib/seo/seo';
@@ -144,14 +150,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     draftMode(),
   ]);
   const draft = Boolean(user) && draftModeEnabled;
-  const [settings, navigation, footer, services] = await Promise.all([
+  const [settings, navigation, footer, services, macros] = await Promise.all([
     getCmsSettings(draft),
     getCmsNavigation(draft),
     getCmsFooter(draft),
     getCmsServices(draft),
+    getCmsMacros(),
   ]);
 
   const routes = contentRoutesWithDefaults(settings);
+  // Same `logo-name` macro as the public layout; BrandLogo carries the fallback.
+  const logoName = macros['logo-name']?.value ?? '';
   // Same as the public layout: the trade-name statement is not published, so
   // the structured-data builder gets a blank value and omits it.
   const structuredData = [
@@ -173,11 +182,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <JsonLd nodes={structuredData} />
           <AdminBarGate />
           <PreviewDraftGuard />
-          <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} />
+          <SiteHeader settings={settings} items={navItems} ctaLink={ctaLink} logoName={logoName} />
           <main id="main" tabIndex={-1} className="relative z-10 w-full max-w-full overflow-x-clip outline-none">
             <ScrollReset />{children}
           </main>
-          <SiteFooter settings={settings} footer={footer} routes={routes} />
+          <SiteFooter settings={settings} footer={footer} routes={routes} logoName={logoName} />
         </ThemeProvider>
       </body>
     </html>
