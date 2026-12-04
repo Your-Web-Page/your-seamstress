@@ -169,7 +169,7 @@ Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 
 1. Set `SOCIAL_TOKEN_KEY` and the provider credentials in the deployment
    environment (not in a committed file), then redeploy. Settings shows
-   **Live publishing** once the server can encrypt tokens.
+   **Live publishing** once the server can encrypt tokens and every provider has its credentials.
 2. Register the exact callback URLs from Settings in each provider app.
 3. Connect each provider from Settings, then choose the Page, Instagram account,
    Google account/location or LinkedIn profile/page in the same card.
