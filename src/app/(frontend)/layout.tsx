@@ -38,9 +38,10 @@ const alexBrush = Alex_Brush({
   weight: '400',
   variable: '--font-alex-brush',
   display: 'swap',
-  // Decorative hero lettering, not the LCP text. Keeping it out of the
-  // preload set leaves the first connection to the body font.
-  preload: false,
+  // The header wordmark is above the fold on every page, so this face has to
+  // arrive with the document. Without the preload the first paint uses the
+  // metrics fallback and then snaps to the script face on refresh.
+  preload: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({

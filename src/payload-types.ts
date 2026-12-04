@@ -4095,7 +4095,7 @@ export interface Footer {
   createdAt?: string | null;
 }
 /**
- * Audience, inbox, webhooks, announcement settings and health in one place. This page stores no content.
+ * Every tool that works behind the public site, including live editing, the content reseed and the cache clear. This page stores no content.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-tools".

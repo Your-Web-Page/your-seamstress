@@ -6,7 +6,12 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **Header wordmark no longer snaps on load** — the script face behind the
+  header, drawer and footer wordmark is preloaded with the document, so a
+  refresh paints `Your Seamstress` in Alex Brush straight away instead of
+  showing the fallback face and then swapping to the script one.
 
 ## [2026.12.04.3] - 2026-12-04
 
