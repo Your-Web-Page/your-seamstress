@@ -169,7 +169,10 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"
 
 Keep `SOCIAL_TOKEN_KEY` stable after a provider is connected: it encrypts every
 saved access and refresh token. Changing it makes existing connections
-unreadable and they must be reconnected.
+unreadable and they must be reconnected. If you store it in Server secrets, do
+not also add it to the environment later: the environment would win and the
+tokens saved under the stored key would need reconnecting. Stored credentials
+are also unreadable if `PAYLOAD_SECRET` changes; paste them again if that happens.
 
 Optional provider tuning: `META_SCOPES`, `META_GRAPH_VERSION`,
 `LINKEDIN_VERSION`, `SOCIAL_DEFAULT_LOCALE`.

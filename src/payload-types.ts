@@ -4137,6 +4137,7 @@ export interface SocialSetting {
     recipients?: string[] | null;
     postalAddress?: string | null;
   };
+  secrets?: string | null;
   createdBy?: {
     relationTo: 'users';
     value: string | User;
@@ -5749,6 +5750,7 @@ export interface SocialSettingsSelect<T extends boolean = true> {
         recipients?: T;
         postalAddress?: T;
       };
+  secrets?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
