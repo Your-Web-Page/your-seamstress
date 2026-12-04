@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.6] - 2026-12-04
+
 ### Changed
 
 - **The footer signup is named after the section** — the block above the email
@@ -436,7 +440,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.5...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.6...HEAD
+[2026.12.04.6]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.6
 [2026.12.04.5]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.5
 [2026.12.04.4]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.4
 [2026.12.04.3]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.3
