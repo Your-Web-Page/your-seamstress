@@ -12,11 +12,11 @@ No unreleased changes yet.
 
 ### Changed
 
-- **Core 2.0.4** — the shared backend closes social reads when the one-time
+- **Core 2.0.6** — the shared backend closes social reads when the one-time
   mock cleanup fails and reports that state as degraded, and gives every email
   recipient a plain-text part with their own unsubscribe link. The compliance
-  row is now added to the finished document, so a site wrapper that returns
-  full HTML without a table still carries it inside one.
+  row stays inside the message card, including for a wrapper that returns full
+  HTML without a table.
 
 ### Fixed
 
