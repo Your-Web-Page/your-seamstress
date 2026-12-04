@@ -3,9 +3,9 @@ import type { SocialLinks } from '@your-web-page/yourweb-core/lib/site/social-li
 
 /** COMPANY. */
 export const COMPANY = {
-  brand: 'Your Seamstress',
-  // Full business name for meta titles, social cards and structured data. The
-  // visible wordmark and the legal name below stay "Your Seamstress".
+  // The site name is the full public name. The script wordmark artwork stays
+  // the shorter legal name below, and the home-page hero uses that legal name.
+  brand: 'Your Seamstress and Embroidery',
   seoName: 'Your Seamstress and Embroidery',
   tagline: 'Tailoring and embroidery in Charlottetown.',
   domain: 'yourseamstress.ca',
@@ -38,7 +38,7 @@ export const COMPANY = {
   },
   legal: {
     entity: 'Your Seamstress',
-    tradeNameStatement: 'Tailoring and custom embroidery in Charlottetown, PEI.',
+    tradeNameStatement: 'Your Seamstress and Embroidery is a trade name of Your Seamstress.',
     copyrightHolder: 'Your Seamstress',
     jurisdiction:
       'the laws of Prince Edward Island and the federal laws of Canada that apply there',

@@ -53,7 +53,10 @@ path, `robots.txt` entry and test is updated with that change.
 
 ## CMS layers
 
-The backend implementation is owned by `@your-web-page/yourweb-core`. This repository keeps
+The backend implementation is owned by `@your-web-page/yourweb-core`. Content
+names and their macro storage are defined in
+[content-names-and-macros.md](./content-names-and-macros.md); keep that contract
+in sync when a new name surface is added. This repository keeps
 the site's content schema (Pages, the five child collections and their landing
 page globals), the branded admin components, the editorial MCP guide and the
 Next route bindings. Core keeps the shared read layer, cache policy, seed engine,

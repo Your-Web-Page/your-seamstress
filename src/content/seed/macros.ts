@@ -18,9 +18,9 @@ export interface SeedMacro {
 /** MACROS. */
 export const MACROS: SeedMacro[] = [
   {
-    title: 'Brand',
-    key: 'brand',
-    value: COMPANY.brand,
+    title: 'Legal name',
+    key: 'legal-name',
+    value: COMPANY.legal.entity,
   },
   {
     title: 'Phone',

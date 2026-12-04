@@ -1,6 +1,7 @@
 /** Module for brand nav (payload/components/admin/BrandNav.tsx). */
 import Link from 'next/link';
 import { BrandLogo } from '@/payload/components/admin/BrandLogo';
+import { COMPANY } from '@/content/seed/company';
 
 /**
  * Payload's sidebar does not render `graphics.Logo` (only the login and auth
@@ -10,7 +11,7 @@ export function BrandNav() {
   return (
     <Link
       href="/admin"
-      aria-label="Your Seamstress dashboard"
+      aria-label={`${COMPANY.brand} dashboard`}
       style={{
         display: 'flex',
         alignItems: 'center',

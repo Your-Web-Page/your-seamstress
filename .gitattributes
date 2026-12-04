@@ -1,0 +1,3 @@
+# pnpm hashes patch contents; never convert them to CRLF on checkout.
+# Patch headers legitimately end in a tab, so do not flag that whitespace.
+patches/*.patch -text whitespace=-trailing-space

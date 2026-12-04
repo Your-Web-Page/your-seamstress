@@ -66,8 +66,11 @@ test('seedSettings uses complete seeded content', async () => {
 
   const settings = settingsUpdates[0];
   assert.equal(settings.slug, 'settings');
-  assert.equal(settings.data.brand, '{{macros-brand}}');
-  assert.equal(MACROS.find((macro) => macro.key === 'brand')?.value, COMPANY.brand);
+  assert.equal(settings.data.brand, '{{macros-site-name}}');
+  assert.equal(settings.data.seoName, '{{macros-site-name}}');
+  assert.equal(MACROS.find((macro) => macro.key === 'site-name')?.value, COMPANY.brand);
+  assert.equal(settings.data.legal.entity, '{{macros-legal-name}}');
+  assert.equal(settings.data.legal.copyrightHolder, '{{macros-legal-name}}');
   assert.equal(settings.data.domain, COMPANY.domain);
   assert.equal(settings.data.location.city, COMPANY.location.city);
   assert.deepEqual(settings.data.social, COMPANY.social);
@@ -204,13 +207,20 @@ test('seed copy names the business through macros only', () => {
     settingsSeo: SETTINGS_SEO,
   });
 
-  // COMPANY is the single source: no copy may spell the name out itself.
-  assert.equal(authored.includes(COMPANY.brand), false, 'short brand name is hardcoded');
-  assert.equal(authored.includes(COMPANY.seoName), false, 'full business name is hardcoded');
-  assert.ok(authored.includes('{{macros-brand}}'), 'short name macro is used');
-  assert.ok(authored.includes('{{macros-site-name}}'), 'full name macro is used');
+  // COMPANY is the single source: no copy may spell either name out itself.
+  assert.equal(authored.includes(COMPANY.brand), false, 'site name is hardcoded');
+  assert.equal(authored.includes(COMPANY.seoName), false, 'SEO name is hardcoded');
+  assert.equal(authored.includes(COMPANY.legal.entity), false, 'legal name is hardcoded');
+  assert.equal(authored.includes('{{macros-brand}}'), false, 'legacy brand macro is not used');
+  assert.ok(authored.includes('{{macros-site-name}}'), 'site name macro is used');
+  assert.ok(authored.includes('{{macros-legal-name}}'), 'legal name macro is used');
 
   const home = PAGE_BLUEPRINTS.find((page) => page.slug === 'home');
   assert.equal(home?.meta.title.includes('{{macros-site-name}}'), true);
-  assert.equal(home?.layout[0].title, '{{macros-brand}}');
+  assert.equal(home?.layout[0].title, '{{macros-legal-name}}');
+
+  const privacy = PAGE_BLUEPRINTS.find((page) => page.slug === 'privacy');
+  const terms = PAGE_BLUEPRINTS.find((page) => page.slug === 'terms');
+  assert.equal(JSON.stringify(privacy).includes('{{macros-legal-name}}'), true);
+  assert.equal(JSON.stringify(terms).includes('{{macros-legal-name}}'), true);
 });

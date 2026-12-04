@@ -1,5 +1,6 @@
 /** Module for brand logo (payload/components/admin/BrandLogo.tsx). */
 import Image from 'next/image';
+import { COMPANY } from '@/content/seed/company';
 
 /**
  * Admin wordmark. Uses the transparent logo sets: set 2 (magenta) when the
@@ -21,7 +22,7 @@ export function BrandLogo() {
       <Image
         className="ys-admin-logo-light"
         src="/brand/your-seamstress-on-light.png"
-        alt="Your Seamstress"
+        alt={COMPANY.brand}
         width={1467}
         height={483}
         unoptimized

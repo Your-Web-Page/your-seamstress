@@ -3481,9 +3481,12 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
  */
 export interface Setting {
   id: string;
+  /**
+   * The full name used across the site, including page copy, the header, the footer and emails. The script logo artwork is separate.
+   */
   brand: string;
   /**
-   * Business name used in meta titles, social cards and structured data. Leave empty to use the brand above.
+   * Optional name for meta titles, social cards and structured data. Leave empty to use the site name above.
    */
   seoName?: string | null;
   domain: string;
@@ -3579,8 +3582,17 @@ export interface Setting {
       }[]
     | null;
   legal: {
+    /**
+     * The registered or legal name used in the footer copyright, the Terms of Service and the Privacy Policy.
+     */
     entity: string;
+    /**
+     * Shown in the footer and structured data. It can explain how the site name relates to the legal name.
+     */
     tradeNameStatement: string;
+    /**
+     * Shown in the footer copyright. This is usually the legal name.
+     */
     copyrightHolder: string;
   };
   credit?: {

@@ -59,8 +59,8 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCmsSettings();
   const brand = settings?.brand?.trim() ?? '';
-  // Search and social metadata carry the full business name; the visible
-  // wordmark keeps using `brand`.
+  // Search and social metadata prefer the SEO name; both it and the site name
+  // are full public names. The script wordmark is separate artwork.
   const seoName = settings?.seoName?.trim() || brand;
   const description = settings?.meta?.description || '';
   const title = settings?.meta?.title || seoName;

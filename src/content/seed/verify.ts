@@ -577,10 +577,11 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     overrideAccess: true,
   });
   check(
-    'settings brand/domain exact',
-    settings.brand === '{{macros-brand}}' &&
-      macroMap.brand?.value === COMPANY.brand &&
-      settings.seoName === COMPANY.seoName &&
+    'settings names/domain exact',
+    settings.brand === '{{macros-site-name}}' &&
+      macroMap['site-name']?.value === COMPANY.brand &&
+      macroMap['legal-name']?.value === COMPANY.legal.entity &&
+      settings.seoName === '{{macros-site-name}}' &&
       settings.domain === COMPANY.domain &&
       settings.priceRange === COMPANY.priceRange,
   );
@@ -608,9 +609,10 @@ export async function verifySeamstressSeed(payload: Payload): Promise<string[]> 
     'settings legal exact',
     stableStringify(settings.legal) ===
       stableStringify({
-        entity: COMPANY.legal.entity,
-        tradeNameStatement: COMPANY.legal.tradeNameStatement,
-        copyrightHolder: COMPANY.legal.copyrightHolder,
+        entity: '{{macros-legal-name}}',
+        tradeNameStatement:
+          '{{macros-site-name}} is a trade name of {{macros-legal-name}}.',
+        copyrightHolder: '{{macros-legal-name}}',
       }),
   );
   check(

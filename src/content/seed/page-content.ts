@@ -205,7 +205,11 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: '1. Who we are',
     paragraphs: [
-      'This website is operated by {{macros-brand}}, an independent tailoring and embroidery shop in Charlottetown, Prince Edward Island, Canada.',
+      [
+        'This website is operated by ',
+        { macro: 'legal-name' },
+        ', an independent tailoring and embroidery shop in Charlottetown, Prince Edward Island, Canada.',
+      ],
       'This Privacy Policy explains how we collect, use, disclose and safeguard personal information in accordance with Canada’s Personal Information Protection and Electronic Documents Act (PIPEDA) and applicable provincial privacy law.',
     ],
   },
@@ -281,7 +285,11 @@ export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: '1. Acceptance of terms',
     paragraphs: [
-      'These Terms of Service govern your use of this website and the tailoring and embroidery services provided by {{macros-brand}} in Charlottetown, Prince Edward Island. By using the site or booking a service, you agree to these terms.',
+      [
+        'These Terms of Service govern your use of this website and the tailoring and embroidery services provided by ',
+        { macro: 'legal-name' },
+        ' in Charlottetown, Prince Edward Island. By using the site or booking a service, you agree to these terms.',
+      ],
     ],
   },
   {

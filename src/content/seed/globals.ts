@@ -67,10 +67,11 @@ export async function seedSettings(payload: Payload): Promise<void> {
   await payload.updateGlobal({
     slug: 'settings',
     data: {
-      // Stored as a macro token: the admin shows the token and its hover
-      // preview, while every public read resolves it to the branded value.
-      brand: '{{macros-brand}}',
-      seoName: COMPANY.seoName,
+      // Both names have one macro each. The Settings fields point at those
+      // macros, so editing either name in Macros updates every surface that
+      // reads Settings as well as every page that uses the macro directly.
+      brand: '{{macros-site-name}}',
+      seoName: '{{macros-site-name}}',
       domain: COMPANY.domain,
       meta: SETTINGS_SEO,
       priceRange: COMPANY.priceRange,
@@ -86,9 +87,10 @@ export async function seedSettings(payload: Payload): Promise<void> {
         summary: COMPANY.location.summary,
       },
       legal: {
-        entity: COMPANY.legal.entity,
-        tradeNameStatement: COMPANY.legal.tradeNameStatement,
-        copyrightHolder: COMPANY.legal.copyrightHolder,
+        entity: '{{macros-legal-name}}',
+        tradeNameStatement:
+          '{{macros-site-name}} is a trade name of {{macros-legal-name}}.',
+        copyrightHolder: '{{macros-legal-name}}',
       },
       credit: COMPANY.credit,
       areaServed: COMPANY.reach.areaServed.map((label) => ({ label })),

@@ -76,7 +76,7 @@ function parkingBlock() {
 /** PAGE_BLUEPRINTS. */
 export const PAGE_BLUEPRINTS: PageBlueprint[] = [
   { slug: 'home', title: 'Home', meta: { title: 'Tailoring & Embroidery in Charlottetown | {{macros-site-name}}', description: 'Alterations, custom sewing and machine embroidery from a small shop on Beach Grove Road in Charlottetown, PEI.' }, layout: [
-      { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: '{{macros-brand}}', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'section', section: 'projects', label: `See ${SEED_CONTENT_ROUTES.projects.label}` }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal sewing' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
+      { blockType: 'hero', eyebrow: 'Charlottetown, Prince Edward Island', title: '{{macros-legal-name}}', highlight: 'Tailoring, alterations and embroidery, made to measure.', lead: 'A small shop on Beach Grove Road for alterations, custom sewing and machine embroidery. Every piece starts with a fitting and an honest assessment.', primaryLink: { type: 'external', url: '/contact', label: 'Book an appointment' }, secondaryLink: { type: 'section', section: 'projects', label: `See ${SEED_CONTENT_ROUTES.projects.label}` }, facts: [{ text: 'Tailoring since 2016' }, { text: 'Custom and bridal sewing' }, { text: 'Embroidery shipped Canada-wide' }, { text: 'Local pickup in Charlottetown' }] },
       { blockType: 'content', eyebrow: 'Studio update', heading: 'Tailoring is paused. Embroidery is open.', content: sectionsToLexical([{ paragraphs: ['Tailoring and alteration appointments are paused while Sana is on maternity leave. Embroidery orders remain open, with pricing and turnaround confirmed after we review your design, and delivery across Canada. Tailoring will resume as soon as appointments reopen.'] }]), columns: 'two' },
       { blockType: 'cardGrid', eyebrow: 'Services', heading: 'Tailoring and embroidery', source: 'services', limit: 3 },
       { blockType: 'cardGrid', eyebrow: SEED_CONTENT_ROUTES.projects.label, heading: 'Recent pieces', source: 'projects', limit: 3 },
@@ -103,12 +103,16 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
     ] },
   { slug: 'about', title: 'About', meta: { title: 'About {{macros-site-name}} | Tailoring in Charlottetown', description: 'Meet Sana and the Charlottetown shop behind {{macros-site-name}}, with a focus on careful fitting, custom clothing and embroidery.' }, layout: [
       { blockType: 'hero', eyebrow: 'About', title: 'A tailoring practice built on precision and care.', lead: 'Sana has been tailoring since 2016 and opened the shop after moving to PEI.', facts: [{ text: 'Shop opened in 2025' }, { text: 'Charlottetown, PEI' }, { text: 'Custom and bridal sewing' }, { text: 'Embroidery in-house' }] },
-      { blockType: 'content', eyebrow: 'Our story', heading: 'From a passion project to a full-service shop', content: sectionsToLexical([
+      { blockType: 'content', eyebrow: 'Our story', heading: 'From a passion project to a full-service shop', content: [
         { paragraphs: [
           'Sana began sewing professionally in 2016. What started as a passion project grew into a full-time tailoring practice, and in 2024 she moved to Prince Edward Island.',
-          'In 2025 she opened {{macros-brand}} on Beach Grove Road, a full-service shop built on nearly a decade of fitting, construction and embroidery experience.',
+          [
+            'In 2025 she opened ',
+            { macro: 'site-name' },
+            ' on Beach Grove Road, a full-service shop built on nearly a decade of fitting, construction and embroidery experience.',
+          ],
         ] },
-      ]), columns: 'two' },
+      ], columns: 'two' },
       { blockType: 'content', eyebrow: 'Our commitment', heading: 'What you can count on', content: sectionsToLexical([
         { bullets: [
           'One piece at a time, so every fitting gets proper attention',
@@ -171,8 +175,8 @@ export const PAGE_BLUEPRINTS: PageBlueprint[] = [
       { blockType: 'hero', eyebrow: 'Sitemap', title: 'Every page, in one place.', lead: `A visual index of the shop website: pages, services, ${SEED_CONTENT_ROUTES.projects.label} and ${SEED_CONTENT_ROUTES.posts.label}.` },
       { blockType: 'sitemap', showXmlLink: true },
     ] },
-  { slug: 'privacy', title: 'Privacy Policy', meta: { title: 'Privacy Policy | {{macros-site-name}} in Charlottetown, PEI', description: 'Learn how {{macros-site-name}} collects, uses and protects personal information when you visit the website, book a fitting or place an order.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled at {{macros-site-name}}.' }, { blockType: 'content', content: PRIVACY_SECTIONS, columns: 'one' }] },
-  { slug: 'terms', title: 'Terms of Service', meta: { title: 'Terms of Service | {{macros-site-name}} Tailoring in PEI', description: 'Read the terms for using the {{macros-site-name}} website and shop services, including pricing, appointments, payment and cancellations.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and our services.' }, { blockType: 'content', content: TERMS_SECTIONS, columns: 'one' }] },
+  { slug: 'privacy', title: 'Privacy Policy', meta: { title: 'Privacy Policy', description: 'Learn how {{macros-legal-name}} collects, uses and protects personal information when you visit the website, book a fitting or place an order.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Privacy Policy', lead: 'How personal information is handled at {{macros-legal-name}}.' }, { blockType: 'content', content: PRIVACY_SECTIONS, columns: 'one' }] },
+  { slug: 'terms', title: 'Terms of Service', meta: { title: 'Terms of Service', description: 'Read the terms for using the {{macros-legal-name}} website and shop services, including pricing, appointments, payment and cancellations.' }, layout: [{ blockType: 'hero', eyebrow: 'Legal', title: 'Terms of Service', lead: 'Terms for using this website and our services.' }, { blockType: 'content', content: TERMS_SECTIONS, columns: 'one' }] },
   { slug: 'accessibility', title: 'Accessibility', meta: { title: ACCESSIBILITY_PAGE.metaTitle, description: ACCESSIBILITY_PAGE.metaDescription }, layout: [
       { blockType: 'hero', eyebrow: 'Accessibility', title: ACCESSIBILITY_PAGE.heroTitle, lead: ACCESSIBILITY_PAGE.lead },
       { blockType: 'content', content: ACCESSIBILITY_SECTIONS, columns: 'one' },

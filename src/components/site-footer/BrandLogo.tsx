@@ -4,8 +4,6 @@
 /** Props for the `BrandLogo` component. */
 interface BrandLogoProps {
   className?: string;
-  /** Fetch the wordmark at high priority. Use only for the header instance. */
-  priority?: boolean;
 }
 
 // The wordmark is at most 134px wide at the largest header size. These
@@ -18,11 +16,11 @@ const LOGO_SIZES = '(min-width: 640px) 134px, 109px';
  * transparent versions, cropped to the artwork, so no plate or box is drawn
  * behind them. The link wrapping the logo supplies the accessible name.
  *
- * The wordmark always loads eagerly: it sits in the header and in the mobile
- * drawer, and native lazy loading left the drawer showing a placeholder until
- * the image arrived (the browser's "images loaded lazily" intervention).
+ * The wordmark always loads eagerly: native lazy loading previously left it
+ * showing a placeholder until the image arrived (the browser's "images loaded
+ * lazily" intervention).
  */
-export function BrandLogo({ className = '', priority = false }: BrandLogoProps) {
+export function BrandLogo({ className = '' }: BrandLogoProps) {
   return (
     <>
       <picture className="contents">
@@ -43,7 +41,6 @@ export function BrandLogo({ className = '', priority = false }: BrandLogoProps) 
           width={480}
           height={158}
           loading="eager"
-          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           className={`w-auto dark:hidden ${className}`.trim()}
         />
@@ -66,7 +63,6 @@ export function BrandLogo({ className = '', priority = false }: BrandLogoProps) 
           width={480}
           height={158}
           loading="eager"
-          fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           className={`hidden w-auto dark:block ${className}`.trim()}
         />

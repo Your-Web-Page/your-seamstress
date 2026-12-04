@@ -9,6 +9,8 @@ RUN corepack enable && corepack prepare pnpm@11.21.0 --activate
 FROM base AS dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+# The site carries a temporary core patch until the next core release.
+COPY patches ./patches
 # Core and the other scoped packages come from GitHub Packages; the token is
 # supplied as a BuildKit secret so it never lands in an image layer or the build
 # context.

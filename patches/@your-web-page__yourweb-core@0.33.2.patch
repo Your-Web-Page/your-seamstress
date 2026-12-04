@@ -1,0 +1,456 @@
+diff --git a/dist/cache/cms-cache.js b/dist/cache/cms-cache.js
+index 35dbb53240d0f55b0e1cd74ef085ccd1e8a21825..365197ae2db1aa9d2494c21f77f393243feb6264 100644
+--- a/dist/cache/cms-cache.js
++++ b/dist/cache/cms-cache.js	
+@@ -9,6 +9,13 @@ import { getSiteRuntime, relatedCollectionsFor } from '../payload/site-runtime.j
+ let cacheRefresh = null;
+ let cacheRefreshTimer = null;
+ let cacheRefreshResolve = null;
++// Payload's afterChange hooks run before the transaction commits. Keep one
++// quick pass for the normal case and a second one for a slow commit; a new
++// save replaces both timers so unrelated edits do not pile up invalidations.
++const REFRESH_DELAYS = [1000, 5000];
++let macroRefreshTimers = [];
++let globalRefreshTimers = [];
++const pendingGlobalRefresh = new Set();
+ let cacheInvalidationSuppressionDepth = 0;
+ const PRODUCTION_BUILD_PHASE = 'phase-production-build';
+ /**
+@@ -337,16 +344,17 @@ export function revalidateAllCmsCaches(payload) {
+     }
+     return { collections, globals };
+ }
+-/** Build cache hooks plus the transaction primer every macro-bearing create needs. */
++/** Build cache hooks plus the transaction primer every macro-bearing write needs. */
+ export function cmsCollectionCacheHooks(slug) {
+     return {
+         // Payload v4 + MongoDB driver 7 can send the first transaction command more
+         // than once when field validation runs concurrently. Macro relationships
+-        // then fail with a false validation error on create. One unpaginated read
+-        // establishes the transaction before validation starts.
++        // then fail with a false validation error while saving. One cheap read
++        // establishes the transaction before field validation starts on both
++        // creates and updates.
+         beforeOperation: [
+             async ({ operation, req }) => {
+-                if (operation !== 'create' || !req.transactionID)
++                if ((operation !== 'create' && operation !== 'update') || !req.transactionID)
+                     return;
+                 await req.payload.find({
+                     collection: slug,
+@@ -418,12 +426,58 @@ export function cmsMediaCacheHooks() {
+ export function revalidateCmsMacros() {
+     applyCmsRevalidationPlan(cmsMacroRevalidationPlan());
+ }
++/**
++ * Clear macro-dependent caches now and once more after the database commit.
++ *
++ * Payload runs `afterChange`/`afterDelete` before the surrounding transaction
++ * commits. If a request repopulates a cache in that small window it can cache
++ * the previous macro value indefinitely. The second pass lands after the
++ * commit, so every reader sees the saved value.
++ */
++export function revalidateCmsMacrosAfterCommit() {
++    revalidateCmsMacros();
++    if (isCmsCacheInvalidationSuppressed())
++        return;
++    for (const timer of macroRefreshTimers)
++        clearTimeout(timer);
++    macroRefreshTimers = REFRESH_DELAYS.map((delay) => {
++        const timer = setTimeout(() => revalidateCmsMacros(), delay);
++        timer.unref?.();
++        return timer;
++    });
++}
++/**
++ * Clear one global's caches now and once more after the database commit.
++ *
++ * Settings in particular feeds the footer, header, metadata and structured
++ * data. Revalidating only inside `afterChange` can let a concurrent reader
++ * refill a page with the previous values before the transaction commits.
++ */
++export function revalidateCmsGlobalAfterCommit(slug) {
++    revalidateCmsGlobal(slug);
++    if (isCmsCacheInvalidationSuppressed())
++        return;
++    pendingGlobalRefresh.add(slug);
++    for (const timer of globalRefreshTimers)
++        clearTimeout(timer);
++    globalRefreshTimers = REFRESH_DELAYS.map((delay, index) => {
++        const timer = setTimeout(() => {
++            const pending = [...pendingGlobalRefresh];
++            for (const pendingSlug of pending)
++                revalidateCmsGlobal(pendingSlug);
++            if (index === REFRESH_DELAYS.length - 1)
++                pendingGlobalRefresh.clear();
++        }, delay);
++        timer.unref?.();
++        return timer;
++    });
++}
+ /** Build an `afterChange` cache-invalidation hook for a Payload global. */
+ export function cmsGlobalCacheHooks(slug) {
+     return {
+         afterChange: [
+             ({ doc }) => {
+-                revalidateCmsGlobal(slug);
++                revalidateCmsGlobalAfterCommit(slug);
+                 return doc;
+             },
+         ],
+diff --git a/dist/lib/macros/validation.js b/dist/lib/macros/validation.js
+index 8f4adaa4dceaecb0d757e0853bc9f20ae69a5493..11073dbe4a8c18033a32b5ff599441502d3bc5cb 100644
+--- a/dist/lib/macros/validation.js
++++ b/dist/lib/macros/validation.js	
+@@ -2,6 +2,24 @@ import { normalizeMacroKey } from './macros.js';
+ /** The token form accepted in macro-aware text and textarea fields. */
+ const MACRO_TOKEN_PATTERN = /\{\{\s*macros-([a-z0-9][a-z0-9_-]*)\s*\}\}/gi;
+ const macroIndexCache = new WeakMap();
++/** Read the committed macro collection, independent of the save transaction. */
++async function readMacroIndex(payload) {
++    const result = await payload.find({
++        collection: 'macros',
++        depth: 0,
++        limit: 10000,
++        pagination: false,
++        overrideAccess: true,
++        // Deliberately no `req`: field validation inside a transaction can see a
++        // snapshot that predates a macro committed by another request. A separate
++        // read sees the committed collection and cannot be pulled into the save
++        // transaction.
++    });
++    return {
++        keys: new Set(result.docs.map((macro) => normalizeMacroKey(macro.key))),
++        ids: new Set(result.docs.map((macro) => String(macro.id))),
++    };
++}
+ /** Extract every distinct macro key used by `{{macros-key}}` tokens. */
+ export function extractMacroKeys(value) {
+     if (typeof value !== 'string')
+@@ -19,32 +37,38 @@ export async function loadMacroIndex(req) {
+     const cached = macroIndexCache.get(req);
+     if (cached)
+         return cached;
+-    const loading = (async () => {
+-        const payload = req?.payload;
+-        if (!payload)
+-            return { keys: new Set(), ids: new Set() };
+-        const result = await payload.find({
+-            collection: 'macros',
+-            depth: 0,
+-            limit: 10000,
+-            pagination: false,
+-            overrideAccess: true,
+-        });
+-        return {
+-            keys: new Set(result.docs.map((macro) => normalizeMacroKey(macro.key))),
+-            ids: new Set(result.docs.map((macro) => String(macro.id))),
+-        };
+-    })();
++    const payload = req?.payload;
++    const loading = payload
++        ? readMacroIndex(payload)
++        : Promise.resolve({ keys: new Set(), ids: new Set() });
+     macroIndexCache.set(req, loading);
+     return loading;
+ }
++/**
++ * Re-read the macro collection when a reference was not found in the cached
++ * index. A macro save that committed between two field validators could leave
++ * the first read stale; a second independent read settles it before a false
++ * "macro no longer exists" error reaches the editor.
++ */
++async function refreshMacroIndex(req) {
++    const payload = req?.payload;
++    if (!payload)
++        return { keys: new Set(), ids: new Set() };
++    const fresh = readMacroIndex(payload);
++    macroIndexCache.set(req, fresh);
++    return fresh;
++}
+ /** Validate every `{{macros-key}}` token in a text or textarea value. */
+ export async function validateMacroTokens(value, req) {
+     const keys = extractMacroKeys(value);
+     if (!keys.length)
+         return true;
+-    const index = await loadMacroIndex(req);
+-    const missing = keys.filter((key) => !index.keys.has(key));
++    let index = await loadMacroIndex(req);
++    let missing = keys.filter((key) => !index.keys.has(key));
++    if (missing.length) {
++        index = await refreshMacroIndex(req);
++        missing = keys.filter((key) => !index.keys.has(key));
++    }
+     if (!missing.length)
+         return true;
+     const tokens = missing.map((key) => `{{macros-${key}}}`).join(', ');
+@@ -59,12 +83,30 @@ function referenceValues(value) {
+     if (!value || typeof value !== 'object')
+         return [];
+     const record = value;
++    // The admin form can send a relationship as `{ relationTo, value }` even
++    // when an API read returns the bare id. Treat that wrapper as the reference
++    // it contains; otherwise a valid block looked empty and failed as if its
++    // macro had been deleted.
++    if ('relationTo' in record) {
++        const relation = record.relationTo;
++        const targets = Array.isArray(relation) ? relation : [relation];
++        if (targets.some((target) => String(target) === 'macros') && 'value' in record) {
++            return referenceValues(record.value);
++        }
++    }
+     const reference = {};
+     if (record.id !== undefined && record.id !== null)
+         reference.id = String(record.id);
+     if (typeof record.key === 'string' && record.key.trim())
+         reference.key = record.key;
+-    return Object.keys(reference).length ? [reference] : [];
++    if (Object.keys(reference).length)
++        return [reference];
++    // Some form states keep only the relationship's `value`. A populated macro
++    // document has `id` and/or `key`, so reaching here with only `value` means
++    // the wrapper is still unflattened.
++    if ('value' in record)
++        return referenceValues(record.value);
++    return [];
+ }
+ /** Collect every inline macro block reference in a Lexical value. */
+ export function collectMacroReferences(value) {
+@@ -113,14 +155,16 @@ export async function validateMacroRichText(value, req) {
+     const tokenKeys = collectTokenKeys(value);
+     if (!references.length && !tokenKeys.length)
+         return true;
+-    const index = await loadMacroIndex(req);
+-    const missingBlocks = references.filter((group) => {
+-        if (!group.length)
+-            return true;
+-        return !group.some((reference) => (reference.id !== undefined && index.ids.has(String(reference.id))) ||
+-            (reference.key !== undefined && index.keys.has(normalizeMacroKey(reference.key))));
+-    });
+-    const missingTokens = tokenKeys.filter((key) => !index.keys.has(key));
++    let index = await loadMacroIndex(req);
++    const missingReference = (reference) => !((reference.id !== undefined && index.ids.has(String(reference.id))) ||
++        (reference.key !== undefined && index.keys.has(normalizeMacroKey(reference.key))));
++    let missingBlocks = references.filter((group) => !group.length || !group.some((reference) => !missingReference(reference)));
++    let missingTokens = tokenKeys.filter((key) => !index.keys.has(key));
++    if (missingBlocks.length || missingTokens.length) {
++        index = await refreshMacroIndex(req);
++        missingBlocks = references.filter((group) => !group.length || !group.some((reference) => !missingReference(reference)));
++        missingTokens = tokenKeys.filter((key) => !index.keys.has(key));
++    }
+     const errors = [];
+     if (missingBlocks.length) {
+         errors.push(`This field contains ${missingBlocks.length} macro ${missingBlocks.length === 1 ? 'block' : 'blocks'} whose macro no longer exists. Choose another macro or remove the block before saving.`);
+diff --git a/dist/payload/collections/Macros.js b/dist/payload/collections/Macros.js
+index b2084bcd6515d6d7fb217b428e37ab10333a4624..ebb6e5c42b2d8476c4744a4d723a673b05cb9ea1 100644
+--- a/dist/payload/collections/Macros.js
++++ b/dist/payload/collections/Macros.js	
+@@ -4,7 +4,7 @@
+  */
+ import { APIError } from 'payload';
+ import { publicReadAdminWrite } from '../access.js';
+-import { revalidateCmsMacros } from '../../lib/cache/cms-cache.js';
++import { revalidateCmsMacrosAfterCommit } from '../../lib/cache/cms-cache.js';
+ import { findMacroUsages } from '../../lib/macros/macro-usage.js';
+ import { MACRO_KEY_PATTERN, macroHref, normalizeMacroKey, } from '../../lib/macros/macros.js';
+ import { linkUrl } from '../../lib/routing/links.js';
+@@ -72,7 +72,7 @@ export const Macros = {
+         ],
+         afterChange: [
+             ({ doc }) => {
+-                revalidateCmsMacros();
++                revalidateCmsMacrosAfterCommit();
+                 return doc;
+             },
+         ],
+@@ -111,7 +111,7 @@ export const Macros = {
+         ],
+         afterDelete: [
+             ({ doc }) => {
+-                revalidateCmsMacros();
++                revalidateCmsMacrosAfterCommit();
+                 return doc;
+             },
+         ],
+diff --git a/dist/payload/components/admin/MacroTextField.js b/dist/payload/components/admin/MacroTextField.js
+index 7de1c66e71c7c8acccfa6aebb771a5187ae9cd2e..28179da8b13c1f483549f2a55f39d332be9f4caf 100644
+--- a/dist/payload/components/admin/MacroTextField.js
++++ b/dist/payload/components/admin/MacroTextField.js	
+@@ -20,19 +20,23 @@ function loadMacros(api) {
+     if (macroRequest)
+         return macroRequest;
+     macroRequest = fetch(`${api}/macros?limit=${API_LIMIT}&depth=0&sort=title`, {
++        cache: 'no-store',
+         credentials: 'include',
+         headers: { Accept: 'application/json' },
+     })
+         .then(async (response) => {
+         if (!response.ok)
+-            return [];
++            return { options: [], ok: false };
+         const body = (await response.json());
+         const docs = Array.isArray(body.docs) ? body.docs : [];
+-        return docs
+-            .filter((macro) => typeof macro.key === 'string' && macro.key.trim())
+-            .map((macro) => ({ ...macro, key: macro.key.trim().toLowerCase() }));
++        return {
++            options: docs
++                .filter((macro) => typeof macro.key === 'string' && macro.key.trim())
++                .map((macro) => ({ ...macro, key: macro.key.trim().toLowerCase() })),
++            ok: true,
++        };
+     })
+-        .catch(() => [])
++        .catch(() => ({ options: [], ok: false }))
+         .finally(() => {
+         macroRequest = null;
+     });
+@@ -60,23 +64,60 @@ export const MacroTextField = ({ path, field, readOnly }) => {
+     const { config } = useConfig();
+     const api = config?.routes?.api ?? '/api';
+     const [macros, setMacros] = useState([]);
++    const [macrosLoaded, setMacrosLoaded] = useState(false);
++    const [macroLoadFailed, setMacroLoadFailed] = useState(false);
+     const [pendingCaret, setPendingCaret] = useState(null);
+     const [previewOpen, setPreviewOpen] = useState(false);
+     // Remounting the select after an insert returns it to the placeholder, so it
+     // keeps reading as an action instead of showing the macro just inserted.
+     const [pickerKey, setPickerKey] = useState(0);
+     const wrapperRef = useRef(null);
++    const macroRequestId = useRef(0);
+     const text = typeof value === 'string' ? value : '';
+     const label = field.label;
+     const isTextarea = field.type === 'textarea';
+     const disabled = Boolean(readOnly);
+     const previewId = `macro-preview-${path.replace(/\./g, '-')}`;
+     const refreshMacros = useCallback(() => {
+-        void loadMacros(api).then(setMacros);
++        // Ignore an older response that arrives after a newer refresh, so reopening
++        // the preview always ends on the latest value from the macro collection.
++        const requestId = macroRequestId.current + 1;
++        macroRequestId.current = requestId;
++        void loadMacros(api).then((result) => {
++            if (requestId !== macroRequestId.current)
++                return;
++            if (result.ok) {
++                setMacros(result.options);
++                setMacrosLoaded(true);
++                setMacroLoadFailed(false);
++            }
++            else {
++                setMacroLoadFailed(true);
++            }
++        });
+     }, [api]);
+     useEffect(() => {
+         refreshMacros();
+     }, [refreshMacros]);
++    // A macro edited in the admin (often in another tab) must be visible when the
++    // editor returns to this field. Refreshing on open and on focus avoids a
++    // preview that keeps showing the value from when the page first loaded.
++    useEffect(() => {
++        if (!previewOpen)
++            return;
++        refreshMacros();
++        const refreshOnFocus = () => refreshMacros();
++        const refreshOnVisible = () => {
++            if (!document.hidden)
++                refreshMacros();
++        };
++        window.addEventListener('focus', refreshOnFocus);
++        document.addEventListener('visibilitychange', refreshOnVisible);
++        return () => {
++            window.removeEventListener('focus', refreshOnFocus);
++            document.removeEventListener('visibilitychange', refreshOnVisible);
++        };
++    }, [previewOpen, refreshMacros]);
+     /** The actual input/textarea Payload rendered, including for textareas. */
+     const fieldElement = useCallback(() => wrapperRef.current?.querySelector('input, textarea') ?? null, []);
+     const insert = useCallback((macro) => {
+@@ -110,7 +151,7 @@ export const MacroTextField = ({ path, field, readOnly }) => {
+         value: String(macro.id),
+     })), [macros]);
+     const preview = useMemo(() => resolveMacros(text, byKey), [byKey, text]);
+-    const missing = useMemo(() => unknownKeys(text, byKey), [byKey, text]);
++    const missing = useMemo(() => (macrosLoaded ? unknownKeys(text, byKey) : []), [byKey, macrosLoaded, text]);
+     const labelRow = (_jsxs("div", { style: {
+             display: 'flex',
+             alignItems: 'center',
+@@ -144,7 +185,7 @@ export const MacroTextField = ({ path, field, readOnly }) => {
+     return (
+     // Payload gives every field its bottom spacing and positioning through the
+     // `field-type` class; a bare wrapper lost the form's field spacing.
+-    _jsxs("div", { ref: wrapperRef, className: isTextarea ? 'field-type textarea' : 'field-type text', children: [isTextarea ? (_jsx(TextareaInput, { ...inputProps, description: field.admin?.description, rows: 4 })) : (_jsx(TextInput, { ...inputProps, description: field.admin?.description })), previewOpen && (_jsxs("div", { id: previewId, role: "region", "aria-label": "Field preview with macros resolved", style: {
++    _jsxs("div", { ref: wrapperRef, className: isTextarea ? 'field-type textarea' : 'field-type text', children: [isTextarea ? (_jsx(TextareaInput, { ...inputProps, description: field.admin?.description, rows: 4 })) : (_jsx(TextInput, { ...inputProps, description: field.admin?.description })), previewOpen && (_jsxs("div", { id: previewId, role: "region", "aria-busy": !macrosLoaded && !macroLoadFailed, "aria-label": "Field preview with macros resolved", style: {
+                     marginTop: '6px',
+                     padding: '8px 10px',
+                     maxHeight: '220px',
+@@ -157,7 +198,7 @@ export const MacroTextField = ({ path, field, readOnly }) => {
+                     lineHeight: 1.5,
+                     whiteSpace: 'pre-wrap',
+                     wordBreak: 'break-word',
+-                }, children: [preview.trim() ? (preview) : (_jsx("span", { style: { color: 'var(--color-text-tertiary)' }, children: "Nothing to preview yet." })), missing.length > 0 && (_jsx("div", { style: {
++                }, children: [preview.trim() ? (preview) : (_jsx("span", { style: { color: 'var(--color-text-tertiary)' }, children: "Nothing to preview yet." })), !macrosLoaded && !macroLoadFailed && (_jsx("div", { style: { marginTop: '6px', fontSize: '11px', color: 'var(--color-text-tertiary)' }, children: "Loading the latest macro values\u2026" })), macroLoadFailed && (_jsx("div", { style: { marginTop: '6px', fontSize: '11px', color: 'var(--color-text-danger)' }, children: "Could not load the macro values. Close and reopen this preview to try again." })), missing.length > 0 && (_jsx("div", { style: {
+                             marginTop: '6px',
+                             fontSize: '11px',
+                             color: 'var(--color-text-danger)',
+diff --git a/dist/payload/globals/Settings.js b/dist/payload/globals/Settings.js
+index b1024df91e964b1688fd68e90bb45f6c23a40c9f..f6738e385da94aaaca626698d9cf2d3915af6bb8 100644
+--- a/dist/payload/globals/Settings.js
++++ b/dist/payload/globals/Settings.js	
+@@ -120,11 +120,19 @@ function settingsConfig(groups) {
+                                 label: 'Business details',
+                                 admin: { initCollapsed: true },
+                                 fields: [
+-                                    macroTextField({ name: 'brand', required: true }),
++                                    macroTextField({
++                                        name: 'brand',
++                                        label: 'Site name',
++                                        required: true,
++                                        admin: {
++                                            description: 'The full name used across the site, including page copy, the header, the footer and emails. The script logo artwork is separate.',
++                                        },
++                                    }),
+                                     macroTextField({
+                                         name: 'seoName',
++                                        label: 'SEO name',
+                                         admin: {
+-                                            description: 'Business name used in meta titles, social cards and structured data. Leave empty to use the brand above.',
++                                            description: 'Optional name for meta titles, social cards and structured data. Leave empty to use the site name above.',
+                                         },
+                                     }),
+                                     // The domain is a machine-readable address used to build canonical
+@@ -301,9 +309,30 @@ function settingsConfig(groups) {
+                                         type: 'group',
+                                         label: 'Legal',
+                                         fields: [
+-                                            macroTextField({ name: 'entity', required: true }),
+-                                            macroTextareaField({ name: 'tradeNameStatement', required: true }),
+-                                            macroTextField({ name: 'copyrightHolder', required: true }),
++                                            macroTextField({
++                                                name: 'entity',
++                                                label: 'Legal name',
++                                                required: true,
++                                                admin: {
++                                                    description: 'The registered or legal name used in the footer copyright, the Terms of Service and the Privacy Policy.',
++                                                },
++                                            }),
++                                            macroTextareaField({
++                                                name: 'tradeNameStatement',
++                                                label: 'Trade name statement',
++                                                required: true,
++                                                admin: {
++                                                    description: 'Shown in the footer and structured data. It can explain how the site name relates to the legal name.',
++                                                },
++                                            }),
++                                            macroTextField({
++                                                name: 'copyrightHolder',
++                                                label: 'Copyright holder',
++                                                required: true,
++                                                admin: {
++                                                    description: 'Shown in the footer copyright. This is usually the legal name.',
++                                                },
++                                            }),
+                                         ],
+                                     },
+                                     {

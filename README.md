@@ -66,7 +66,9 @@ the sidebar; the dashboard links to the same inbox.
 
 ## CMS data and preview
 
-The public site reads its content and branding from Payload. The backend lives
+The public site reads its content and branding from Payload. The two names and
+their token/block storage are defined in
+[docs/content-names-and-macros.md](./docs/content-names-and-macros.md). The backend lives
 in `@your-web-page/yourweb-core`: the config factory, collections, globals, fields, plugins,
 CMS read layer, cache policy, seed engine, email/forms, media and SEO helpers. This repository keeps the site config override in
 `src/payload.config.ts`, the page layout in `src/payload/fields/pageLayout.ts`, the content
@@ -144,8 +146,9 @@ and seeds a MongoDB service, runs the container, and verifies the site, admin,
 REST API, settings global, sitemap, GraphQL, editor login, an authenticated
 write and public cache invalidation. On `main` the smoke test is
 required before the image is pushed to GitHub Container Registry or Dokploy is
-triggered. See [docs/ci.md](./docs/ci.md) for the workflow details and how to run
-the same checks locally. The image build connects to MongoDB through the configured
+triggered. See `.github/workflows/` for the workflow details and the same
+checks run locally with the commands under [Tests](#tests). The image build
+connects to MongoDB through the configured
 SSH tunnel; the connection URI and server-side build environment are passed to
 BuildKit as a secret rather than Docker build arguments or image environment
 variables. The runtime image uses Next.js standalone output, packaging only
@@ -204,11 +207,15 @@ It never signs in or writes CMS data.
 
 - [Architecture and request flow](./docs/architecture.md) covers routing, CMS
   layers, caching, security boundaries, and verification.
-- [CI](./docs/ci.md) covers the public-repo Actions setup, GitHub Packages
-authentication, and the MongoDB-backed Docker smoke test.
-- [Core customization handoff](./docs/handoff-core-customization.md) records the
-  in-progress work to make core fully declaration-driven, including the current
-  failures and the remaining rollout steps. Read it before touching core.
+- [Content names and macros](./docs/content-names-and-macros.md) defines the
+  site name and legal name, where each belongs, and how tokens and Macro blocks
+  are stored and migrated.
+- [Coding standards](./docs/coding-standards.md) covers TypeScript, module
+  boundaries, migrations, tests, documentation and the review checklist.
+- [Temporary core patch](./docs/core-patch.md) explains the pinned core patch,
+  how to regenerate it and when to remove it.
+- [Social publishing](./docs/social-publishing.md) covers the publishing flow
+  and its provider setup.
 - [CHANGELOG.md](./CHANGELOG.md) records notable changes and release versions.
 
 ## Build

@@ -15,6 +15,7 @@ import { siteGroups } from '@/content/groups';
 import { coreTimezones } from '@your-web-page/yourweb-core/payload/site-defaults';
 import { requireEnv } from '@your-web-page/yourweb-core/lib/http/env';
 import { seamstressSeedPack } from '@/content/seed';
+import { synchronizeBrandNames } from '@/content/seed/brand-names';
 import { SITE_EMAIL } from '@/content/email/settings';
 import { socialEmailDocument } from '@/content/email/social';
 import { COMPANY } from '@/content/seed/company';
@@ -25,7 +26,7 @@ const databaseURI = requireEnv('DATABASE_URI');
 
 export default createPayloadConfig(
   defineSite({
-    brand: 'Your Seamstress',
+    brand: COMPANY.brand,
     // The page collection and each landing-page/child-collection pair are the
     // site's configuration. Core applies the singular-slug contract and
     // generates Settings, routing, links, SEO and cache wiring around them.
@@ -69,6 +70,7 @@ export default createPayloadConfig(
     timeZone: SITE_EMAIL.timeZone,
     defaultToEmail: '{{macros-email}}',
     seedPack: seamstressSeedPack,
+    onInit: synchronizeBrandNames,
     social: {
       // The prototype runs safely without provider credentials. Live mode is
       // opt-in and still requires the app approvals listed in the docs.

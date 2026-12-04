@@ -6,7 +6,47 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- **Content name and macro guide** — `docs/content-names-and-macros.md` defines
+  the site name (`Your Seamstress and Embroidery`) and legal name
+  (`Your Seamstress`), their surfaces, token and Macro-block storage, save
+  validation, cache behavior and the startup migration.
+- **Coding standards** — `docs/coding-standards.md` records the TypeScript,
+  module-boundary, migration, test and documentation rules for future changes.
+- **Core macro documentation** — core's `docs/macros.md` documents token and
+  block storage, relationship-wrapper validation, cache invalidation and the
+  admin field contract.
+- **Temporary core patch runbook** — `docs/core-patch.md` documents the five
+  patched files, regeneration, clean-install verification and removal once the
+  fix ships in a core release.
+
+### Changed
+
+- **Two-name content model** — the full site name is used in the header,
+  ordinary pages and SEO; the legal name is used in the footer, Terms, Privacy
+  and the home script hero. Settings labels the sources **Site name** and
+  **Legal name**.
+- **Name migration covers versions and retries safely** — current content,
+  drafts, Settings and stored page/collection/global versions are migrated; the
+  legacy `brand` macro is deleted only after every rewrite reports success. A
+  failed pass keeps it, logs why and retries on the next boot, so restoring an
+  older revision cannot reintroduce a dead reference.
+- **Name traversal is shared** — legal-name and site-name rewrites use one
+  recursive walker instead of two copies that could drift, and stored-version
+  paging now lives in a focused module with paginated success and failure-path
+  tests.
+
+### Fixed
+
+- **Intermittent macro save errors** — validation accepts the admin
+  relationship wrapper and re-reads the committed macro collection before
+  reporting a reference as missing.
+- **Macro updates clear cached pages** — macro and Settings writes invalidate
+  dependent pages, globals and metadata routes immediately and again after the
+  commit, and the admin macro picker no longer serves a cached value.
+- **Footer legal identity** — the footer wordmark's accessible label uses the
+  legal name, matching the visible wordmark and copyright.
 
 ## [2026.12.02.4] - 2026-12-02
 
