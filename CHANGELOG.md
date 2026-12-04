@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.04.10] - 2026-12-04
+
 ### Fixed
 
 - **Stored credentials are safe to manage** — the token key can be saved even
@@ -512,7 +516,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.9...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.10...HEAD
+[2026.12.04.10]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.10
 [2026.12.04.9]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.9
 [2026.12.04.8]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.8
 [2026.12.04.7]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.7
