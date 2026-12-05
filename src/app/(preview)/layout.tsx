@@ -7,7 +7,6 @@
  */
 import type { Metadata, Viewport } from 'next';
 import { draftMode } from 'next/headers';
-import { Alex_Brush, Archivo, JetBrains_Mono } from 'next/font/google';
 import { ScrollReset } from '@/components/layout/ScrollReset';
 import { SiteFooter } from '@/components/site-footer/SiteFooter';
 import { SiteHeader } from '@/components/site-header/SiteHeader';
@@ -29,41 +28,13 @@ import { buildNavItems } from '@/components/site-header/nav';
 import { AdminBarGate } from '@/components/preview/AdminBarGate';
 import { PreviewDraftGuard } from '@/components/preview/PreviewDraftGuard';
 import { getPreviewUser } from '@your-web-page/yourweb-core/lib/preview/preview-auth';
+import { fontVariables } from '@/lib/fonts';
 import '@/app/(frontend)/globals.css';
 
 // The preview shell reads draft globals and the preview session on every
 // request; it must never be prerendered into the public build.
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-archivo',
-  display: 'swap',
-});
-
-// The wordmark's script face, also used for the home-page hero and email logo.
-const alexBrush = Alex_Brush({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-alex-brush',
-  // Same as the public layout: `block` keeps the metrics fallback off the
-  // screen while the script face loads, so the wordmark cannot switch on
-  // refresh. The preload makes that blocked paint a frame, not a wait.
-  display: 'block',
-  preload: true,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-  // Mono is used for small labels, not the largest hero text. Keeping it out
-  // of the preload set leaves bandwidth for the Archivo font that paints LCP.
-  preload: false,
-});
 
 /** viewport. */
 export const viewport: Viewport = {
@@ -176,7 +147,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const ctaLink = resolvedCta && !disabledSectionForPath(resolvedCta.href, routes) ? resolvedCta : null;
 
   return (
-    <html lang="en-CA" data-scroll-behavior="smooth" className={`${archivo.variable} ${jetbrainsMono.variable} ${alexBrush.variable}`} suppressHydrationWarning>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <body className="min-h-screen font-sans text-foreground" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <SiteBackground />

@@ -6,7 +6,14 @@ versions.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- **No font flash on refresh** — every face is now preloaded from this site and
+  painted with `block` instead of Next's metric-matched local fallback. That
+  fallback scaled Arial to 134.59% for the mono labels, so the header and every
+  label painted oversized and then snapped to the thinner real face.
+  The font stacks no longer name a local face, and headings load the
+  server-served serif instead of whichever Georgia/Palatino the device has.
 
 ## [2026.12.04.12] - 2026-12-04
 

@@ -1,6 +1,5 @@
 /** Module for layout (app/(frontend)/layout.tsx). */
 import type { Metadata, Viewport } from 'next';
-import { Alex_Brush, Archivo, JetBrains_Mono } from 'next/font/google';
 import { ScrollReset } from '@/components/layout/ScrollReset';
 import { SiteFooter } from '@/components/site-footer/SiteFooter';
 import { SiteHeader } from '@/components/site-header/SiteHeader';
@@ -23,37 +22,8 @@ import { buildNavItems } from '@/components/site-header/nav';
 import { AdminBarGate } from '@/components/preview/AdminBarGate';
 import { PreviewDraftGuard } from '@/components/preview/PreviewDraftGuard';
 import { PREVIEW_DRAFT_GUARD } from '@/components/preview/preview-draft';
+import { fontVariables } from '@/lib/fonts';
 import '@/app/(frontend)/globals.css';
-
-const archivo = Archivo({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-archivo',
-  display: 'swap',
-});
-
-// The wordmark's script face, also used for the home-page hero and email logo.
-const alexBrush = Alex_Brush({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-alex-brush',
-  // The wordmark sits above the fold on every page. `swap` paints the metrics
-  // fallback first and then replaces it, which is the flash on refresh; `block`
-  // keeps the fallback face off the screen and draws the script face instead.
-  display: 'block',
-  // Preload it with the document so the blocked paint is a frame, not a wait.
-  preload: true,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-  // Mono is used for small labels, not the largest hero text. Keeping it out
-  // of the preload set leaves bandwidth for the Archivo font that paints LCP.
-  preload: false,
-});
 
 /** viewport. */
 export const viewport: Viewport = {
@@ -156,7 +126,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const ctaLink = resolvedCta && !disabledSectionForPath(resolvedCta.href, routes) ? resolvedCta : null;
 
   return (
-    <html lang="en-CA" data-scroll-behavior="smooth" className={`${archivo.variable} ${jetbrainsMono.variable} ${alexBrush.variable}`} suppressHydrationWarning>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={fontVariables} suppressHydrationWarning>
       <body className="min-h-screen font-sans text-foreground" suppressHydrationWarning>
         {/* A preview tab that lands on a public page goes straight back to its
             preview route, before this page's scripts or data are used. */}

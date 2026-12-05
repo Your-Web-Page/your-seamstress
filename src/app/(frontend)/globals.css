@@ -50,9 +50,14 @@
   --mute: #8a1240;
   --o: #b11852;
   --signal: #b11852;
-  --heading: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
-  --sans: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Only the faces `next/font` serves from this domain. Naming them directly
+     (instead of aliasing the generated variable) keeps Next's metric-matched
+     local fallback out of the stack entirely: that fallback scaled Arial to
+     134.59% for the mono face, which is the oversized text that jumped back to
+     the real, thinner font once the file arrived. */
+  --heading: "Gelasio";
+  --sans: "Archivo";
+  --mono: "JetBrains Mono";
   --background: #fce6ef;
   --foreground: #b11852;
   --card: #fce6ef;
@@ -104,7 +109,7 @@
   --font-heading: var(--heading);
   --font-sans: var(--sans);
   --font-mono: var(--mono);
-  --font-script: var(--font-alex-brush), "Alex Brush", "Brush Script MT", "Segoe Script", cursive;
+  --font-script: "Alex Brush";
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -250,7 +255,7 @@ video {
 /* next/font exposes the face on the html element; keep a direct utility so
    the script wordmark works even where theme variables are not emitted. */
 .font-script {
-  font-family: var(--font-alex-brush), "Alex Brush", "Brush Script MT", "Segoe Script", cursive;
+  font-family: var(--font-script);
 }
 
 
