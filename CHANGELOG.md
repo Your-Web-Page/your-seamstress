@@ -6,6 +6,10 @@ versions.
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [2026.12.05.0] - 2026-12-05
+
 ### Fixed
 
 - **No font flash on refresh** — every face is now preloaded from this site and
@@ -553,7 +557,8 @@ versions.
 
 - Corrected the About page timeline and the shop naming used across the site.
 
-[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.04.12...HEAD
+[Unreleased]: https://github.com/Your-Web-Page/your-seamstress/compare/2026.12.05.0...HEAD
+[2026.12.05.0]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.05.0
 [2026.12.04.12]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.12
 [2026.12.04.11]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.11
 [2026.12.04.10]: https://github.com/Your-Web-Page/your-seamstress/releases/tag/2026.12.04.10
