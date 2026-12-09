@@ -325,6 +325,7 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                       image={item.image}
                       alt={item.title}
                       aspect="full"
+                      fitWidth
                       priority
                       sizes="(min-width: 1024px) 384px, calc(100vw - 2rem)"
                     />

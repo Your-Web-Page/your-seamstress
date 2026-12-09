@@ -45,6 +45,11 @@ interface MediaFigureProps {
    */
   sizes?: string;
   priority?: boolean;
+  /**
+   * 'full' only: draw the photo at the full width of its column (scaled up),
+   * still at its own ratio. Use it when the photo must fill a card edge to edge.
+   */
+  fitWidth?: boolean;
   /** Rendered under the media inside the same figure. */
   caption?: string | null;
   /**
@@ -95,6 +100,7 @@ export function MediaFigure({
   imageClassName = '',
   sizes,
   priority = false,
+  fitWidth = false,
   caption,
   preview = false,
 }: MediaFigureProps) {
@@ -115,6 +121,8 @@ export function MediaFigure({
   // centred in the section.
   if (full && kind === 'image' && width && height) {
     const portrait = height > width;
+    // fitWidth: the photo stretches to the column width at its own ratio, so a
+    // card loads it edge to edge.
     return (
       <figure className={`m-0 w-full ${className}`.trim()}>
         <Image
@@ -128,8 +136,15 @@ export function MediaFigure({
               ? '(min-width: 640px) 384px, calc(100vw - 2rem)'
               : '(min-width: 1360px) 832px, calc(100vw - 2rem)')
           }
-          className={`mx-auto block h-auto w-auto max-w-full rounded-xl ${imageClassName}`.trim()}
-          style={{ ...focus, maxWidth: portrait ? '24rem' : '52rem' }}
+          className={`mx-auto block h-auto rounded-xl ${
+            fitWidth
+              ? 'w-full max-w-full object-contain'
+              : 'w-auto max-w-full'
+          } ${imageClassName}`.trim()}
+          style={{
+            ...focus,
+            ...(fitWidth ? {} : { maxWidth: portrait ? '24rem' : '52rem' }),
+          }}
           priority={priority}
         />
         {caption ? (
