@@ -646,6 +646,10 @@ export interface Project {
   id: string;
   title: string;
   image?: (string | null) | Media;
+  /**
+   * Optional. A short clip of the piece that plays below the photo. Use a video from the media library.
+   */
+  video?: (string | null) | Media;
   type: string | ProjectType;
   tags: {
     tag: string;
@@ -2534,6 +2538,7 @@ export interface FormBlockSelect<T extends boolean = true> {
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   image?: T;
+  video?: T;
   type?: T;
   tags?:
     | T

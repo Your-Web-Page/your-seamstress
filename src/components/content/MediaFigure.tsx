@@ -119,6 +119,45 @@ export function MediaFigure({
   // made gallery and detail photos look wildly out of proportion. Portrait
   // photos get a narrow lookbook card, landscape ones a broad band, and both sit
   // centred in the section.
+  // A video in a full-ratio frame is fitted inside the frame, never cropped,
+  // just like a photo.
+  if (fitWidth && full) {
+    const objectClass = 'object-contain';
+    return (
+      <figure className={`m-0 w-full ${className}`.trim()}>
+        <div className="relative w-full overflow-hidden rounded-xl bg-muted aspect-[4/5]">
+          {kind === 'video' ? (
+            <video
+              aria-label={resolvedAlt || alt || undefined}
+              className={`absolute inset-0 h-full w-full ${objectClass} ${imageClassName}${preview ? ' pointer-events-none' : ''}`.trim()}
+              controls={!preview}
+              loop={preview}
+              muted={preview}
+              playsInline
+              preload="metadata"
+              src={src}
+            />
+          ) : (
+            <Image
+              src={src}
+              alt={resolvedAlt || alt}
+              fill
+              sizes={sizes ?? DEFAULT_SIZES[aspect]}
+              className={`${objectClass} ${imageClassName}`.trim()}
+              style={focus}
+              priority={priority}
+            />
+          )}
+        </div>
+        {caption ? (
+          <figcaption className="mt-2 text-center font-mono text-label text-muted-foreground">
+            {caption}
+          </figcaption>
+        ) : null}
+      </figure>
+    );
+  }
+
   if (full && kind === 'image' && width && height) {
     const portrait = height > width;
     // fitWidth: the photo stretches to the column width at its own ratio, so a

@@ -331,6 +331,19 @@ export async function DetailPage({ slug, draft }: { slug: string[]; draft: boole
                     />
                   </div>
                 </Card>
+                {item.video && item.video.mimeType?.startsWith('video/') ? (
+                  <Card className={`${CARD_CELL_CLASS} mt-4 overflow-hidden p-0 md:p-0`}>
+                    <div {...detailFieldAttrs(draft, 'video', 'Video')}>
+                      <MediaFigure
+                        image={item.video}
+                        alt={item.title}
+                        aspect="full"
+                        fitWidth
+                        sizes="(min-width: 1024px) 384px, calc(100vw - 2rem)"
+                      />
+                    </div>
+                  </Card>
+                ) : null}
               </Reveal>
             ) : null}
             <div className="grid gap-4">

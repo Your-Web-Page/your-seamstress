@@ -52,6 +52,15 @@ export const Projects: CollectionConfig = {
               relationTo: 'media',
             },
             {
+              name: 'video',
+              type: 'upload',
+              relationTo: 'media',
+              admin: {
+                description:
+                  'Optional. A short clip of the piece that plays below the photo. Use a video from the media library.',
+              },
+            },
+            {
               name: 'type',
               type: 'relationship',
               relationTo: 'project-types',
